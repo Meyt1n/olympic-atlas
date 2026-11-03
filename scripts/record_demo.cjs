@@ -43,4 +43,3 @@ const ROOT=path.join(__dirname,'..'),OUT=path.join(ROOT,'artifacts'),temp=path.j
  const video=page.video();await context.close();await video.saveAs(path.join(OUT,'演示视频_无旁白初稿.webm'));await browser.close();
  console.log('saved artifacts/演示视频_无旁白初稿.webm');
 })().catch(e=>{console.error(e);process.exit(1)});
-

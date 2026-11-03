@@ -88,5 +88,3 @@ raw[raw.Year.isin([2020,2024])].Event.isin(GENERIC).sum()</pre>`+p('代码与真
  require('node:child_process').execFileSync(path.join(ROOT,process.platform==='win32'?'.venv/Scripts/python.exe':'.venv/bin/python'),[path.join(ROOT,'scripts/normalize_pdfs.py')]);
  console.log(JSON.stringify({reportPages:pages.length,charts:Object.keys(selections).length,report:'artifacts/分析报告_初稿.pdf',poster:'artifacts/海报_A2_初稿.pdf'}));
 })().catch(e=>{console.error(e);process.exit(1)});
-
-

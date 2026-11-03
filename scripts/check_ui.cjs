@@ -41,4 +41,3 @@ const out=path.join(__dirname,'../artifacts/qa');fs.mkdirSync(out,{recursive:tru
  await browser.close();fs.writeFileSync(path.join(out,'ui-result.json'),JSON.stringify({errors,overflow,interactions:'passed'},null,2));
  console.log(JSON.stringify({errors,overflow,interactions:'passed'}));if(errors.length)process.exit(1);
 })().catch(e=>{console.error(e);process.exit(1)});
-

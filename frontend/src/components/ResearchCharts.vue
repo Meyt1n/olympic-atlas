@@ -73,5 +73,3 @@ const taxonomyChart=computed(()=>({color:[colors[1],colors[0]],tooltip:{trigger:
   </template>
  </div>
 </template>
-
-
