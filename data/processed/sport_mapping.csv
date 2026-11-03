@@ -1,0 +1,78 @@
+﻿Sport,sport_group,normalization_rule,records
+3x3 Basketball,Basketball,sport-map-v1,128
+"3x3 Basketball, Basketball",Basketball,sport-map-v1,1
+Aeronautics,Aeronautics,identity,1
+Alpinism,Alpinism,identity,4
+Archery,Archery,identity,2846
+Art Competitions,Art Competitions,identity,3578
+Artistic Gymnastics,Gymnastics,sport-map-v1,2297
+Artistic Swimming,Artistic Swimming,identity,257
+Athletics,Athletics,identity,43294
+Badminton,Badminton,identity,1816
+Baseball,Baseball/Softball,sport-map-v1,894
+Baseball/Softball,Baseball/Softball,identity,234
+Basketball,Basketball,identity,5111
+Basque Pelota,Basque Pelota,identity,2
+Beach Volleyball,Beach Volleyball,identity,756
+Boxing,Boxing,identity,6584
+Breaking,Breaking,identity,33
+Canoe Slalom,Canoeing,sport-map-v1,256
+Canoe Sprint,Canoeing,sport-map-v1,756
+Canoeing,Canoeing,identity,6171
+Cricket,Cricket,identity,24
+Croquet,Croquet,identity,19
+Cycling,Cycling,identity,10859
+Cycling BMX Freestyle,Cycling,sport-map-v1,42
+Cycling BMX Racing,Cycling,sport-map-v1,115
+Cycling Mountain Bike,Cycling,sport-map-v1,144
+Cycling Road,Cycling,sport-map-v1,493
+"Cycling Road, Cycling Mountain Bike",Cycling,sport-map-v1,4
+"Cycling Road, Cycling Track",Cycling,sport-map-v1,30
+"Cycling Road, Triathlon",Cycling,sport-map-v1,1
+"Cycling Road, Triathlon",Triathlon,sport-map-v1,1
+Cycling Track,Cycling,sport-map-v1,878
+Diving,Diving,identity,3193
+Equestrian,Equestrian,identity,835
+Equestrianism,Equestrian,sport-map-v1,6344
+Fencing,Fencing,identity,11558
+Figure Skating,Figure Skating,identity,54
+Football,Football,identity,7906
+Golf,Golf,identity,487
+Gymnastics,Gymnastics,identity,26707
+Handball,Handball,identity,4419
+Hockey,Hockey,identity,6264
+Ice Hockey,Ice Hockey,identity,60
+Jeu De Paume,Jeu De Paume,identity,11
+Judo,Judo,identity,4876
+Karate,Karate,identity,81
+Lacrosse,Lacrosse,identity,60
+Marathon Swimming,Swimming,sport-map-v1,89
+"Marathon Swimming, Swimming",Swimming,sport-map-v1,52
+Modern Pentathlon,Modern Pentathlon,identity,1821
+Motorboating,Motorboating,identity,17
+Polo,Polo,identity,95
+Racquets,Racquets,identity,12
+Rhythmic Gymnastics,Gymnastics,sport-map-v1,848
+Roque,Roque,identity,4
+Rowing,Rowing,identity,11625
+Rugby,Rugby,identity,162
+Rugby Sevens,Rugby,sport-map-v1,928
+Sailing,Sailing,identity,7266
+Shooting,Shooting,identity,12580
+Skateboarding,Skateboarding,identity,168
+Softball,Baseball/Softball,sport-map-v1,478
+Sport Climbing,Sport Climbing,identity,108
+Surfing,Surfing,identity,88
+Swimming,Swimming,identity,26416
+Synchronized Swimming,Artistic Swimming,sport-map-v1,909
+Table Tennis,Table Tennis,identity,2480
+Taekwondo,Taekwondo,identity,870
+Tennis,Tennis,identity,3446
+Trampoline Gymnastics,Gymnastics,sport-map-v1,64
+Trampolining,Gymnastics,sport-map-v1,152
+Triathlon,Triathlon,identity,822
+Tug-Of-War,Tug-Of-War,identity,170
+Volleyball,Volleyball,identity,4003
+Water Polo,Water Polo,identity,4418
+Weightlifting,Weightlifting,identity,4256
+Wrestling,Wrestling,identity,7734

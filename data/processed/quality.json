@@ -1,0 +1,323 @@
+[
+  {
+    "id": "missing",
+    "title": "空值",
+    "value": 0,
+    "unit": "个",
+    "decision": "无空值，但仍需检查语义、身份和统计单位。",
+    "code": "raw[original_cols].isna().sum().sum()",
+    "examples": []
+  },
+  {
+    "id": "duplicates",
+    "title": "排除 ID 后疑似重复",
+    "value": 1466,
+    "unit": "条",
+    "decision": "保留并标记；艺术竞赛可能记录不同作品，不直接去重。",
+    "code": "raw.duplicated(subset=columns_without_player_id).sum()",
+    "examples": [
+      {
+        "record_id": 474,
+        "Year": 2004,
+        "Name": "Haidar Hassan",
+        "NOC": "IRQ",
+        "Sport": "Football",
+        "Event": "Football Men's Football",
+        "Medal": "No medal"
+      },
+      {
+        "record_id": 475,
+        "Year": 2004,
+        "Name": "Haidar Hassan",
+        "NOC": "IRQ",
+        "Sport": "Football",
+        "Event": "Football Men's Football",
+        "Medal": "No medal"
+      },
+      {
+        "record_id": 1066,
+        "Year": 1932,
+        "Name": "Dsir Acket",
+        "NOC": "BEL",
+        "Sport": "Art Competitions",
+        "Event": "Art Competitions Mixed Painting, Unknown Event",
+        "Medal": "No medal"
+      },
+      {
+        "record_id": 1067,
+        "Year": 1932,
+        "Name": "Dsir Acket",
+        "NOC": "BEL",
+        "Sport": "Art Competitions",
+        "Event": "Art Competitions Mixed Painting, Unknown Event",
+        "Medal": "No medal"
+      },
+      {
+        "record_id": 2191,
+        "Year": 2000,
+        "Name": "Muhammad Ahmed",
+        "NOC": "PAK",
+        "Sport": "Hockey",
+        "Event": "Hockey Men's Hockey",
+        "Medal": "No medal"
+      }
+    ]
+  },
+  {
+    "id": "identity",
+    "title": "对应多个姓名的 ID",
+    "value": 12883,
+    "unit": "个",
+    "decision": "不做跨届个人追踪；使用稳定 record_id 追溯原始行。",
+    "code": "raw.groupby('player_id').Name.nunique().gt(1).sum()",
+    "examples": [
+      {
+        "record_id": 1,
+        "Year": 1992,
+        "Name": "A Dijiang",
+        "NOC": "CHN",
+        "Sport": "Basketball",
+        "Event": "Basketball Men's Basketball",
+        "Medal": "No medal"
+      },
+      {
+        "record_id": 222553,
+        "Year": 2020,
+        "Name": "Katrine Aalerud",
+        "NOC": "NOR",
+        "Sport": "Cycling Road",
+        "Event": "Women's Road Race",
+        "Medal": "No medal"
+      }
+    ]
+  },
+  {
+    "id": "sport",
+    "title": "原始体育大类取值",
+    "value": 76,
+    "unit": "种",
+    "decision": "按 sport-map-v1 归一为研究项目组；保留原值，不等同于 IOC 官方大项。",
+    "code": "raw.Sport.nunique()",
+    "examples": []
+  },
+  {
+    "id": "compound",
+    "title": "逗号拼接体育大类",
+    "value": 89,
+    "unit": "条",
+    "decision": "同组归并；自行车/铁人三项根据 Event 分辨，不拆行重复计数。",
+    "code": "raw.Sport.str.contains(',', regex=False).sum()",
+    "examples": [
+      {
+        "record_id": 238135,
+        "Year": 2024,
+        "Name": "Daniel Wiffen",
+        "NOC": "IRL",
+        "Sport": "Marathon Swimming, Swimming",
+        "Event": "Men's 10km",
+        "Medal": "No medal"
+      },
+      {
+        "record_id": 238136,
+        "Year": 2024,
+        "Name": "Daniel Wiffen",
+        "NOC": "IRL",
+        "Sport": "Marathon Swimming, Swimming",
+        "Event": "Men's 1500m Freestyle",
+        "Medal": "No medal"
+      },
+      {
+        "record_id": 238137,
+        "Year": 2024,
+        "Name": "Daniel Wiffen",
+        "NOC": "IRL",
+        "Sport": "Marathon Swimming, Swimming",
+        "Event": "Men's 800m Freestyle",
+        "Medal": "No medal"
+      },
+      {
+        "record_id": 239539,
+        "Year": 2024,
+        "Name": "Ese Ukpeseraye",
+        "NOC": "NGR",
+        "Sport": "Cycling Road, Cycling Track",
+        "Event": "Women's Road Race",
+        "Medal": "No medal"
+      },
+      {
+        "record_id": 239540,
+        "Year": 2024,
+        "Name": "Ese Ukpeseraye",
+        "NOC": "NGR",
+        "Sport": "Cycling Road, Cycling Track",
+        "Event": "Women's Keirin",
+        "Medal": "No medal"
+      }
+    ]
+  },
+  {
+    "id": "generic",
+    "title": "近两届泛化小项标签",
+    "value": 6658,
+    "unit": "条",
+    "decision": "按大类研究；不通过 Event 文本去重伪造官方小项数。",
+    "code": "raw[raw.Year.isin([2020,2024])].Event.isin(GENERIC).sum()",
+    "examples": [
+      {
+        "record_id": 252517,
+        "Year": 2024,
+        "Name": "Soumaila Sylla",
+        "NOC": "GUI",
+        "Sport": "Football",
+        "Event": "Men",
+        "Medal": "No medal"
+      },
+      {
+        "record_id": 252518,
+        "Year": 2024,
+        "Name": "Rayane Doucoure",
+        "NOC": "GUI",
+        "Sport": "Football",
+        "Event": "Men",
+        "Medal": "No medal"
+      },
+      {
+        "record_id": 252519,
+        "Year": 2024,
+        "Name": "Bangaly Cisse",
+        "NOC": "GUI",
+        "Sport": "Football",
+        "Event": "Men",
+        "Medal": "No medal"
+      },
+      {
+        "record_id": 252520,
+        "Year": 2024,
+        "Name": "Henry Camara",
+        "NOC": "GUI",
+        "Sport": "Football",
+        "Event": "Men",
+        "Medal": "No medal"
+      },
+      {
+        "record_id": 252521,
+        "Year": 2024,
+        "Name": "Aliou Balde",
+        "NOC": "GUI",
+        "Sport": "Football",
+        "Event": "Men",
+        "Medal": "No medal"
+      }
+    ]
+  },
+  {
+    "id": "1906",
+    "title": "1906 年届间记录",
+    "value": 1733,
+    "unit": "条",
+    "decision": "主分析排除；原始文件保留。",
+    "code": "raw.Year.eq(1906).sum()",
+    "examples": []
+  },
+  {
+    "id": "dualcity",
+    "title": "1956 年举办城市",
+    "value": 2,
+    "unit": "个",
+    "decision": "Melbourne 与 Stockholm 归于同一届，城市信息保留。",
+    "code": "raw[raw.Year.eq(1956)].City.nunique()",
+    "examples": []
+  },
+  {
+    "id": "sex",
+    "title": "小项文本与 Sex 冲突候选",
+    "value": 10,
+    "unit": "条",
+    "decision": "只标记文本候选，不自动更改性别；混合项目单列。",
+    "code": "Women's + Sex=M, or Men's + Sex=F",
+    "examples": [
+      {
+        "record_id": 223806,
+        "Year": 2020,
+        "Name": "Eline Berger",
+        "NOC": "NED",
+        "Sport": "Rowing",
+        "Event": "Men's Eight Team",
+        "Medal": "No medal"
+      },
+      {
+        "record_id": 233817,
+        "Year": 2020,
+        "Name": "James Rook",
+        "NOC": "AUS",
+        "Sport": "Rowing",
+        "Event": "Women's Eight Team",
+        "Medal": "No medal"
+      },
+      {
+        "record_id": 234655,
+        "Year": 2020,
+        "Name": "Caleb Shepherd",
+        "NOC": "NZL",
+        "Sport": "Rowing",
+        "Event": "Women's Eight Team",
+        "Medal": "Silver"
+      },
+      {
+        "record_id": 237540,
+        "Year": 2020,
+        "Name": "Dechang Zhang",
+        "NOC": "CHN",
+        "Sport": "Rowing",
+        "Event": "Women's Eight Team",
+        "Medal": "Bronze"
+      },
+      {
+        "record_id": 238669,
+        "Year": 2024,
+        "Name": "Alessandra Faella",
+        "NOC": "ITA",
+        "Sport": "Rowing",
+        "Event": "Men's Eight",
+        "Medal": "No medal"
+      }
+    ]
+  },
+  {
+    "id": "naive",
+    "title": "机械去重所得美国金牌组数",
+    "value": 39,
+    "unit": "组",
+    "decision": "独立结果表为40金；39组反例说明不能用机械去重复原官方榜。",
+    "code": "USA_gold_2024.drop_duplicates(['Year','NOC','Sport','Event','Medal'])",
+    "examples": []
+  },
+  {
+    "id": "external-gap",
+    "title": "外部核验发现的获奖项目组缺口",
+    "value": 2,
+    "unit": "组",
+    "decision": "2024 美国与德国的铁人三项获奖组在 CSV 中缺失；不回填虚构成员记录，独立结果表单独展示。",
+    "code": "official_pairs - csv_medal_pairs",
+    "examples": [
+      {
+        "record_id": "外部",
+        "Year": 2024,
+        "Name": "获奖实体/队伍",
+        "NOC": "GER",
+        "Sport": "Triathlon",
+        "Event": "独立结果表存在，CSV获奖组缺失",
+        "Medal": "1枚"
+      },
+      {
+        "record_id": "外部",
+        "Year": 2024,
+        "Name": "获奖实体/队伍",
+        "NOC": "USA",
+        "Sport": "Triathlon",
+        "Event": "独立结果表存在，CSV获奖组缺失",
+        "Medal": "1枚"
+      }
+    ]
+  }
+]

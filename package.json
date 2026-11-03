@@ -1,0 +1,16 @@
+{
+  "name": "olympic-atlas-tooling",
+  "private": true,
+  "scripts": {
+    "check:ui": "node scripts/check_ui.cjs",
+    "check:magazine": "node scripts/check_magazine.cjs",
+    "export": "node scripts/export_deliverables.cjs",
+    "record": "node scripts/record_demo.cjs",
+    "check:color": "node scripts/check_color.cjs",
+    "check:body": "node scripts/check_body.cjs",
+    "check:numbers": "node scripts/check_numbers.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.0"
+  }
+}

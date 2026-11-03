@@ -1,0 +1,114 @@
+<script setup lang="ts">
+import {ref,computed,watch,onMounted,onBeforeUnmount,nextTick} from 'vue'
+import {Download,ArrowUpRight,Info,ArrowLeftRight,Play,Pause,Maximize2,X} from 'lucide-vue-next'
+import Chart from './Chart.vue'
+import BodySilhouette from './BodySilhouette.vue'
+import {bodyColor,bodyValue,bodyStatus,bodyMetricNames,type BodyProfile,type BodyMeta,type BodyMetric,type CultureCase} from '../body'
+import {nameOf,pct,colors} from '../charts'
+import {CHART_FONT_FAMILY,embedSvgNumerals} from '../typography'
+const props=defineProps<{data:any;year:number;country:string;sport:string}>()
+const emit=defineEmits<{pick:[value:{country?:string;year?:number;sport?:string}]}>()
+const meta=ref<BodyMeta|null>(null),a=ref<BodyProfile|null>(null),b=ref<BodyProfile|null>(null),failure=ref(''),busy=ref(false)
+const compareMode=ref('country'),compareCountry=ref('JPN'),compareYear=ref(2016),basis=ref('official'),metric=ref<BodyMetric>('total'),scale=ref('count'),hovered=ref(''),playing=ref(false)
+const expanded=ref(false),bodyDialog=ref<HTMLDialogElement>()
+let controller:AbortController|undefined,playTimer:ReturnType<typeof setInterval>|undefined
+const effectiveBasis=computed(()=>props.year===2024&&basis.value==='official'?'official':'records')
+const secondNoc=computed(()=>compareMode.value==='year'?props.country:compareCountry.value)
+const secondYear=computed(()=>compareMode.value==='year'?compareYear.value:props.year)
+// 跨届比较强制同一统计单位，不能把历史成员记录与2024枚数画在同一色阶。
+const queryBasis=computed(()=>effectiveBasis.value==='official'&&secondYear.value===2024?'official':'records')
+const activeSport=computed(()=>hovered.value||props.sport)
+const tile=computed(()=>meta.value?.tiles.find(t=>t.sport===activeSport.value))
+const rowA=computed(()=>a.value?.sports.find(r=>r.sport===activeSport.value)),rowB=computed(()=>b.value?.sports.find(r=>r.sport===activeSport.value))
+const share=computed(()=>scale.value==='share')
+const maximum=computed(()=>Math.max(0,...[a.value,b.value].flatMap(p=>p?p.sports.map(r=>bodyValue(r,p,metric.value,share.value)):[])))
+const hasValues=computed(()=>maximum.value>0)
+const nocs=computed(()=>Object.keys(props.data.meta.names).sort((x,y)=>nameOf(props.data,x).localeCompare(nameOf(props.data,y),'zh-CN')))
+const cultures=computed(()=>meta.value?.culture.filter(c=>[props.country,secondNoc.value].includes(c.noc))||[])
+const relevantCases=computed(()=>meta.value?.culture||[])
+const valueText=(value:number)=>share.value?pct(value):String(value)
+const cname=(noc:string)=>nameOf(props.data,noc)
+const labelOf=(sport:string)=>props.data.meta.sports[sport]||sport
+function cultureObservation(c:CultureCase){
+ const profile=c.noc===a.value?.noc?a.value:b.value
+ if(!profile?.participated)return '该届未见此代表团的参赛记录，不能据浅色判断其文化。'
+ const row=profile.sports.find(r=>r.sport===c.sport)!,total=profile.totals[metric.value]
+ if(!total)return `当前${bodyMetricNames[metric.value]}总量为0，奖牌图谱不能代表其全部体育参与或文化。`
+ const lead=Math.max(...profile.sports.map(r=>r[metric.value])),leaders=profile.sports.filter(r=>r[metric.value]===lead).map(r=>labelOf(r.sport)).slice(0,3).join('、')
+ const intro=`${labelOf(c.sport)}贡献${row[metric.value]}/${total}${profile.unit}（${pct(row[metric.value]/total)}）。`
+ return intro+(row[metric.value]<lead?`本届最高为${leaders}（${lead}${profile.unit}），这条文化线索与最大获奖来源并不重合。`:'该项目位居当前获奖来源前列；项目集中仍不能直接证明文化或培养制度的作用。')
+}
+function chooseSport(sport:string){hovered.value='';emit('pick',{sport})}
+function useCase(noc:string,sport:string){stop();emit('pick',{country:noc,sport,year:2024});compareMode.value='country';basis.value='official'}
+function setEdition(event:Event){stop();emit('pick',{year:Number((event.target as HTMLSelectElement).value)})}
+function swap(){stop();if(compareMode.value==='country'){const previous=props.country;emit('pick',{country:compareCountry.value});compareCountry.value=previous}else{const previous=props.year;emit('pick',{year:compareYear.value});compareYear.value=previous}}
+function stop(){playing.value=false;if(playTimer){clearInterval(playTimer);playTimer=undefined}}
+async function expand(){stop();expanded.value=true;await nextTick();bodyDialog.value?.showModal()}
+function close(){bodyDialog.value?.close();expanded.value=false;hovered.value=''}
+function play(){if(playing.value){stop();return}basis.value='records';if(props.year===props.data.meta.years.at(-1))emit('pick',{year:props.data.meta.years[0]});playing.value=true;playTimer=setInterval(()=>{const years=props.data.meta.years,index=years.indexOf(props.year);if(index>=years.length-1){stop();return}emit('pick',{year:years[index+1]})},1600)}
+watch(()=>props.year,()=>{if(props.year!==2024)basis.value='records'})
+watch([()=>props.year,()=>props.country,secondNoc,secondYear,queryBasis],async()=>{
+ controller?.abort();const current=new AbortController();controller=current;busy.value=true;failure.value='';a.value=null;b.value=null
+ try{
+  const params=(year:number,noc:string)=>new URLSearchParams({year:String(year),noc,basis:queryBasis.value})
+  const responses=await Promise.all([fetch('/api/body-profile?'+params(props.year,props.country),{signal:current.signal}),fetch('/api/body-profile?'+params(secondYear.value,secondNoc.value),{signal:current.signal})])
+  if(responses.some(r=>!r.ok))throw Error('人体图谱数据暂未读取，请重试。')
+  const profiles=await Promise.all(responses.map(r=>r.json()))
+  if(current!==controller)return;a.value=profiles[0];b.value=profiles[1]
+ }catch(error:any){if(error.name!=='AbortError')failure.value=error.message}finally{if(current===controller)busy.value=false}
+},{immediate:true})
+onMounted(async()=>{try{const r=await fetch('/api/body-meta');if(!r.ok)throw Error('项目映射未读取');meta.value=await r.json()}catch(error:any){failure.value=error.message}})
+onBeforeUnmount(()=>{stop();controller?.abort()})
+const history=computed(()=>{
+ const years=props.data.meta.years,nocs=[props.country,secondNoc.value].filter((n,i,arr)=>arr.indexOf(n)===i)
+ return {color:[colors[0],colors[1]],tooltip:{trigger:'axis',valueFormatter:(v:number)=>v+' 条'},legend:{top:0,itemWidth:12,itemHeight:6,textStyle:{fontSize:10}},grid:{left:35,right:15,top:35,bottom:35,containLabel:true},xAxis:{type:'category',data:years,axisLabel:{interval:5,showMaxLabel:true,fontSize:10}},yAxis:{type:'value',name:'获奖记录 / 条',nameTextStyle:{fontSize:10},axisLabel:{fontSize:10},splitLine:{lineStyle:{color:'#e6e9e9'}}},series:nocs.map(noc=>({name:cname(noc),type:'line',showSymbol:true,symbolSize:4,connectNulls:false,data:years.map((year:number)=>props.data.countryYears.some((r:any)=>r.noc===noc&&r.year===year)&&props.data.flow.some((r:any)=>r.year===year&&r.sport===props.sport)?(props.data.compositions.find((r:any)=>r.noc===noc&&r.year===year&&r.sport===props.sport)?.count||0):null),lineStyle:{width:2},emphasis:{focus:'series'}}))}
+})
+function historyPick(p:any){const year=Number(p.name);if(props.data.meta.years.includes(year)){stop();emit('pick',{year});basis.value='records'}}
+async function download(){
+ if(!a.value||!b.value)return
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('xmlns',ns);svg.setAttribute('viewBox','0 0 900 780');svg.setAttribute('width','900');svg.setAttribute('height','780')
+ const bg=document.createElementNS(ns,'rect');bg.setAttribute('width','900');bg.setAttribute('height','780');bg.setAttribute('fill','#fffdf8');svg.appendChild(bg)
+ const text=(content:string,x:number,y:number,size=12)=>{const el=document.createElementNS(ns,'text');el.setAttribute('x',String(x));el.setAttribute('y',String(y));el.setAttribute('font-family',CHART_FONT_FAMILY);el.setAttribute('font-size',String(size));el.setAttribute('fill','#33465b');el.textContent=content;svg.appendChild(el)}
+ text('国家运动身体图谱 · '+bodyMetricNames[metric.value],28,35,23)
+ text(`${cname(a.value.noc)} ${a.value.year} / ${cname(b.value.noc)} ${b.value.year} · ${queryBasis.value==='official'?'政府奖牌枚数':'CSV获奖记录'} · ${share.value?'队内份额':'数量'}`,28,61)
+ const style=document.createElementNS(ns,'style');style.textContent=`.body-callout{color:#879fae;font:10px ${CHART_FONT_FAMILY}}.body-callout.current{color:#ca7547}.body-callout .body-callout-value{font:18px ${CHART_FONT_FAMILY}}.body-patch.chosen{stroke:#dc8453;stroke-width:2.4}`;svg.appendChild(style)
+ document.querySelectorAll('.country-body-atlas .body-workbench .body-svg').forEach((node,index)=>{const clone=node.cloneNode(true) as SVGElement;clone.setAttribute('x',String(index*430+38));clone.setAttribute('y','90');clone.setAttribute('width','360');clone.setAttribute('height','555');svg.appendChild(clone)})
+ const gradient=document.createElementNS(ns,'linearGradient');gradient.id='export-body-scale';for(let i=0;i<=4;i++){const stop=document.createElementNS(ns,'stop');stop.setAttribute('offset',String(i/4));stop.setAttribute('stop-color',bodyColor((i||.01)/4,1));gradient.appendChild(stop)}const defs=document.createElementNS(ns,'defs');defs.appendChild(gradient);svg.prepend(defs)
+ const bar=document.createElementNS(ns,'rect');bar.setAttribute('x','300');bar.setAttribute('y','659');bar.setAttribute('width','280');bar.setAttribute('height','11');bar.setAttribute('fill','url(#export-body-scale)');svg.appendChild(bar)
+ text('共用线性色阶：0',150,670);text(valueText(maximum.value),596,670)
+ text('53个研究项目固定一块；部位、左右和面积为设计隐喻，不表示真实发力或民族身体特性。',28,706)
+ text('斜线：当届资料未见该项目；圆点：该队未见参赛记录；浅底：参赛但当前指标为0。',28,728)
+ text('来源：课程CSV / 法国体育主管部门巴黎2024结果；映射版本 body-map-v1；面积不编码数量。',28,750)
+ await embedSvgNumerals(svg);
+ const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download=`身体图谱_${a.value.noc}${a.value.year}_${b.value.noc}${b.value.year}.svg`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+</script>
+<template>
+ <section id="body-atlas" class="country-body-atlas" aria-labelledby="body-atlas-title" :aria-busy="busy">
+  <div class="body-intro"><div><p class="eyebrow">NEW LENS / 让项目长在身体上</p><h3 id="body-atlas-title">一副身体，不同的运动记忆。</h3></div><p>每个研究项目对应一个固定色块，奖牌越多，颜色越深。把同一副轮廓并排，比较一个国家如何获奖，再沿着历史与文化线索继续追问。</p><span class="body-handnote" aria-hidden="true">Bodies of sport.</span></div>
+  <div class="body-controls">
+   <label>观察代表团<select :value="country" aria-label="身体图谱观察国家" @change="stop();emit('pick',{country:($event.target as HTMLSelectElement).value})"><option v-for="noc in nocs" :value="noc" :key="noc">{{cname(noc)}} · {{noc}}</option></select></label>
+   <label>观察届次<select :value="year" aria-label="身体图谱观察届次" @change="setEdition"><option v-for="y in data.meta.years" :key="y" :value="y">{{y}}</option></select></label>
+   <label>对照方式<select v-model="compareMode" aria-label="身体图谱对照方式" @change="stop"><option value="country">双国同届</option><option value="year">同国跨届</option></select></label>
+   <label v-if="compareMode==='country'">对照代表团<select v-model="compareCountry" aria-label="身体图谱对照国家"><option v-for="noc in nocs" :value="noc" :key="noc">{{cname(noc)}} · {{noc}}</option></select></label>
+   <label v-else>对照届次<select v-model.number="compareYear" aria-label="身体图谱对照届次"><option v-for="y in data.meta.years" :key="y" :value="y">{{y}}</option></select></label>
+   <button class="body-swap" @click="swap" aria-label="交换身体图谱两侧观察"><ArrowLeftRight :size="15"/>交换</button>
+  </div>
+  <div class="body-settings"><label>统计单位<select :value="queryBasis" aria-label="身体图谱统计口径" @change="basis=($event.target as HTMLSelectElement).value" :disabled="year!==2024||secondYear!==2024"><option value="official">政府奖牌 / 枚 · 仅2024</option><option value="records">CSV获奖记录 / 条</option></select></label><label>奖牌范围<select v-model="metric" aria-label="身体图谱奖牌范围"><option value="total">全部奖牌</option><option value="gold">金牌</option><option value="silver">银牌</option><option value="bronze">铜牌</option></select></label><div class="segmented" role="group" aria-label="身体图谱颜色指标"><button :class="{selected:scale==='count'}" @click="scale='count'">数量</button><button :class="{selected:scale==='share'}" @click="scale='share'">队内份额</button></div><button class="body-play" @click="play" :aria-label="playing?'暂停身体图谱届次播放':'播放身体图谱届次变化'"><Pause v-if="playing" :size="14"/><Play v-else :size="14"/>{{playing?'暂停':'逐届播放'}}</button><button class="body-zoom" @click="expand" :disabled="!a||!b" aria-label="放大身体图谱"><Maximize2 :size="14"/>放大</button><button class="body-export" @click="download" :disabled="!a||!b"><Download :size="14"/>导出双人图</button></div>
+  <p class="body-method"><Info :size="13"/>{{queryBasis==='official'?'法国体育主管部门2024获奖实体/队伍表；团体计一项。':'历史与跨届比较统一为CSV获奖记录；团体成员分别计数，不能直接称奖牌枚数。'}}部位是视觉联想，面积与左右不编码数量。</p>
+  <p v-if="failure" class="api-error" role="alert">{{failure}}</p><p v-else-if="busy||!meta" class="body-loading" role="status">正在描绘运动图谱…</p>
+  <template v-else-if="a&&b&&meta">
+   <div class="body-workbench"><div class="body-pair"><BodySilhouette :meta="meta" :profile="a" :selected="sport" :active="hovered" :metric="metric" :share="share" :maximum="maximum" :name="cname(a.noc)" uid="body-a" @pick="chooseSport" @hover="hovered=$event"/><BodySilhouette :meta="meta" :profile="b" :selected="sport" :active="hovered" :metric="metric" :share="share" :maximum="maximum" :name="cname(b.noc)" uid="body-b" @pick="chooseSport" @hover="hovered=$event"/></div>
+    <aside class="body-reading"><div class="body-selection"><p class="eyebrow">触碰身体 / READ A PATCH</p><label class="body-project-label">选择研究项目<select :value="sport" aria-label="身体图谱选择项目" @change="chooseSport(($event.target as HTMLSelectElement).value)"><option v-for="t in meta.tiles" :key="t.sport" :value="t.sport">{{t.label}} · {{t.part}}</option></select></label><h4>{{tile?.label}}<span>{{tile?.part}}</span></h4><p>{{tile?.reason}}</p><div v-if="rowA&&rowB" class="body-patch-values" aria-live="polite"><div v-for="(profile,i) in [a,b]" :key="i"><span>{{cname(profile.noc)}} {{profile.year}}</span><strong>{{(i?rowB:rowA)[metric]}}<small>{{profile.unit}}</small></strong><p>{{bodyStatus(i?rowB:rowA,metric,profile.unit)}}</p><em v-if="profile.totals[metric]">占该队{{bodyMetricNames[metric]}} {{pct((i?rowB:rowA)[metric]/profile.totals[metric])}}</em></div></div></div>
+     <div class="body-scale"><p>两图共用线性色阶 <b>{{share?'队内份额':bodyMetricNames[metric]+'数量'}}</b></p><div class="body-scale-gradient"></div><div class="body-scale-ticks"><span>0</span><span>{{valueText(maximum)}}{{share?'':a.unit}}</span></div><p v-if="!hasValues">两侧当前指标均为0，不把相同浅色解释为结构相同。</p><p v-else>相同数值使用相同颜色；范围随当前对照重算。色块面积固定，不比较着色面积。</p><div class="body-status-key"><span><i class="zero"></i>参赛，当前指标为0</span><span><i class="absent"></i>该队未见参赛记录</span><span><i class="unavailable"></i>该届资料未见项目</span></div></div>
+    </aside>
+   </div>
+   <div class="body-history"><div><p class="eyebrow">FOLLOW ONE SPORT</p><h4>{{labelOf(sport)}}，在时间里留下什么？</h4><p>点击人体或选择项目，追踪同一色块的历史。折线固定使用CSV全部获奖记录，不把2024政府枚数接入历史序列；代表团未见参赛记录时留空。</p></div><Chart :option="history" :label="labelOf(sport)+' · 两队获奖记录逐届变化'" :height="235" source="CSV全部获奖记录 / 条 · 0为未见获奖，不反推参赛 · 点击年份切换届次" @select="historyPick"/></div>
+   <div class="body-culture-heading"><div><p class="eyebrow">FROM PATTERN TO CONTEXT</p><h4>文化提供线索，证据决定能走多远。</h4></div><p>先看当前数据，再读独立来源中的历史、教育和传承。它们提出可检验的问题，不把一块深色直接翻译成一种民族性格。</p></div>
+   <div class="body-case-pills"><span>从这些故事进入</span><button v-for="c in relevantCases" :key="c.noc" :class="{selected:country===c.noc}" @click="useCase(c.noc,c.sport)">{{cname(c.noc)}} · {{labelOf(c.sport)}}<ArrowUpRight :size="12"/></button></div>
+   <div class="body-culture-grid"><article v-for="c in cultures" :key="c.noc" class="body-culture-card"><span class="body-culture-noc">{{cname(c.noc)}} / CONTEXT</span><h5>{{c.title}}</h5><div class="body-evidence"><small>数据观察 · {{year}}</small><p>{{cultureObservation(c)}}</p><button @click="chooseSport(c.sport)">在人体上定位{{labelOf(c.sport)}}<ArrowUpRight :size="12"/></button></div><p><b>来源事实</b>{{c.fact}}</p><p><b>继续追问</b>{{c.question}}</p><p class="body-boundary"><b>解释边界</b>{{c.boundary}}</p><a :href="c.url" target="_blank" rel="noreferrer">{{c.publisher}} · {{c.sourceTitle}}<ArrowUpRight :size="12"/></a><a v-if="c.extraUrl" :href="c.extraUrl" target="_blank" rel="noreferrer">补充来源：IOC<ArrowUpRight :size="12"/></a><small class="body-source-date">查阅 {{c.retrieved}} · 历史与文化来源不随届次自动变化</small></article><article v-if="!cultures.length" class="body-culture-card body-culture-empty"><h5>先保留一个好问题。</h5><p>当前代表团尚未整理可核验的文化来源。可以先比较其项目结构，再补充学校体育、俱乐部、参与率与培养制度资料；暂不自动生成国家文化结论。</p></article></div>
+   <details class="body-mapping"><summary>这副身体如何分配项目？ <span>{{meta.tiles.length}}个研究组，固定映射</span></summary><p>{{meta.definition}}田径含跑跳投，综合项目不拆分，所有项目每次只计入一个色块。未见项目和未见参赛均为数据覆盖描述，不自动证明官方退出或真实未参加。</p><div class="table-scroll"><table><thead><tr><th>研究项目</th><th>人体位置</th><th>映射理由与边界</th></tr></thead><tbody><tr v-for="t in meta.tiles" :key="t.sport"><td>{{t.label}}</td><td>{{t.part}}</td><td>{{t.reason}}</td></tr></tbody></table></div></details>
+   <dialog v-if="expanded" ref="bodyDialog" class="body-dialog" aria-labelledby="body-dialog-title" @cancel.prevent="close"><div class="body-dialog-heading"><div><p class="eyebrow">BODIES OF SPORT</p><h3 id="body-dialog-title">{{cname(a.noc)}} {{a.year}} × {{cname(b.noc)}} {{b.year}}</h3></div><button class="icon-button" aria-label="关闭身体图谱放大视图" @click="close"><X :size="23"/></button></div><p class="body-dialog-method">{{queryBasis==='official'?'政府奖牌 / 枚':'CSV获奖记录 / 条'}} · {{bodyMetricNames[metric]}} · {{share?'队内份额':'数量'}}共用色阶 0—{{valueText(maximum)}} · 选择：{{labelOf(activeSport)}} · 部位与面积为设计隐喻</p><div class="body-pair"><BodySilhouette :meta="meta" :profile="a" :selected="sport" :active="hovered" :metric="metric" :share="share" :maximum="maximum" :name="cname(a.noc)" uid="body-zoom-a" @pick="chooseSport" @hover="hovered=$event"/><BodySilhouette :meta="meta" :profile="b" :selected="sport" :active="hovered" :metric="metric" :share="share" :maximum="maximum" :name="cname(b.noc)" uid="body-zoom-b" @pick="chooseSport" @hover="hovered=$event"/></div><p class="body-dialog-method">斜线：当届资料未见项目；圆点：该队未见参赛记录；浅底：参赛且当前指标为0。点击色块同步所选项目，ESC关闭。</p></dialog>
+  </template>
+ </section>
+</template>

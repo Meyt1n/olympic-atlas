@@ -1,0 +1,38 @@
+[
+  {
+    "id": "paris2024_medals",
+    "url": "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/paris-2024-results-medals-oly-eng/exports/json",
+    "publisher": "法国体育主管部门开放数据",
+    "license": "Etalab Licence Ouverte 2.0（资源元数据）",
+    "retrieved": "2026-11-02",
+    "file": "paris2024_medals.json",
+    "sha256": "e99d3870637640a1f2472f437a745af9a2962a44e4cfbe1697b93dc7a08f87d1"
+  },
+  {
+    "id": "wb_countries",
+    "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+    "publisher": "世界银行",
+    "license": "CC BY 4.0（WDI）",
+    "retrieved": "2026-11-02",
+    "file": "wb_countries.json",
+    "sha256": "c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce"
+  },
+  {
+    "id": "wb_population",
+    "url": "https://api.worldbank.org/v2/en/indicator/SP.POP.TOTL?downloadformat=csv",
+    "publisher": "世界银行 WDI 人口 SP.POP.TOTL",
+    "license": "CC BY 4.0（WDI）",
+    "retrieved": "2026-11-02",
+    "file": "wb_population.json",
+    "sha256": "237aec08981550bcecae96f955ef7ca68d52fc774040f42d2b13321e2b18a5e5"
+  },
+  {
+    "id": "wb_gdp",
+    "url": "https://api.worldbank.org/v2/en/indicator/NY.GDP.MKTP.KD?downloadformat=csv",
+    "publisher": "世界银行 WDI GDP NY.GDP.MKTP.KD，2015年不变价美元",
+    "license": "CC BY 4.0（WDI）",
+    "retrieved": "2026-11-02",
+    "file": "wb_gdp.json",
+    "sha256": "50fa049dcf60d211048948b4a07243562d05e98a95fac585e22598da07f6493a"
+  }
+]

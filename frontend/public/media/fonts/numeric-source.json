@@ -1,0 +1,13 @@
+{
+  "family": "Roboto Mono",
+  "cssAlias": "Atlas Numerals",
+  "retrieved": "2026-11-03",
+  "file": "atlas-numerals.woff2",
+  "source": "https://fonts.gstatic.com/l/font?kit=L0x5DF4xlVMF-BfR8bXMIghJuWuTdJauLXIPJ4ucd_CLHaSNcg&skey=7b92570108d40690&v=v31",
+  "request": "https://fonts.googleapis.com/css2?family=Roboto+Mono%3Awght%40400..600&text=0123456789%25%2B%2C-.%2F%3A&display=swap",
+  "license": "SIL Open Font License 1.1",
+  "licenseSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/robotomono/OFL.txt",
+  "bytes": 5128,
+  "sha256": "c0428091fa23d867a4bc9b1774055900cd8cf803a2fba10899e403ccfd3978c5",
+  "coverage": "U+0025, U+002B-003A；仅数字与数值标点，其余文字回退到原字体"
+}

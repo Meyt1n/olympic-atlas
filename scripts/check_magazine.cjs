@@ -1,0 +1,38 @@
+const {chromium}=require('playwright');const fs=require('node:fs');const path=require('node:path');
+const OUT=path.join(__dirname,'../artifacts/qa');
+(async()=>{
+ const browser=await chromium.launch({headless:true,...(process.platform==='win32'?{channel:'msedge'}:{})});
+ const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'});const errors=[];
+ page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+ await page.goto('http://127.0.0.1:8000',{waitUntil:'networkidle'});await page.locator('.cover h1').waitFor();
+ const figureCount=await page.locator('.chart-figure').count();if(figureCount<25)throw Error('图表数量不足 '+figureCount);
+ if(await page.locator('[data-research="women"] .api-error').count())throw Error('女性项目数据未加载');
+ const heat=page.locator('[data-research="countries"] .chart-canvas').first();await heat.scrollIntoViewIfNeeded();const box=await heat.boundingBox();
+ // 八国、16个项目，第一格项目与USA行。点击真实SVG热力格，检查跨章节选择状态。
+ await page.mouse.click(box.x+75+(box.width-90)/32,box.y+15+(360-15-94)*7.5/8);
+ await page.waitForFunction(()=>document.querySelector('.country-title h3')?.textContent?.includes('美国'));
+ if(!await page.locator('.selection-ribbon').innerText().then(t=>t.includes('美国')))throw Error('跨图国家选择未同步');
+ await page.locator('[data-research="countries"]').screenshot({path:path.join(OUT,'magazine-heatmap.png')});
+ await page.locator('[data-research="countries"] .segmented button').filter({hasText:'数量'}).click();
+ await page.locator('[data-research="countries"] select[aria-label="对照代表团"]').selectOption('JPN');
+ if(!await page.locator('[data-research="countries"] .chart-heading').last().innerText().then(t=>t.includes('日本')))throw Error('双国对照未更新');
+ const expand=page.getByRole('button',{name:'放大八个代表团的逐届排名变化',exact:true});await expand.click();
+ await page.locator('dialog[open] .expanded-chart svg').waitFor();
+ if(await page.locator('dialog[open] .expanded-chart svg path').count()<10)throw Error('放大视图缺少数据');
+ await page.screenshot({path:path.join(OUT,'magazine-expanded.png')});await page.keyboard.press('Escape');
+ if(await page.locator('dialog[open]').count())throw Error('ESC未关闭放大视图');
+ await page.locator('[data-research="sports"] button').filter({hasText:'历史项目'}).click();
+ await page.locator('[data-research="sports"]').screenshot({path:path.join(OUT,'magazine-project-matrix.png')});
+ await page.locator('[data-research="lab"] button').filter({hasText:'每百万人奖牌'}).click();
+ await page.getByRole('button',{name:'重置选择',exact:true}).click();
+ if(!await page.locator('.selection-ribbon').innerText().then(t=>t.includes('中国')&&t.includes('2024')))throw Error('全局选择重置失败');
+ await page.locator('.edition-picker select').selectOption('1984');await page.waitForLoadState('networkidle');
+ if(await page.locator('[data-research="women"] .api-error').count())throw Error('历史性别接口切换失败');
+ await page.locator('.edition-picker select').selectOption('2024');
+ await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:path.join(OUT,'magazine-desktop.png')});
+ await page.setViewportSize({width:390,height:844});await page.screenshot({path:path.join(OUT,'magazine-mobile.png')});
+ const over=await page.evaluate(()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));if(over.scroll>over.client+2)throw Error('移动端溢出');
+ await page.locator('[data-research="women"]').screenshot({path:path.join(OUT,'magazine-mobile-project-gender.png')});
+ await browser.close();fs.writeFileSync(path.join(OUT,'magazine-result.json'),JSON.stringify({figureCount,errors,over,interactions:'passed'},null,2));
+ console.log(JSON.stringify({figureCount,errors,over,interactions:'passed'}));if(errors.length)process.exit(1);
+})().catch(e=>{console.error(e);process.exit(1)});

@@ -1,0 +1,353 @@
+[
+  {
+    "noc": "USA",
+    "recordsGrouped": {
+      "breadth": 28,
+      "effective": 9.2872,
+      "hhi": 0.107676,
+      "topShare": 0.214953
+    },
+    "recordsFine": {
+      "breadth": 32,
+      "effective": 9.4716,
+      "hhi": 0.105579,
+      "topShare": 0.214953
+    },
+    "officialGrouped": {
+      "breadth": 29,
+      "effective": 7.1967,
+      "hhi": 0.138952,
+      "topShare": 0.269841
+    },
+    "officialFine": {
+      "breadth": 34,
+      "effective": 7.3027,
+      "hhi": 0.136936,
+      "topShare": 0.269841
+    }
+  },
+  {
+    "noc": "CHN",
+    "recordsGrouped": {
+      "breadth": 21,
+      "effective": 10.0299,
+      "hhi": 0.099702,
+      "topShare": 0.214286
+    },
+    "recordsFine": {
+      "breadth": 23,
+      "effective": 10.8055,
+      "hhi": 0.092545,
+      "topShare": 0.214286
+    },
+    "officialGrouped": {
+      "breadth": 21,
+      "effective": 12.0539,
+      "hhi": 0.082961,
+      "topShare": 0.131868
+    },
+    "officialFine": {
+      "breadth": 23,
+      "effective": 13.1653,
+      "hhi": 0.075957,
+      "topShare": 0.131868
+    }
+  },
+  {
+    "noc": "GBR",
+    "recordsGrouped": {
+      "breadth": 18,
+      "effective": 6.0901,
+      "hhi": 0.164201,
+      "topShare": 0.25641
+    },
+    "recordsFine": {
+      "breadth": 21,
+      "effective": 6.2496,
+      "hhi": 0.16001,
+      "topShare": 0.25641
+    },
+    "officialGrouped": {
+      "breadth": 18,
+      "effective": 10.3301,
+      "hhi": 0.096805,
+      "topShare": 0.169231
+    },
+    "officialFine": {
+      "breadth": 22,
+      "effective": 12.037,
+      "hhi": 0.083077,
+      "topShare": 0.153846
+    }
+  },
+  {
+    "noc": "FRA",
+    "recordsGrouped": {
+      "breadth": 22,
+      "effective": 11.6524,
+      "hhi": 0.085819,
+      "topShare": 0.149733
+    },
+    "recordsFine": {
+      "breadth": 27,
+      "effective": 12.7299,
+      "hhi": 0.078555,
+      "topShare": 0.128342
+    },
+    "officialGrouped": {
+      "breadth": 22,
+      "effective": 11.9766,
+      "hhi": 0.083496,
+      "topShare": 0.15625
+    },
+    "officialFine": {
+      "breadth": 27,
+      "effective": 14.8406,
+      "hhi": 0.067383,
+      "topShare": 0.15625
+    }
+  },
+  {
+    "noc": "GER",
+    "recordsGrouped": {
+      "breadth": 16,
+      "effective": 8.4156,
+      "hhi": 0.118827,
+      "topShare": 0.185185
+    },
+    "recordsFine": {
+      "breadth": 17,
+      "effective": 8.7175,
+      "hhi": 0.114712,
+      "topShare": 0.185185
+    },
+    "officialGrouped": {
+      "breadth": 17,
+      "effective": 10.3714,
+      "hhi": 0.096419,
+      "topShare": 0.181818
+    },
+    "officialFine": {
+      "breadth": 19,
+      "effective": 12.8118,
+      "hhi": 0.078053,
+      "topShare": 0.151515
+    }
+  },
+  {
+    "noc": "JPN",
+    "recordsGrouped": {
+      "breadth": 16,
+      "effective": 6.7919,
+      "hhi": 0.147234,
+      "topShare": 0.256098
+    },
+    "recordsFine": {
+      "breadth": 16,
+      "effective": 6.7919,
+      "hhi": 0.147234,
+      "topShare": 0.256098
+    },
+    "officialGrouped": {
+      "breadth": 16,
+      "effective": 7.8185,
+      "hhi": 0.127901,
+      "topShare": 0.244444
+    },
+    "officialFine": {
+      "breadth": 16,
+      "effective": 7.8185,
+      "hhi": 0.127901,
+      "topShare": 0.244444
+    }
+  },
+  {
+    "noc": "KOR",
+    "recordsGrouped": {
+      "breadth": 11,
+      "effective": 6.1612,
+      "hhi": 0.162307,
+      "topShare": 0.258621
+    },
+    "recordsFine": {
+      "breadth": 11,
+      "effective": 6.1612,
+      "hhi": 0.162307,
+      "topShare": 0.258621
+    },
+    "officialGrouped": {
+      "breadth": 11,
+      "effective": 7.3143,
+      "hhi": 0.136719,
+      "topShare": 0.21875
+    },
+    "officialFine": {
+      "breadth": 11,
+      "effective": 7.3143,
+      "hhi": 0.136719,
+      "topShare": 0.21875
+    }
+  },
+  {
+    "noc": "AUS",
+    "recordsGrouped": {
+      "breadth": 15,
+      "effective": 4.4569,
+      "hhi": 0.22437,
+      "topShare": 0.421488
+    },
+    "recordsFine": {
+      "breadth": 19,
+      "effective": 4.6172,
+      "hhi": 0.216584,
+      "topShare": 0.421488
+    },
+    "officialGrouped": {
+      "breadth": 15,
+      "effective": 5.4123,
+      "hhi": 0.184763,
+      "topShare": 0.358491
+    },
+    "officialFine": {
+      "breadth": 20,
+      "effective": 6.4575,
+      "hhi": 0.154859,
+      "topShare": 0.339623
+    }
+  },
+  {
+    "noc": "NED",
+    "recordsGrouped": {
+      "breadth": 10,
+      "effective": 5.3802,
+      "hhi": 0.185866,
+      "topShare": 0.29661
+    },
+    "recordsFine": {
+      "breadth": 13,
+      "effective": 5.469,
+      "hhi": 0.18285,
+      "topShare": 0.29661
+    },
+    "officialGrouped": {
+      "breadth": 10,
+      "effective": 6.3516,
+      "hhi": 0.157439,
+      "topShare": 0.235294
+    },
+    "officialFine": {
+      "breadth": 13,
+      "effective": 7.4103,
+      "hhi": 0.134948,
+      "topShare": 0.235294
+    }
+  },
+  {
+    "noc": "BRA",
+    "recordsGrouped": {
+      "breadth": 11,
+      "effective": 4.9602,
+      "hhi": 0.201604,
+      "topShare": 0.328358
+    },
+    "recordsFine": {
+      "breadth": 11,
+      "effective": 4.9602,
+      "hhi": 0.201604,
+      "topShare": 0.328358
+    },
+    "officialGrouped": {
+      "breadth": 11,
+      "effective": 8.0,
+      "hhi": 0.125,
+      "topShare": 0.2
+    },
+    "officialFine": {
+      "breadth": 11,
+      "effective": 8.0,
+      "hhi": 0.125,
+      "topShare": 0.2
+    }
+  },
+  {
+    "noc": "KEN",
+    "recordsGrouped": {
+      "breadth": 1,
+      "effective": 1.0,
+      "hhi": 1.0,
+      "topShare": 1.0
+    },
+    "recordsFine": {
+      "breadth": 1,
+      "effective": 1.0,
+      "hhi": 1.0,
+      "topShare": 1.0
+    },
+    "officialGrouped": {
+      "breadth": 1,
+      "effective": 1.0,
+      "hhi": 1.0,
+      "topShare": 1.0
+    },
+    "officialFine": {
+      "breadth": 1,
+      "effective": 1.0,
+      "hhi": 1.0,
+      "topShare": 1.0
+    }
+  },
+  {
+    "noc": "JAM",
+    "recordsGrouped": {
+      "breadth": 1,
+      "effective": 1.0,
+      "hhi": 1.0,
+      "topShare": 1.0
+    },
+    "recordsFine": {
+      "breadth": 1,
+      "effective": 1.0,
+      "hhi": 1.0,
+      "topShare": 1.0
+    },
+    "officialGrouped": {
+      "breadth": 1,
+      "effective": 1.0,
+      "hhi": 1.0,
+      "topShare": 1.0
+    },
+    "officialFine": {
+      "breadth": 1,
+      "effective": 1.0,
+      "hhi": 1.0,
+      "topShare": 1.0
+    }
+  },
+  {
+    "noc": "IND",
+    "recordsGrouped": {
+      "breadth": 4,
+      "effective": 1.7664,
+      "hhi": 0.566116,
+      "topShare": 0.727273
+    },
+    "recordsFine": {
+      "breadth": 4,
+      "effective": 1.7664,
+      "hhi": 0.566116,
+      "topShare": 0.727273
+    },
+    "officialGrouped": {
+      "breadth": 4,
+      "effective": 3.0,
+      "hhi": 0.333333,
+      "topShare": 0.5
+    },
+    "officialFine": {
+      "breadth": 4,
+      "effective": 3.0,
+      "hhi": 0.333333,
+      "topShare": 0.5
+    }
+  }
+]

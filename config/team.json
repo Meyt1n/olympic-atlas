@@ -1,0 +1,7 @@
+{
+  "teamName": "",
+  "members": [],
+  "personDays": null,
+  "videoUrl": "",
+  "tools": ["Python", "pandas", "DuckDB", "Vue", "ECharts", "FastAPI", "Scrollama", "Codex"]
+}

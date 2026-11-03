@@ -1,0 +1,46 @@
+const fs=require('node:fs');const path=require('node:path');
+const {chromium}=require('playwright');
+const ROOT=path.join(__dirname,'..'),OUT=path.join(ROOT,'artifacts'),temp=path.join(ROOT,'.local/video');fs.mkdirSync(temp,{recursive:true});
+(async()=>{
+ const browser=await chromium.launch({headless:true,...(process.platform==='win32'?{channel:'msedge'}:{})});
+ const context=await browser.newContext({viewport:{width:1920,height:1080},recordVideo:{dir:temp,size:{width:1920,height:1080}}});
+ const page=await context.newPage();await page.goto('http://127.0.0.1:8000',{waitUntil:'networkidle'});await page.locator('#intro h1').waitFor();
+ await page.evaluate(()=>{const overlay=document.createElement('div');overlay.id='demo-caption';Object.assign(overlay.style,{position:'fixed',zIndex:'9999',bottom:'24px',left:'18%',right:'18%',background:'rgba(37,52,81,.96)',color:'#f8f7ed',padding:'15px 28px',borderRadius:'5px',font:'22px/1.6 Microsoft YaHei',textAlign:'center',boxShadow:'0 5px 30px #243b3022',pointerEvents:'none'});document.body.appendChild(overlay)});
+ async function cue(text,selector,seconds=7){console.log(text);await page.evaluate(([text,selector])=>{document.getElementById('demo-caption').textContent=text;if(selector){const el=document.querySelector(selector);if(el)window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-128,behavior:'smooth'})}},[text,selector]);await page.waitForTimeout(seconds*1000)}
+ await cue('百年奥运：从25万条真实记录，探索机会与版图。','#intro',6);
+ await cue('封面与六章各有一张AI主题插画，统计图全部来自真实数据。','.cover-story-art',6);
+ await cue('先问数据：0个空值，也不代表每条记录都可信。','#quality',7);
+ await page.locator('.quality-list button').filter({hasText:'外部核验发现'}).click();
+ await cue('独立政府结果表发现：美国、德国混合接力获奖组在CSV中缺失。','.quality-layout',7);
+ await cue('获奖记录会受项目和团体规模影响，份额提供另一种观察。','#landscape',7);
+ await cue('奖牌榜之外：206个参赛代表团中，有114个没有获奖。','[data-deep="landscape"]',8);
+ await cue('名次图支持选择起始届次、拖动缩放，也可以放大检查细节。','[data-research="landscape"] .subsection-title',6);
+ await page.getByRole('button',{name:'放大八个代表团的逐届排名变化',exact:true}).click();await page.waitForTimeout(4_000);await page.keyboard.press('Escape');
+ await cue('国家指纹：项目广度与分布均衡，是不同的维度。','#countries',7);
+ await cue('2024官方结果：美国获奖29组，中国21组；中国的分布更均衡。','#countries .chart-grid',8);
+ await page.locator('.country-pills button').filter({hasText:'美国'}).click();
+ await cue('切换国家，相同坐标下比较项目构成。','#countries .profile-header',6);
+ await page.locator('.country-pills button').filter({hasText:'中国'}).click();
+ await cue('国家项目热力图：点击格子，国家与项目一起联动。','[data-research="countries"]',7);
+ const heat=page.locator('[data-research="countries"] .chart-canvas').first();const hb=await heat.boundingBox();await page.mouse.click(hb.x+75+(hb.width-90)/32,hb.y+15+(360-15-94)*7.5/8);await page.waitForTimeout(2_000);
+ await page.getByRole('button',{name:'重置选择',exact:true}).click();
+ await page.locator('.country-pills button').filter({hasText:'英国'}).click();
+ await page.locator('select[aria-label="项目构成对照国家"]').selectOption('NED');
+ await cue('英国与荷兰获奖项目份额重叠59.9%；相似描述构成，不代表实力相同。','[data-deep="countries"]',9);
+ await cue('跨届比较也要看分母：印度2016只有2条，不能据低重叠断言战略转向。','[data-deep="countries"] .subsection-title',8);
+ await page.getByRole('button',{name:'重置选择',exact:true}).click();
+ await cue('她的奥运：全球比例上升，也要核对国家、项目与分母。','#women',7);
+ await cue('巴西2024女性获奖记录54/67；足球和排球就贡献了35条。','#women .insight-feature',7);
+ await cue('项目之河：带宽为参赛记录占比，名称改动已经归一。','#sports',8);
+ await page.getByRole('button',{name:'参赛记录数',exact:true}).click();
+ await cue('占比与绝对规模可以切换；河流图不代表官方小项数量。','#sports > .chart-figure',7);
+ await cue('参赛覆盖和获奖覆盖不同：滑板23支队伍参赛，5支队伍获奖。','#sports .era-notes',7);
+ await cue('同是40金，美国与中国的CSV金牌记录却为131与71。','#lab',7);
+ await cue('双口径对照：团队成员记录，不能直接当作官方奖牌枚数。','#lab .chart-grid',7);
+ await cue('人口与GDP来自世界银行；保留零奖牌样本和数据缺口。','#lab .economy-block',7);
+ await cue('九个主场窗口七个在主办届为峰值；英国、巴西是反例，这不是因果估计。','[data-deep="lab"]',9);
+ await cue('所有图表可导出，规则与数据可追溯；结论从证据中生长。','#quality .method-grid',6);
+ const video=page.video();await context.close();await video.saveAs(path.join(OUT,'演示视频_无旁白初稿.webm'));await browser.close();
+ console.log('saved artifacts/演示视频_无旁白初稿.webm');
+})().catch(e=>{console.error(e);process.exit(1)});
+

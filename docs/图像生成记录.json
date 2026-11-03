@@ -1,0 +1,85 @@
+{
+  "generated": "2026-11-02",
+  "tool": "built-in image_gen.imagegen",
+  "purpose": "主题插画；不表示真实赛事影像或统计证据",
+  "processing": "原始PNG完整保留；Pillow只调整输出尺寸并编码为WebP，保留透明度，不作语义编辑。",
+  "assets": [
+    {
+      "key": "cover-sports",
+      "prompt": "Use case: illustration-story. Asset type: a single wide panoramic editorial illustration for a sophisticated Chinese data-journalism website about 1896–2024 Summer Olympics. Primary request: an elegant, visually rich sports editorial collage, landscape approximately 3:1 aspect ratio, on warm ivory textured paper. Subject: diverse anonymous adult athletes in dynamic but anatomically plausible poses, a female runner in cobalt blue, a coral-red swimmer moving through flowing turquoise pool ribbons, an ochre track cyclist, a lilac fencer and a high jumper. Small abstract classical Athens columns at one edge and a modern stadium curve at the other hint at historical continuity without depicting a literal historical event. Style: contemporary cut-paper print illustration, graphic flat gouache shapes, subtle risograph grain, crisp silhouettes, a restrained but vivid palette of ultramarine, coral, golden yellow, teal, violet, and cream. Composition: strong horizontal rhythm, flowing athletics track curves connect the scenes, several airy cream areas, refined European sports magazine artwork, beautiful balanced small details, works as a wide banner. Text: none. Constraints: no text, no letters, no numbers, no logos, no Olympic rings, no flags, no medals with markings, no graphs, no data dots, no UI, no watermarks. This is a thematic illustration, not a historical photo or statistical chart. Please return the generated image asset.",
+      "transparent_background": false,
+      "original_generated_filename": "exec-0635b8a0-d178-4a94-b416-679466178879.png",
+      "png": "artifacts\\illustrations\\cover-sports.png",
+      "webp": "frontend\\public\\media\\cover-sports.webp",
+      "sha256_png": "5ceda9cc483d26b07b4011d1a529550f2fe940a0541fb47ba948767c2b739bbf",
+      "sha256_webp": "8c9a036542980d09b3ca89a290528d78853c9087c823678ac4d65c73e1d7303c",
+      "web_bytes": 308158
+    },
+    {
+      "key": "chapter-medals",
+      "prompt": "Use case: illustration-story. Asset type: a compact editorial chapter illustration for a Chinese Olympic data magazine. Create a refined horizontal composition around 3:2, isolated on a genuinely transparent background. Contemporary cut-paper and flat gouache print style, subtle risograph grain, crisp organic edges, sophisticated sporting editorial artwork. Anonymous adult subjects where applicable. Rich but harmonious cobalt blue, coral orange, golden ochre, teal, violet. No text, no letters, no numbers, no logos, no flags, no Olympic rings, no charts, no graph axes, no watermarks. This is conceptual art, not evidence. Theme: medal landscape. Several beautifully textured unmarked gold, silver, and bronze medal discs with ribbons, an abstract finish-line tape and subtle ascending podium-like sporting forms, dynamic balanced composition. The medals have no symbols or inscriptions. Dominant cobalt and gold with coral accents. Leave transparent breathing space around the group.",
+      "transparent_background": true,
+      "original_generated_filename": "exec-72e279d9-ecd0-49d7-b2fb-103fd0218bb6.png",
+      "png": "artifacts\\illustrations\\chapter-medals.png",
+      "webp": "frontend\\public\\media\\chapter-medals.webp",
+      "sha256_png": "8d37b4512fb44e86495ce874cc32f7220123fe3bc25366bd67cd87d4396ad41e",
+      "sha256_webp": "d8ceb09aec92294d2c5dd55f494d8f18b2d1f7d501513c0628d38fc075558002",
+      "web_bytes": 116300
+    },
+    {
+      "key": "chapter-countries",
+      "prompt": "Use case: illustration-story. Asset type: a compact editorial chapter illustration for a Chinese Olympic data magazine. Create a refined horizontal composition around 3:2, isolated on a genuinely transparent background. Contemporary cut-paper and flat gouache print style, subtle risograph grain, crisp organic edges, sophisticated sporting editorial artwork. Anonymous adult subjects where applicable. Rich but harmonious cobalt blue, coral orange, golden ochre, teal, violet. No text, no letters, no numbers, no logos, no flags, no Olympic rings, no charts, no graph axes, no watermarks. This is conceptual art, not evidence. Theme: different paths to sporting achievement. A poetic collage of a fencer, an archer's bow, a badminton shuttlecock, and a small racing bicycle, arranged as a family of distinct sporting identities. A fine curved track connects them. Dominant violet, cobalt, and ochre with teal accents. No map and no real country identities.",
+      "transparent_background": true,
+      "original_generated_filename": "exec-0279293c-394e-4044-a1eb-e164e4c5e505.png",
+      "png": "artifacts\\illustrations\\chapter-countries.png",
+      "webp": "frontend\\public\\media\\chapter-countries.webp",
+      "sha256_png": "640a2b5d663688452ad22d77befdc8aa5af660b063980273eb1611a0acabaf6d",
+      "sha256_webp": "b45071753d2c10d9066c69e941d1b052671615cf6da3d0c4e303452b97a76d19",
+      "web_bytes": 104534
+    },
+    {
+      "key": "chapter-women",
+      "prompt": "Use case: illustration-story. Asset type: a compact editorial chapter illustration for a Chinese Olympic data magazine. Create a refined horizontal composition around 3:2, isolated on a genuinely transparent background. Contemporary cut-paper and flat gouache print style, subtle risograph grain, crisp organic edges, sophisticated sporting editorial artwork. Anonymous adult subjects where applicable. Rich but harmonious cobalt blue, coral orange, golden ochre, teal, violet. No text, no letters, no numbers, no logos, no flags, no Olympic rings, no charts, no graph axes, no watermarks. This is conceptual art, not evidence. Theme: women in sport and expanding participation. Three anonymous adult female athletes: a powerful runner, a gymnast leaping gracefully, and a swimmer suggested by a head and arm among flowing pool ribbons. Athletic anatomy, dignified energetic poses, diverse skin tones, no identifying facial portraits. Dominant coral, cobalt, turquoise and pale lilac. No pink stereotype, no sexualization.",
+      "transparent_background": true,
+      "original_generated_filename": "exec-5176bb28-2b99-451a-8785-a1fa5b768b5f.png",
+      "png": "artifacts\\illustrations\\chapter-women.png",
+      "webp": "frontend\\public\\media\\chapter-women.webp",
+      "sha256_png": "2e2876fbbe6900d9ac44fc942123de2e431d43ce82dfd72dbd9f7b1d2bb3de83",
+      "sha256_webp": "f7c70154b4e0070c0b72c0e8fa2b2511c549be9de04ebbc36b139ec37931fe28",
+      "web_bytes": 137430
+    },
+    {
+      "key": "chapter-sports",
+      "prompt": "Use case: illustration-story. Asset type: a compact editorial chapter illustration for a Chinese Olympic data magazine. Refined horizontal composition around 3:2, isolated on a genuinely transparent background. Contemporary cut-paper and flat gouache print style, subtle risograph grain, crisp organic edges, sophisticated sporting editorial artwork. Anonymous adults only if people appear. Rich harmonious cobalt blue, coral orange, golden ochre, teal, violet. No text, no letters, no numbers, no logos, no flags, no Olympic rings, no graphs, no axes, no watermarks. This is conceptual illustration, not statistical evidence. Theme: evolution of Olympic sports. An old tug-of-war rope and small classical column on the left transition via a flowing turquoise track into a skateboarder, a climbing hold and an ocean wave with a surfboard. Energetic concise collage, no literal timeline. Dominant teal, golden yellow, coral and cobalt.",
+      "transparent_background": true,
+      "original_generated_filename": "exec-f6f11380-7b94-4418-a60e-8b3b6d8aac9c.png",
+      "png": "artifacts\\illustrations\\chapter-sports.png",
+      "webp": "frontend\\public\\media\\chapter-sports.webp",
+      "sha256_png": "7887050b080321d45f76dc269ee551ea18ab9d61dac8bcd7eb07cfed332618eb",
+      "sha256_webp": "3cc3e082051d4e66548a3d33cf8876f87275e9202ab37c92b9dc4662a5b074ce",
+      "web_bytes": 110146
+    },
+    {
+      "key": "chapter-lab",
+      "prompt": "Use case: illustration-story. Asset type: a compact editorial chapter illustration for a Chinese Olympic data magazine. Refined horizontal composition around 3:2, isolated on a genuinely transparent background. Contemporary cut-paper and flat gouache print style, subtle risograph grain, crisp organic edges, sophisticated sporting editorial artwork. Anonymous adults only if people appear. Rich harmonious cobalt blue, coral orange, golden ochre, teal, violet. No text, no letters, no numbers, no logos, no flags, no Olympic rings, no graphs, no axes, no watermarks. This is conceptual illustration, not statistical evidence. Theme: measuring sporting achievement and changing statistical units. A large unmarked gold medal disc, a magnifying glass, and a group of four tiny adult athlete silhouettes beside a ribbon. A thoughtful analytical still life, suggesting one team and one medal without numerical labels. Dominant cobalt, teal and coral with gold accents. No data chart or measurement scale.",
+      "transparent_background": true,
+      "original_generated_filename": "exec-3f994eb1-fbc3-4362-926c-b394c0a9ee2c.png",
+      "png": "artifacts\\illustrations\\chapter-lab.png",
+      "webp": "frontend\\public\\media\\chapter-lab.webp",
+      "sha256_png": "d5445b7dd9fa1a1211c0131ce06437a2f653e10f80d53bf987492990912ed527",
+      "sha256_webp": "5d6f5662452ff34132362a4c5ae432c0709cca9d5697005ca41815a2dbe5aeaf",
+      "web_bytes": 90790
+    },
+    {
+      "key": "chapter-quality",
+      "prompt": "Use case: illustration-story. Asset type: a compact editorial chapter illustration for a Chinese Olympic data magazine. Refined horizontal composition around 3:2, isolated on a genuinely transparent background. Contemporary cut-paper and flat gouache print style, subtle risograph grain, crisp organic edges, sophisticated sporting editorial artwork. Anonymous adults only if people appear. Rich harmonious cobalt blue, coral orange, golden ochre, teal, violet. No text, no letters, no numbers, no logos, no flags, no Olympic rings, no graphs, no axes, no watermarks. This is conceptual illustration, not statistical evidence. Theme: examining messy data carefully. An editorial still life of layered blank paper sheets, a magnifying glass, a few interlocking colorful puzzle pieces and a small pencil, accompanied by a subtle running-track curve. Paper sheets have only abstract faint strokes with no readable glyphs and no table or graph. Dominant violet, cobalt, golden yellow and teal. Balanced quiet composition.",
+      "transparent_background": true,
+      "original_generated_filename": "exec-eee5eac4-79b9-4ce0-b138-754bc70b298c.png",
+      "png": "artifacts\\illustrations\\chapter-quality.png",
+      "webp": "frontend\\public\\media\\chapter-quality.webp",
+      "sha256_png": "e25b58c1ea5f69b6696b978d7119a8b0bbbdd02df769aa58a12298179413aaa5",
+      "sha256_webp": "3d2bddc571baa727a96675c049a055e7f2ae43c7f48c1ed37e54ecb578b24424",
+      "web_bytes": 86006
+    }
+  ]
+}

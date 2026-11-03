@@ -1,0 +1,43 @@
+<script setup lang="ts">
+import {ref,computed,watch} from 'vue'
+import Chart from './Chart.vue'
+import {colors,nameOf,sportName,pct,sportColor} from '../charts'
+const props=defineProps<{data:any;deep:any;section:string;country:string}>()
+const emit=defineEmits<{pick:[value:{country?:string;year?:number}]}>()
+const interval=ref('2016-2024'),minSample=ref(20),neighbor=ref('USA'),pendingNeighbor=ref('')
+const cname=(noc:string)=>nameOf(props.data,noc)
+const sname=(s:string)=>sportName(props.data,s)
+const chosen=computed(()=>props.deep.focus.includes(props.country)?props.country:'CHN')
+const neighbors=computed(()=>props.deep.similarity.filter((r:any)=>r.a===chosen.value&&r.b!==chosen.value).sort((a:any,b:any)=>b.overlap-a.overlap))
+watch(chosen,()=>{neighbor.value=pendingNeighbor.value||neighbors.value[0]?.b||'USA';pendingNeighbor.value=''},{immediate:true})
+const splitLine={lineStyle:{color:'#e4e7ec'}},grid={left:60,right:28,top:35,bottom:45,containLabel:true}
+function selectCountry(p:any){if(p.data?.noc)emit('pick',{country:p.data.noc,...(p.data.year?{year:p.data.year}:{})})}
+function selectPair(p:any){if(p.data?.a&&p.data.a!==p.data.b){if(p.data.a===chosen.value)neighbor.value=p.data.b;else{pendingNeighbor.value=p.data.b;emit('pick',{country:p.data.a});}}}
+const retentionRows=computed(()=>{const [first,last]=interval.value.split('-').map(Number);return props.deep.retention.filter((r:any)=>r.first===first&&r.last===last&&Math.min(r.before,r.after)>=minSample.value).sort((a:any,b:any)=>a.overlap-b.overlap)})
+const retentionChart=computed(()=>({tooltip:{formatter:(p:any)=>`${cname(p.data.noc)}<br/>项目构成重叠 ${pct(p.value)}<br/>${p.data.first}: ${p.data.before} 条<br/>${p.data.last}: ${p.data.after} 条`},grid:{...grid,left:8,right:65,top:12},xAxis:{type:'value',min:0,max:1,axisLabel:{formatter:(v:number)=>pct(v,0)},splitLine},yAxis:{type:'category',data:retentionRows.value.map((r:any)=>cname(r.noc)),axisLine:{show:false},axisTick:{show:false}},series:[{type:'bar',barWidth:16,data:retentionRows.value.map((r:any)=>({...r,value:r.overlap,itemStyle:{color:r.noc===chosen.value?colors[1]:colors[4]}})),label:{show:true,position:'right',formatter:(p:any)=>pct(p.value),fontSize:10}}]}))
+const similarityChart=computed(()=>{const nocs=props.data.meta.core;return {tooltip:{formatter:(p:any)=>`${cname(p.data.a)} × ${cname(p.data.b)}<br/>项目构成重叠 ${pct(p.data.overlap)}<br/>点击选择一组对照`},grid:{left:73,right:15,top:13,bottom:85},xAxis:{type:'category',data:nocs.map(cname),axisLabel:{interval:0,rotate:30,fontSize:10},axisTick:{show:false},axisLine:{show:false}},yAxis:{type:'category',data:nocs.map(cname),axisTick:{show:false},axisLine:{show:false}},visualMap:{min:0,max:1,orient:'horizontal',left:'center',bottom:3,itemWidth:10,itemHeight:160,text:['相同','不同'],inRange:{color:['#f0eef8','#c1b0e2','#7350ac']},textStyle:{fontSize:10}},series:[{type:'heatmap',data:props.deep.similarity.filter((r:any)=>nocs.includes(r.a)&&nocs.includes(r.b)).map((r:any)=>({...r,value:[nocs.indexOf(r.b),nocs.indexOf(r.a),r.overlap]})),itemStyle:{borderColor:'#fffdf8',borderWidth:2},emphasis:{itemStyle:{borderWidth:3,borderColor:colors[1]}}}]}})
+const pairChart=computed(()=>{const a=props.deep.officialProfiles[chosen.value]||{},b=props.deep.officialProfiles[neighbor.value]||{};const sa=Object.values(a).reduce((x:number,y:any)=>x+Number(y),0) as number,sb=Object.values(b).reduce((x:number,y:any)=>x+Number(y),0) as number;const sports=[...new Set([...Object.keys(a),...Object.keys(b)])].sort((x,y)=>(a[y]||0)+(b[y]||0)-(a[x]||0)-(b[x]||0)).slice(0,8);const groups=[...sports,'Other'];return {tooltip:{trigger:'axis',valueFormatter:(v:number)=>pct(v)},legend:{top:0,left:0,itemWidth:10,itemHeight:7,textStyle:{fontSize:10}},grid:{...grid,top:55},xAxis:{type:'value',min:0,max:1,axisLabel:{formatter:(v:number)=>pct(v,0)},splitLine},yAxis:{type:'category',data:[cname(chosen.value),cname(neighbor.value)],axisLine:{show:false},axisTick:{show:false}},series:groups.map(s=>({name:s==='Other'?'其他':sname(s),type:'bar',stack:'profile',barWidth:29,itemStyle:{color:sportColor(s)},data:[a,b].map((obj,i)=>{const total=i?sb:sa;return s==='Other'?Object.entries(obj).filter(([k])=>!sports.includes(k)).reduce((v,[,c])=>v+Number(c),0)/total:Number(obj[s]||0)/total})}))}})
+const accessChart=computed(()=>({tooltip:{formatter:(p:any)=>`${cname(p.data.noc)}<br/>${p.data.records} 条参赛记录<br/>${p.data.medals} 枚奖牌<br/>${p.data.participationBreadth} 个参赛研究组`},grid,xAxis:{type:'log',name:'参赛记录 / 条（对数）',nameLocation:'middle',nameGap:30,splitLine},yAxis:{type:'value',name:'政府奖牌 / 枚',splitLine},legend:{top:0,data:['有奖牌','未获奖'],itemWidth:10,itemHeight:7},series:[true,false].map((won,i)=>({type:'scatter',name:won?'有奖牌':'未获奖',symbolSize:won?9:7,itemStyle:{color:won?colors[0]:colors[1],opacity:.68},data:props.deep.entries.filter((r:any)=>(r.medals>0)===won).map((r:any)=>({...r,value:[r.records,r.medals],label:{show:['NGR','FIN',chosen.value].includes(r.noc),formatter:cname(r.noc),position:r.medals?'right':'top',fontSize:10}}))}))}))
+const excludedChart=computed(()=>{const rows=props.deep.entries.filter((r:any)=>!r.medals).sort((a:any,b:any)=>b.records-a.records).slice(0,10).reverse();return {tooltip:{trigger:'axis'},grid:{...grid,left:8,right:35,top:12},xAxis:{type:'value',name:'条',splitLine},yAxis:{type:'category',data:rows.map((r:any)=>cname(r.noc)),axisTick:{show:false},axisLine:{show:false}},series:[{type:'bar',barWidth:15,data:rows.map((r:any)=>({...r,value:r.records,itemStyle:{color:colors[1]}})),label:{show:true,position:'right',fontSize:10}}]}})
+const hostChart=computed(()=>({tooltip:{trigger:'axis',valueFormatter:(v:number)=>pct(v)},legend:{top:0,data:props.deep.hosts.map((r:any)=>cname(r.noc)+' '+r.year),itemWidth:12,itemHeight:7,textStyle:{fontSize:10}},grid:{...grid,top:84},xAxis:{type:'category',data:['上一届','主办届','下一届']},yAxis:{type:'value',axisLabel:{formatter:(v:number)=>pct(v,0)},splitLine},series:props.deep.hosts.map((r:any,i:number)=>({type:'line',name:cname(r.noc)+' '+r.year,data:r.shares.map((v:number,k:number)=>({value:v,noc:r.noc,year:r.year+(k-1)*4})),symbolSize:7,lineStyle:{color:colors[i%colors.length],width:r.noc===chosen.value?3:1.7},itemStyle:{color:colors[i%colors.length]},emphasis:{focus:'series'}}))}))
+</script>
+<template>
+ <div class="deep-dive" :data-deep="section">
+  <template v-if="section==='landscape'">
+   <div class="editorial-aside"><span>换个视角 / 01</span><h3>没有站上领奖台的代表团，也应该出现在图上。</h3><p>2024 年，206个参赛代表团中有114个未获奖。尼日利亚的103条、芬兰的62条参赛记录提醒我们：参与规模与获奖不是同一件事。</p></div>
+   <div class="chart-grid"><Chart :option="accessChart" label="从参赛到领奖台 · 2024全部代表团" :height="330" source="参赛是CSV记录，奖牌为政府结果表；零奖牌样本保留，记录不等于人数" @select="selectCountry"/><Chart :option="excludedChart" label="未获奖代表团中，哪些有更多参赛记录？" :height="330" source="2024政府完整结果表未匹配到奖牌；仅展示参赛记录最多的十个" @select="selectCountry"/></div>
+  </template>
+  <template v-if="section==='countries'">
+   <p v-if="!deep.focus.includes(country)" class="small-note">当前代表团不在本组13个比较样本内，下图暂以中国为观察对象；其他画像仍保留当前选择。</p>
+   <div class="editorial-aside violet"><span>换个视角 / 02</span><h3>谁和谁的夺牌结构更相似？</h3><p>在选定13个代表团中，英国与荷兰的项目构成重叠约59.9%。相似描述的是项目份额，不是实力、文化或训练制度相同。</p></div>
+   <div class="chart-grid"><Chart :option="similarityChart" label="2024八国获奖项目构成重叠矩阵" :height="355" source="政府奖牌口径；Σ各组份额的较小值；对角线1；点击格子选择对照" @select="selectPair"/><div><div class="comparison-controls deep-controls"><span>{{cname(chosen)}} 对照</span><select v-model="neighbor" aria-label="项目构成对照国家"><option v-for="n in deep.focus.filter((n:string)=>n!==chosen)" :value="n">{{cname(n)}}</option></select></div><Chart :option="pairChart" label="相似的份额，来自哪些项目？" :height="305" source="政府奖牌 · 两队合计数量前八项目组＋其他 · 份额各自归一"/></div></div>
+   <div class="subsection-title"><h3>总数在变，赢法也在变吗？</h3><div class="comparison-controls"><label>比较届次<select v-model="interval" aria-label="项目延续比较届次"><option value="2016-2024">2016 → 2024</option><option value="2012-2016">2012 → 2016</option></select></label><label>两届最少记录<select v-model.number="minSample" aria-label="项目延续最小样本"><option :value="20">至少20条</option><option :value="1">包含小样本</option></select></label></div></div>
+   <Chart :option="retentionChart" label="同一代表团的获奖项目构成延续" :height="340" source="CSV获奖记录 · Σ两届项目份额较小值 · 分组、团体与小样本均会影响，不称策略稳定性" @select="selectCountry"/>
+   <p class="small-note">样本边界：印度2016只有2条获奖记录，2016→2024重叠约4.5%；这不能直接解释为全面战略转向。默认筛掉两届任一少于20条的样本。</p>
+  </template>
+  <template v-if="section==='lab'">
+   <div class="editorial-aside gold"><span>换个视角 / 03</span><h3>主场之后，增长能留下吗？</h3><p>九个完整三届窗口中，七个在主办届达到记录份额峰值；英国和巴西是反例。先展示例外，再讨论可能机制。</p></div>
+   <Chart :option="hostChart" label="东道主的三届窗口 · 上一届—主办届—下一届" :height="355" source="1988—2020九个完整窗口；获奖记录份额；不含缺少后届的2024；描述观察，不作因果识别" @select="selectCountry"/>
+  </template>
+ </div>
+</template>

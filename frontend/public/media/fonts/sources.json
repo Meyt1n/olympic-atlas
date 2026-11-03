@@ -1,0 +1,46 @@
+{
+  "retrieved": "2026-11-03",
+  "license": "SIL Open Font License 1.1",
+  "assets": [
+    {
+      "family": "Ma Shan Zheng",
+      "file": "ma-shan-zheng.woff2",
+      "source": "https://fonts.gstatic.com/l/font?kit=NaPecZTRCLxvwo41b4gvzkXaRMH0-YSx5iB7Mf_dRXpqB_96HMeby-9TnHzlDH6dbbPzqAeq4YX8zrmhfRMCgTewCTqlkh5wO49rIJKmODIYIgc1TQVsz9iHfGwRdX3nv_177Vge2-MFBMlV4GL0UZHIjtnh50_t_brm5j1TWsT18hlYkCx26KurlCAN0jXFian7WX3irWWMqiyyO9E18jNanX2hVOJc0ApKf6-DpBT8SF4JCWVWq0Um5zRhHpumtnXmcVJ8eps-wgNdgwMynYWzz6DZ_WeJMBzrmvJpTwEZmQ2G6HnByxMyy9yV8fL7XF9TlzaMeC96EmJZ73epRLfLGkEI-o4LHaRevHQ341NCUPSx8tF0foUzpDIRNKJQkZVhWAKYS_a16_G785Mwr3p_F_HB6ixwch3TqTIsIiHCczFDyz-O7m3wR3NhtnZ9ovTFkYQtLYpsNzgIr9510N-z5hUgHRmAVa7BT2DWDf8dZGLCNrtEb60sDepbjUbUZU65VXIa4YVHNQQutq73vGjP8ZaDcCu6if-Vs6lqISGKdcNfyPqUEq_Id-q4lGgFCh4AdmnoNW2OGZhmlsvfyzktSwybCTamAwBpVIWoxPoeUzm8Iq-Grlo90uSHMON8vDqb41X1KRQNKgWFNjo8rpnb9ZNm4nlPgrnSkpHv36kXwJlFyn6PeEtAtrtxVHGbNVx_SOVPySr0Z1ELH1JAYP-GM_mM9IZh7GH7Z0NrgUW9z5RcxZmhqYLnrCaelPkJ8Jw1tXkZThQcyQEyGjFG_B20vbKkRNG86Q1YBKpXl5yn3zkWD4YXIH5obuRln0EBs00tBsKbXM_Kt4FR27zBJfIKb5kW4h39BuSN0Op-fd0kvb151DRaCTujib7M2ja-S5hvOUfoCxxvKf0iQayG3rPuOf-M57OQI7Cm2Fceg5hoB-YtXJ6_CSlyzPE-wJe30fBCMndnYjfmpn8qR7H58IzFUD4cFXed_9ezBpOS5IPKj8kPFTo19G2MIhlGP4kRdTu0siyEVfbfTtNFEJ41YrP8Jbo4qQFIdIbjH9LmDjjnEY0fFVAuiqaW6w_3aRLtmQw3QrrxDpjiZo21EIseSVQSh9YsZov7hWNXFp4RBUqwBO5LWMHlklyl61EeqkqVHSzimS1ZYsvoOxtp8tPg4YKnAAIV-iKVd5t3IHUOqE4FDC-TpFJvb0Bsg3JyjLKtoNkIFL3vfOSMtUh_daFKZKZ9CDQA2M0ayEHyIEmAO2XIAXJeMUfVfJOYOggb8gyMGuQ4XWWIWijG_sBzr36h_dyiAiPraxDfkieKVMPXWi6O6scsyT2RZBifxgmSCuoNtNdsV-AMcbZiUM_aaoGfUnZmBx7R84AVSK8QKUbVswF3tDGEzbcNErOjZq9wmdObgumgaW4D2yzWCK8bwv15T93zhCmMQfrjxoyVKXU5f3wEHYlpbDDrZznNZcCTGxYGH4N3quxeJcU8yYEKxkcKFmk34ZxkendIrfgxaTR9svrLrgP0BfGEruJHjIzGuKhbNmzUs1Sx3Uo&skey=13c999d73b164fc8&v=v18",
+      "bytes": 157876,
+      "sha256": "92dfd929fd1881f86880d93a7486590cd8a7689a2f777c46c22d8f8bd7eb693e",
+      "subset": "project Chinese text"
+    },
+    {
+      "family": "Cormorant Garamond",
+      "file": "cormorant-garamond-0.woff2",
+      "source": "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+      "bytes": 37640,
+      "sha256": "d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235",
+      "subset": "Latin"
+    },
+    {
+      "family": "Cormorant Garamond",
+      "file": "cormorant-garamond-1.woff2",
+      "source": "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+      "bytes": 37640,
+      "sha256": "d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235",
+      "subset": "Latin"
+    },
+    {
+      "family": "Cormorant Garamond",
+      "file": "cormorant-garamond-2.woff2",
+      "source": "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+      "bytes": 37640,
+      "sha256": "d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235",
+      "subset": "Latin"
+    },
+    {
+      "family": "Caveat",
+      "file": "caveat.woff2",
+      "source": "https://fonts.gstatic.com/s/caveat/v23/WnznHAc5bAfYB2QRah7pcpNvOx-pjfJ9eIWpYQ.woff2",
+      "bytes": 48836,
+      "sha256": "d0b7b931b8980049327e8f8f9ac264617c8200b8422d62e886473d3d9527bad3",
+      "subset": "Latin"
+    }
+  ]
+}
