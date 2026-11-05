@@ -3,6 +3,7 @@ import {ref,computed,watch,onMounted,onBeforeUnmount,nextTick} from 'vue'
 import {Download,ArrowUpRight,Info,ArrowLeftRight,Play,Pause,Maximize2,X} from 'lucide-vue-next'
 import Chart from './Chart.vue'
 import BodySilhouette from './BodySilhouette.vue'
+import AthleticsDetails from './AthleticsDetails.vue'
 import {bodyColor,bodyValue,bodyStatus,bodyMetricNames,type BodyProfile,type BodyMeta,type BodyMetric,type CultureCase} from '../body'
 import {nameOf,pct,colors} from '../charts'
 import {CHART_FONT_FAMILY,embedSvgNumerals} from '../typography'
@@ -40,6 +41,10 @@ function cultureObservation(c:CultureCase){
 }
 function chooseSport(sport:string){hovered.value='';emit('pick',{sport})}
 function useCase(noc:string,sport:string){stop();emit('pick',{country:noc,sport,year:2024});compareMode.value='country';basis.value='official'}
+function compareAthletics(){
+ stop();hovered.value='';compareMode.value='country';compareCountry.value='JAM';basis.value='official'
+ emit('pick',{country:'KEN',sport:'Athletics',year:2024})
+}
 function setEdition(event:Event){stop();emit('pick',{year:Number((event.target as HTMLSelectElement).value)})}
 function swap(){stop();if(compareMode.value==='country'){const previous=props.country;emit('pick',{country:compareCountry.value});compareCountry.value=previous}else{const previous=props.year;emit('pick',{year:compareYear.value});compareYear.value=previous}}
 function stop(){playing.value=false;if(playTimer){clearInterval(playTimer);playTimer=undefined}}
@@ -103,6 +108,11 @@ async function download(){
      <div class="body-scale"><p>两图共用线性色阶 <b>{{share?'队内份额':bodyMetricNames[metric]+'数量'}}</b></p><div class="body-scale-gradient"></div><div class="body-scale-ticks"><span>0</span><span>{{valueText(maximum)}}{{share?'':a.unit}}</span></div><p v-if="!hasValues">两侧当前指标均为0，不把相同浅色解释为结构相同。</p><p v-else>相同数值使用相同颜色；范围随当前对照重算。色块面积固定，不比较着色面积。</p><div class="body-status-key"><span><i class="zero"></i>参赛，当前指标为0</span><span><i class="absent"></i>该队未见参赛记录</span><span><i class="unavailable"></i>该届资料未见项目</span></div></div>
     </aside>
    </div>
+   <div class="athletics-entry">
+     <p>{{sport==='Athletics'&&queryBasis!=='official'?'田径小项奖牌明细覆盖巴黎 2024。':'巴黎田径可以从一个色块继续点到跑、跳、投的小项。'}}</p>
+     <button class="outline-button" @click="compareAthletics">看肯尼亚与牙买加的田径小项 <ArrowUpRight :size="13"/></button>
+   </div>
+   <AthleticsDetails v-if="sport==='Athletics'&&queryBasis==='official'" :countries="[a.noc,b.noc]" :names="data.meta.names"/>
    <div class="body-history"><div><p class="eyebrow">FOLLOW ONE SPORT</p><h4>{{labelOf(sport)}}，在时间里留下什么？</h4><p>点击人体或选择项目，追踪同一色块的历史。折线固定使用CSV全部获奖记录，不把2024政府枚数接入历史序列；代表团未见参赛记录时留空。</p></div><Chart :option="history" :label="labelOf(sport)+' · 两队获奖记录逐届变化'" :height="235" source="CSV全部获奖记录 / 条 · 0为未见获奖，不反推参赛 · 点击年份切换届次" @select="historyPick"/></div>
    <div class="body-culture-heading"><div><p class="eyebrow">FROM PATTERN TO CONTEXT</p><h4>文化提供线索，证据决定能走多远。</h4></div><p>先看当前数据，再读独立来源中的历史、教育和传承。它们提出可检验的问题，不把一块深色直接翻译成一种民族性格。</p></div>
    <div class="body-case-pills"><span>从这些故事进入</span><button v-for="c in relevantCases" :key="c.noc" :class="{selected:country===c.noc}" @click="useCase(c.noc,c.sport)">{{cname(c.noc)}} · {{labelOf(c.sport)}}<ArrowUpRight :size="12"/></button></div>

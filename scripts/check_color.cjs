@@ -1,5 +1,6 @@
 const {chromium}=require('playwright');const fs=require('node:fs');const path=require('node:path');
 const OUT=path.join(__dirname,'../artifacts/qa');
+fs.mkdirSync(OUT,{recursive:true});
 (async()=>{
  const browser=await chromium.launch({headless:true,...(process.platform==='win32'?{channel:'msedge'}:{})});
  const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'}),errors=[];
@@ -7,7 +8,9 @@ const OUT=path.join(__dirname,'../artifacts/qa');
  page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
  await page.goto('http://127.0.0.1:8000/?view=color',{waitUntil:'networkidle'});
  await page.locator('[data-deep="countries"] .chart-canvas svg').first().waitFor();
- if(await page.locator('.chart-figure').count()!==34)throw Error('应有34个图表视图');
+ await page.locator('#country-journeys .chart-canvas svg').waitFor();
+ const figures=await page.locator('.chart-figure').count();
+ if(figures<35)throw Error('图表视图不足 '+figures);
  const chapters=['landscape','countries','women','sports','lab','quality'];
  for(const id of chapters){await page.locator('#'+id+' .section-heading').scrollIntoViewIfNeeded();await page.waitForFunction(id=>{const im=document.querySelector('#'+id+' .chapter-art');return im.complete&&im.naturalWidth>0},id);await page.locator('#'+id+' .section-heading').screenshot({path:path.join(OUT,'color-'+id+'-header.png')});}
  const images=await page.locator('img[src^="/media/"]').evaluateAll(els=>els.map(e=>({src:e.getAttribute('src'),loaded:e.complete&&e.naturalWidth>0})));
@@ -36,5 +39,5 @@ const OUT=path.join(__dirname,'../artifacts/qa');
  for(const id of chapters){await page.locator('#'+id+' .section-heading').screenshot({path:path.join(OUT,'color-mobile-'+id+'-header.png')});}
  for(const id of ['countries','lab'])await page.locator('[data-deep="'+id+'"]').screenshot({path:path.join(OUT,'color-mobile-deep-'+id+'.png')});
  await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:path.join(OUT,'color-mobile.png')});
- await browser.close();const result={figures:34,images,mobile,errors,interactions:'passed'};fs.writeFileSync(path.join(OUT,'color-result.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));if(errors.length)process.exit(1);
+ await browser.close();const result={figures,images,mobile,errors,interactions:'passed'};fs.writeFileSync(path.join(OUT,'color-result.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));if(errors.length)process.exit(1);
 })().catch(e=>{console.error(e);process.exit(1)});

@@ -5,5 +5,6 @@ import './style.css'
 import './magazine.css'
 import './editorial.css'
 import './body-atlas.css'
+import './story-atlas.css'
 import './numeric.css'
 createApp(App).mount('#app')

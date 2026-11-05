@@ -1,0 +1,78 @@
+{
+  "weightlifting": [
+    {
+      "year": 2016,
+      "city": "里约",
+      "men": ["56", "62", "69", "77", "85", "94", "105", "+105"],
+      "women": ["48", "53", "58", "63", "69", "75", "+75"],
+      "source": "https://iwf.sport/wp-content/uploads/downloads/2014/05/2014-05-28-Rio-2016-Qualification-System-FINAL-Weightlifting-EN.pdf"
+    },
+    {
+      "year": 2020,
+      "city": "东京",
+      "men": ["61", "67", "73", "81", "96", "109", "+109"],
+      "women": ["49", "55", "59", "64", "76", "87", "+87"],
+      "source": "https://iwf.sport/wp-content/uploads/downloads/2021/08/WLF_Results_Book_V2.pdf"
+    },
+    {
+      "year": 2024,
+      "city": "巴黎",
+      "men": ["61", "73", "89", "102", "+102"],
+      "women": ["49", "59", "71", "81", "+81"],
+      "source": "https://iwf.sport/wp-content/uploads/downloads/2023/10/2023-10-13-Olympic-Games-Paris-2024-qualification-system-Weightlifting-English.pdf"
+    }
+  ],
+  "cricket": {
+    "source": "https://www.olympics.com/ioc/news/cricket-qualification-system-approved-for-la28",
+    "pastYear": 1900,
+    "futureYear": 2028,
+    "futureEvents": ["男子 T20", "女子 T20"]
+  },
+  "athlete": {
+    "noc": "LCA",
+    "name": "朱利安·阿尔弗雷德",
+    "latin": "Julien Alfred",
+    "result": "巴黎 2024 女子 100 米金牌、女子 200 米银牌",
+    "points": [
+      {"label": "圣卢西亚", "role": "成长与代表团", "coordinates": [-61.0, 14.0], "note": "在圣卢西亚开始跑步，并代表圣卢西亚参加巴黎奥运。"},
+      {"label": "牙买加", "role": "高中求学", "coordinates": [-77.3, 18.1], "note": "赴牙买加圣凯瑟琳高中求学，继续参加田径训练与比赛。"},
+      {"label": "美国 · 奥斯汀", "role": "大学与训练", "coordinates": [-97.73, 30.29], "note": "2019 年进入得州大学奥斯汀分校，随教练 Edrick Floréal 训练。"}
+    ],
+    "sources": [
+      {"label": "世界田联访谈", "url": "https://worldathletics.org/competitions/world-athletics-indoor-championships/world-athletics-indoor-championships-7180312/news/feature/julien-alfred-sprints-glasgow-paris-24"},
+      {"label": "得州大学运动员档案", "url": "https://texaslonghorns.com/sports/track-and-field/roster/julien-alfred/11862"}
+    ]
+  },
+  "venues": [
+    {
+      "year": 1956,
+      "sport": "Equestrian",
+      "label": "马术",
+      "recordCity": "Stockholm",
+      "host": {"label": "墨尔本", "coordinates": [144.96, -37.81]},
+      "venue": {"label": "斯德哥尔摩", "coordinates": [18.07, 59.33]},
+      "note": "受澳大利亚马匹入境检疫限制，马术比赛移至斯德哥尔摩。课程记录保留了这个赛场城市。",
+      "source": "https://www.olympics.com/ioc/news/melbourne-1956-a-shared-olympic-games"
+    },
+    {
+      "year": 2008,
+      "sport": "Equestrian",
+      "label": "马术",
+      "recordCity": "Beijing",
+      "host": {"label": "北京", "coordinates": [116.41, 39.9]},
+      "venue": {"label": "中国香港", "coordinates": [114.18, 22.32]},
+      "note": "马术比赛在香港举行。课程记录的 City 字段使用了主办城市北京。",
+      "source": "https://www.olympics.com/ioc/news/in-beijing-the-olympic-museum-is-everywhere"
+    },
+    {
+      "year": 2024,
+      "sport": "Surfing",
+      "label": "冲浪",
+      "recordCity": "Paris",
+      "host": {"label": "巴黎", "coordinates": [2.35, 48.86]},
+      "venue": {"label": "塔希提 · Teahupo’o", "coordinates": [-149.27, -17.85]},
+      "note": "冲浪在法属波利尼西亚塔希提岛的 Teahupo’o 举行。课程记录的 City 字段使用了巴黎。",
+      "source": "https://www.olympics.com/ioc/news/ioc-executive-board-approves-paris-2024-venue-proposal"
+    }
+  ]
+}

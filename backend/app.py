@@ -9,6 +9,8 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.gzip import GZipMiddleware
 from backend.body_atlas import body_meta,body_profile
+from backend.country_journeys import build_country_journeys
+from backend.olympic_stories import olympic_stories,paris_athletics
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'data'/'processed'
@@ -52,11 +54,16 @@ def country(noc:str):
             'basis':d['meta']['basis']}
 
 @app.get('/api/records')
-def details(year:int=2024,noc:str|None=None,issue:str|None=Query(None,pattern='^(generic|compound|duplicate)$'),offset:int=Query(0,ge=0),limit:int=Query(30,ge=1,le=200)):
+def details(year:int=2024,noc:str|None=None,issue:str|None=Query(None,pattern='^(generic|compound|duplicate)$'),offset:int=Query(0,ge=0),limit:int=Query(30,ge=1,le=200),sport:str|None=None,city:str|None=None):
     clauses=['Year=?'];params:list=[year]
     if year not in atlas()['meta']['years']:raise HTTPException(422,'不支持该届次')
     if noc:
         clauses.append('NOC=?');params.append(noc)
+    if sport:
+        if sport not in atlas()['meta']['sports']:raise HTTPException(422,'未知研究项目')
+        clauses.append('sport_group=?');params.append(sport)
+    if city:
+        clauses.append('City=?');params.append(city)
     if issue:clauses.append({'generic':'generic_event','compound':'compound_sport','duplicate':'suspect_duplicate'}[issue])
     where=' AND '.join(clauses)
     with duckdb.connect(str(DATA/'atlas.duckdb'),read_only=True) as con:
@@ -89,6 +96,19 @@ def body_profile_api(year:int=2024,noc:str='CHN',basis:str=Query('official',patt
     if noc not in atlas()['meta']['names']:raise HTTPException(404,'未知代表团')
     if basis=='official' and year!=2024:raise HTTPException(422,'政府奖牌口径仅覆盖2024；历史请选获奖记录')
     return body_profile(year,noc,basis)
+
+@app.get('/api/country-journeys')
+@lru_cache(maxsize=1)
+def country_journeys():
+    return build_country_journeys(atlas())
+
+@app.get('/api/paris-athletics')
+def paris_athletics_api():
+    return paris_athletics()
+
+@app.get('/api/olympic-stories')
+def olympic_stories_api():
+    return olympic_stories()
 
 @app.get('/api/deep')
 @lru_cache(maxsize=1)

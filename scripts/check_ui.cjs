@@ -25,7 +25,7 @@ const out=path.join(__dirname,'../artifacts/qa');fs.mkdirSync(out,{recursive:tru
  await page.locator('.detail-modal tbody tr').first().waitFor();
  await page.locator('.detail-modal select').selectOption('compound');
  await page.waitForFunction(()=>document.querySelector('.pagination span')?.textContent?.includes('89'));
- await page.getByRole('button',{name:'下一页',exact:true}).click();
+ await page.locator('.detail-modal').getByRole('button',{name:'下一页',exact:true}).click();
  await page.waitForFunction(()=>document.querySelector('.pagination span')?.textContent?.includes('16—30'));
  await page.getByRole('button',{name:'关闭记录查询',exact:true}).click();
  const download=page.waitForEvent('download');await page.getByRole('button',{name:'导出百年项目结构 · 带宽为参赛记录条数的SVG',exact:true}).click();

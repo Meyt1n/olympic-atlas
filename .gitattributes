@@ -8,3 +8,4 @@
 *.pdf binary
 *.mp4 binary
 *.webm binary
+/data/external/historical_medal_table.csv -text whitespace=cr-at-eol
