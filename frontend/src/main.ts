@@ -7,4 +7,6 @@ import './editorial.css'
 import './body-atlas.css'
 import './story-atlas.css'
 import './numeric.css'
+import './reading.css'
+import './incremental.css'
 createApp(App).mount('#app')

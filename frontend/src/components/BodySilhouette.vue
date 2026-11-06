@@ -1,14 +1,17 @@
 <script setup lang="ts">
 import {computed} from 'vue'
-import {bodyColor,bodyValue,bodyStatus,type BodyMeta,type BodyProfile,type BodyMetric} from '../body'
-const props=defineProps<{meta:BodyMeta;profile:BodyProfile;selected:string;active:string;metric:BodyMetric;share:boolean;maximum:number;name:string;uid:string}>()
+import {bodyColor,bodyValue,bodyStatus,type BodyMeta,type BodyProfile,type BodyMetric,type BodyScale} from '../body'
+import {pct} from '../charts'
+const props=defineProps<{meta:BodyMeta;profile:BodyProfile;selected:string;active:string;metric:BodyMetric;scale:BodyScale;maximum:number;name:string;uid:string}>()
 const emit=defineEmits<{pick:[sport:string];hover:[sport:string]}>()
 const rows=computed(()=>Object.fromEntries(props.profile.sports.map(r=>[r.sport,r])))
-function fill(sport:string){const row=rows.value[sport];return row.status==='unavailable'?`url(#${props.uid}-hatch)`:row.status==='absent'?`url(#${props.uid}-absent)`:bodyColor(bodyValue(row,props.profile,props.metric,props.share),props.maximum)}
+const value=(row:BodyProfile['sports'][number])=>bodyValue(row,props.profile,props.metric,props.scale)
+const calloutValue=(row:BodyProfile['sports'][number])=>props.scale==='pool'?value(row):row[props.metric]
+function fill(sport:string){const row=rows.value[sport];return row.status==='unavailable'?`url(#${props.uid}-hatch)`:row.status==='absent'?`url(#${props.uid}-absent)`:bodyColor(value(row),props.maximum)}
 const callouts=computed(()=>{
- const top=[...props.profile.sports].filter(r=>r[props.metric]>0).sort((a,b)=>b[props.metric]-a[props.metric]).slice(0,2).map(r=>r.sport)
+ const top=[...props.profile.sports].filter(r=>calloutValue(r)>0).sort((a,b)=>calloutValue(b)-calloutValue(a)).slice(0,2).map(r=>r.sport)
  const sports=[...new Set([props.active||props.selected,...top])].slice(0,3)
- const labels=sports.map(sport=>{const t=props.meta.tiles.find(t=>t.sport===sport)!;const left=t.anchor[0]<180;return {...t,left,y:Math.max(34,Math.min(514,t.anchor[1])),value:rows.value[sport][props.metric]}}).sort((a,b)=>a.y-b.y)
+ const labels=sports.map(sport=>{const t=props.meta.tiles.find(t=>t.sport===sport)!;const left=t.anchor[0]<180;return {...t,left,y:Math.max(34,Math.min(514,t.anchor[1])),value:calloutValue(rows.value[sport])}}).sort((a,b)=>a.y-b.y)
  for(let i=1;i<labels.length;i++)if(labels[i].left===labels[i-1].left&&labels[i].y-labels[i-1].y<43)labels[i].y=labels[i-1].y+43
  return labels
 })
@@ -36,7 +39,7 @@ const callouts=computed(()=>{
    <g v-for="label in callouts" :key="label.sport" class="body-callout" pointer-events="none" :class="{current:label.sport===(active||selected)}">
     <path :d="`M${label.anchor[0]} ${label.anchor[1]}C${label.left?85:275} ${label.anchor[1]},${label.left?90:270} ${label.y},${label.left?11:349} ${label.y}`" fill="none" stroke="currentColor" stroke-width=".65"/>
     <circle :cx="label.anchor[0]" :cy="label.anchor[1]" r="2" fill="currentColor"/>
-    <text :x="label.left?10:350" :y="label.y-7" :text-anchor="label.left?'start':'end'">{{label.label}}</text><text class="body-callout-value" :x="label.left?10:350" :y="label.y+15" :text-anchor="label.left?'start':'end'">{{label.value}}<tspan font-size="8"> {{profile.unit}}</tspan></text>
+    <text :x="label.left?10:350" :y="label.y-7" :text-anchor="label.left?'start':'end'">{{label.label}}</text><text class="body-callout-value" :x="label.left?10:350" :y="label.y+15" :text-anchor="label.left?'start':'end'">{{scale==='pool'?pct(label.value):label.value}}<tspan v-if="scale!=='pool'" font-size="8"> {{profile.unit}}</tspan></text>
    </g>
   </svg>
   <p class="body-card-caption">{{profile.basis==='official'?'2024政府奖牌 · 团体计一项':'CSV获奖记录 · 团体成员分别计数'}}</p>

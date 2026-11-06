@@ -1,12 +1,18 @@
 export type BodyStatus='awarded'|'unavailable'|'zero'|'absent'
 export type BodyMetric='total'|'gold'|'silver'|'bronze'
-export interface BodyRow {sport:string;entries:number;gold:number;silver:number;bronze:number;total:number;status:BodyStatus;sourceGap:boolean}
-export interface BodyProfile {year:number;noc:string;basis:'official'|'records';unit:string;participated:boolean;entries:number;totals:Record<BodyMetric,number>;sports:BodyRow[]}
+export type BodyScale='count'|'share'|'pool'
+export interface BodyRow {sport:string;entries:number;gold:number;silver:number;bronze:number;total:number;status:BodyStatus;sourceGap:boolean;pool:Record<BodyMetric,number>|null;specialization:Record<BodyMetric,number|null>|null}
+export interface BodyProfile {year:number;noc:string;basis:'official'|'records';unit:string;participated:boolean;entries:number;totals:Record<BodyMetric,number>;sports:BodyRow[];globalTotals:Record<BodyMetric,number>|null}
 export interface BodyTile {sport:string;label:string;region:string;part:string;reason:string;path:string;anchor:[number,number]}
 export interface CultureCase {noc:string;sport:string;title:string;fact:string;question:string;boundary:string;publisher:string;sourceTitle:string;url:string;extraUrl?:string;published?:string;retrieved:string}
 export interface BodyMeta {version:string;viewBox:string;regions:{id:string;part:string;path:string}[];tiles:BodyTile[];culture:CultureCase[];definition:string}
 export const bodyMetricNames:Record<BodyMetric,string>={total:'全部获奖',gold:'金牌',silver:'银牌',bronze:'铜牌'}
-export function bodyValue(row:BodyRow,profile:BodyProfile,metric:BodyMetric,share:boolean){return share?(profile.totals[metric]?row[metric]/profile.totals[metric]:0):row[metric]}
+export const bodyScaleNames:Record<BodyScale,string>={count:'数量',share:'队内份额',pool:'项目奖池份额'}
+export function bodyValue(row:BodyRow,profile:BodyProfile,metric:BodyMetric,scale:BodyScale){
+ if(scale==='count')return row[metric]
+ const denominator=scale==='pool'?row.pool?.[metric]:profile.totals[metric]
+ return denominator?row[metric]/denominator:0
+}
 export function bodyColor(value:number,max:number){
  if(!value||!max)return '#fffdf6'
  const stops=['#dcecf0','#a0c6d2','#6d9fb6','#416d94','#213f69']

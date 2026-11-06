@@ -28,7 +28,7 @@ const activePoint = computed(() => props.story.points[selected.value])
     </div>
     <figure>
       <OlympicRouteMap :points="story.points" :active="selected" region="caribbean" label="圣卢西亚、牙买加、奥斯汀三地路线"/>
-      <figcaption>培养经历中的三个地点 · Natural Earth 陆地底图</figcaption>
+      <figcaption>按成长地、求学地、训练地依次连线。上方按钮可逐站阅读 · Natural Earth 陆地底图</figcaption>
     </figure>
   </article>
 </template>

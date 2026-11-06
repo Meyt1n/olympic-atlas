@@ -6,8 +6,9 @@ const props = defineProps<{points: MapPoint[]; active?: number; region?: 'caribb
 const locations = computed(() => props.points.map(({coordinates: [lon, lat], label}) => ({
   label, x: (lon + 180) * 2, y: (90 - lat) * 2,
 })))
-const bounds = computed(() => props.region === 'caribbean' ? '138 96 122 76' : '0 0 720 360')
+const bounds = computed(() => props.region === 'caribbean' ? '138 96 128 78' : '-8 -8 736 376')
 const radius = computed(() => props.region === 'caribbean' ? 1.7 : 4.8)
+const labelSize = computed(() => props.region === 'caribbean' ? 3.5 : 11)
 const paths = computed(() => locations.value.slice(1).map((end, index) => {
   const start = locations.value[index]
   const lift = Math.min(props.region === 'caribbean' ? 12 : 72, Math.hypot(end.x - start.x, end.y - start.y) * .24)
@@ -27,6 +28,8 @@ const paths = computed(() => locations.value.slice(1).map((end, index) => {
       <circle :cx="location.x" :cy="location.y" :r="radius" class="route-pin" vector-effect="non-scaling-stroke">
         <title>{{ location.label }}</title>
       </circle>
+      <text class="route-place-label" :x="location.x+(location.x>620?-radius*2:radius*2)" :y="location.y-radius*2"
+        :text-anchor="location.x>620?'end':'start'" :style="{fontSize:labelSize+'px',strokeWidth:region?'.9px':'3px'}">{{location.label}}</text>
     </g>
   </svg>
 </template>

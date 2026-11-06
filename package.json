@@ -8,7 +8,8 @@
     "record": "node scripts/record_demo.cjs",
     "check:color": "node scripts/check_color.cjs",
     "check:body": "node scripts/check_body.cjs",
-    "check:numbers": "node scripts/check_numbers.cjs"
+    "check:numbers": "node scripts/check_numbers.cjs",
+    "check:incremental": "node scripts/check_incremental.cjs"
   },
   "devDependencies": {
     "playwright": "^1.56.0"

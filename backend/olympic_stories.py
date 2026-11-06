@@ -9,6 +9,7 @@ import re
 import duckdb
 
 from backend.country_journeys import PARIS_SOURCE
+from backend.paris_medals import paris_rows
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -58,9 +59,8 @@ def athletics_event(event: str) -> tuple[str, str]:
 
 @lru_cache(maxsize=1)
 def paris_athletics() -> dict:
-    records = json.loads((ROOT / 'data/external/paris2024_medals.json').read_text(encoding='utf-8'))
     podiums = defaultdict(list)
-    for row in records:
+    for row in paris_rows():
         if row['discipline'] == 'Athletics':
             podiums[row['event']].append({
                 'noc': row['country_code'],

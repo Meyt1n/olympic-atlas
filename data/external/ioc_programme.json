@@ -1,0 +1,39 @@
+{
+  "sources": {
+    "programme": {"url": "https://stillmed.olympics.com/media/Documents/Olympic-Games/Factsheets/The-programme-of-the-Games-of-the-Olympiad.pdf", "page": 4, "version": "2026-08-12"},
+    "women": {"url": "https://stillmed.olympics.com/media/Documents/Olympic-Movement/Factsheets/Women-in-the-Olympic-Movement.pdf", "page": 6, "version": "2026-08-19"}
+  },
+  "parisText": {"page": 3, "womenEvents": 152, "mixedEvents": 20},
+  "editions": [
+    {"year": 1896, "female": 0, "male": 241, "athletes": 241, "sports": 9, "events": 43, "womenEvents": 0, "mixedEvents": 0},
+    {"year": 1900, "female": 22, "male": 975, "athletes": 997, "sports": 19, "events": 95, "womenEvents": 2, "mixedEvents": 1},
+    {"year": 1904, "female": 6, "male": 645, "athletes": 651, "sports": 16, "events": 95, "womenEvents": 3, "mixedEvents": 0},
+    {"year": 1908, "female": 37, "male": 1971, "athletes": 2008, "sports": 22, "events": 110, "womenEvents": 4, "mixedEvents": 8},
+    {"year": 1912, "female": 48, "male": 2359, "athletes": 2407, "sports": 14, "events": 102, "womenEvents": 5, "mixedEvents": 6},
+    {"year": 1920, "female": 65, "male": 2561, "athletes": 2626, "sports": 22, "events": 156, "womenEvents": 8, "mixedEvents": 16},
+    {"year": 1924, "female": 135, "male": 2954, "athletes": 3089, "sports": 17, "events": 126, "womenEvents": 10, "mixedEvents": 4},
+    {"year": 1928, "female": 277, "male": 2606, "athletes": 2883, "sports": 14, "events": 109, "womenEvents": 14, "mixedEvents": 3},
+    {"year": 1932, "female": 126, "male": 1206, "athletes": 1332, "sports": 14, "events": 117, "womenEvents": 14, "mixedEvents": 4},
+    {"year": 1936, "female": 331, "male": 3632, "athletes": 3963, "sports": 19, "events": 129, "womenEvents": 15, "mixedEvents": 4},
+    {"year": 1948, "female": 390, "male": 3714, "athletes": 4104, "sports": 17, "events": 136, "womenEvents": 19, "mixedEvents": 5},
+    {"year": 1952, "female": 519, "male": 4436, "athletes": 4955, "sports": 17, "events": 149, "womenEvents": 25, "mixedEvents": 7},
+    {"year": 1956, "female": 376, "male": 2938, "athletes": 3314, "sports": 17, "events": 151, "womenEvents": 26, "mixedEvents": 9},
+    {"year": 1960, "female": 611, "male": 4727, "athletes": 5338, "sports": 17, "events": 150, "womenEvents": 29, "mixedEvents": 8},
+    {"year": 1964, "female": 678, "male": 4473, "athletes": 5151, "sports": 19, "events": 163, "womenEvents": 33, "mixedEvents": 11},
+    {"year": 1968, "female": 781, "male": 4735, "athletes": 5516, "sports": 18, "events": 172, "womenEvents": 39, "mixedEvents": 18},
+    {"year": 1972, "female": 1059, "male": 6075, "athletes": 7134, "sports": 21, "events": 195, "womenEvents": 43, "mixedEvents": 20},
+    {"year": 1976, "female": 1260, "male": 4824, "athletes": 6084, "sports": 21, "events": 198, "womenEvents": 49, "mixedEvents": 19},
+    {"year": 1980, "female": 1115, "male": 4064, "athletes": 5179, "sports": 21, "events": 203, "womenEvents": 50, "mixedEvents": 19},
+    {"year": 1984, "female": 1566, "male": 5263, "athletes": 6829, "sports": 21, "events": 221, "womenEvents": 62, "mixedEvents": 15},
+    {"year": 1988, "female": 2194, "male": 6197, "athletes": 8391, "sports": 23, "events": 237, "womenEvents": 72, "mixedEvents": 14},
+    {"year": 1992, "female": 2704, "male": 6652, "athletes": 9356, "sports": 25, "events": 257, "womenEvents": 86, "mixedEvents": 12},
+    {"year": 1996, "female": 3512, "male": 6806, "athletes": 10318, "sports": 26, "events": 271, "womenEvents": 97, "mixedEvents": 11},
+    {"year": 2000, "female": 4069, "male": 6582, "athletes": 10651, "sports": 28, "events": 300, "womenEvents": 120, "mixedEvents": 11},
+    {"year": 2004, "female": 4329, "male": 6296, "athletes": 10625, "sports": 28, "events": 301, "womenEvents": 125, "mixedEvents": 10},
+    {"year": 2008, "female": 4637, "male": 6305, "athletes": 10942, "sports": 28, "events": 302, "womenEvents": 127, "mixedEvents": 10},
+    {"year": 2012, "female": 4676, "male": 5892, "athletes": 10568, "sports": 26, "events": 302, "womenEvents": 132, "mixedEvents": 8},
+    {"year": 2016, "female": 5059, "male": 6179, "athletes": 11238, "sports": 28, "events": 306, "womenEvents": 136, "mixedEvents": 9},
+    {"year": 2020, "female": 5457, "male": 5963, "athletes": 11420, "sports": 33, "events": 339, "womenEvents": 156, "mixedEvents": 18},
+    {"year": 2024, "female": 5300, "male": 5513, "athletes": 10813, "sports": 32, "events": 329, "womenEvents": 151, "mixedEvents": 22}
+  ]
+}

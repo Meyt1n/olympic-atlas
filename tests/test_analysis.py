@@ -26,6 +26,74 @@ def test_independent_official_results():
     assert sum(r['total'] for r in D['official'])==1044
     assert sum(r['count'] for r in D['officialCompositions'])==1044
 
+
+def test_ledger_rank_ties_and_cumulative_cutoff():
+    def rows(**query):
+        response = client.get('/api/medal-ledger', params=query)
+        assert response.status_code == 200
+        return {row['noc']: row for row in response.json()['data']}
+
+    medals = rows(year=2024, basis='medals', metric='gold')
+    records = rows(year=2024, basis='records', metric='gold')
+    assert len(medals) == len(records) == 206
+    assert medals['USA']['rank'] == medals['CHN']['rank'] == 1
+    assert (medals['NED']['gold'], medals['NED']['rank']) == (15, 6)
+    assert (records['NED']['gold'], records['NED']['rank']) == (67, 3)
+    assert medals['LIE']['rank'] is None
+    through_1988 = rows(year=1988, scope='cumulative')
+    assert through_1988['CHN']['gold'] == 20
+    assert all(code in through_1988 for code in ('URS', 'GDR', 'FRG'))
+    assert client.get('/api/medal-ledger?year=1906').status_code == 422
+
+
+def test_programme_supply_and_host_keep_measures_separate():
+    result = client.get('/api/edition-lens').json()
+    editions = {row['year']: row for row in result['editions']}
+    assert list(editions) == D['meta']['years']
+    assert all(row['female'] + row['male'] == row['athletes'] for row in editions.values())
+    paris = editions[2024]
+    assert (paris['events'], paris['eventLabels'], paris['genericRows']) == (329, 289, 3535)
+    assert (paris['womenEvents'], paris['mixedEvents'], paris['female']) == (151, 22, 5300)
+    assert (result['parisText']['womenEvents'], result['parisText']['mixedEvents']) == (152, 20)
+    assert (editions[2000]['winners'], paris['winners'], paris['medals']) == (80, 92, 1044)
+    assert all(round(editions[y]['top5Share'] * 100, 1) == 38.2 for y in (2000, 2024))
+    us = next(row for row in result['hosts'] if row['year'] == 1996)['points']
+    assert [row['records'] for row in us] == [224, 259, 242]
+    assert [row['medals'] for row in us] == [108, 101, 93]
+    assert result['hosts'][-1]['points'][-1] is None
+
+
+def test_project_pool_and_raw_record_drilldown():
+    profiles = client.get('/api/body-profile?year=2024&noc=CHN&basis=official').json()
+    groups = {row['sport']: row for row in profiles['sports']}
+    for sport, counts in [('Swimming', (12, 111)), ('Diving', (11, 24))]:
+        assert (groups[sport]['total'], groups[sport]['pool']['total']) == counts
+        podiums = client.get('/api/paris-sport-podium', params={'sport': sport}).json()
+        assert len(podiums['data']) == counts[1]
+        assert sum(row['noc'] == 'CHN' for row in podiums['data']) == counts[0]
+    assert all(row['pool'] is None for row in client.get('/api/body-profile?year=2016&noc=CHN&basis=records').json()['sports'])
+    groups = client.get('/api/paris-medal-groups?noc=NED').json()['data']
+    hockey = next(row for row in groups if row['sport'] == 'Hockey')
+    assert (hockey['records']['gold'], hockey['medals']['gold']) == (35, 2)
+    assert client.get('/api/records?year=2024&noc=NED&sport=Hockey&medal=Gold').json()['total'] == 35
+    same_name = client.get('/api/records', params={'year': 2024, 'noc': 'JPN', 'name': 'Yuta Watanabe'}).json()
+    assert same_name['total'] == 2
+    assert {(row['sport_group'], row['player_id']) for row in same_name['data']} == {
+        ('Badminton', 1541614), ('Basketball', 1901954),
+    }
+
+
+def test_map_and_economic_join_keep_bahrain_separate_from_brunei():
+    geo = client.get('/api/edition-lens').json()['medalMap']
+    points = {row['noc']: row for row in geo['points']}
+    assert len(points) == 204
+    assert {row['noc'] for row in geo['unmapped']} == {'AIN', 'EOR'}
+    assert sum(row['medals'] for row in [*geo['points'], *geo['unmapped']]) == 1044
+    assert (points['BRN']['regionCode'], points['BRU']['regionCode']) == ('BHR', 'BRN')
+    economy = {row['noc']: row for row in D['economy']}
+    assert (economy['BRN']['iso3'], economy['BRU']['iso3']) == ('BHR', 'BRN')
+    assert economy['BRN']['population'] == 1588670
+
 def test_female_denominators_and_decomposition():
     r=next(r for r in D['timeline'] if r['year']==2024)
     assert (r['femaleRecords'],r['records'])==(7312,14892)

@@ -4,12 +4,15 @@ const OUT=path.join(__dirname,'../artifacts/qa');
  const browser=await chromium.launch({headless:true,...(process.platform==='win32'?{channel:'msedge'}:{})});
  const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'});const errors=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+ async function openExplorations(){await page.evaluate(()=>document.querySelectorAll('.exploration-panel').forEach(d=>d.open=true));await page.waitForTimeout(100)}
  await page.goto('http://127.0.0.1:8000',{waitUntil:'networkidle'});await page.locator('.cover h1').waitFor();
+ await page.addStyleTag({content:'html{scroll-behavior:auto!important}'});await page.locator('.body-svg').first().waitFor();await openExplorations();
  const figureCount=await page.locator('.chart-figure').count();if(figureCount<25)throw Error('图表数量不足 '+figureCount);
  if(await page.locator('[data-research="women"] .api-error').count())throw Error('女性项目数据未加载');
- const heat=page.locator('[data-research="countries"] .chart-canvas').first();await heat.scrollIntoViewIfNeeded();const box=await heat.boundingBox();
+ const heat=page.locator('[data-research="countries"] .chart-canvas').first();await heat.scrollIntoViewIfNeeded();await heat.locator('svg').waitFor();
  // 八国、16个项目，第一格项目与USA行。点击真实SVG热力格，检查跨章节选择状态。
- await page.mouse.click(box.x+75+(box.width-90)/32,box.y+15+(360-15-94)*7.5/8);
+ const cell=await heat.locator('svg path[stroke="#fbfaf6"]').evaluateAll(paths=>paths.map(p=>p.getBoundingClientRect()).filter(r=>r.width>5&&r.height>5).sort((a,b)=>b.y-a.y||a.x-b.x).map(r=>({x:r.x+r.width/2,y:r.y+r.height/2}))[0]);
+ if(!cell)throw Error('热力图缺少可点击色块');await page.mouse.click(cell.x,cell.y);
  await page.waitForFunction(()=>document.querySelector('.country-title h3')?.textContent?.includes('美国'));
  if(!await page.locator('.selection-ribbon').innerText().then(t=>t.includes('美国')))throw Error('跨图国家选择未同步');
  await page.locator('[data-research="countries"]').screenshot({path:path.join(OUT,'magazine-heatmap.png')});
@@ -24,7 +27,7 @@ const OUT=path.join(__dirname,'../artifacts/qa');
  await page.locator('[data-research="sports"] button').filter({hasText:'历史项目'}).click();
  await page.locator('[data-research="sports"]').screenshot({path:path.join(OUT,'magazine-project-matrix.png')});
  await page.locator('[data-research="lab"] button').filter({hasText:'每百万人奖牌'}).click();
- await page.getByRole('button',{name:'重置选择',exact:true}).click();
+ await page.getByRole('button',{name:'重置选择',exact:true}).click();await openExplorations();
  if(!await page.locator('.selection-ribbon').innerText().then(t=>t.includes('中国')&&t.includes('2024')))throw Error('全局选择重置失败');
  await page.locator('.edition-picker select').selectOption('1984');await page.waitForLoadState('networkidle');
  if(await page.locator('[data-research="women"] .api-error').count())throw Error('历史性别接口切换失败');

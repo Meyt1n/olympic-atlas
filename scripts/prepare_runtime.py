@@ -5,6 +5,8 @@ import json
 import subprocess
 import sys
 import duckdb
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from scripts.snapshot_manifest import verify_snapshots
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'data/processed'
@@ -16,6 +18,7 @@ def prepare(output:Path|None=None)->dict:
         if not raw.exists():
             raise FileNotFoundError('缺少仓库数据快照。请完整克隆仓库，或将原始olympics_dataset.csv放在项目上一级目录后运行scripts/analyze.py。')
         subprocess.run([sys.executable,str(ROOT/'scripts/analyze.py')],check=True)
+    verify_snapshots()
     atlas=json.loads((DATA/'atlas.json').read_text(encoding='utf-8'))
     db=output or DATA/'atlas.duckdb'
     db.parent.mkdir(parents=True,exist_ok=True)

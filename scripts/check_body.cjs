@@ -22,6 +22,7 @@ const OUT=path.join(__dirname,'../artifacts/qa');fs.mkdirSync(OUT,{recursive:tru
  await page.locator('select[aria-label="身体图谱选择项目"]').selectOption('Table Tennis');
  await page.mouse.move(1,1);await body.screenshot({style:'.site-header,.selection-ribbon{visibility:hidden!important}',path:path.join(OUT,'body-atlas-desktop.png')});
  await body.locator('.body-workbench').screenshot({style:'.site-header,.selection-ribbon{visibility:hidden!important}',path:path.join(OUT,'body-pair-desktop.png')});
+ await body.locator('[data-exploration="body-context"]>summary').click();
  await body.locator('.body-culture-grid').screenshot({style:'.site-header,.selection-ribbon{visibility:hidden!important}',path:path.join(OUT,'body-culture-desktop.png')});
  await page.locator('select[aria-label="身体图谱对照国家"]').selectOption('CHN');await page.waitForFunction(()=>document.querySelectorAll('.body-patch').length===106);
  const colorA=await first.locator('[data-sport="Swimming"]').getAttribute('fill'),colorB=await second.locator('[data-sport="Swimming"]').getAttribute('fill');

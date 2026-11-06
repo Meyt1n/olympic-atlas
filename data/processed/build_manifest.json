@@ -1,7 +1,76 @@
 {
+  "schemaVersion": 2,
+  "version": "2026-11-05-v2",
   "rawSha256": "3d3c716f8e2c082c0f8c36c45b64997d3c8edba4ef3df222acfcf44fb5e298a9",
-  "version": "2026-11-02-v1",
   "rows": 250832,
-  "snapshotBytes": 1221675,
-  "snapshotSha256": "a9c0f36e47bf9b74f6dd66fb61539697cbde6ff2ec8aa592fc44253d1327c5f6"
+  "snapshotBytes": 1221677,
+  "snapshotSha256": "ebc7629174bbe66463115039dc8b42bd4e2cad869667c99a972d3a7ca7e63130",
+  "files": {
+    "data/processed/atlas.json": {
+      "bytes": 1221677,
+      "sha256": "ebc7629174bbe66463115039dc8b42bd4e2cad869667c99a972d3a7ca7e63130"
+    },
+    "data/processed/deep.json": {
+      "bytes": 31885,
+      "sha256": "53f40e6b4fef54df5463fe7ee2e05cc08a4f301193c8713c5ab0d22da3c28365"
+    },
+    "data/processed/records.parquet": {
+      "bytes": 6182225,
+      "sha256": "da31487a723219e7e487253c4f728de411ab8401fcf17453e023c364a7c1b46f"
+    },
+    "data/processed/quality.json": {
+      "bytes": 8489,
+      "sha256": "efcb1d8373881f9370a8adf600beb79b2ae795e28cce1051cf6a9f947e75cf68"
+    },
+    "data/processed/sensitivity.json": {
+      "bytes": 6841,
+      "sha256": "62878ca80e1c302450a368bacf6174f299cbc7a2d147a9b7e47a1db87387a528"
+    },
+    "data/processed/country_year.csv": {
+      "bytes": 182992,
+      "sha256": "490983d0ea38569590e462cacc197cc50f3c20796094b71c428f9f5722d061d5"
+    },
+    "data/processed/sport_mapping.csv": {
+      "bytes": 2952,
+      "sha256": "5c977285d0d73bb3c463e091121a6b227511ee768cb4ff25e29d78662993e47b"
+    }
+  },
+  "inputs": {
+    "data/external/historical_medal_table.csv": {
+      "bytes": 111968,
+      "sha256": "a3deb5cbe400acfd06dbf0b9e36689c79765cafe6db1deacda313d72e307c5ac"
+    },
+    "data/external/ioc_programme.json": {
+      "bytes": 4471,
+      "sha256": "6485ae227a1d369ee47cc11c1de5ca2afbaf8869361f43d3d635551a6fc2079b"
+    },
+    "data/external/manifest.json": {
+      "bytes": 1503,
+      "sha256": "c5f226263d1a684bf686a8ab1807d0c850ce793a77de58fb66e8677e33c7d104"
+    },
+    "data/external/paris2024_medals.json": {
+      "bytes": 358660,
+      "sha256": "e99d3870637640a1f2472f437a745af9a2962a44e4cfbe1697b93dc7a08f87d1"
+    },
+    "data/external/paris_noc_locations.json": {
+      "bytes": 8311,
+      "sha256": "f37c8dd28efa48159f9d8d71d3fd7367c11719a97c21051d1f8bca68a48bd563"
+    },
+    "data/external/wb_countries.json": {
+      "bytes": 113954,
+      "sha256": "c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce"
+    },
+    "data/external/wb_gdp.json": {
+      "bytes": 14451,
+      "sha256": "50fa049dcf60d211048948b4a07243562d05e98a95fac585e22598da07f6493a"
+    },
+    "data/external/wb_population.json": {
+      "bytes": 12997,
+      "sha256": "237aec08981550bcecae96f955ef7ca68d52fc774040f42d2b13321e2b18a5e5"
+    },
+    "data/external/women_100m_finals.json": {
+      "bytes": 1952,
+      "sha256": "d887866b12482cfc263bb685ef98fd67aff8f9e4d048a7e64a5a878c44ebe993"
+    }
+  }
 }

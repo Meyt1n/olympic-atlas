@@ -16,6 +16,14 @@ export interface Journey {
   editions: number
   firstMedalEdition: number | null
   points: (JourneyPoint | null)[]
+  followup: {
+    status: 'no-first-medal'|'complete'|'incomplete'
+    participations: {year:number;medals:MedalCounts;total:number;recordNoc:string|null}[]
+    absentYears: number[]
+    observed: number
+    complete: boolean
+    awardedAgain: boolean|null
+  }
 }
 
 export interface JourneyData {
@@ -24,6 +32,14 @@ export interface JourneyData {
   aliases: Record<string, string>
   teams: Journey[]
   sources: {historical: string; paris: string}
+}
+
+export interface ProfileCase {
+  row:Journey
+  profile:{noc:string;year:number;sport:string;label:string;note:string}
+  path:string
+  start:{x:number;y:number}
+  win:{x:number;y:number}|null
 }
 
 export interface MapPoint {

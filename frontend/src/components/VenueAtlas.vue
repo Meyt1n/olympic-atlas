@@ -23,7 +23,7 @@ const story = computed(() => props.cases.find(item => item.year === selected.val
     <div v-if="story" class="venue-layout">
       <figure>
         <OlympicRouteMap :points="[story.host, story.venue]" :label="story.host.label + '到' + story.venue.label + '的场地对照'"/>
-        <figcaption>地点连线 · Natural Earth 陆地底图</figcaption>
+        <figcaption>绿色点是主办城市，橙色点是实际赛场。连线表示地点关系 · Natural Earth 陆地底图</figcaption>
       </figure>
       <div class="venue-reading" aria-live="polite">
         <p class="eyebrow">{{ story.year }} · {{ story.label }}</p>

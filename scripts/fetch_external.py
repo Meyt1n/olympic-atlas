@@ -7,6 +7,7 @@ import json
 import csv
 import io
 import zipfile
+from datetime import date
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'data' / 'external'
@@ -20,7 +21,8 @@ SOURCES = [
 def fetch(source):
     key, url, publisher, license_name = source
     path = OUT / f'{key}.json'
-    if not path.exists():
+    downloaded = not path.exists()
+    if downloaded:
         request = Request(url, headers={'User-Agent': 'OlympicAtlas-Educational/1.0'})
         data = urlopen(request, timeout=45).read()
         if 'downloadformat=csv' in url:
@@ -35,12 +37,17 @@ def fetch(source):
             json.loads(data)
             path.write_bytes(data)
     raw = path.read_bytes()
+    manifest_path=OUT/'manifest.json'
+    saved={row['id']:row for row in json.loads(manifest_path.read_text('utf-8'))} if manifest_path.exists() else {}
+    retrieved=date.today().isoformat() if downloaded else saved.get(key,{}).get('retrieved','待核验')
     return {'id': key, 'url': url, 'publisher': publisher, 'license': license_name,
-            'retrieved': '2026-11-02', 'file': path.name, 'sha256': hashlib.sha256(raw).hexdigest()}
+            'retrieved': retrieved, 'file': path.name, 'sha256': hashlib.sha256(raw).hexdigest()}
 
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(max_workers=4) as executor:
         results = list(executor.map(fetch, SOURCES))
-    (OUT / 'manifest.json').write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding='utf-8')
+    manifest_path=OUT/'manifest.json'
+    if not manifest_path.exists() or json.loads(manifest_path.read_text('utf-8'))!=results:
+        manifest_path.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding='utf-8',newline='\n')
     print(json.dumps([{'source': r['id'], 'saved': r['file']} for r in results], ensure_ascii=False))

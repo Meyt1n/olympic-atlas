@@ -1,19 +1,56 @@
+"""Create a source-and-snapshot release that starts without the original CSV."""
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
+import argparse
+import hashlib
 import json
+import sys
 
 ROOT=Path(__file__).resolve().parents[1]
-target=ROOT.parent/'百年奥运_项目首版.zip'
-excluded={'.venv','node_modules','.local','.git','.pytest_cache','__pycache__'}
-count=0
-with ZipFile(target,'w',ZIP_DEFLATED,compresslevel=6) as archive:
-    for file in sorted(ROOT.rglob('*')):
-        if not file.is_file():continue
-        rel=file.relative_to(ROOT)
-        if any(p in excluded for p in rel.parts):continue
-        if rel.parts[:2]==('artifacts','qa'):continue
-        if file.suffix in {'.parquet','.duckdb','.webm','.pyc','.log'}:continue
-        if file.name.endswith('_download.zip'):continue
-        archive.write(file,Path('olympic-atlas')/rel)
-        count+=1
-print(json.dumps({'file':str(target),'files':count,'bytes':target.stat().st_size},ensure_ascii=False))
+sys.path.insert(0,str(ROOT))
+from scripts.snapshot_manifest import verify_snapshots
+
+EXCLUDED={'.venv','node_modules','.local','.git','.pytest_cache','__pycache__','.ruff_cache','.mypy_cache'}
+
+
+def release_files(root=ROOT):
+    for file in sorted(root.rglob('*')):
+        if not file.is_file():
+            continue
+        rel=file.relative_to(root)
+        if any(part in EXCLUDED for part in rel.parts):
+            continue
+        if rel.parts[:2]==('frontend','dist') or (rel.parts[0]=='artifacts' and rel.parts[1:2]!=('illustrations',)):
+            continue
+        if file.suffix in {'.duckdb','.wal','.webm','.pyc','.log','.pid','.zip','.pem','.key'}:
+            continue
+        if file.name.startswith('.env') and file.name!='.env.example':
+            continue
+        if file.name in {'olympics_dataset.csv','analysis-run.json','Thumbs.db','.DS_Store'}:
+            continue
+        yield file,rel
+
+
+def package(output,root=ROOT):
+    manifest=verify_snapshots(root)
+    files=list(release_files(root))
+    inventory={rel.as_posix():hashlib.sha256(file.read_bytes()).hexdigest() for file,rel in files}
+    required={'data/processed/records.parquet','data/processed/atlas.json','data/processed/deep.json','requirements.lock.txt'}
+    if not required.issubset(inventory):
+        raise ValueError('提交包缺少运行快照或锁定依赖')
+    output=Path(output).resolve()
+    output.parent.mkdir(parents=True,exist_ok=True)
+    with ZipFile(output,'w',ZIP_DEFLATED,compresslevel=6) as archive:
+        for file,rel in files:
+            archive.write(file,Path('olympic-atlas')/rel)
+        archive.writestr('olympic-atlas/RELEASE_MANIFEST.json',json.dumps({
+            'version':manifest['version'],'files':inventory,
+            'start':'Windows: setup.ps1 then start.ps1; macOS/Linux: see README',
+        },ensure_ascii=False,indent=2))
+    return {'file':str(output),'version':manifest['version'],'files':len(files),'bytes':output.stat().st_size}
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output',type=Path,default=ROOT.parent/'百年奥运_项目提交包.zip')
+    print(json.dumps(package(parser.parse_args().output),ensure_ascii=False))

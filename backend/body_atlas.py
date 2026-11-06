@@ -3,7 +3,8 @@ from functools import lru_cache
 from pathlib import Path
 import json
 import duckdb
-from backend.rules import SPORT_NAMES,group_sport
+from backend.paris_medals import paris_medal_index
+from backend.rules import SPORT_NAMES
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'data/processed'
@@ -111,22 +112,29 @@ def body_profile(year:int,noc:str,basis:str):
           FROM records WHERE Year=? AND NOC=? GROUP BY sport_group""",[year,noc]).fetchall()
         available={r[0] for r in con.execute('SELECT DISTINCT sport_group FROM records WHERE Year=?',[year]).fetchall()}
     by_sport={sport:{'entries':entries,'gold':gold,'silver':silver,'bronze':bronze} for sport,entries,gold,silver,bronze in rows}
-    official={}
+    official, pool = {}, {}
     if basis=='official':
-        records=json.loads((ROOT/'data/external/paris2024_medals.json').read_text(encoding='utf-8'))
-        for r in records:
-            sport=group_sport(r['discipline'],r['event']);available.add(sport)
-            if r['country_code']!=noc:continue
-            counts=official.setdefault(sport,{'gold':0,'silver':0,'bronze':0})
-            counts[{1:'gold',2:'silver',3:'bronze'}[r['medal_code']]]+=1
+        by_team, pool, _ = paris_medal_index()
+        official = by_team.get(noc, {})
+        available.update(pool)
     sports=[]
+    team_totals={k:sum(counts.get(k,0) for counts in official.values()) for k in ['gold','silver','bronze','total']}
+    global_totals={k:sum(counts[k] for counts in pool.values()) for k in ['gold','silver','bronze','total']}
     for sport in SPORT_NAMES:
         observed=by_sport.get(sport,{})
         counts=official.get(sport,{}) if basis=='official' else observed
         medal={k:int(counts.get(k,0)) for k in ['gold','silver','bronze']}
         total=sum(medal.values());entries=int(observed.get('entries',0))
         status='awarded' if total else 'unavailable' if sport not in available else 'zero' if entries else 'absent'
-        sports.append({'sport':sport,'entries':entries,**medal,'total':total,'status':status,'sourceGap':bool(total and not entries)})
+        specialization=None
+        if basis=='official':
+            quantities={**medal,'total':total}
+            specialization={k:(quantities[k]/team_totals[k])/(pool[sport][k]/global_totals[k])
+                            if sport in pool and pool[sport][k] and team_totals[k] and global_totals[k] else None
+                            for k in quantities}
+        sports.append({'sport':sport,'entries':entries,**medal,'total':total,'status':status,'sourceGap':bool(total and not entries),
+                       'pool':pool.get(sport), 'specialization':specialization})
     return {'year':year,'noc':noc,'basis':basis,'unit':'枚' if basis=='official' else '条',
             'participated':bool(rows),'sports':sports,'entries':sum(r['entries'] for r in sports),
-            'totals':{k:sum(r[k] for r in sports) for k in ['gold','silver','bronze','total']}}
+            'totals':{k:sum(r[k] for r in sports) for k in ['gold','silver','bronze','total']},
+            'globalTotals':global_totals if basis=='official' else None}

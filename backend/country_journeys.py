@@ -15,6 +15,28 @@ NAMES = {'LBN': '黎巴嫩', 'SMR': '圣马力诺', 'MIX': '早期混合代表�
 SPECIAL_TEAMS = {'AIN', 'EOR', 'IOA', 'IOP', 'MIX', 'ROC'}
 
 
+def first_medal_followup(years, points, first_medal):
+    """Follow two subsequent participations; absence is never a failed attempt."""
+    if first_medal is None:
+        return {'status': 'no-first-medal', 'participations': [], 'absentYears': [],
+                'observed': 0, 'complete': False, 'awardedAgain': None}
+    first_index = years.index(first_medal)
+    following = []
+    absent = []
+    for year, point in zip(years[first_index + 1:], points[first_index + 1:]):
+        if point is None:
+            absent.append(year)
+        else:
+            following.append({'year': year, 'medals': point['medals'], 'total': sum(point['medals']),
+                              'recordNoc': point['recordNoc']})
+        if len(following) == 2:
+            break
+    complete = len(following) == 2
+    return {'status': 'complete' if complete else 'incomplete', 'participations': following,
+            'absentYears': absent, 'observed': len(following), 'complete': complete,
+            'awardedAgain': any(row['total'] for row in following) if complete else None}
+
+
 def build_country_journeys(atlas: dict) -> dict:
     years = atlas['meta']['years']
     cities = {row['year']: row['cities'] for row in atlas['timeline']}
@@ -67,6 +89,7 @@ def build_country_journeys(atlas: dict) -> dict:
             'editions': len(starts),
             'firstMedalEdition': starts.index(first_win) + 1 if first_win is not None else None,
             'points': points,
+            'followup': first_medal_followup(years, points, first_win),
         })
 
     return {

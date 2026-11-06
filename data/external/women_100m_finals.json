@@ -1,0 +1,13 @@
+{
+  "windLimit": 2.0,
+  "rules": "https://worldathletics.org/disciplines/sprint/100-metres",
+  "finals": [
+    {"year": 1968, "city": "墨西哥城", "noc": "USA", "name": "Wyomia Tyus", "time": 11.08, "wind": 1.2, "source": "https://worldathletics.org/download/download?filename=c177c17b-bd27-4a1f-aac5-ee07e53a4137.pdf&urlSlug=tokyo-2020-olympic-games-statistics-handbook1"},
+    {"year": 1988, "city": "汉城", "noc": "USA", "name": "Florence Griffith-Joyner", "time": 10.54, "wind": 3.0, "source": "https://worldathletics.org/records/all-time-toplists/sprints/100-metres/outdoor/women/senior?bestResultsOnly=false&firstDay=1900-01-01&lastDay=2021-06-05&page=1&regionType=world&timing=all&windReading=all"},
+    {"year": 2008, "city": "北京", "noc": "JAM", "name": "Shelly-Ann Fraser-Pryce", "time": 10.78, "wind": 0, "source": "https://worldathletics.org/competitions/olympic-games/the-xxix-olympic-games-6977748/results/women/100-metres/final/result"},
+    {"year": 2012, "city": "伦敦", "noc": "JAM", "name": "Shelly-Ann Fraser-Pryce", "time": 10.75, "wind": 1.5, "source": "https://worldathletics.org/competitions/olympic-games/the-xxx-olympic-games-6999193/results/women/100-metres/final/result"},
+    {"year": 2016, "city": "里约", "noc": "JAM", "name": "Elaine Thompson-Herah", "time": 10.71, "wind": 0.5, "source": "https://worldathletics.org/competitions/olympic-games/the-xxxi-olympic-games-7093747/results/women/100-metres/final/result"},
+    {"year": 2020, "city": "东京", "noc": "JAM", "name": "Elaine Thompson-Herah", "time": 10.61, "wind": -0.6, "source": "https://worldathletics.org/results/olympic-games/2021/the-xxxii-olympic-games-7132391/women/100-metres/final/result"},
+    {"year": 2024, "city": "巴黎", "noc": "LCA", "name": "Julien Alfred", "time": 10.72, "wind": -0.1, "source": "https://worldathletics.org/competitions/olympic-games/the-xxxiii-olympic-games-7153115/results/women/100-metres/final/result"}
+  ]
+}

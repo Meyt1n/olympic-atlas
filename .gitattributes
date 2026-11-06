@@ -9,3 +9,6 @@
 *.mp4 binary
 *.webm binary
 /data/external/historical_medal_table.csv -text whitespace=cr-at-eol
+# 外部原始响应按字节保存，跨平台克隆不得改变快照哈希。
+/data/external/*.json -text whitespace=cr-at-eol
+/data/external/*.csv -text whitespace=cr-at-eol

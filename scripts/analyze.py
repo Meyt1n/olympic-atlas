@@ -176,7 +176,7 @@ def build():
     sources.insert(0,{'id':'original','publisher':'Stefany De Oliveira / Kaggle；Nitish Sharma；Petro Ivaniuk',
       'url':'https://www.kaggle.com/datasets/stefanydeoliveira/summer-olympics-medals-1896-2024',
       'license':'CC BY-NC-SA 4.0（赛题声明）','retrieved':'课程提供原始文件','sha256':hashlib.sha256(rawpath.read_bytes()).hexdigest()})
-    data={'meta':{'title':'百年奥运 · 机会与版图','version':'2026-11-02-v1','rawRows':len(raw),'rows':len(clean),'rawMedalRecords':int(raw.medalled.sum()),
+    data={'meta':{'title':'百年奥运 · 机会与版图','version':'2026-11-05-v2','rawRows':len(raw),'rows':len(clean),'rawMedalRecords':int(raw.medalled.sum()),
       'years':years,'names':names,'sports':SPORT_NAMES,'core':CORE,'focus':FOCUS,'excluded1906':int(raw.Year.eq(1906).sum()),
       'basis':'运动员参赛记录；主分析排除1906；研究项目组；疑似重复保留标记',
       'officialBasis':'法国体育主管部门巴黎2024小项获奖实体/队伍表；团体计一项',
@@ -223,3 +223,5 @@ if __name__=='__main__':
     build()
     from deep_analysis import build_deep_analysis
     build_deep_analysis(verbose=False)
+    from scripts.snapshot_manifest import write_manifest
+    write_manifest()

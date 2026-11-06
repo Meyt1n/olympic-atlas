@@ -64,7 +64,7 @@ def fine_sport(value, event=''):
 WB_OVERRIDES = {'GER':'DEU','NED':'NLD','SUI':'CHE','DEN':'DNK','GRE':'GRC','RSA':'ZAF',
  'POR':'PRT','CRO':'HRV','LAT':'LVA','SLO':'SVN','BUL':'BGR','ALG':'DZA','IRI':'IRN',
  'INA':'IDN','MAS':'MYS','PHI':'PHL','VIE':'VNM','BAH':'BHS','BER':'BMU','BIZ':'BLZ',
- 'BRU':'BRN','BUR':'BFA','CAM':'KHM','CAY':'CYM','CGO':'COG','CHA':'TCD','CHI':'CHL',
+ 'BRN':'BHR','BRU':'BRN','BUR':'BFA','CAM':'KHM','CAY':'CYM','CGO':'COG','CHA':'TCD','CHI':'CHL',
  'CRC':'CRI','ESA':'SLV','FIJ':'FJI','GAM':'GMB','GBS':'GNB','GEQ':'GNQ','GRN':'GRD',
  'GUA':'GTM','GUI':'GIN','HAI':'HTI','HON':'HND','ISV':'VIR','IVB':'VGB','LBA':'LBY',
  'LES':'LSO','MAD':'MDG','MAW':'MWI','MGL':'MNG','MON':'MCO','MRI':'MUS','MTN':'MRT',

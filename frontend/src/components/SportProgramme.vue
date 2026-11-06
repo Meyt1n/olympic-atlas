@@ -30,7 +30,7 @@ function selectGender(value: 'men'|'women') {
 </script>
 
 <template>
-  <section class="atlas-module sport-programme" aria-labelledby="sport-programme-title">
+  <section id="sport-programme" class="atlas-module sport-programme" aria-labelledby="sport-programme-title">
     <div class="atlas-module-heading">
       <div><p class="eyebrow">河流里的小项 / PROGRAMME NOTES</p><h3 id="sport-programme-title">赛场的菜单如何改写？</h3></div>
       <div class="route-picks" role="group" aria-label="选择项目变迁案例">

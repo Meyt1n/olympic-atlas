@@ -6,26 +6,30 @@ fs.mkdirSync(OUT,{recursive:true});
  const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'}),errors=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
  page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
+ async function openExplorations(){await page.evaluate(()=>document.querySelectorAll('.exploration-panel').forEach(d=>d.open=true));await page.waitForTimeout(100)}
  await page.goto('http://127.0.0.1:8000/?view=color',{waitUntil:'networkidle'});
- await page.locator('[data-deep="countries"] .chart-canvas svg').first().waitFor();
- await page.locator('#country-journeys .chart-canvas svg').waitFor();
+ await page.addStyleTag({content:'html{scroll-behavior:auto!important}'});await page.locator('.body-svg').first().waitFor();await openExplorations();
+ await page.locator('[data-deep="countries"] .chart-canvas').first().scrollIntoViewIfNeeded();await page.locator('[data-deep="countries"] .chart-canvas svg').first().waitFor();
+ await page.locator('#country-journeys .chart-canvas').scrollIntoViewIfNeeded();await page.locator('#country-journeys .chart-canvas svg').waitFor();
  const figures=await page.locator('.chart-figure').count();
  if(figures<35)throw Error('图表视图不足 '+figures);
  const chapters=['landscape','countries','women','sports','lab','quality'];
  for(const id of chapters){await page.locator('#'+id+' .section-heading').scrollIntoViewIfNeeded();await page.waitForFunction(id=>{const im=document.querySelector('#'+id+' .chapter-art');return im.complete&&im.naturalWidth>0},id);await page.locator('#'+id+' .section-heading').screenshot({path:path.join(OUT,'color-'+id+'-header.png')});}
  const images=await page.locator('img[src^="/media/"]').evaluateAll(els=>els.map(e=>({src:e.getAttribute('src'),loaded:e.complete&&e.naturalWidth>0})));
  if(images.length!==7||images.some(r=>!r.loaded))throw Error('插画加载失败');
- await page.getByRole('button',{name:'重置选择',exact:true}).click();
- const heat=page.locator('[data-deep="countries"] .chart-canvas').first();await heat.scrollIntoViewIfNeeded();const b=await heat.boundingBox();
+ await page.getByRole('button',{name:'重置选择',exact:true}).click();await openExplorations();
+ const heat=page.locator('[data-deep="countries"] .chart-canvas').first();await heat.scrollIntoViewIfNeeded();await heat.locator('svg').waitFor();
+ async function pickCell(row,col){const cell=await heat.locator('svg path[stroke="#fffdf8"]').evaluateAll((paths,{row,col})=>{const cells=paths.map(p=>p.getBoundingClientRect()).filter(r=>r.width>10&&r.height>10);const xs=[...new Set(cells.map(r=>r.x))].sort((a,b)=>a-b),ys=[...new Set(cells.map(r=>r.y))].sort((a,b)=>b-a);const r=cells.find(r=>r.x===xs[col]&&r.y===ys[row]);return r?{x:r.x+r.width/2,y:r.y+r.height/2}:null},{row,col});if(!cell)throw Error('矩阵缺少可点击色块');await page.mouse.click(cell.x,cell.y)}
  // 第2行(CHN)、第3列(GBR)：ECharts类目Y轴自下向上。
- await page.mouse.click(b.x+73+(b.width-88)*2.5/8,b.y+13+(355-13-85)*6.5/8);
+ await pickCell(1,2);
  await page.waitForFunction(()=>document.querySelector('select[aria-label="项目构成对照国家"]')?.value==='GBR');
  if(!await page.locator('.selection-ribbon').innerText().then(t=>t.includes('中国')))throw Error('矩阵联动国家失败');
  // 第3行(GBR)、第4列(FRA)，同时更改两国，检查watch不覆盖对照值。
- await page.mouse.click(b.x+73+(b.width-88)*3.5/8,b.y+13+(355-13-85)*5.5/8);
+ await pickCell(2,3);
  await page.waitForFunction(()=>document.querySelector('select[aria-label="项目构成对照国家"]')?.value==='FRA'&&document.querySelector('.selection-ribbon').textContent.includes('英国'));
  await page.locator('select[aria-label="项目构成对照国家"]').selectOption('NED');
  await page.locator('select[aria-label="项目延续最小样本"]').selectOption('1');
+ await page.locator('[data-deep="countries"]>.chart-figure').scrollIntoViewIfNeeded();
  await page.waitForFunction(()=>[...document.querySelectorAll('[data-deep="countries"] > figure svg text')].some(e=>e.textContent==='印度'));
  await page.locator('select[aria-label="项目延续比较届次"]').selectOption('2012-2016');
  await page.locator('[data-deep="countries"]').screenshot({path:path.join(OUT,'color-deep-countries.png')});

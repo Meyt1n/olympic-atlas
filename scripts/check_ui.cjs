@@ -7,6 +7,11 @@ const out=path.join(__dirname,'../artifacts/qa');fs.mkdirSync(out,{recursive:tru
  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
  await page.goto('http://127.0.0.1:8000',{waitUntil:'networkidle'});
  await page.locator('#intro h1').waitFor();await page.screenshot({path:path.join(out,'desktop-home.png')});
+ const chapterOrder=await page.locator('main > .chapter').evaluateAll(chapters=>chapters.map(chapter=>chapter.id).join(','));
+ if(chapterOrder!=='intro,landscape,countries,women,sports,lab,quality')throw Error('原刊章节顺序改变');
+ if(await page.locator('.research-panel').count()!==6||await page.locator('.research-panel[open]').count())throw Error('六章延伸分析应默认折叠');
+ if(await page.locator('#rank-bridge,#medal-ledger,#programme-lens,#eight-profiles').count())throw Error('延伸分析应在展开后加载');
+ if(await page.getByRole('link',{name:'进阶分析 · 延伸阅读'}).getAttribute('href')!=='#research-landscape')throw Error('延伸分析应在同页打开');
  await page.locator('#countries').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(out,'desktop-country.png')});
  await page.locator('.country-pills button').filter({hasText:'日本'}).click();
  if(!await page.locator('.country-title h3').innerText().then(t=>t.includes('日本')))throw Error('国家切换未更新');
@@ -30,6 +35,12 @@ const out=path.join(__dirname,'../artifacts/qa');fs.mkdirSync(out,{recursive:tru
  await page.getByRole('button',{name:'关闭记录查询',exact:true}).click();
  const download=page.waitForEvent('download');await page.getByRole('button',{name:'导出百年项目结构 · 带宽为参赛记录条数的SVG',exact:true}).click();
  await (await download).saveAs(path.join(out,'river-export.svg'));
+ const homeUrl=page.url();
+ await page.getByRole('link',{name:'进阶分析 · 延伸阅读'}).click();
+ await page.locator('#landscape > #research-landscape[open] #medal-ledger table').waitFor();
+ if(new URL(page.url()).pathname!==new URL(homeUrl).pathname||new URL(page.url()).origin!==new URL(homeUrl).origin)throw Error('奖牌延伸分析离开了原页');
+ await page.locator('#research-landscape > summary').click();
+ await page.locator('#medal-ledger').waitFor({state:'detached'});
  const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,deviceScaleFactor:1});
  mobile.on('pageerror',e=>errors.push(e.message));
  await mobile.goto('http://127.0.0.1:8000',{waitUntil:'networkidle'});await mobile.locator('#intro h1').waitFor();

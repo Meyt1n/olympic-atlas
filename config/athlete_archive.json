@@ -1,0 +1,51 @@
+[
+  {
+    "id": "watanabe-badminton", "name": "渡边勇大", "latin": "Yuta Watanabe",
+    "noc": "JPN", "sport": "Badminton", "tag": "同名核验", "recordName": "Yuta Watanabe", "recordYears": [2024],
+    "note": "IOC 的混合双打赛果记录了他与东野有纱在东京、巴黎连续两届获得铜牌。巴黎羽毛球记录的 player_id 为 1541614。",
+    "results": [{"year": 2020, "result": "混合双打铜牌"}, {"year": 2024, "result": "混合双打铜牌"}],
+    "source": {"label": "IOC 羽毛球历届赛果", "url": "https://www.olympics.com/ioc/news/olympics-badminton-history-winners-debut-barcelona-1992"}
+  },
+  {
+    "id": "watanabe-basketball", "name": "渡边雄太", "latin": "Yuta Watanabe",
+    "noc": "JPN", "sport": "Basketball", "tag": "同名核验", "recordName": "Yuta Watanabe", "recordYears": [2024],
+    "note": "FIBA 将他列在巴黎日本男篮名单，保有独立球员档案。课程篮球记录的 player_id 为 1901954。两个来源分别确认两位运动员的参赛身份。",
+    "results": [{"year": 2024, "result": "日本男篮参赛"}],
+    "source": {"label": "FIBA 巴黎运动员档案", "url": "https://www.fiba.basketball/en/events/mens-olympic-basketball-tournament-paris-2024/teams/japan/205382-yuta-watanabe"}
+  },
+  {
+    "id": "phelps", "name": "迈克尔·菲尔普斯", "latin": "Michael Phelps",
+    "noc": "USA", "sport": "Swimming", "tag": "跨届身份", "recordName": "Michael Ii", "recordYears": [2004, 2008, 2012, 2016],
+    "note": "世界泳联记录其奥运 23 金、3 银、2 铜。课程表中 Michael Ii 的 30 条美国游泳记录分配了 30 个原始 ID。赛历按世界泳联的小项结果逐届整理。",
+    "results": [{"year": 2004, "result": "6 金、2 铜"}, {"year": 2008, "result": "8 金"}, {"year": 2012, "result": "4 金、2 银"}, {"year": 2016, "result": "5 金、1 银"}],
+    "source": {"label": "世界泳联奥运奖牌档案", "url": "https://www.worldaquatics.com/athletes/1001621/michael-phelps/medals"}
+  },
+  {
+    "id": "biles", "name": "西蒙·拜尔斯", "latin": "Simone Biles",
+    "noc": "USA", "sport": "Gymnastics", "tag": "跨届赛历", "recordName": "Simone Biles", "recordYears": [2016, 2020, 2024],
+    "note": "美国奥委会档案列出她在里约、东京与巴黎的 11 枚奖牌。团体和个人小项都收进个人赛历，代表团汇总中的同队团体奖牌按结果计一次。",
+    "results": [{"year": 2016, "result": "4 金、1 铜"}, {"year": 2020, "result": "1 银、1 铜"}, {"year": 2024, "result": "3 金、1 银"}],
+    "source": {"label": "Team USA 历届奥运档案", "url": "https://www.teamusa.com/profiles/simone-biles"}
+  },
+  {
+    "id": "ledecky", "name": "凯蒂·莱德基", "latin": "Katie Ledecky",
+    "noc": "USA", "sport": "Swimming", "tag": "跨届赛历", "recordName": "Katie Ledecky", "recordYears": [2024],
+    "note": "截至巴黎闭幕，美国奥委会记录其生涯 14 枚奥运奖牌，其中 9 枚金牌。巴黎女子 800 米、1,500 米两枚金牌均来自个人自由泳。",
+    "results": [{"year": 2024, "result": "2 金、1 银、1 铜"}],
+    "source": {"label": "Team USA 巴黎赛后报道", "url": "https://www.teamusa.com/news/2024/august/03/with-nine-olympic-gold-medals-and-14-total-katie-ledecky-becomes-the-most-decorated-u-s-female-olympian"}
+  },
+  {
+    "id": "alfred", "name": "朱利安·阿尔弗雷德", "latin": "Julien Alfred",
+    "noc": "LCA", "sport": "Athletics", "tag": "代表团首奖", "recordName": "Julien Alfred", "recordYears": [2024],
+    "note": "巴黎百米为圣卢西亚带来首枚奥运奖牌，随后又获 200 米银牌。她的求学与训练路线经过牙买加和美国得州，代表团时间轴可展开成长地图。",
+    "results": [{"year": 2024, "result": "女子 100 米金牌、200 米银牌"}],
+    "source": {"label": "世界田联运动员档案", "url": "https://worldathletics.org/athletes/-/14646562"}
+  },
+  {
+    "id": "lafond", "name": "西娅·拉丰德", "latin": "Thea LaFond",
+    "noc": "DMA", "sport": "Athletics", "tag": "代表团首奖", "recordName": "Thea Lafond", "recordYears": [2016, 2020, 2024],
+    "note": "巴黎女子三级跳远决赛，她在第二跳跳出 15.02 米，为多米尼克拿到首枚奥运奖牌。课程记录也覆盖她此前的里约与东京参赛。",
+    "results": [{"year": 2016, "result": "三级跳远参赛"}, {"year": 2020, "result": "三级跳远参赛"}, {"year": 2024, "result": "三级跳远金牌 · 15.02 米"}],
+    "source": {"label": "世界田联巴黎决赛报道", "url": "https://worldathletics.org/competitions/olympic-games/the-xxxiii-olympic-games-7153115/news/article/paris-2024-olympics-report-women-triple-jump"}
+  }
+]
