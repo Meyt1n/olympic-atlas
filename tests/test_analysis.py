@@ -118,6 +118,114 @@ def test_sport_normalization_does_not_duplicate_records():
     assert group_sport('Marathon Swimming, Swimming',"Men's 10km")=='Swimming'
     assert group_sport('Artistic Gymnastics')==group_sport('Gymnastics')
 
+def test_dilution_shows_medal_probability_falling_as_field_grows():
+    dil={r['year']:r for r in D['dilution']}
+    assert len(dil)==30
+    assert round(dil[1896]['medalShare']*100,1)==37.6
+    assert round(dil[2024]['medalShare']*100,1)==15.3
+    assert dil[1896]['rowsPerAward']<3 and dil[2024]['rowsPerAward']>6
+    assert all(r['rowsPerAward']>1 and 0<r['medalShare']<1 for r in dil.values())
+    # 1952 是稀释谷底：苏联等大代表团入场推高参赛行；此后回升由奖牌供给扩张贡献，曲线不单调。
+    assert dil[1952]['medalShare']==min(r['medalShare'] for r in dil.values())
+    assert dil[1896]['medalShare']>dil[1952]['medalShare']
+
+def test_dynasty_chains_stay_within_held_editions_and_gender_events():
+    dyn=D['dynasties']
+    assert 10<=len(dyn)<=12
+    years=set(D['meta']['years'])
+    for chain in dyn:
+        assert chain['editions']==len(chain['wins'])>=6
+        assert all(year in years for year in chain['wins'])
+        assert chain['wins']==sorted(chain['wins']) and chain['end']<=2016
+    top=dyn[0]
+    assert (top['noc'],top['event'],top['start'],top['end'],top['editions'])==(
+        'USA',"Athletics Men's Pole Vault",1896,1968,16)
+    assert any(c['noc']=='KEN' and c['editions']==9 and 'Steeplechase' in c['event'] for c in dyn)
+    assert any(c['noc']=='HUN' and 'Sabre' in c['event'] and c['editions']==9 for c in dyn)
+    assert any(c['noc']=='CHN' and 'Diving' in c['event'] and c['editions']==8 for c in dyn)
+    assert any(c['noc']=='KOR' and 'Archery' in c['event'] and c['editions']==8 for c in dyn)
+
+def test_forecast_is_transparent_baseline_with_backtested_interval():
+    deep=client.get('/api/deep').json()
+    fc=deep['forecast2028']
+    assert fc['backtest']['pairs']>1000 and fc['backtest']['editions']>=25
+    assert 0<fc['backtest']['coverageIQR']<1
+    assert fc['backtest']['q10']<fc['backtest']['q25']<1<fc['backtest']['q75']<fc['backtest']['q90']
+    assert fc['hostBoost']['factor']>1 and fc['hostBoost']['windows']==9
+    rows=fc['rows']
+    assert len(rows)>=12
+    usa=next(r for r in rows if r['noc']=='USA')
+    assert usa['hostBoost'] is True and usa['prediction']>usa['baseline']
+    for row in rows:
+        assert row['lo10']<=row['baseline']<=row['hi90'] or row['hostBoost']
+        assert row['lo10']<row['prediction']<row['hi90']
+        assert not row['hostBoost'] or row['noc']=='USA'
+    assert [r['noc'] for r in rows[:3]]==['USA','CHN','GBR']
+    assert 'forecast2028' in deep['definitions']
+
+def test_demographics_is_optional_and_self_describing():
+    dem=D.get('demographics')
+    if dem is None:
+        assert D['meta']['ageBasis'] is None
+        return
+    assert D['meta']['ageBasis'] and 'heesoo37' in D['meta']['ageBasis']
+    assert dem['rows']>10000
+    for edition in dem['editions']:
+        assert edition['q1']<=edition['median']<=edition['q3']
+        assert edition['p10']<=edition['median']<=edition['p90']
+        assert edition['youngest']['age']<=edition['median']<=edition['oldest']['age']
+    for sport in dem['sports']:
+        assert sport['points'] and all(p['n']>=8 for p in sport['points'])
+
+def test_watchlist_counts_only_gaps_with_actual_editions():
+    watch={r['noc']:r for r in D['watchlist']}
+    assert len(watch)==12
+    monaco=watch['MON']
+    assert (monaco['lastMedalYear'],monaco['gapEditions'])==(1924,23)
+    assert monaco['attendedInGap']<=monaco['gapEditions'] and monaco['attendedInGap']>0
+    for row in watch.values():
+        assert row['lastMedalYear']<2024 and 0<row['attendedInGap']<=row['gapEditions']
+
+def test_efficiency_scatter_and_crowded_podiums():
+    eff=D['efficiency']
+    rows={r['noc']:r for r in eff['scatter']}
+    assert len(rows)==206
+    assert (rows['PRK']['rows'],rows['PRK']['medalRows'])==(18,8)
+    fiji=rows['FIJ']
+    assert (fiji['rows'],fiji['medalRows'])==(36,14)
+    assert round(fiji['rate'],4)==round(14/36,4)
+    for r in eff['scatter']:
+        assert 0<=r['medalRows']<=r['rows'] and 0<=r['rate']<=1
+    top=eff['crowdedPodiums'][0]
+    assert (top['year'],top['sport'],top['rows'])==(1908,'Gymnastics',38)
+    assert all(p['rows']>=1 for p in eff['crowdedPodiums'])
+
+def test_name_traps_flag_impossible_spans_and_keep_verified_cases():
+    traps=D['nameTraps']
+    assert traps['impossibleCount']>250 and traps['impossibleEditions8']>10
+    cases={c['name']:c for c in traps['cases']}
+    john=cases['John Jr.']
+    assert (john['noc'],john['editions'],john['span'],john['verdict'])==('USA',20,100,'likely-merged')
+    millar=cases['Ian Millar']
+    assert (millar['editions'],millar['span'],millar['verdict'])==(10,40,'plausible')
+    assert millar['sports']==['Equestrian']
+    phelps=cases['Michael Ii']
+    assert phelps['medalRows']>20 and phelps['sports']==['Swimming']
+    for s in traps['suspects']:
+        assert s['span']>40 and s['editions']>=6
+
+def test_boycotts_absence_and_merge_hypothesis_are_self_describing():
+    geo=D['geopolitics']
+    boycotts={b['year']:b for b in geo['boycotts']}
+    assert boycotts[1980]['participating']==80 and boycotts[1980]['absent']>boycotts[1984]['absent']
+    assert 'FRG' in boycotts[1980]['absentList'] and 'URS' in boycotts[1984]['absentList']
+    assert all(len(b['absentList'])==min(20,b['absentTotal']) for b in boycotts.values())
+    assert boycotts[1984]['absent']>0 and len(boycotts[1980]['absentList'])<=20
+    merge=geo['mergeHypothesis']
+    assert merge['members']==['URS','EUN','RUS','ROC']
+    assert 0<merge['sovietLineRecords']<merge['usaRecords']
+    assert merge['usaRecords']>5000 and merge['sovietLineRecords']>3000
+
 def test_insight_survives_source_and_grouping_check():
     c=next(r for r in D['sensitivity'] if r['noc']=='CHN')
     u=next(r for r in D['sensitivity'] if r['noc']=='USA')

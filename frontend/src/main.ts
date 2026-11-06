@@ -9,4 +9,6 @@ import './story-atlas.css'
 import './numeric.css'
 import './reading.css'
 import './incremental.css'
+import './extensions.css'
+import './page-navigation.css'
 createApp(App).mount('#app')

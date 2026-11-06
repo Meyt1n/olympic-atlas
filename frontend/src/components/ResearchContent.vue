@@ -12,9 +12,10 @@ import SprintLens from './SprintLens.vue'
 import {readEditionData,type EditionData,type MedalMetric,type RecordsScope,type ResearchChapter,type ResearchContext,type Selection} from '../editionLens'
 import '../edition-lens.css'
 
-const props=defineProps<{chapter:ResearchChapter;context:ResearchContext;playing?:boolean}>()
+const props=defineProps<{chapter:ResearchChapter;context:ResearchContext;playing?:boolean;slices?:string[]}>()
 const metric=defineModel<MedalMetric>('metric',{required:true})
 const emit=defineEmits<{pick:[selection:Selection];records:[scope:RecordsScope];jump:[id:string];ready:[];play:[];guide:[];pool:[]}>()
+const show=(id:string)=>!props.slices||props.slices.includes(id)
 const editions=ref<EditionData>(),busy=ref(false),failure=ref('')
 async function load(){
   if(props.chapter!=='countries'){
@@ -39,19 +40,19 @@ onMounted(load)
     <p v-if="busy" class="small-note" role="status">正在读取本章分析…</p>
     <div v-else-if="failure" class="api-error" role="alert">{{failure}} <button class="outline-button" @click="load">重试</button></div>
     <template v-else-if="chapter==='landscape'&&editions">
-      <div class="editorial-aside supplement-opening">
+      <div v-if="!slices" class="editorial-aside supplement-opening">
         <span>导读 / 01</span>
         <h3>荷兰的第 3 名，<br/>怎样变成第 6 名？</h3>
         <div><p>从两张奖牌榜出发，沿赛程、人体色块和代表团首奖继续读。</p><div class="story-links"><button class="outline-button" @click="emit('guide')">跟着这条线索走 <ArrowDown :size="14"/></button></div></div>
       </div>
-      <RankBridge v-model="metric" :country="context.country" :sport="context.sport" :names="context.names" :sports="context.sports"
+      <RankBridge v-if="show('rank-bridge')" v-model="metric" :country="context.country" :sport="context.sport" :names="context.names" :sports="context.sports"
         @pick="emit('pick',$event)" @records="emit('records',$event)" @jump="emit('jump',$event)"/>
-      <MedalLedger :year="context.year" :country="context.country" :years="context.years" :names="context.names" :playing="Boolean(playing)" @pick="emit('pick',$event)" @play="emit('play')"/>
-      <EditionLens :data="editions" :year="context.year" :names="context.names" mode="supply" @pick="emit('pick',$event)" @jump="emit('jump',$event)"/>
-      <MedalMap :data="editions.medalMap" :names="context.names" :country="context.country" :source="editions.sources.paris" @pick="emit('pick',$event)" @jump="emit('jump',$event)"/>
+      <MedalLedger v-if="show('medal-ledger')" :year="context.year" :country="context.country" :years="context.years" :names="context.names" :playing="Boolean(playing)" @pick="emit('pick',$event)" @play="emit('play')"/>
+      <EditionLens v-if="show('award-supply')" :data="editions" :year="context.year" :names="context.names" mode="supply" @pick="emit('pick',$event)" @jump="emit('jump',$event)"/>
+      <MedalMap v-if="show('medal-map')" :data="editions.medalMap" :names="context.names" :country="context.country" :source="editions.sources.paris" @pick="emit('pick',$event)" @jump="emit('jump',$event)"/>
     </template>
     <template v-else-if="chapter==='countries'">
-      <section id="eight-profiles" class="atlas-module curated-profiles" aria-labelledby="profiles-title">
+      <section v-if="show('eight-profiles')" id="eight-profiles" class="atlas-module curated-profiles" aria-labelledby="profiles-title">
         <div class="atlas-module-heading">
           <div><p class="eyebrow">B / EIGHT DELEGATIONS</p><h3 id="profiles-title">八支代表团，八条阅读路线</h3></div>
           <p>小图共用奖牌枚数纵轴。对照首秀、首奖和断点，再跳回本章原有的时间轴和人体图谱。</p>
@@ -75,12 +76,12 @@ onMounted(load)
         <div class="reading-note"><span>读图</span><p>把苏联、东德、西德和德国各画一条线，可以先从时间轴的断点看到代表团代码如何随历史改变。对照 1988 届东德游泳、西德田径，再切到 1992 届德国赛艇，观察各自参与过的项目。折线按历史结果的奖牌枚数绘制，未见参赛证据的届次留空。点到身体图谱后，历史项目用课程获奖记录展开。柔道、乒乓球和跆拳道的文化资料提供教育、交流和传播背景，奖牌数量本身无法衡量这些因素的作用。</p></div>
         <p class="story-links"><a href="https://www.olympics.com/ioc/news/barcelona-1992-a-city-turning-towards-the-sea-and-winning-the-hearts-of-the-world" target="_blank" rel="noreferrer">IOC 巴塞罗那届次背景 ↗</a></p>
       </section>
-      <AthleteArchive :names="context.names" :sports="context.sports" @pick="emit('pick',$event)" @records="emit('records',$event)" @jump="emit('jump',$event)"/>
+      <AthleteArchive v-if="show('athlete-archive')" :names="context.names" :sports="context.sports" @pick="emit('pick',$event)" @records="emit('records',$event)" @jump="emit('jump',$event)"/>
     </template>
     <EditionLens v-else-if="chapter==='women'&&editions" :data="editions" :year="context.year" mode="women" @pick="emit('pick',$event)"/>
     <template v-else-if="chapter==='sports'&&editions">
-      <EditionLens :data="editions" :year="context.year" mode="programme" @pick="emit('pick',$event)" @jump="emit('jump',$event)"/>
-      <SprintLens :data="editions.sprints" @pick="emit('pick',$event)" @jump="emit('jump',$event)"/>
+      <EditionLens v-if="show('programme-lens')" :data="editions" :year="context.year" mode="programme" @pick="emit('pick',$event)" @jump="emit('jump',$event)"/>
+      <SprintLens v-if="show('sprint-lens')" :data="editions.sprints" @pick="emit('pick',$event)" @jump="emit('jump',$event)"/>
     </template>
     <HostLens v-else-if="chapter==='lab'&&editions" :data="editions" :names="context.names" @pick="emit('pick',$event)"/>
     <EvidenceTrail v-else-if="chapter==='quality'&&editions" :data="editions" :venues="context.venues" @records="emit('records',$event)" @jump="emit('jump',$event)"/>

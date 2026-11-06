@@ -194,6 +194,12 @@ if (DIST/'assets').exists():app.mount('/assets',StaticFiles(directory=str(DIST/'
 if (DIST/'media').exists():app.mount('/media',StaticFiles(directory=str(DIST/'media')),name='media')
 
 @app.get('/')
+@app.get('/medals',include_in_schema=False)
+@app.get('/countries',include_in_schema=False)
+@app.get('/women',include_in_schema=False)
+@app.get('/sports',include_in_schema=False)
+@app.get('/insights',include_in_schema=False)
+@app.get('/methods',include_in_schema=False)
 def index():
     if not (DIST/'index.html').exists():raise HTTPException(503,'请先构建前端：cd frontend; npm run build')
     return FileResponse(DIST/'index.html')

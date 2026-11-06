@@ -101,7 +101,7 @@ async function download(){
 </script>
 <template>
  <section id="body-atlas" class="country-body-atlas" aria-labelledby="body-atlas-title" :aria-busy="busy">
-  <div class="body-intro"><div><p class="eyebrow">NEW LENS / 让项目长在身体上</p><h3 id="body-atlas-title">一副身体，不同的运动记忆。</h3></div><p>每个研究项目对应一个固定色块，奖牌越多，颜色越深。把同一副轮廓并排，比较一个国家如何获奖，再沿着历史与文化线索继续追问。</p><span class="body-handnote" aria-hidden="true">Bodies of sport.</span></div>
+  <div class="body-intro"><div><p class="eyebrow">BODIES OF SPORT / 让项目长在身体上</p><h3 id="body-atlas-title">一副身体，不同的运动记忆。</h3></div><p>每个研究项目对应一个固定色块，奖牌越多，颜色越深。把同一副轮廓并排，比较一个国家如何获奖，再沿着历史与文化线索继续追问。</p><span class="body-handnote" aria-hidden="true">Bodies of sport.</span></div>
   <p class="scope-note">读图顺序 · 先选两支队伍或两个届次，再选数量／份额，最后点一个色块看项目明细。两幅图使用同一色阶，浅底和纹理的含义见右侧图例。</p>
   <div class="body-controls">
    <label>观察代表团<select :value="country" aria-label="身体图谱观察国家" @change="stop();emit('pick',{country:($event.target as HTMLSelectElement).value})"><option v-for="noc in nocs" :value="noc" :key="noc">{{cname(noc)}} · {{noc}}</option></select></label>

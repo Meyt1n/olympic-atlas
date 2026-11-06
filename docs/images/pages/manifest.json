@@ -1,0 +1,155 @@
+{
+  "dataVersion": "2026-11-06-v2",
+  "pictures": [
+    {
+      "file": "docs/images/pages/home.png",
+      "url": "/",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "bytes": 1153394,
+      "sha256": "4a941bdf0a9551422e30a9947f5a934cd70ec701e3c4da254520572fd86c5929"
+    },
+    {
+      "file": "docs/images/pages/medals.png",
+      "url": "/medals",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "bytes": 178888,
+      "sha256": "dded31b8ce6a79fc10c644a409475bad63fb5424c64d33fcbb4f305c12d5a17a"
+    },
+    {
+      "file": "docs/images/pages/countries.png",
+      "url": "/countries",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "bytes": 214799,
+      "sha256": "727e7a1a800e3ccaf17c29231eeb23523bb324159f138b361fb6230312c6995d"
+    },
+    {
+      "file": "docs/images/pages/journeys.png",
+      "url": "/countries?tab=journey",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "bytes": 172739,
+      "sha256": "f67f8a71ca998bc5de39ee4659afad784f01cce8c27093f80161afc4948b0356"
+    },
+    {
+      "file": "docs/images/pages/country-structure.png",
+      "url": "/countries?tab=structure",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "bytes": 188788,
+      "sha256": "976e31d07f7e455929e3932ddadfd32742ed7fd43a32f94d0ca9b9c36ee1d88d"
+    },
+    {
+      "file": "docs/images/pages/women.png",
+      "url": "/women",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "bytes": 187433,
+      "sha256": "df7462011d71b77a4bb106449fddcb9d0ce97c007fe04f21571ccb2dc22165a7"
+    },
+    {
+      "file": "docs/images/pages/sports.png",
+      "url": "/sports",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "bytes": 202882,
+      "sha256": "a88cd0056a6bb126b8242e4e52c0ea415aa15019360fffab97f8fda4dc342b1f"
+    },
+    {
+      "file": "docs/images/pages/insights.png",
+      "url": "/insights",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "bytes": 195968,
+      "sha256": "2c98b25eed35c1b2f0bc172e210e46f85825f0f1f7e68293b7245b01efa113e8"
+    },
+    {
+      "file": "docs/images/pages/methods.png",
+      "url": "/methods",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "bytes": 190474,
+      "sha256": "f7ff0622f4c12700806dc86cddb157f3d05acdaa30ec03e10cb3ccd6baea14ac"
+    },
+    {
+      "file": "docs/images/pages/sources.png",
+      "url": "/methods?tab=sources",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "bytes": 194195,
+      "sha256": "d784e7945f453647e56e79baa62f0c31dd405cd3c238fb1c6023e96ad0f2627d"
+    },
+    {
+      "file": "docs/images/pages/history.png",
+      "url": "/insights?tab=history",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "bytes": 176411,
+      "sha256": "18e538aea26cf56089f2727b079346471d8e77185ae359bf695036984c77e19e"
+    },
+    {
+      "file": "docs/images/pages/dynasty.png",
+      "url": "/sports?tab=dynasty",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "bytes": 209508,
+      "sha256": "3773d2f19a38283acbf02dc51326505d1d0eac8d466dfbfba437ad6508afcde5"
+    },
+    {
+      "file": "docs/images/pages/directory.png",
+      "url": "/",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "bytes": 132696,
+      "sha256": "15c06bdeaae9826561f0b00d15e57d4770410dedd05773f59628fabc2fbc7164"
+    },
+    {
+      "file": "docs/images/pages/mobile-menu.png",
+      "url": "/",
+      "viewport": {
+        "width": 390,
+        "height": 950
+      },
+      "bytes": 142081,
+      "sha256": "e646a0f44f714e43bdc47ded2904fd5ecc9c230d7cd5223e0ba8324cede2cf39"
+    },
+    {
+      "file": "docs/images/pages/mobile-countries.png",
+      "url": "/countries",
+      "viewport": {
+        "width": 390,
+        "height": 950
+      },
+      "bytes": 95192,
+      "sha256": "24dae0aed6965fadfd322dff9bc2b5f98af786601486ee754f9eb8abede3191f"
+    }
+  ]
+}

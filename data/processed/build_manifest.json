@@ -1,18 +1,18 @@
 {
   "schemaVersion": 2,
-  "version": "2026-11-05-v2",
+  "version": "2026-11-06-v2",
   "rawSha256": "3d3c716f8e2c082c0f8c36c45b64997d3c8edba4ef3df222acfcf44fb5e298a9",
   "rows": 250832,
-  "snapshotBytes": 1221677,
-  "snapshotSha256": "ebc7629174bbe66463115039dc8b42bd4e2cad869667c99a972d3a7ca7e63130",
+  "snapshotBytes": 1241380,
+  "snapshotSha256": "416c2a341d502bafb3db87b1ddce01305c793b15365157d49001ab2cd95abf54",
   "files": {
     "data/processed/atlas.json": {
-      "bytes": 1221677,
-      "sha256": "ebc7629174bbe66463115039dc8b42bd4e2cad869667c99a972d3a7ca7e63130"
+      "bytes": 1241380,
+      "sha256": "416c2a341d502bafb3db87b1ddce01305c793b15365157d49001ab2cd95abf54"
     },
     "data/processed/deep.json": {
-      "bytes": 31885,
-      "sha256": "53f40e6b4fef54df5463fe7ee2e05cc08a4f301193c8713c5ab0d22da3c28365"
+      "bytes": 34029,
+      "sha256": "35d2fb44c5b649948b0a4a7f84efba78a9f4254d6fa01e256ff8180351883343"
     },
     "data/processed/records.parquet": {
       "bytes": 6182225,
