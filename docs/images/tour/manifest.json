@@ -1,0 +1,895 @@
+{
+  "sourceRevision": "15ba417",
+  "dataVersion": "2026-11-05-v2",
+  "note": "运行中的应用实拍；截图临时隐藏固定顶栏以免遮挡，未改动前端源文件、图表数值与布局。",
+  "pictures": [
+    {
+      "file": "docs/images/tour/01-cover.png",
+      "label": "杂志首页与原有奥运主题插画",
+      "url": "/",
+      "selectors": [
+        ".cover-meta",
+        ".cover-heading",
+        ".cover-story-art"
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 651,
+      "bytes": 1093188,
+      "sha256": "620a2e86092189efc3e76a3fbda9af275f1de084eb413787daacc5a3c9904205"
+    },
+    {
+      "file": "docs/images/tour/02-reading-guide.png",
+      "label": "问题入口、统计口径导读和全站届次概览",
+      "url": "/",
+      "selectors": [
+        ".story-entry-picks",
+        ".reading-guide",
+        ".cover-visual"
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 786,
+      "bytes": 91873,
+      "sha256": "3ea9c77488337be944442e0b377a3c711dd02623a802e851b335831c03a01cfa"
+    },
+    {
+      "file": "docs/images/tour/03-medal-landscape.png",
+      "label": "当届排名与前五代表团份额",
+      "url": "/?explore=landscape#landscape",
+      "selectors": [
+        "#landscape>.section-heading",
+        "#landscape>.section-controls",
+        "#landscape>.chart-grid",
+        "#landscape>.reading-note"
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 956,
+      "bytes": 161796,
+      "sha256": "37e3d42d8b818cbae230e42fd30713f3c179e9c62e1407227e8f2aa0e5fd63ac"
+    },
+    {
+      "file": "docs/images/tour/04-medal-history.png",
+      "label": "参赛覆盖、金银铜构成和八国排名走势",
+      "url": "/?explore=landscape#landscape",
+      "selectors": "[data-research=\"landscape\"]",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 1081,
+      "bytes": 138641,
+      "sha256": "a493df0acb52de9c44baa35f50f832ddeb6ccd6796a0f89838e4620378fc6fb2"
+    },
+    {
+      "file": "docs/images/tour/55-chart-expanded.png",
+      "label": "通用图表放大视图、时间缩放和图例",
+      "url": "/?explore=landscape#landscape",
+      "selectors": "dialog.chart-dialog[open]",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1180,
+      "height": 794,
+      "bytes": 110279,
+      "sha256": "4bf4362682954a9ac8dd3283a1b571484f0e17364de5e69c17ca1340a6202e37"
+    },
+    {
+      "file": "docs/images/tour/05-participation-gap.png",
+      "label": "全部巴黎队伍与未获奖队伍的参赛规模",
+      "url": "/?explore=landscape#landscape",
+      "selectors": "[data-deep=\"landscape\"]",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 645,
+      "bytes": 80855,
+      "sha256": "bc51320b8f1ac864c7da7c710fa339437e6843d1f14894c31e949aa524e6aab2"
+    },
+    {
+      "file": "docs/images/tour/57-edition-table.png",
+      "label": "当前届次全代表团金银铜统计表",
+      "url": "/?explore=landscape#landscape",
+      "selectors": "#landscape>details.data-details:not(.research-panel):not(.exploration-panel)",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 500,
+      "bytes": 29695,
+      "sha256": "5fe053b228e357f429ea5edef60056b42d01790a97d23bd8bae55fdff237c69e"
+    },
+    {
+      "file": "docs/images/tour/06-rank-bridge.png",
+      "label": "荷兰双口径名次及曲棍球成员记录",
+      "url": "/?noc=NED&sport=Hockey#rank-bridge",
+      "selectors": "[id=\"rank-bridge\"]",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 820,
+      "bytes": 98808,
+      "sha256": "95086dfbb74152645450e317dd390e9445d4c4685e06cfd2f549fb668e1783dc"
+    },
+    {
+      "file": "docs/images/tour/07-medal-ledger.png",
+      "label": "历届与累计奖牌簿、搜索和排序",
+      "url": "/?noc=NED&sport=Hockey#rank-bridge",
+      "selectors": "#medal-ledger",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 752,
+      "bytes": 61106,
+      "sha256": "6f203f18737c6cbba3a47d9374543aeb108c4097fa7d35b1dc01da7cc15cd5d3"
+    },
+    {
+      "file": "docs/images/tour/08-medal-supply.png",
+      "label": "正式小项、颁发结果、获奖队和前五份额",
+      "url": "/?noc=NED&sport=Hockey#rank-bridge",
+      "selectors": [
+        "#award-supply>.atlas-module-heading",
+        "#award-supply>.section-controls",
+        "#award-supply>.chart-grid"
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 971,
+      "bytes": 96620,
+      "sha256": "b63675298192e1139504e5af18c5479a185ca1b998b76c15a3b955f98b4f8ee9"
+    },
+    {
+      "file": "docs/images/tour/09-award-rules.png",
+      "label": "巴黎329个小项的987＋54＋3枚结果分解",
+      "url": "/?noc=NED&sport=Hockey#rank-bridge",
+      "selectors": [
+        "#award-rules>.atlas-module-heading",
+        "#award-rules>.chart-figure",
+        ".award-category-picks",
+        "#award-rules>.reading-note"
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 772,
+      "bytes": 72114,
+      "sha256": "5a53167b53b63ef5d630ae36e5514d9df115fbf295100681c948346301c72d5f"
+    },
+    {
+      "file": "docs/images/tour/10-award-podium.png",
+      "label": "并列铜牌的具体小项与获奖人",
+      "url": "/?noc=NED&sport=Hockey&panels=landscape#award-rules",
+      "selectors": [
+        "#award-rules>.section-controls",
+        ".award-event-grid"
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 456,
+      "bytes": 21873,
+      "sha256": "a80af0a398d46fa50312703d78b936cf9519512373f5d1c1cedd8297ddbe2247"
+    },
+    {
+      "file": "docs/images/tour/11-medal-map.png",
+      "label": "奖牌世界地图、地区筛选和队伍定位",
+      "url": "/?noc=NED&sport=Hockey&panels=landscape#award-rules",
+      "selectors": "#medal-map",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 1121,
+      "bytes": 165859,
+      "sha256": "583ec184d3ec777312790985168ecb8d4ccd9a93fc977f6f11402a3f2b0c2736"
+    },
+    {
+      "file": "docs/images/tour/12-country-journey.png",
+      "label": "中国首秀、首奖及每届奖牌变化",
+      "url": "/#country-journeys",
+      "selectors": [
+        "#country-journeys>.atlas-module-heading",
+        ".journey-controls",
+        ".journey-milestones",
+        "#country-journeys .chart-figure",
+        ".journey-stations",
+        ".journey-readout"
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 932,
+      "bytes": 78412,
+      "sha256": "c5d6ee228f89ab4c6324a770e6ea0ad85ddd4b952877f5bc3f8bf6983b81095d"
+    },
+    {
+      "file": "docs/images/tour/13-journey-index.png",
+      "label": "232支代表团图集、检索和首奖筛选",
+      "url": "/?explore=journey-index#country-journeys",
+      "selectors": ".journey-index",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 443,
+      "bytes": 52958,
+      "sha256": "06c6c30899ebd3f95b1783103755fb86f399585b29038c9d960f72fa2c209a43"
+    },
+    {
+      "file": "docs/images/tour/14-followup-fiji.png",
+      "label": "斐济首奖后的两次实际参赛",
+      "url": "/?noc=FIJ&journey=FIJ#country-journeys",
+      "selectors": "#first-medal-followup",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 390,
+      "bytes": 38623,
+      "sha256": "527830c833568a15f77881f73b75ca63b14cbed5f7d8ec6c4d6c5b24ea327fec"
+    },
+    {
+      "file": "docs/images/tour/15-followup-pending.png",
+      "label": "圣卢西亚首奖后的观察不足",
+      "url": "/?noc=LCA&journey=LCA#country-journeys",
+      "selectors": "#first-medal-followup",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 390,
+      "bytes": 44842,
+      "sha256": "23306a3d0d47ede907bc216ecc1f8525a64b46a3272a0ffd10625d843496e66b"
+    },
+    {
+      "file": "docs/images/tour/16-athlete-route.png",
+      "label": "阿尔弗雷德的成长与训练地点",
+      "url": "/?noc=LCA&journey=LCA#country-journeys",
+      "selectors": ".athlete-route",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 428,
+      "bytes": 60898,
+      "sha256": "d531450679eff0d3db021f085179165b0a66fd0f1104581eaf5f81462199b08a"
+    },
+    {
+      "file": "docs/images/tour/17-body-atlas.png",
+      "label": "固定53个色块的双人体与同一色阶",
+      "url": "/?sport=Diving&panels=countries#body-atlas",
+      "selectors": [
+        ".body-intro",
+        ".body-controls",
+        ".body-settings",
+        ".body-method",
+        ".body-workbench"
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1238,
+      "height": 1071,
+      "bytes": 182118,
+      "sha256": "b3f6fe5fe1d1f7ea669b8b30bece8f40d01d4bf2bac8c4995d94d6dfd54782b5"
+    },
+    {
+      "file": "docs/images/tour/18-body-specialization.png",
+      "label": "中国与日本跳水专攻度、分母和小样本提示",
+      "url": "/?sport=Diving&panels=countries#body-atlas",
+      "selectors": ".body-specialization",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1238,
+      "height": 246,
+      "bytes": 36910,
+      "sha256": "d40c4f0c6c90bf7caaeb8245c85b77778743418cf1d046cadad218177e646241"
+    },
+    {
+      "file": "docs/images/tour/19-sport-podium.png",
+      "label": "人体色块下的巴黎跳水小项奖牌",
+      "url": "/?sport=Diving&panels=countries#body-atlas",
+      "selectors": ".paris-podiums",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1238,
+      "height": 440,
+      "bytes": 26960,
+      "sha256": "637772112e61351a7b69f75d053ac732f4799a9d3c13e01226cd4b2e99dc3cd1"
+    },
+    {
+      "file": "docs/images/tour/20-body-history.png",
+      "label": "一个项目色块的历史走势",
+      "url": "/?sport=Diving&panels=countries&explore=body-context#body-atlas",
+      "selectors": ".body-history",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1238,
+      "height": 441,
+      "bytes": 45863,
+      "sha256": "8b29eadfde7282966ccac9f23040073319279f7ba2fc090593709a393d3ad950"
+    },
+    {
+      "file": "docs/images/tour/21-body-culture.png",
+      "label": "数据观察、文化来源、研究问题和解释边界",
+      "url": "/?sport=Diving&panels=countries&explore=body-context#body-atlas",
+      "selectors": [
+        ".body-culture-heading",
+        ".body-case-pills",
+        ".body-culture-grid"
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1238,
+      "height": 632,
+      "bytes": 98449,
+      "sha256": "23ef23fea1d0ed126a9c6546d353376d28f664a2a872ebc0c64f0449e9aee35e"
+    },
+    {
+      "file": "docs/images/tour/22-body-expanded.png",
+      "label": "双人体放大、色阶和状态图例",
+      "url": "/?sport=Diving&panels=countries&explore=body-context#body-atlas",
+      "selectors": ".body-dialog[open]",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1050,
+      "height": 940,
+      "bytes": 121050,
+      "sha256": "4e0a9afc0b7a6eb9306e9ab3da4cb452ef185b27f6b02f23e0b53b066bfe822b"
+    },
+    {
+      "file": "docs/images/tour/23-body-cross-year.png",
+      "label": "同国跨届对比与统一成员记录口径",
+      "url": "/?year=1988&noc=JPN&sport=Judo&bodyCompare=year&compareYear=1964&bodyBasis=records&scale=share#body-atlas",
+      "selectors": [
+        ".body-controls",
+        ".body-settings",
+        ".body-method",
+        ".body-workbench"
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1238,
+      "height": 932,
+      "bytes": 167731,
+      "sha256": "088a9d15d26b05e003d2dbf9999b1fb0da84c815d19979767c0d01cd89edfff4"
+    },
+    {
+      "file": "docs/images/tour/24-athletics-detail.png",
+      "label": "肯尼亚与牙买加田径的跑、跳、投及小项",
+      "url": "/?noc=KEN&compare=JAM&sport=Athletics#body-atlas",
+      "selectors": ".athletics-details",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1238,
+      "height": 629,
+      "bytes": 41080,
+      "sha256": "5647f6db5e2bc891cc2fdf576a5bbcb473209f1b782a43d5d2b5dd6bf7962fd5"
+    },
+    {
+      "file": "docs/images/tour/25-national-profile.png",
+      "label": "代表团项目构成、广度、均衡度与有效项目数",
+      "url": "/?explore=countries&panels=countries#countries",
+      "selectors": [
+        "#countries>.chart-grid",
+        "#countries>.insight-feature"
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 678,
+      "bytes": 75027,
+      "sha256": "c928553853c63d9756cd141f0e4174c83dbb67b88face74fdce5fec494335c7f"
+    },
+    {
+      "file": "docs/images/tour/54-country-trajectories.png",
+      "label": "核心八队共用纵轴的百年获奖记录份额",
+      "url": "/?explore=countries&panels=countries#countries",
+      "selectors": "[data-exploration=\"countries\"] .exploration-content>.chart-figure",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 526,
+      "bytes": 38130,
+      "sha256": "371bfe22c1c2abb15216e1fdd28071b7c7bbe791afd53e64f171cfa08921a29e"
+    },
+    {
+      "file": "docs/images/tour/26-country-comparison.png",
+      "label": "核心八队项目热力图和两队逐届比较",
+      "url": "/?explore=countries&panels=countries#countries",
+      "selectors": "[data-research=\"countries\"]",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 1185,
+      "bytes": 103426,
+      "sha256": "7925acf31e25daba36872ce43a92b3bd01c9a8497df6cd073bc2bd41be91f8c8"
+    },
+    {
+      "file": "docs/images/tour/27-country-similarity.png",
+      "label": "项目构成重叠、双队结构和跨届延续",
+      "url": "/?explore=countries&panels=countries#countries",
+      "selectors": "[data-deep=\"countries\"]",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 1289,
+      "bytes": 120923,
+      "sha256": "522240633e0f951ac2d2909b02e5f278d3ad3a42baa3a6174645542eeae4acfc"
+    },
+    {
+      "file": "docs/images/tour/28-eight-profiles.png",
+      "label": "八队精选和历史代表团独立轨迹",
+      "url": "/?explore=countries&panels=countries#countries",
+      "selectors": "#eight-profiles",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 663,
+      "bytes": 95307,
+      "sha256": "91bbdbafa796c0b2329c61cd4ff10b97e280e363105b9531c823561b15d036b4"
+    },
+    {
+      "file": "docs/images/tour/29-athlete-archive.png",
+      "label": "七位已核验运动员及两位同名渡边",
+      "url": "/?explore=countries&panels=countries#countries",
+      "selectors": "#athlete-archive",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 524,
+      "bytes": 68907,
+      "sha256": "b5c38c84dff040bbef87fb0d78dc5de8a973b234f6dff41c0c0634cb57eac8e9"
+    },
+    {
+      "file": "docs/images/tour/30-women-overview.png",
+      "label": "女性参与和获奖记录、巴西案例",
+      "url": "/?explore=women&panels=women#women",
+      "selectors": [
+        "#women>.section-heading",
+        "#women>.chart-grid",
+        "#women>.event-snapshots",
+        "#women>.insight-feature"
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 1076,
+      "bytes": 192356,
+      "sha256": "592e27df424dfbf75f1a6cc3f559899a757b98b262851eae0f3aea8ffdcc5c6a"
+    },
+    {
+      "file": "docs/images/tour/31-women-projects.png",
+      "label": "女性国家项目热力图和共同项目变化分解",
+      "url": "/?explore=women&panels=women#women",
+      "selectors": "[data-exploration=\"women\"] .exploration-content",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 1045,
+      "bytes": 106308,
+      "sha256": "7a11f4797700ef243ff325223d250b63895d2202e518d360eafd216a1069004c"
+    },
+    {
+      "file": "docs/images/tour/32-women-opportunities.png",
+      "label": "IOC女性人数、女子小项和混合小项",
+      "url": "/?explore=women&panels=women#women",
+      "selectors": "#women-opportunities",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 957,
+      "bytes": 111839,
+      "sha256": "c0a17ea12637d1e9b4ffff39b7de09f8405ba94173219e33b06527c1b0c71271"
+    },
+    {
+      "file": "docs/images/tour/33-sport-river.png",
+      "label": "项目之河、选择项目和带宽的统计含义",
+      "url": "/?sport=Weightlifting&explore=sports&panels=sports#sports",
+      "selectors": [
+        "#sports>.section-heading",
+        "#sports>.section-controls",
+        "#sports>.chart-figure"
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 895,
+      "bytes": 181344,
+      "sha256": "c8be65725585f5bac8ec01aed519e146633e90c8a91e9728bd4562866cbcea5a"
+    },
+    {
+      "file": "docs/images/tour/34-weightlifting.png",
+      "label": "里约、东京和巴黎举重级别的保留与退出",
+      "url": "/?sport=Weightlifting&explore=sports&panels=sports#sports",
+      "selectors": "#sport-programme",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 544,
+      "bytes": 47696,
+      "sha256": "8d7e06b14f822fbc80858683d90bebf55c8306c2d6a36e0fe8c597bde6014251"
+    },
+    {
+      "file": "docs/images/tour/35-cricket-return.png",
+      "label": "板球历史赛程与已确认的2028回归",
+      "url": "/?sport=Cricket&explore=sports&panels=sports#sport-programme",
+      "selectors": "#sport-programme",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 288,
+      "bytes": 30811,
+      "sha256": "3b1be4a040968378f70bb0f61b16bb6374298dba23e18d27673a8396ba893bfc"
+    },
+    {
+      "file": "docs/images/tour/36-sport-opportunity.png",
+      "label": "逐届项目参赛与巴黎附加项目机会",
+      "url": "/?sport=Weightlifting&explore=sports&panels=sports#sport-programme",
+      "selectors": [
+        "#sports>.chart-grid",
+        "#sports>.reading-note"
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 522,
+      "bytes": 48902,
+      "sha256": "bdf2a2a8db02604e1a5eeca75e16fbc3bdfb07749b70e9179a2cc601a5400b27"
+    },
+    {
+      "file": "docs/images/tour/37-sport-presence.png",
+      "label": "项目存在矩阵和当前项目获奖代表团",
+      "url": "/?sport=Weightlifting&explore=sports&panels=sports#sport-programme",
+      "selectors": "[data-research=\"sports\"]",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 1200,
+      "bytes": 85314,
+      "sha256": "827ea7f01366e1353bf339f475ba75b825527dcbeafba56251859da075f88e29"
+    },
+    {
+      "file": "docs/images/tour/38-programme-lens.png",
+      "label": "IOC正式小项与课程Event文本的差异",
+      "url": "/?sport=Weightlifting&explore=sports&panels=sports#sport-programme",
+      "selectors": "#programme-lens",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 941,
+      "bytes": 91669,
+      "sha256": "f446022178d190de4f3f0a927842da930a8fd94af4a2be7e3d4cfe17e09ab43b"
+    },
+    {
+      "file": "docs/images/tour/39-sprint-results.png",
+      "label": "女子百米七个实际观测及风速筛选",
+      "url": "/?sport=Weightlifting&explore=sports&panels=sports#sport-programme",
+      "selectors": "#sprint-lens",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 765,
+      "bytes": 85104,
+      "sha256": "49e94c33590ef15335503763bcab181d71936d810a9fd572540c3698ff2214f7"
+    },
+    {
+      "file": "docs/images/tour/40-counting-lab.png",
+      "label": "团体成员、机械去重和实际奖牌结果",
+      "url": "/?explore=lab&panels=lab#lab",
+      "selectors": [
+        "#lab>.section-heading",
+        "#lab>.lab-banner",
+        "#lab>.section-controls",
+        "#lab>.chart-grid"
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 1043,
+      "bytes": 174423,
+      "sha256": "e9878925cc16bfbc4e09ffb59edb0f0d9127438c1c7976222fe5f4c6f5e52e04"
+    },
+    {
+      "file": "docs/images/tour/41-population-medals.png",
+      "label": "世界银行人口与奖牌的同届关系",
+      "url": "/?explore=lab&panels=lab#lab",
+      "selectors": ".economy-block",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 520,
+      "bytes": 62777,
+      "sha256": "d408fc0c8eedd813d5aef90b1cbb806622855db839e9f3f1f9849e36f6ae97dd"
+    },
+    {
+      "file": "docs/images/tour/58-economy-table.png",
+      "label": "人口、GDP、人均GDP和每百万人奖牌的明细",
+      "url": "/?explore=lab&panels=lab#lab",
+      "selectors": "#lab>details.data-details:not(.research-panel):not(.exploration-panel)",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 500,
+      "bytes": 42097,
+      "sha256": "7a573321a9586760bce08d11e815e0fcd1be3ca1dc215ec95efe7a146f225f26"
+    },
+    {
+      "file": "docs/images/tour/42-economy-context.png",
+      "label": "记录倍数、人均GDP和每百万人奖牌",
+      "url": "/?explore=lab&panels=lab#lab",
+      "selectors": "[data-research=\"lab\"]",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 629,
+      "bytes": 77182,
+      "sha256": "84f489afe433fc45413f74af4fc584ea5b18188e4ab463cb0b9bbdf599d60988"
+    },
+    {
+      "file": "docs/images/tour/43-host-windows.png",
+      "label": "九个东道主的三届成员记录份额窗口",
+      "url": "/?explore=lab&panels=lab#lab",
+      "selectors": "[data-deep=\"lab\"]",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 648,
+      "bytes": 73657,
+      "sha256": "7d414cc0259c70e7fb2033b0fe558c04d2719e35a2cf1ae79902bfcc2ff34580"
+    },
+    {
+      "file": "docs/images/tour/44-host-dual-basis.png",
+      "label": "美国1996主办前中后的两种统计单位",
+      "url": "/?explore=lab&panels=lab#lab",
+      "selectors": "#host-lens",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 816,
+      "bytes": 75459,
+      "sha256": "6c76d41de741b59a8db94fc28b12df7e242521635408c38c0212a1c2d6cc546d"
+    },
+    {
+      "file": "docs/images/tour/45-data-quality.png",
+      "label": "数据体检检查项、原始行和处理决定",
+      "url": "/?explore=quality&panels=quality#quality",
+      "selectors": [
+        "#quality>.section-heading",
+        ".quality-layout"
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 1642,
+      "bytes": 225656,
+      "sha256": "2f43a1111ae22d744c728e944e2105740d371ab9d407096c9cd54d074980d50b"
+    },
+    {
+      "file": "docs/images/tour/46-quality-coverage.png",
+      "label": "问题覆盖率与原始名称和规范项目数量",
+      "url": "/?explore=quality&panels=quality#quality",
+      "selectors": "[data-research=\"quality\"]",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 485,
+      "bytes": 50817,
+      "sha256": "c36869b28e8d3b454510d0c22999dc6ae95945fd169ee40c2880064ce3d83969"
+    },
+    {
+      "file": "docs/images/tour/47-venue-atlas.png",
+      "label": "主办城市与实际赛场的空间错位",
+      "url": "/?explore=quality&panels=quality#quality",
+      "selectors": "#venue-atlas",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 571,
+      "bytes": 104701,
+      "sha256": "12544d3aa02c69354ee1805a39a3de8a5a658d09744a5e6a914889500e675648"
+    },
+    {
+      "file": "docs/images/tour/48-evidence-trail.png",
+      "label": "检查规则、原始记录和统计变化的证据链",
+      "url": "/?explore=quality&panels=quality#quality",
+      "selectors": "#evidence-trail",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 381,
+      "bytes": 46657,
+      "sha256": "6547b70ead2f086e8484d2d08f0060984583a052a00d0378e526bef70c16dcf7"
+    },
+    {
+      "file": "docs/images/tour/49-method-downloads.png",
+      "label": "分析版本、预聚合实测和数据下载",
+      "url": "/?explore=quality&panels=quality#quality",
+      "selectors": [
+        ".method-grid",
+        ".download-row"
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 181,
+      "bytes": 33158,
+      "sha256": "ab4d0ef5b1534a0a1f52713fa7674cf74fb04cfb4aaaa8b650588f93c33332a2"
+    },
+    {
+      "file": "docs/images/tour/50-raw-records.png",
+      "label": "带行号及精确条件的原始记录分页查询",
+      "url": "/?explore=quality&panels=quality#evidence-trail",
+      "selectors": ".detail-modal",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1100,
+      "height": 658,
+      "bytes": 40172,
+      "sha256": "f22be2f167f754c5f34ce4a0650df7c5a136bd7ee18e76e83554ed5c57e3b23e"
+    },
+    {
+      "file": "docs/images/tour/56-data-sources.png",
+      "label": "来源、许可、获取日期和快照SHA-256",
+      "url": "/?explore=quality&panels=quality#quality",
+      "selectors": ".source-list",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1296,
+      "height": 276,
+      "bytes": 39242,
+      "sha256": "66458486ab02ad0b43a5ca1d199ded1cedccb19053327cd9e4cfc60cf4708feb"
+    },
+    {
+      "file": "docs/images/tour/51-mobile-reading.png",
+      "label": "手机端问题入口和口径导读",
+      "url": "/",
+      "selectors": [
+        ".story-entry-picks",
+        ".reading-guide"
+      ],
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 344,
+      "height": 675,
+      "bytes": 42790,
+      "sha256": "66f85e01a2fe712ddccfb8054f3b1394264725fdb29ec36036df95b4a97ebea9"
+    },
+    {
+      "file": "docs/images/tour/52-mobile-specialization.png",
+      "label": "手机端专攻度与小样本提示",
+      "url": "/?sport=Diving&panels=countries#body-atlas",
+      "selectors": ".body-specialization",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 332,
+      "height": 467,
+      "bytes": 35774,
+      "sha256": "51b808f36a4d68d4f57530554a76397e3efc0cb7f7c9681f17911417bdc90aed"
+    },
+    {
+      "file": "docs/images/tour/53-mobile-quality.png",
+      "label": "手机端等宽数字和可读的检查标题",
+      "url": "/#quality",
+      "selectors": ".quality-list",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 344,
+      "height": 868,
+      "bytes": 34596,
+      "sha256": "ab86a94937e1b63826a55fd16a5c46766e27f7cbcb2f9fdc5d5b09d62ad9d41b"
+    }
+  ]
+}
