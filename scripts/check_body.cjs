@@ -16,14 +16,14 @@ const OUT=path.join(__dirname,'../artifacts/qa');fs.mkdirSync(OUT,{recursive:tru
  if(await second.locator('[data-sport="Judo"]')?.getAttribute('data-count')!=='8')throw Error('日本柔道枚数错误');
  await first.locator('[data-sport="Judo"]').press('Enter');
  await page.waitForFunction(()=>document.querySelector('select[aria-label="身体图谱选择项目"]').value==='Judo');
- if(!await page.locator('.selection-ribbon').innerText().then(t=>t.includes('柔道')))throw Error('人体键盘选择未联动全局项目');
+ await page.waitForURL(url=>url.searchParams.get('sport')==='Judo');
  await first.locator('[data-sport="Swimming"]').click();
  await page.waitForFunction(()=>document.querySelector('select[aria-label="身体图谱选择项目"]').value==='Swimming');
  await page.locator('select[aria-label="身体图谱选择项目"]').selectOption('Table Tennis');
- await page.mouse.move(1,1);await body.screenshot({style:'.site-header,.selection-ribbon{visibility:hidden!important}',path:path.join(OUT,'body-atlas-desktop.png')});
- await body.locator('.body-workbench').screenshot({style:'.site-header,.selection-ribbon{visibility:hidden!important}',path:path.join(OUT,'body-pair-desktop.png')});
+ await page.mouse.move(1,1);await body.screenshot({style:'.site-header,.reader-guide-dock{visibility:hidden!important}',path:path.join(OUT,'body-atlas-desktop.png')});
+ await body.locator('.body-workbench').screenshot({style:'.site-header,.reader-guide-dock{visibility:hidden!important}',path:path.join(OUT,'body-pair-desktop.png')});
  await body.locator('[data-exploration="body-context"]>summary').click();
- await body.locator('.body-culture-grid').screenshot({style:'.site-header,.selection-ribbon{visibility:hidden!important}',path:path.join(OUT,'body-culture-desktop.png')});
+ await body.locator('.body-culture-grid').screenshot({style:'.site-header,.reader-guide-dock{visibility:hidden!important}',path:path.join(OUT,'body-culture-desktop.png')});
  await page.locator('select[aria-label="身体图谱对照国家"]').selectOption('CHN');await page.waitForFunction(()=>document.querySelectorAll('.body-patch').length===106);
  const colorA=await first.locator('[data-sport="Swimming"]').getAttribute('fill'),colorB=await second.locator('[data-sport="Swimming"]').getAttribute('fill');
  if(colorA!==colorB)throw Error('相同国家数量没有使用相同颜色');
@@ -35,7 +35,7 @@ const OUT=path.join(__dirname,'../artifacts/qa');fs.mkdirSync(OUT,{recursive:tru
  if(await page.locator('select[aria-label="身体图谱统计口径"]').inputValue()!=='records')throw Error('跨届没有统一为记录口径');
  if(!await page.locator('select[aria-label="身体图谱统计口径"]').isDisabled())throw Error('历史官方口径未禁用');
  if(!await first.locator('figcaption').innerText().then(t=>t.includes('168')))throw Error('跨届中国2024获奖记录错误');
- await body.locator('.body-workbench').screenshot({style:'.site-header,.selection-ribbon{visibility:hidden!important}',path:path.join(OUT,'body-time-comparison.png')});
+ await body.locator('.body-workbench').screenshot({style:'.site-header,.reader-guide-dock{visibility:hidden!important}',path:path.join(OUT,'body-time-comparison.png')});
  await page.locator('select[aria-label="身体图谱观察届次"]').selectOption('1896');
  await page.waitForFunction(()=>document.querySelector('[data-body-figure="body-a"] .body-no-entry'));
  await page.locator('select[aria-label="身体图谱观察届次"]').selectOption('2024');
@@ -61,6 +61,6 @@ const OUT=path.join(__dirname,'../artifacts/qa');fs.mkdirSync(OUT,{recursive:tru
  if(await page.locator('dialog[open]').count())throw Error('身体图谱ESC未关闭');
 
  const sizes=[];
- for(const width of [1024,768,390,360]){await page.setViewportSize({width,height:1000});await body.scrollIntoViewIfNeeded();const size=await page.evaluate(()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));if(size.scroll>size.client+2)throw Error('响应式溢出 '+width);sizes.push(size);if(width===390){await body.locator('.body-controls').screenshot({style:'.site-header,.selection-ribbon{visibility:hidden!important}',path:path.join(OUT,'body-controls-mobile.png')});await body.locator('.body-workbench').screenshot({style:'.site-header,.selection-ribbon{visibility:hidden!important}',path:path.join(OUT,'body-pair-mobile.png')});await body.locator('.body-culture-grid').screenshot({style:'.site-header,.selection-ribbon{visibility:hidden!important}',path:path.join(OUT,'body-culture-mobile.png')});await page.getByRole('button',{name:'放大身体图谱',exact:true}).click();await page.locator('dialog[open]').screenshot({path:path.join(OUT,'body-expanded-mobile.png')});await page.keyboard.press('Escape');}}
+ for(const width of [1024,768,390,360]){await page.setViewportSize({width,height:1000});await body.scrollIntoViewIfNeeded();const size=await page.evaluate(()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));if(size.scroll>size.client+2)throw Error('响应式溢出 '+width);sizes.push(size);if(width===390){await body.locator('.body-controls').screenshot({style:'.site-header,.reader-guide-dock{visibility:hidden!important}',path:path.join(OUT,'body-controls-mobile.png')});await body.locator('.body-workbench').screenshot({style:'.site-header,.reader-guide-dock{visibility:hidden!important}',path:path.join(OUT,'body-pair-mobile.png')});await body.locator('.body-culture-grid').screenshot({style:'.site-header,.reader-guide-dock{visibility:hidden!important}',path:path.join(OUT,'body-culture-mobile.png')});await page.getByRole('button',{name:'放大身体图谱',exact:true}).click();await page.locator('dialog[open]').screenshot({path:path.join(OUT,'body-expanded-mobile.png')});await page.keyboard.press('Escape');}}
  await browser.close();const result={patches:106,conservation:'passed',keyboard:'passed',pointer:'passed',zoom:'passed',sameColor:'passed',units:'passed',absence:'passed',playback:'passed',svg:'passed',sizes,errors};fs.writeFileSync(path.join(OUT,'body-result.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));if(errors.length)process.exit(1);
 })().catch(e=>{console.error(e);process.exit(1)});

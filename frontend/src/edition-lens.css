@@ -1,20 +1,4 @@
 /* Additional layouts for the chapter analyses. Chapter colors and surfaces come from the magazine. */
-.selection-ribbon .guide-line {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-left: auto;
-}
-.selection-ribbon .guide-line > button {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-left: 0 !important;
-  white-space: nowrap;
-}
-.selection-ribbon.guide-open ~ main :is(.atlas-module,.section-wrap,.research-panel,.country-body-atlas,.journey-detail) {
-  scroll-margin-top: 142px;
-}
 .research-content .supplement-opening > div > p { color: var(--muted); font-size: 12px; line-height: 1.9; }
 .research-content .supplement-opening .story-links { gap: 7px 14px; }
 .research-content .supplement-controls > .control-group { display: grid; gap: 4px; min-width: 0; max-width: 100%; }
@@ -122,10 +106,6 @@
   .research-content .bridge-workbench { grid-template-columns: 1fr; }
 }
 @media (max-width: 620px) {
-  .selection-ribbon.guide-open { flex-wrap: wrap; gap: 5px 10px; }
-  .selection-ribbon .guide-line { flex-basis: 100%; margin-left: 0; }
-  .selection-ribbon .guide-line > span { margin-right: auto; }
-  .selection-ribbon.guide-open ~ main :is(.atlas-module,.section-wrap,.research-panel,.country-body-atlas,.journey-detail) { scroll-margin-top: 132px; }
   .research-content :is(.evidence-steps,.athlete-workbench) { grid-template-columns: 1fr; }
   .research-content .athlete-index { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .research-content .supplement-stats { grid-template-columns: repeat(2, minmax(0,1fr)); }

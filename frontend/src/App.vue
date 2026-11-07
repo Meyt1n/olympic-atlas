@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {ref,reactive,toRefs,provide,computed,onMounted,onBeforeUnmount,watch,nextTick} from 'vue'
+import {ref,reactive,toRefs,provide,computed,onMounted,onBeforeUnmount,watch,nextTick,defineAsyncComponent} from 'vue'
 import {ArrowUpRight,ArrowRight,ArrowDown,Download,Database,Check,ChevronRight,Menu,X,Info,ExternalLink,Search,RefreshCw} from 'lucide-vue-next'
 import Chart from './components/Chart.vue'
 import EditorialOrnament from './components/EditorialOrnament.vue'
@@ -29,6 +29,7 @@ import type {ProfileCase,OlympicStories} from './olympicStories'
 import type {MedalMetric,RecordsScope,ResearchChapter,ResearchContext,Selection} from './editionLens'
 import {colors,nameOf,sportName,pct,num,baseGrid,lineOption,rankOption,fingerprintOption,riverOption} from './charts'
 
+const ReaderTools=defineAsyncComponent(()=>import('./components/ReaderTools.vue'))
 const observation=reactive(readObservation(new URL(location.href)))
 provide(observationKey,observation)
 const {year,country,basis,rankBasis,rankMetric,sport:selectedSport,bridgeMetric,page,topic}=toRefs(observation)
@@ -218,7 +219,7 @@ function applyResearch(value:Selection){
   if(value.year&&value.year!==year.value){stopPlayback();year.value=value.year}
 }
 function selectEdition(p:any){const y=Number(p.name);if(d.value.meta.years.includes(y))applyResearch({year:y})}
-function resetSelection(){const selectedPage=page.value,selectedTopic=topic.value;stopPlayback();guideStep.value=-1;Object.assign(observation,{...defaults,page:selectedPage,topic:selectedTopic,anchor:getPage(selectedPage).anchor,explorations:[]})}
+function resetSelection(){const selectedPage=page.value,selectedTopic=topic.value;stopPlayback();guideStep.value=-1;shareMessage.value='';Object.assign(observation,{...defaults,page:selectedPage,topic:selectedTopic,anchor:getPage(selectedPage).anchor,explorations:[]})}
 function normalizeObservation(){
  const meta=data.value.meta
  if(page.value!=='home'&&!currentPage.value.topics.some(t=>t.id===topic.value)){
@@ -259,8 +260,8 @@ async function copyObservation(){
  clearTimeout(historyTimer)
  if(!document.getElementById(observation.anchor))observation.anchor=currentPage.value.anchor
  updateAddress(true)
- try{await navigator.clipboard.writeText(location.href);shareMessage.value='已复制当前观察链接，重新打开可恢复筛选。'}
- catch{shareMessage.value='当前观察已保存到地址栏，可直接复制网址。'}
+ try{await navigator.clipboard.writeText(location.href);shareMessage.value='已复制当前页面链接，重新打开可恢复筛选。'}
+ catch{shareMessage.value='筛选已保存到地址栏，可直接复制当前网址。'}
 }
 async function load(){
   loading.value=true;error.value=''
@@ -356,22 +357,19 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
     <header class="site-header">
       <a :href="pageHref('home')" class="brand" @click.prevent="jump('intro')"><span class="brand-mark">O.</span><span>奥运观察<small>OLYMPIC ATLAS</small></span></a>
       <nav class="desktop-nav" aria-label="页面导航"><a v-for="c in pages" :key="c.id" :href="pageHref(c.id)" :class="{active:page===c.id}" :aria-current="page===c.id?'page':undefined" @click.prevent="openPage(c.id)">{{c.label}}</a></nav>
-      <div class="header-actions"><label class="edition-picker"><span>届次</span><select v-model.number="year" aria-label="选择奥运届次" @change="stopPlayback()"><option v-for="y in d.meta.years" :value="y">{{y}}</option></select></label><button class="mobile-menu icon-button" @click="menuOpen=!menuOpen" aria-label="展开页面导航"><Menu v-if="!menuOpen" :size="20"/><X v-else :size="20"/></button></div>
+      <div class="header-actions"><label class="edition-picker"><span>届次</span><select v-model.number="year" aria-label="选择奥运届次" @change="stopPlayback()"><option v-for="y in d.meta.years" :value="y">{{y}}</option></select></label><div class="reader-tools-slot"><ReaderTools :context="page+':'+topic" :message="shareMessage||basisMessage" @copy="copyObservation" @reset="resetSelection" @opened="menuOpen=false"/></div><button class="mobile-menu icon-button" @click="menuOpen=!menuOpen" aria-label="展开页面导航"><Menu v-if="!menuOpen" :size="20"/><X v-else :size="20"/></button></div>
     </header>
     <nav v-if="menuOpen" class="mobile-nav" aria-label="移动页面导航"><a v-for="c in pages" :href="pageHref(c.id)" @click.prevent="openPage(c.id)">{{c.label}}</a></nav>
 
-    <div class="selection-ribbon" :class="{'guide-open':currentStop}" aria-live="polite">
-      <span>当前观察 <b>{{year}}</b></span><span>{{cname(country)}} <i>/</i> {{sname(selectedSport)}}</span>
-      <nav v-if="currentStop" class="guide-line" aria-label="专题导读">
-        <span>{{guideStep+1}} / {{guide.length}} <b>{{currentStop.title}}</b></span>
-        <button v-if="guideStep<guide.length-1" @click="goGuide(guideStep+1)">下一站 <ArrowRight :size="12"/></button>
-        <button v-else @click="guideStep=-1">完成导读</button>
-        <button class="icon-button" aria-label="退出导读" @click="guideStep=-1"><X :size="14"/></button>
+    <div v-if="currentStop" class="reader-guide-dock">
+      <nav class="reader-guide" aria-label="专题导读">
+        <span class="reader-guide-step">{{guideStep+1}} / {{guide.length}}</span><span class="reader-guide-title" :title="currentStop.title">{{currentStop.title}}</span>
+        <button v-if="guideStep<guide.length-1" type="button" class="reader-guide-next" @click="goGuide(guideStep+1)">下一站 <ArrowRight :size="12"/></button>
+        <button v-else type="button" class="reader-guide-next" @click="guideStep=-1">完成导读</button>
+        <button type="button" class="reader-guide-exit" aria-label="退出导读" @click="guideStep=-1"><X :size="14"/></button>
       </nav>
-      <template v-else><span class="selection-hint">{{currentPage.label}}<template v-if="topic"> · {{currentPage.topics.find(t=>t.id===topic)?.label}}</template></span><button @click="copyObservation">复制当前观察</button><button @click="resetSelection">重置选择</button></template>
     </div>
-    <p v-if="shareMessage||basisMessage" class="observation-message" role="status">{{shareMessage||basisMessage}}</p>
-    <main :data-page="page" :data-topic="topic" @change.capture="markObservationSection" @click.capture="markObservationSection">
+    <main :class="{'has-reader-guide':currentStop}" :data-page="page" :data-topic="topic" @change.capture="markObservationSection" @click.capture="markObservationSection">
 <section v-if="page==='home'" id="intro" class="cover chapter">
 <div class="cover-meta"><span>数据专题 / DATA JOURNAL</span><span>1896—2024 · 夏季奥运会</span><span>VOL. 01</span></div>
 <EditorialOrnament variant="motion" class="cover-motion"/>

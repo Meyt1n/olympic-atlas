@@ -13,4 +13,5 @@ import './extensions.css'
 import './page-navigation.css'
 import './motion-cards.css'
 import './page-backgrounds.css'
+import './reader-tools.css'
 createApp(App).mount('#app')
