@@ -10,8 +10,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 487535,
-      "sha256": "1b09514fd3c5ebd6695b6b3705790616b5bb2feb17c3dfffb7be79ed26d8ff88"
+      "bytes": 884756,
+      "sha256": "d5a64e1efb93b4a5a0c6bb481d988c3b3c3ee66dccc20cc5fb564a37b05ba642"
     },
     {
       "file": "docs/images/cards/mobile.png",
@@ -20,8 +20,8 @@
         "width": 390,
         "height": 1100
       },
-      "bytes": 201991,
-      "sha256": "13adeb9c61564602e3a5e951fb48724ba72298af47085949ebfb9ecf505f0689"
+      "bytes": 299034,
+      "sha256": "9a2692f832a0a07c81c84356c80f06415f299e53f2206e033d84f1876f80bf0e"
     }
   ]
 }

@@ -12,4 +12,5 @@ import './incremental.css'
 import './extensions.css'
 import './page-navigation.css'
 import './motion-cards.css'
+import './page-backgrounds.css'
 createApp(App).mount('#app')

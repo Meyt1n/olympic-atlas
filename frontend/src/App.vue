@@ -10,6 +10,7 @@ import CountryJourneys from './components/CountryJourneys.vue'
 import ResearchContent from './components/ResearchContent.vue'
 import TopicNav from './components/TopicNav.vue'
 import MotionCard from './components/MotionCard.vue'
+import PageBackdrop from './components/PageBackdrop.vue'
 import {pages,getPage,firstTopic,topicValid,anchorDestination,type PageId} from './navigation'
 import {buildProfiles} from './profiles'
 import SportProgramme from './components/SportProgramme.vue'
@@ -351,6 +352,7 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
   <div v-if="loading" class="loading-screen"><div class="loading-symbol"></div><p>正在展开百年赛场</p><span>加载真实分析结果</span></div>
   <div v-else-if="error" class="loading-screen"><h1>分析服务暂未连接</h1><p>{{error}}</p><button class="primary-button" @click="load"><RefreshCw :size="16"/>重新连接</button><p>请稍后重试；本地启动步骤见项目README。</p></div>
   <template v-else>
+    <PageBackdrop :page="page"/>
     <header class="site-header">
       <a :href="pageHref('home')" class="brand" @click.prevent="jump('intro')"><span class="brand-mark">O.</span><span>奥运观察<small>OLYMPIC ATLAS</small></span></a>
       <nav class="desktop-nav" aria-label="页面导航"><a v-for="c in pages" :key="c.id" :href="pageHref(c.id)" :class="{active:page===c.id}" :aria-current="page===c.id?'page':undefined" @click.prevent="openPage(c.id)">{{c.label}}</a></nav>

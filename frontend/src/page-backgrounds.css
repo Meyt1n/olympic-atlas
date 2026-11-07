@@ -1,0 +1,35 @@
+/* 固定在内容后方的浅色纸面；图案留在边缘，统计图与阅读区保持明亮。 */
+#app{position:relative;min-height:100vh;isolation:isolate}
+.page-backdrop{
+  --page-paper:255 253 248;--page-dye:211 225 249;--page-accent:249 226 193;
+  position:fixed;inset:0;z-index:-1;overflow:hidden;contain:strict;isolation:isolate;
+  background:rgb(var(--page-paper));pointer-events:none;user-select:none;
+}
+.page-backdrop[data-page-background=landscape]{--page-paper:255 252 246;--page-dye:250 229 184;--page-accent:238 223 205}
+.page-backdrop[data-page-background=countries]{--page-paper:252 252 255;--page-dye:220 225 249;--page-accent:216 234 235}
+.page-backdrop[data-page-background=women]{--page-paper:255 251 250;--page-dye:248 223 216;--page-accent:235 223 247}
+.page-backdrop[data-page-background=sports]{--page-paper:249 253 250;--page-dye:211 238 228;--page-accent:217 239 242}
+.page-backdrop[data-page-background=lab]{--page-paper:253 251 255;--page-dye:233 223 249;--page-accent:245 231 203}
+.page-backdrop[data-page-background=quality]{--page-paper:250 252 254;--page-dye:220 234 248;--page-accent:225 236 229}
+.page-backdrop__wash,.page-backdrop__reading-light{position:absolute;inset:0}
+.page-backdrop__wash{
+  background:
+    radial-gradient(ellipse at 105% 12%,rgb(var(--page-dye) / .56),transparent 58%),
+    radial-gradient(ellipse at -8% 84%,rgb(var(--page-accent) / .48),transparent 52%);
+}
+.page-backdrop__art{
+  position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;
+  opacity:.7;mix-blend-mode:multiply;
+  mask-image:linear-gradient(90deg,#000 0%,rgb(0 0 0 / .6) 13%,transparent 33%,transparent 67%,rgb(0 0 0 / .6) 87%,#000 100%);
+}
+.page-backdrop__reading-light{
+  background:linear-gradient(90deg,transparent,rgb(var(--page-paper) / .55) 20%,rgb(var(--page-paper) / .88) 38%,rgb(var(--page-paper) / .88) 62%,rgb(var(--page-paper) / .5) 80%,transparent);
+}
+@media(max-width:700px){
+  .page-backdrop__art{object-position:right center;opacity:.52;mask-image:linear-gradient(90deg,transparent 12%,rgb(0 0 0 / .25) 58%,#000)}
+  .page-backdrop__wash{background:radial-gradient(ellipse at 115% 8%,rgb(var(--page-dye) / .53),transparent 70%),radial-gradient(ellipse at -30% 90%,rgb(var(--page-accent) / .4),transparent 63%)}
+  .page-backdrop__reading-light{background:linear-gradient(90deg,rgb(var(--page-paper) / .6),rgb(var(--page-paper) / .68) 44%,transparent)}
+}
+@media(prefers-contrast:more){.page-backdrop__art{opacity:.22}.page-backdrop__wash{opacity:.4}}
+@media(forced-colors:active){.page-backdrop{display:none}}
+@media print{.page-backdrop{display:none!important}}
