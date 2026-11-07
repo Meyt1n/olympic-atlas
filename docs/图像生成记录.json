@@ -80,6 +80,46 @@
       "sha256_png": "e25b58c1ea5f69b6696b978d7119a8b0bbbdd02df769aa58a12298179413aaa5",
       "sha256_webp": "3d2bddc571baa727a96675c049a055e7f2ae43c7f48c1ed37e54ecb578b24424",
       "web_bytes": 86006
+    },
+    {
+      "key": "story-counts",
+      "generated": "2026-11-07",
+      "tool": "built-in image_gen.imagegen",
+      "transparent_background": true,
+      "original_generated_filename": "exec-657f7bae-ef1d-4877-8c27-d1c67bee2f06.png",
+      "png": "artifacts/illustrations/navigation/story-counts.png",
+      "webp": "frontend/public/media/navigation/story-counts.webp",
+      "prompt": "Use case: stylized-concept. Asset type: transparent decorative illustration for a clickable card in a refined Chinese Olympic data journalism website, not a screenshot or complete button. Primary request: A small sculptural cluster: one lustrous gold sports medal hanging from a cobalt blue fabric ribbon in front of three overlapping ivory athlete roster cards with tiny abstract blue dots and short unlettered lines, plus a thin coral curved connection linking the cards to the single medal. Convey several team member records corresponding to one medal. No real data, letters, numerals or symbols printed on the cards. Style/medium: sophisticated 3D paper sculpture and matte enamel editorial miniature, ivory paper layers, satin brushed gold, cobalt blue, a little turquoise and burnt coral matching an existing warm cream magazine website. Composition/framing: a single tightly integrated compact composition centered on a square canvas, three-quarter view from slightly above, all objects fully within the image, generous transparent margin around the silhouette, readable at 110px. Lighting/mood: warm soft studio light from upper left, subtle dimensional shading and delicate ambient occlusion, elegant sporting energy and flowing curved ribbons. Materials/textures: sculpted folded paper and softly polished enamel, tactile but restrained, no cartoon faces. Text: none. Constraints: genuinely transparent background, isolated object, preserve alpha, no rectangular background, no text, no letters, no numbers, no watermark, no Olympic rings logo, no photorealistic people, no dense particle decorations, no large cast shadow on a background.",
+      "sha256_png": "a1f53e4e7d55399effc25777b4808689f5cb7f97a12de9902888c5c4559faefe",
+      "sha256_webp": "a5f582c7033a86b8f04f6735d0217df28fe3278822eeb77d0d09becef8968155",
+      "web_bytes": 63834
+    },
+    {
+      "key": "story-supply",
+      "generated": "2026-11-07",
+      "tool": "built-in image_gen.imagegen",
+      "transparent_background": true,
+      "original_generated_filename": "exec-ceaf7558-80d9-47e3-9946-c97ef1db89f0.png",
+      "png": "artifacts/illustrations/navigation/story-supply.png",
+      "webp": "frontend/public/media/navigation/story-supply.webp",
+      "prompt": "Use case: stylized-concept. Asset type: transparent decorative illustration for a clickable card in a refined Chinese Olympic data journalism website. Primary request: A compact sculptural winners podium with three ivory steps, small tactile gold, silver and bronze medals hovering just above the steps on curved blue and coral ribbons, with a second bronze medal subtly tucked beside the bronze step. Convey Olympic medals being awarded and the double bronze rule, with no numerals or other printed markings. Style/medium: sophisticated 3D layered paper sculpture and matte enamel editorial miniature, warm ivory paper layers, brushed gold, cobalt blue, a little turquoise and burnt coral. Composition/framing: one integrated compact composition centered on a square canvas, three-quarter view slightly from above, all objects completely within the image, generous transparent margin around the entire silhouette, readable at 110px. Lighting: warm soft studio light from upper left, dimensional shading and delicate ambient occlusion. Elegant sporting energy with flowing curved ribbons. Materials/textures: tactile folded paper and satin enamel; refined, not childish. Text: none. Constraints: genuinely transparent background with preserved alpha, isolated composition, no rectangle, no letters, no numbers, no watermark, no Olympic rings logo, no photorealistic people, no background scene or large cast shadow.",
+      "sha256_png": "83880b620d45dbf3927d06d6e7aff9c057e973a1a2e5e1d174887d57184c4290",
+      "sha256_webp": "c10cbcf4795a66823393d5bbd94341df1c3f1165259751b5020204cf929e636b",
+      "web_bytes": 62972
+    },
+    {
+      "key": "story-first",
+      "generated": "2026-11-07",
+      "tool": "built-in image_gen.imagegen",
+      "transparent_background": true,
+      "original_generated_filename": "exec-b44163ff-2efe-46b7-8bf2-71b62e42f392.png",
+      "png": "artifacts/illustrations/navigation/story-first.png",
+      "webp": "frontend/public/media/navigation/story-first.webp",
+      "prompt": "Use case: stylized-concept. Asset type: transparent decorative illustration for a clickable card in a refined Chinese Olympic data journalism website. Primary request: A compact sculptural curved cobalt running track forming a graceful ascending arc towards one small ivory podium step with a gold medal and a softly folded coral victory ribbon. One tiny stylized blue sprinter figure takes the final step onto the podium. Convey the first Olympic medal as the beginning of a journey, not the end. No flags, letters or numerals. Style/medium: sophisticated 3D layered paper sculpture and matte enamel editorial miniature, warm ivory paper layers, brushed gold, cobalt blue, a little turquoise and burnt coral. Composition/framing: one integrated compact composition centered on a square canvas, three-quarter view slightly from above, all objects completely within the image, generous transparent margin around the entire silhouette, readable at 110px. Lighting: warm soft studio light from upper left, dimensional shading and delicate ambient occlusion. Elegant sporting energy with flowing curved ribbons. Materials/textures: tactile folded paper and satin enamel; refined, not childish. Text: none. Constraints: genuinely transparent background with preserved alpha, isolated composition, no rectangle, no letters, no numbers, no watermark, no Olympic rings logo, no photorealistic people, no background scene or large cast shadow.",
+      "sha256_png": "88f1c7460f14ea7f5fdba2bab90a14ce23d72cee8adb1ddd19584f754d7253ec",
+      "sha256_webp": "a094165f045e453168ef37bca8de2c1281afa01cea7de576635370abd418a79d",
+      "web_bytes": 48908
     }
-  ]
+  ],
+  "updated": "2026-11-07"
 }

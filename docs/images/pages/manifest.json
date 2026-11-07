@@ -8,8 +8,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 1153394,
-      "sha256": "4a941bdf0a9551422e30a9947f5a934cd70ec701e3c4da254520572fd86c5929"
+      "bytes": 1209129,
+      "sha256": "e7c5023d8df20d76d922e0d13bccc2538012c8cb7f473d10029a807885e44b40"
     },
     {
       "file": "docs/images/pages/medals.png",
@@ -128,8 +128,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 132696,
-      "sha256": "15c06bdeaae9826561f0b00d15e57d4770410dedd05773f59628fabc2fbc7164"
+      "bytes": 315478,
+      "sha256": "22c374bff028ee1030d82a988ca9979d0927e249beaad747a700957b28b09cfe"
     },
     {
       "file": "docs/images/pages/mobile-menu.png",
@@ -138,8 +138,8 @@
         "width": 390,
         "height": 950
       },
-      "bytes": 142081,
-      "sha256": "e646a0f44f714e43bdc47ded2904fd5ecc9c230d7cd5223e0ba8324cede2cf39"
+      "bytes": 196286,
+      "sha256": "340ee28515dca5d82d6cbce077c4f808ca17b97eb3c00704ee32db61a4dcdaf6"
     },
     {
       "file": "docs/images/pages/mobile-countries.png",

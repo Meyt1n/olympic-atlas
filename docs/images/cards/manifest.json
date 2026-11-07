@@ -1,0 +1,27 @@
+{
+  "captured": "2026-11-07",
+  "dataVersion": "2026-11-06-v2",
+  "note": "Actual running frontend, scrolled to the story and topic cards; motion at rest.",
+  "pictures": [
+    {
+      "file": "docs/images/cards/desktop.png",
+      "url": "/",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "bytes": 487535,
+      "sha256": "1b09514fd3c5ebd6695b6b3705790616b5bb2feb17c3dfffb7be79ed26d8ff88"
+    },
+    {
+      "file": "docs/images/cards/mobile.png",
+      "url": "/",
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "bytes": 201991,
+      "sha256": "13adeb9c61564602e3a5e951fb48724ba72298af47085949ebfb9ecf505f0689"
+    }
+  ]
+}

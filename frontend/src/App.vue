@@ -9,6 +9,7 @@ import CountryBodyAtlas from './components/CountryBodyAtlas.vue'
 import CountryJourneys from './components/CountryJourneys.vue'
 import ResearchContent from './components/ResearchContent.vue'
 import TopicNav from './components/TopicNav.vue'
+import MotionCard from './components/MotionCard.vue'
 import {pages,getPage,firstTopic,topicValid,anchorDestination,type PageId} from './navigation'
 import {buildProfiles} from './profiles'
 import SportProgramme from './components/SportProgramme.vue'
@@ -374,8 +375,23 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 <EditorialOrnament variant="motion" class="cover-motion"/>
 <div class="cover-heading"><div><p class="eyebrow">THE CHANGING GAMES</p><h1>百年奥运，<em>机会与版图。</em></h1></div><div class="cover-editorial"><span class="issue-script" aria-hidden="true">A century in motion</span><p>一场延续128年的比赛，胜负之外，还有怎样的变化？从项目结构、国家路径和女性参与，观察奥运机会的分配。</p><p class="cover-byline">30 届夏奥 · 232 条代表团轨迹 · 53 个项目色块</p></div></div>
 <figure class="cover-story-art"><img src="/media/cover-sports.webp" alt="从古典场景延伸至现代跑步、游泳、自行车等运动的彩色主题插画" fetchpriority="high"/><figcaption>AI 主题插画 · 非历史照片与统计图</figcaption></figure>
-<div class="story-entry-picks" aria-label="从三个发现进入"><button @click="startGuide"><small>01 / 名次与口径</small><span>荷兰的 67 条，为什么对应 15 枚？</span><ArrowRight :size="15"/></button><button @click="jump('award-rules')"><small>02 / 奖牌供给</small><span>329 个小项，如何颁出 1,044 枚？</span><ArrowRight :size="15"/></button><button @click="applyResearch({country:'FIJ',year:2024});jump('country-journeys')"><small>03 / 首奖之后</small><span>第一枚奖牌之后，故事怎样继续？</span><ArrowRight :size="15"/></button></div>
-<section class="page-directory" aria-labelledby="directory-title"><div><p class="eyebrow">CHOOSE A LENS</p><h2 id="directory-title">你想先看哪一面？</h2><p>每次进入一个主题，沿着问题继续读。</p></div><nav class="page-cards" aria-label="主题页面"><a v-for="(item,i) in topicPages" :key="item.id" :href="pageHref(item.id)" @click.prevent="openPage(item.id)"><span><small>0{{i+1}}</small><strong>{{item.label}}</strong><p>{{item.question}}</p><em>进入主题 <ArrowUpRight :size="13"/></em></span><img :src="'/media/'+item.art+'.webp'" alt="" loading="lazy"/></a></nav></section>
+<div class="story-entry-picks" aria-label="从三个发现进入">
+  <MotionCard variant="story" tone="counts" eyebrow="01 / 名次与口径" title="荷兰的 67 条，为什么对应 15 枚？" image="/media/navigation/story-counts.webp" @activate="startGuide">
+    <template #title><span class="motion-card__phrase">荷兰的 67 条，</span><wbr/><span class="motion-card__phrase">为什么对应 15 枚？</span></template>
+  </MotionCard>
+  <MotionCard variant="story" tone="supply" eyebrow="02 / 奖牌供给" title="329 个小项，如何颁出 1,044 枚？" image="/media/navigation/story-supply.webp" @activate="jump('award-rules')">
+    <template #title><span class="motion-card__phrase">329 个小项，</span><wbr/><span class="motion-card__phrase">如何颁出 1,044 枚？</span></template>
+  </MotionCard>
+  <MotionCard variant="story" tone="first" eyebrow="03 / 首奖之后" title="第一枚奖牌之后，故事怎样继续？" image="/media/navigation/story-first.webp" @activate="applyResearch({country:'FIJ',year:2024});jump('country-journeys')">
+    <template #title><span class="motion-card__phrase">第一枚奖牌之后，</span><wbr/><span class="motion-card__phrase">故事怎样继续？</span></template>
+  </MotionCard>
+</div>
+<section class="page-directory" aria-labelledby="directory-title">
+  <div><p class="eyebrow">CHOOSE A LENS</p><h2 id="directory-title">你想先看哪一面？</h2><p>每次进入一个主题，沿着问题继续读。</p></div>
+  <nav class="page-cards" aria-label="主题页面">
+    <MotionCard v-for="(item,i) in topicPages" :key="item.id" :href="pageHref(item.id)" :tone="item.id" :eyebrow="'0'+(i+1)" :title="item.label" :description="item.question" :image="'/media/'+item.art+'.webp'" @activate="openPage(item.id)"/>
+  </nav>
+</section>
 <details class="data-details reading-guide">
 
           <summary>读图前，认识三个统计单位</summary>

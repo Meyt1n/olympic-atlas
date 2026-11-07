@@ -51,4 +51,4 @@
 
 - 第三方依赖与参考作品见[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 - 字体来自Google Fonts官方端点，OFL原文、来源与哈希位于`frontend/public/media/fonts/`。
-- 7张主题插画由imagegen生成。原始PNG位于`artifacts/illustrations/`，网站使用WebP副本。完整提示词与哈希在`docs/图像生成记录.json`。插画不充当历史照片或统计证据。
+- 7张主题插画和3张故事入口立体插画由内置imagegen生成。原始PNG位于`artifacts/illustrations/`，网站使用保留透明度的WebP副本；新增入口素材分别保存在`artifacts/illustrations/navigation/`与`frontend/public/media/navigation/`。完整提示词、生成日期与哈希在`docs/图像生成记录.json`。插画不充当历史照片或统计证据。
