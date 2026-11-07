@@ -12,7 +12,9 @@ const origin=process.env.ATLAS_URL||'http://127.0.0.1:8000',out=path.resolve('do
  for(const [name,url] of routes){await go(url);await save(name)}
  await go('/');for(const img of await page.locator('.page-directory img').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(e=>e.complete&&e.naturalWidth?undefined:new Promise(resolve=>e.onload=resolve))}await save('directory','.page-directory');
  await go('/methods');await page.getByRole('button',{name:'页面工具',exact:true}).click();await page.locator('#reader-tools-panel').waitFor();await save('reader-tools');
+ await go('/');await page.evaluate(()=>scrollTo({top:450,behavior:'instant'}));await page.waitForFunction(()=>document.querySelector('.site-header').hasAttribute('data-scrolled'));await save('nav-glass');
  await page.setViewportSize({width:390,height:950});await go('/');await page.getByLabel('展开页面导航',{exact:true}).click();await save('mobile-menu');await go('/countries');await save('mobile-countries');
+ await go('/sports');await page.evaluate(()=>scrollTo({top:400,behavior:'instant'}));await page.waitForFunction(()=>document.querySelector('.site-header').hasAttribute('data-scrolled'));await save('mobile-nav-glass');
  if(errors.length)throw Error(JSON.stringify(errors));const health=await page.evaluate(async()=>{const r=await fetch('/api/health');return r.json()});
  fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify({dataVersion:health.version,pictures},null,2)+'\n');await browser.close();console.log(JSON.stringify({screenshots:pictures.length,errors}));
 })().catch(e=>{console.error(e);process.exit(1)});

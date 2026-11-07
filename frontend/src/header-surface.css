@@ -1,0 +1,20 @@
+/* 页首透出主题底纹；滚动阅读时，用轻磨砂隔开导航与图文。 */
+.site-header{
+  background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;
+  transition:background-color 180ms ease,box-shadow 180ms ease;
+}
+.site-header[data-scrolled],.site-header.is-menu-open{
+  background:rgba(255,253,248,.84);
+  backdrop-filter:blur(16px) saturate(1.05);-webkit-backdrop-filter:blur(16px) saturate(1.05);
+  box-shadow:0 5px 20px -18px rgba(35,61,81,.28);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .site-header[data-scrolled],.site-header.is-menu-open{background:rgba(255,253,248,.97)}
+}
+@media(prefers-reduced-motion:reduce){.site-header{transition:none}}
+@media(prefers-contrast:more){
+  .site-header,.site-header[data-scrolled],.site-header.is-menu-open{background:#fffdf8;backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+@media(forced-colors:active){
+  .site-header,.site-header[data-scrolled],.site-header.is-menu-open{background:Canvas;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+}

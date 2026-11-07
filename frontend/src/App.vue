@@ -35,6 +35,8 @@ provide(observationKey,observation)
 const {year,country,basis,rankBasis,rankMetric,sport:selectedSport,bridgeMetric,page,topic}=toRefs(observation)
 const data=ref<any>(null),error=ref(''),loading=ref(true),riverMode=ref('share'),active=ref('intro'),menuOpen=ref(false),qualityOpen=ref('duplicates'),sourceOpen=ref(false),experimentMetric=ref('gold'),detailOpen=ref(false),detailRows=ref<any[]>([]),detailTotal=ref(0),detailOffset=ref(0),detailError=ref(''),detailIssue=ref(''),detailBusy=ref(false)
 const shareMessage=ref(''),basisMessage=ref('')
+const siteHeader=ref<HTMLElement>()
+function updateHeaderSurface(){siteHeader.value?.toggleAttribute('data-scrolled',window.scrollY>16)}
 let restoring=true,historyTimer:ReturnType<typeof setTimeout>|undefined
 const teamInfo=ref<any>({members:[]}),deepData=ref<any>(null)
 const stories=ref<OlympicStories>()
@@ -280,6 +282,7 @@ async function load(){
   finally{await storyRequest;loading.value=false}
 }
 onMounted(async()=>{
+  window.addEventListener('scroll',updateHeaderSurface,{passive:true})
   await load();await nextTick();if(!data.value)return
   normalizeObservation()
   const savedPanels=(new URL(location.href).searchParams.get('panels')??'').split(',')
@@ -287,9 +290,10 @@ onMounted(async()=>{
   const legacyResearch=new URLSearchParams(location.search).get('view')==='research'
   await jump(legacyResearch&&!location.hash?'rank-bridge':observation.anchor,true)
   await nextTick();restoring=false;updateAddress(true)
+  updateHeaderSurface()
   window.addEventListener('popstate',restoreAddress);window.addEventListener('hashchange',restoreAddress)
 })
-onBeforeUnmount(()=>{clearTimeout(historyTimer);window.removeEventListener('popstate',restoreAddress);window.removeEventListener('hashchange',restoreAddress);detailRequest?.abort();stopPlayback()})
+onBeforeUnmount(()=>{clearTimeout(historyTimer);window.removeEventListener('scroll',updateHeaderSurface);window.removeEventListener('popstate',restoreAddress);window.removeEventListener('hashchange',restoreAddress);detailRequest?.abort();stopPlayback()})
 watch(detailOpen,async open=>{
   if(open){await nextTick();detailClose.value?.focus({preventScroll:true})}
   else detailRequest?.abort()
@@ -354,7 +358,7 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
   <div v-else-if="error" class="loading-screen"><h1>分析服务暂未连接</h1><p>{{error}}</p><button class="primary-button" @click="load"><RefreshCw :size="16"/>重新连接</button><p>请稍后重试；本地启动步骤见项目README。</p></div>
   <template v-else>
     <PageBackdrop :page="page"/>
-    <header class="site-header">
+    <header ref="siteHeader" class="site-header" :class="{'is-menu-open':menuOpen}">
       <a :href="pageHref('home')" class="brand" @click.prevent="jump('intro')"><span class="brand-mark">O.</span><span>奥运观察<small>OLYMPIC ATLAS</small></span></a>
       <nav class="desktop-nav" aria-label="页面导航"><a v-for="c in pages" :key="c.id" :href="pageHref(c.id)" :class="{active:page===c.id}" :aria-current="page===c.id?'page':undefined" @click.prevent="openPage(c.id)">{{c.label}}</a></nav>
       <div class="header-actions"><label class="edition-picker"><span>届次</span><select v-model.number="year" aria-label="选择奥运届次" @change="stopPlayback()"><option v-for="y in d.meta.years" :value="y">{{y}}</option></select></label><div class="reader-tools-slot"><ReaderTools :context="page+':'+topic" :message="shareMessage||basisMessage" @copy="copyObservation" @reset="resetSelection" @opened="menuOpen=false"/></div><button class="mobile-menu icon-button" @click="menuOpen=!menuOpen" aria-label="展开页面导航"><Menu v-if="!menuOpen" :size="20"/><X v-else :size="20"/></button></div>
