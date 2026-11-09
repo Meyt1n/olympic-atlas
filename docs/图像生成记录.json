@@ -224,6 +224,22 @@
       "sha256_png": "e8750de79d86f5ee069a91b79f3117471c616cd8f2d754968754398267a8fb29",
       "sha256_webp": "b0439db1a2b5731e84b023c962e6acdeea2c3d70fc84416f1cfdf9fa17a40bf6",
       "web_bytes": 100768
+    },
+    {
+      "key": "ledger-engraving-v1",
+      "generated": "2026-11-09",
+      "prompt": "Use case: stylized-concept. Asset type: transparent editorial illustration for the masthead of a sophisticated Chinese Olympic data magazine, above an interactive medal statistics table. Create an original, mature fine-art sports engraving, not a UI mockup: three beautifully drawn adult Olympic athletes, a poised discus thrower in profile, a long-striding runner, and a swimmer suggested by fluid gestural lines, composed as one airy horizontal frieze. A small fragment of an antique stadium column and restrained olive foliage connect past and present. Style: expressive copperplate etching with fine cross-hatching, Japanese woodcut and modern editorial collage sensibility, tactile but sophisticated, anatomically elegant adult figures, subtle imperfect ink registration. Palette: deep Prussian/cobalt blue ink, muted burnt sienna, antique ochre accents, generous transparent negative space; no paper rectangle, no background fill. Composition: landscape about 2:1, figures concentrated at the right and center, left side dissolves into a few fine curved motion strokes; use graceful sweeping arcs, no enclosing frame. Clear fine ink edges with delicate washed watercolor accents. It must sit naturally on ivory magazine paper at a displayed width of 320px. No text, letters, numbers, country flags, rings logo, medals, medal icons, ribbons, podium badges, cute characters, cartoons, clay, plastic, 3D renders, UI elements, gradients, glossy objects or watermarks. This is a clearly artistic thematic illustration, not an historical photograph or a statistical graphic. Genuine transparent RGBA background.",
+      "transparent_background": true,
+      "original_generated_filename": "exec-723b1ecb-6b28-4df5-8010-2e0d41473bcb.png",
+      "png": "artifacts/illustrations/ledger-engraving-v1.png",
+      "webp": "frontend/public/media/ledger/olympic-engraving-v1.webp",
+      "sha256_png": "ac5c054aa979f8da8911e8c321184d661f25d6851f7f0882046a8da2c67537f8",
+      "sha256_webp": "acd2e1551ad6f036026b529edc8fb0106d26d9aad995767bfebb884dbae4cfb2",
+      "web_bytes": 312888,
+      "web_dimensions": [
+        1120,
+        560
+      ]
     }
   ],
   "updated": "2026-11-07"

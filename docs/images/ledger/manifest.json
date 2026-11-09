@@ -1,0 +1,27 @@
+{
+  "captured": "2026-11-09",
+  "dataVersion": "2026-11-06-v2",
+  "note": "Actual editorial medal ledger with transparent imagegen engraving; reduced motion used for repeatable still screenshots.",
+  "pictures": [
+    {
+      "file": "docs/images/ledger/desktop.png",
+      "url": "/medals#medal-ledger",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "bytes": 481684,
+      "sha256": "6f28e2020c4a2960b7843bcca48d5db6dd68a814e7fde9216356df7955648347"
+    },
+    {
+      "file": "docs/images/ledger/mobile.png",
+      "url": "/medals#medal-ledger",
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "bytes": 344308,
+      "sha256": "3529a3c83fadf853e858f1399a967f474d41d3e6cb3e1cefd5165e731c9e0db0"
+    }
+  ]
+}
