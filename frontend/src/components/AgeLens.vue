@@ -60,8 +60,8 @@ const cname=(noc:string)=>nameOf(props.d,noc)
 <template>
   <section id="age-lens" class="atlas-module age-lens" aria-labelledby="age-title">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">ATHLETE AGES / 年龄透镜</p><h3 id="age-title">领奖台上的年龄，一百年怎么变？</h3></div>
-      <p>运动员的年龄、身高、体重不在课程数据里。这里接入一份公开的历史数据集，按它的奖牌行观察年龄结构，并声明覆盖边界。</p>
+      <div><p class="eyebrow">ATHLETE AGES / 年龄画像</p><h3 id="age-title">百年领奖台的年龄曲线</h3></div>
+      <p>接入1896–2016公开历史数据集中的夏奥获奖记录，观察年龄中位数与四分位分布。年龄字段不在赛题CSV内，两份数据未作行级合并。</p>
     </div>
     <div v-if="!dem" class="empty-state">
       年龄对照需要外部快照 <code>data/external/athlete_events.json</code>（当前未就位）。
@@ -70,17 +70,17 @@ const cname=(noc:string)=>nameOf(props.d,noc)
     </div>
     <template v-else>
       <Chart
-        reading="粗线是当届全部奖牌行的年龄中位数，浅色带是四分位距（中间一半人的范围）；细线是五个代表项目各自的中位数，样本不足 8 行的届次断线。"
-        interaction="触碰查看各届中位数与四分位"
+        reading="粗线为当届全部获奖记录的年龄中位数，浅色带为四分位距（25%–75%区间）；细线对应五个代表项目的中位数（单届样本少于8条时断线）。"
+        interaction="悬浮查看各届年龄中位数与四分位区间"
         :option="ageChart" label="奖牌得主年龄中位数 · 1896–2016" :height="330"
-        source="Kaggle 120年数据集（heesoo37）· 仅夏季奖牌行 · 团体成员分别计入 · 不含2020/2024，与课程记录未做行级合并"/>
+        source="Kaggle 120年奥运数据集（heesoo37） · 夏奥获奖记录 · 团体成员分别计数 · 截至2016年，未与赛题CSV行级合并"/>
       <div class="age-facts">
         <div>
-          <span class="eyebrow">最年轻的领奖台</span>
+          <span class="eyebrow">最年轻的获奖记录</span>
           <table><tbody><tr v-for="r in extremes.youngest" :key="'y'+r.name+r.event"><td><b>{{r.age}}</b> 岁</td><td>{{r.name}}</td><td>{{cname(r.noc)}}</td></tr></tbody></table>
         </div>
         <div>
-          <span class="eyebrow">最年长的领奖台</span>
+          <span class="eyebrow">最年长的获奖记录</span>
           <table><tbody><tr v-for="r in extremes.oldest" :key="'o'+r.name+r.event"><td><b>{{r.age}}</b> 岁</td><td>{{r.name}}</td><td>{{cname(r.noc)}}</td></tr></tbody></table>
         </div>
         <p class="small-note">{{insight}} 姓名沿用该数据集原文；团体成员行让集体项目在分布中权重更大，读数时先看单位。</p>

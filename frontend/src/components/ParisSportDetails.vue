@@ -34,7 +34,7 @@ watch([expanded,()=>props.sport],async ([open,sport],_,onCleanup)=>{
   <details class="data-details paris-podiums" @toggle="expanded=($event.target as HTMLDetailsElement).open">
     <summary>展开巴黎{{label}}的小项结果 <span>与当前两队及奖牌范围同步</span></summary>
     <p v-if="failure" class="api-error" role="alert">{{failure}}</p>
-    <p v-else-if="busy" class="small-note" role="status">正在读取巴黎小项结果…</p>
+    <p v-else-if="busy" class="small-note" role="status">正在读取巴黎小项赛果…</p>
     <template v-else-if="result">
       <p class="small-note">当前两队匹配 {{matched.length}} 条颁奖结果。该研究组同类奖牌池共 {{result.pool?.[metric]??0}} 枚。小项沿用来源中的名称。</p>
       <div v-if="matched.length" class="table-scroll"><table>

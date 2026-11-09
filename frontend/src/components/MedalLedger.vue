@@ -46,7 +46,7 @@ function selectTeam(noc:string){
   <section id="medal-ledger" class="atlas-module" aria-labelledby="medal-ledger-title">
     <div class="atlas-module-heading">
       <div><p class="eyebrow">A / MEDAL LEDGER</p><h3 id="medal-ledger-title">百年奖牌簿</h3></div>
-      <p>同一个届次既可以是一张榜，也可以是累计榜的截止点。播放时，两种视图沿同一条时间线推进。</p>
+      <p>任一届次既可独立成榜，亦可作为历史累计榜的截止节点。播放状态下，两种视图沿时间线同步推进。</p>
     </div>
     <div class="section-controls supplement-controls">
       <div class="segmented" role="group" aria-label="奖牌榜时间范围">
@@ -62,7 +62,7 @@ function selectTeam(noc:string){
       <label class="control-group lens-search">找代表团<input v-model="query" type="search" placeholder="名称或 NOC" aria-label="搜索奖牌簿代表团"/></label>
     </div>
     <p v-if="failure" role="alert" class="api-error">{{failure}}</p>
-    <p v-else-if="busy&&!ledger" role="status" class="small-note">正在翻阅奖牌簿…</p>
+    <p v-else-if="busy&&!ledger" role="status" class="small-note">正在读取奖牌簿…</p>
     <template v-else-if="ledger">
       <div class="table-scroll ledger-table" :aria-busy="busy">
         <table>
@@ -80,14 +80,14 @@ function selectTeam(noc:string){
             </tr>
           </tbody>
         </table>
-        <p v-if="!visible.length" class="empty-state">这个范围内没有符合搜索条件的代表团。</p>
+        <p v-if="!visible.length" class="empty-state">当前范围内未找到匹配代表团。</p>
       </div>
       <div class="pagination">
         <span>{{filtered.length}} 支代表团 · {{filtered.length?page*pageSize+1:0}}—{{Math.min((page+1)*pageSize,filtered.length)}}</span>
         <button class="outline-button" :disabled="page===0" @click="page--"><ChevronLeft :size="14"/>上一页</button>
         <button class="outline-button" :disabled="(page+1)*pageSize>=filtered.length" @click="page++">下一页<ChevronRight :size="14"/></button>
       </div>
-      <p class="chart-source">条形按所选排序指标绘制。同值共享名次，该指标为 0 时以破折号显示。累计榜保留曾获奖的历史代表团代码。1956 年合计墨尔本与斯德哥尔摩。</p>
+      <p class="chart-source">条形长度对应所选数量，同值共享名次，零值显示破折号；此处名次不等同于官方金银铜字典序排名。累计榜保留历史代表团代码，1956年合并墨尔本与斯德哥尔摩赛果。</p>
       <p class="story-links"><a :href="ledger.sources.historical" target="_blank" rel="noreferrer">1896—2020 历史奖牌表 ↗</a><a :href="ledger.sources.paris" target="_blank" rel="noreferrer">巴黎 2024 政府结果表 ↗</a></p>
     </template>
   </section>

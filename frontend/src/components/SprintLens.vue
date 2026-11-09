@@ -41,25 +41,25 @@ function pickPoint(point:{data?:{result?:SprintResult}}){
 <template>
   <section id="sprint-lens" class="atlas-module" aria-labelledby="sprint-lens-title">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">EVENT FILE / WOMEN'S 100 M</p><h3 id="sprint-lens-title">同一个百米，读懂计时和风速</h3></div>
-      <p>选取七届女子 100 米决赛，比较冠军时间和当场风速。每个点可打开原赛果并联动届次。</p>
+      <div><p class="eyebrow">EVENT FILE / WOMEN'S 100 M</p><h3 id="sprint-lens-title">女子百米：计时与风速对读</h3></div>
+      <p>选取七届女子100米决赛，同图对照夺冠成绩与当场风速。点击数据点切换届次，冠军卡片可打开世界田联官方赛果。</p>
     </div>
     <div class="section-controls supplement-controls"><label class="wind-control"><input v-model="withinLimit" type="checkbox"/>仅显示顺风 ≤ {{data.windLimit.toFixed(1)}} m/s 的决赛</label></div>
     <div class="bridge-workbench">
-      <Chart reading="每点是一届女子百米决赛冠军。横轴按实际年份定位，纵轴为秒，越低越快。菱形表示决赛顺风超过纪录认可上限。" interaction="点击点查看姓名、风速和赛果来源" :option="chart" label="女子百米冠军成绩 · 七个实际观测" :height="245" source="世界田联 · 选取届次的决赛冠军，按年份定位，使用电子计时" @select="pickPoint"/>
+      <Chart reading="横轴为年份，纵轴为夺冠用时（秒，越低越快）。菱形标示决赛顺风超出世界田联纪录认可上限（+2.0 m/s）。" interaction="点击数据点查看冠军姓名、风速与官方赛果" :option="chart" label="女子百米决赛冠军成绩 · 七届典型观测" :height="245" source="世界田联官方赛果 · 统一采用电子计时" @select="pickPoint"/>
       <div class="sprint-readout" aria-live="polite">
         <p class="eyebrow">{{current.year}} · {{current.city}} · {{current.noc}}</p>
         <h4>{{current.name}}</h4>
         <strong>{{current.time.toFixed(2)}}<small>秒</small></strong>
         <p>决赛风速 {{wind(current.wind)}}</p>
-        <p class="story-links"><a :href="current.source" target="_blank" rel="noreferrer">世界田联成绩资料 ↗</a></p>
-        <button class="outline-button" @click="pick(current);emit('jump','country-journeys')">查看冠军代表团的轨迹 ↗</button>
+        <p class="story-links"><a :href="current.source" target="_blank" rel="noreferrer">世界田联官方赛果 ↗</a></p>
+        <button class="outline-button" @click="pick(current);emit('jump','country-journeys')">查看冠军所属代表团轨迹 ↗</button>
       </div>
     </div>
     <div class="route-picks athlete-stations" role="group" aria-label="选择女子百米决赛">
       <button v-for="row in visible" :key="row.year" :class="{selected:current.year===row.year}" :aria-pressed="current.year===row.year" @click="pick(row)"><strong>{{row.year}}</strong><span>{{row.time.toFixed(2)}} 秒</span></button>
     </div>
-    <div class="reading-note"><span>读图</span><p>1988 年格里菲斯-乔伊纳在决赛跑出 10.54 秒并夺冠，当时顺风为 +3.0 m/s。东京的汤普森-赫拉跑出 10.61 秒，风速为 −0.6 m/s，成绩获认可为奥运纪录。读冠军用时还要看风速，世界田联的百米纪录认可要求顺风不高于 +2.0 m/s。墨西哥城 1968 的点取电子计时 11.08 秒。</p></div>
+    <div class="reading-note"><span>读图</span><p>1988年汉城奥运会上，格里菲斯-乔伊纳跑出10.54秒夺冠，但当场顺风达 +3.0 m/s，超出世界田联 +2.0 m/s 的纪录认证上限。2020年东京奥运会上，汤普森-赫拉在 −0.6 m/s 逆风下跑出10.61秒，正式刷新奥运会纪录（1968年墨西哥城采用11.08秒电子计时）。</p></div>
     <p class="story-links"><a :href="data.rules" target="_blank" rel="noreferrer">世界田联百米与风速规则 ↗</a></p>
   </section>
 </template>

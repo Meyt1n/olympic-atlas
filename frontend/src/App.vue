@@ -335,7 +335,7 @@ function inspectJourney(selection:Selection){
 }
 
 const landscapeLine=computed(()=>{if(!d.value)return {};return lineOption(d.value,'top5Share','前五代表团份额')})
-const dilutionChart=computed(()=>{if(!d.value)return {};return {tooltip:{trigger:'axis',formatter:(p:any)=>{const r=p[0];const row=d.value.dilution[r.dataIndex];return `${row.year} 届<br/>${p[0].marker}获奖行占参赛行 ${pct(row.medalShare)}<br/>平均每个获奖席位 ${row.rowsPerAward.toFixed(1)} 行参赛`}},legend:{top:0,data:['获奖行占参赛行','平均每席位参赛行'],itemWidth:12,itemHeight:8,textStyle:{fontSize:11}},grid:{...baseGrid,top:48,left:52,right:58},xAxis:{type:'category',boundaryGap:false,data:d.value.dilution.map((r:any)=>r.year),axisLabel:{interval:4,showMinLabel:true,showMaxLabel:true,fontSize:11},axisLine:{lineStyle:{color:'#c6c7c0'}}},yAxis:[{type:'value',name:'获奖行占比',min:0,max:.4,axisLabel:{formatter:(v:number)=>(v*100).toFixed(0)+'%'},splitLine:{lineStyle:{color:'#e3e5dc'}}},{type:'value',name:'行 / 席位',min:0,max:10,splitLine:{show:false},axisLabel:{formatter:(v:number)=>v.toFixed(0)}}],series:[{name:'获奖行占参赛行',type:'line',data:d.value.dilution.map((r:any)=>r.medalShare),symbol:'circle',symbolSize:5,lineStyle:{width:2.5,color:colors[0]},itemStyle:{color:colors[0]},areaStyle:{color:colors[0],opacity:.06}},{name:'平均每席位参赛行',type:'line',yAxisIndex:1,data:d.value.dilution.map((r:any)=>r.rowsPerAward),symbol:'none',lineStyle:{width:1.8,type:'dashed',color:colors[1]}}]}})
+const dilutionChart=computed(()=>{if(!d.value)return {};return {tooltip:{trigger:'axis',formatter:(p:any)=>{const r=p[0];const row=d.value.dilution[r.dataIndex];return `${row.year} 届<br/>${p[0].marker}获奖记录占比 ${pct(row.medalShare)}<br/>参赛/获奖记录比 ${row.rowsPerAward.toFixed(1)}`}},legend:{top:0,data:['获奖记录占比','参赛/获奖记录比'],itemWidth:12,itemHeight:8,textStyle:{fontSize:11}},grid:{...baseGrid,top:48,left:52,right:58},xAxis:{type:'category',boundaryGap:false,data:d.value.dilution.map((r:any)=>r.year),axisLabel:{interval:4,showMinLabel:true,showMaxLabel:true,fontSize:11},axisLine:{lineStyle:{color:'#c6c7c0'}}},yAxis:[{type:'value',name:'获奖记录占比',min:0,max:.4,axisLabel:{formatter:(v:number)=>(v*100).toFixed(0)+'%'},splitLine:{lineStyle:{color:'#e3e5dc'}}},{type:'value',name:'参赛/获奖比',min:0,max:10,splitLine:{show:false},axisLabel:{formatter:(v:number)=>v.toFixed(0)}}],series:[{name:'获奖记录占比',type:'line',data:d.value.dilution.map((r:any)=>r.medalShare),symbol:'circle',symbolSize:5,lineStyle:{width:2.5,color:colors[0]},itemStyle:{color:colors[0]},areaStyle:{color:colors[0],opacity:.06}},{name:'参赛/获奖记录比',type:'line',yAxisIndex:1,data:d.value.dilution.map((r:any)=>r.rowsPerAward),symbol:'none',lineStyle:{width:1.8,type:'dashed',color:colors[1]}}]}})
 const heroChart=computed(()=>{if(!d.value)return {};return {grid:{top:15,right:10,left:5,bottom:27,containLabel:true},tooltip:{trigger:'axis',formatter:(p:any)=>`${p[0].axisValue} 届<br/>${num(p[0].value)} 条参赛记录`},xAxis:{type:'category',boundaryGap:false,data:d.value.timeline.map((r:any)=>r.year),axisLabel:{color:'#d0d9bf',interval:9,fontSize:10},axisLine:{show:false},axisTick:{show:false}},yAxis:{show:false,type:'value'},series:[{type:'line',data:d.value.timeline.map((r:any)=>r.records),smooth:false,showSymbol:false,lineStyle:{color:'#c5d6a3',width:2},areaStyle:{color:'#c5d6a3',opacity:.12}}]}})
 const coverChart=computed(()=>({color:['#7e9fd4','#e87665'],tooltip:{trigger:'axis'},legend:{top:0,left:2,data:['男性参赛记录','女性参赛记录'],itemWidth:15,itemHeight:7,textStyle:{fontSize:11}},grid:{left:45,right:20,top:45,bottom:32},xAxis:{type:'category',boundaryGap:false,data:d.value.timeline.map((r:any)=>r.year),axisLabel:{interval:4,fontSize:11,showMinLabel:true,showMaxLabel:true},axisTick:{show:false},axisLine:{lineStyle:{color:'#c6c7c0'}}},yAxis:{type:'value',name:'记录 / 条',splitLine:{lineStyle:{color:'#e5e5de'}},axisLabel:{formatter:(v:number)=>v>=1000?(v/1000)+'k':String(v)}},series:[{name:'女性参赛记录',type:'line',stack:'records',areaStyle:{opacity:.9},lineStyle:{width:1,color:'#e87665'},itemStyle:{color:'#e87665'},data:d.value.timeline.map((r:any)=>r.femaleRecords),showSymbol:false},{name:'男性参赛记录',type:'line',stack:'records',areaStyle:{opacity:.8},lineStyle:{width:1,color:'#7e9fd4'},itemStyle:{color:'#7e9fd4'},data:d.value.timeline.map((r:any)=>r.records-r.femaleRecords),showSymbol:false}]}))
 const fingerprint=computed(()=>fingerprintOption(composition.value,d.value,isOfficial.value))
@@ -378,60 +378,60 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 <div class="cover-meta"><span>数据专题 / DATA JOURNAL</span><span>1896—2024 · 夏季奥运会</span><span>VOL. 01</span></div>
 <EditorialOrnament variant="motion" class="cover-motion"/>
 <div class="cover-heading"><div><p class="eyebrow">THE CHANGING GAMES</p><h1>百年奥运，<em>机会与版图。</em></h1></div><div class="cover-editorial"><span class="issue-script" aria-hidden="true">A century in motion</span><p>一场延续128年的比赛，胜负之外，还有怎样的变化？从项目结构、国家路径和女性参与，观察奥运机会的分配。</p><p class="cover-byline">30 届夏奥 · 232 条代表团轨迹 · 53 个项目色块</p></div></div>
-<figure class="cover-story-art"><img src="/media/cover-sports.webp" alt="从古典场景延伸至现代跑步、游泳、自行车等运动的彩色主题插画" fetchpriority="high"/><figcaption>AI 主题插画 · 非历史照片与统计图</figcaption></figure>
-<div class="story-entry-picks" aria-label="从三个发现进入">
-  <MotionCard variant="story" tone="counts" eyebrow="01 / 名次与口径" title="荷兰的 67 条，为什么对应 15 枚？" image="/media/navigation/story-counts.webp" @activate="startGuide">
-    <template #title><span class="motion-card__phrase">荷兰的 67 条，</span><wbr/><span class="motion-card__phrase">为什么对应 15 枚？</span></template>
+<figure class="cover-story-art"><img src="/media/cover-sports.webp" alt="从古典运动场景延伸至现代田径、游泳、自行车等项目的彩色主题插画" fetchpriority="high"/><figcaption>AI 主题插画 · 非历史照片与统计图</figcaption></figure>
+<div class="story-entry-picks" aria-label="从三个核心发现切入">
+  <MotionCard variant="story" tone="counts" eyebrow="01 / 名次与口径" title="荷兰的67条金牌记录，为何对应15枚金牌？" image="/media/navigation/story-counts.webp" @activate="startGuide">
+    <template #title><span class="motion-card__phrase">荷兰的67条</span><wbr/><span class="motion-card__phrase">金牌记录，</span><wbr/><span class="motion-card__phrase">为何对应15枚金牌？</span></template>
   </MotionCard>
-  <MotionCard variant="story" tone="supply" eyebrow="02 / 奖牌供给" title="329 个小项，如何颁出 1,044 枚？" image="/media/navigation/story-supply.webp" @activate="jump('award-rules')">
-    <template #title><span class="motion-card__phrase">329 个小项，</span><wbr/><span class="motion-card__phrase">如何颁出 1,044 枚？</span></template>
+  <MotionCard variant="story" tone="supply" eyebrow="02 / 奖牌供给" title="329个小项，如何颁出1,044枚奖牌？" image="/media/navigation/story-supply.webp" @activate="jump('award-rules')">
+    <template #title><span class="motion-card__phrase">329个小项，</span><wbr/><span class="motion-card__phrase">如何颁出</span><wbr/><span class="motion-card__phrase">1,044枚奖牌？</span></template>
   </MotionCard>
-  <MotionCard variant="story" tone="first" eyebrow="03 / 首奖之后" title="第一枚奖牌之后，故事怎样继续？" image="/media/navigation/story-first.webp" @activate="applyResearch({country:'FIJ',year:2024});jump('country-journeys')">
-    <template #title><span class="motion-card__phrase">第一枚奖牌之后，</span><wbr/><span class="motion-card__phrase">故事怎样继续？</span></template>
+  <MotionCard variant="story" tone="first" eyebrow="03 / 首奖之后" title="夺得首枚奖牌后，突破如何延续？" image="/media/navigation/story-first.webp" @activate="applyResearch({country:'FIJ',year:2024});jump('country-journeys')">
+    <template #title><span class="motion-card__phrase">夺得首枚奖牌后，</span><wbr/><span class="motion-card__phrase">突破如何延续？</span></template>
   </MotionCard>
 </div>
 <section class="page-directory" aria-labelledby="directory-title">
-  <div><p class="eyebrow">CHOOSE A LENS</p><h2 id="directory-title">你想先看哪一面？</h2><p>每次进入一个主题，沿着问题继续读。</p></div>
+  <div><p class="eyebrow">CHOOSE A LENS</p><h2 id="directory-title">你想先看哪一面？</h2><p>每次选一个主题，沿着问题继续读。</p></div>
   <nav class="page-cards" aria-label="主题页面">
     <MotionCard v-for="(item,i) in topicPages" :key="item.id" :href="pageHref(item.id)" :tone="item.id" :eyebrow="'0'+(i+1)" :title="item.label" :description="item.question" :image="'/media/'+item.art+'.webp'" @activate="openPage(item.id)"/>
   </nav>
 </section>
 <details class="data-details reading-guide">
 
-          <summary>读图前，认识三个统计单位</summary>
+          <summary>读图前，先看单位与范围</summary>
 
           <dl class="reading-units">
 
-            <div><dt>「条」数参赛或获奖记录</dt><dd>一名运动员在一个小项中留下一条记录。同一人参加多项、团体多人参赛，都会增加条数。</dd></div>
+            <div><dt>「条」：参赛或获奖记录数</dt><dd>运动员每参加一个小项记作一条记录。一人兼项或多人出战团体赛，均会累加记录条数。</dd></div>
 
-            <div><dt>「枚」数颁发的奖牌结果</dt><dd>一支团体队伍获得一枚奖牌，就计一枚。比较奖牌榜时先看图旁采用哪种口径。</dd></div>
+            <div><dt>「枚」：按获奖实体或队伍计数</dt><dd>团体项目获奖按队伍计一枚。对比榜单时需留意当前采用的统计口径。</dd></div>
 
-            <div><dt>先看范围，再看图形</dt><dd>图前的「看什么」说明年份、横纵轴和分母。顶部筛选可联动，标注固定巴黎的专题统一用 2024 年结果。</dd></div>
+            <div><dt>明确统计范围与分母</dt><dd>图前的「看什么」说明年份、坐标轴和分母。顶部筛选可联动；标注固定巴黎的专题统一采用2024年结果。</dd></div>
 
           </dl>
 
           <div class="story-links">
 
-            <button class="outline-button" @click="jump('landscape')">先看当届奖牌格局 <ArrowDown :size="14"/></button>
+            <button class="outline-button" @click="jump('landscape')">浏览当届奖牌格局 <ArrowDown :size="14"/></button>
 
-            <button class="outline-button" @click="startGuide">跟着荷兰读一遍 <ArrowRight :size="14"/></button>
+            <button class="outline-button" @click="startGuide">以荷兰为例体验导读 <ArrowRight :size="14"/></button>
 
           </div>
 
-          <p class="small-note">上方导航进入不同主题；每页只展示当前栏目，选择会随观察链接保留。</p>
+          <p class="small-note">顶部导航可切换主题；筛选状态随页面链接实时保存。</p>
 
         </details>
-<div class="cover-visual"><Chart reading="横轴是夏奥届次，面积表示男女参赛记录条数。一名运动员参加多个小项，会留下多条记录。" interaction="点击年份切换全站届次 · 图例可隐藏男性或女性" :option="coverChart" label="赛场的扩大与女性参与的增长" :height="270" source="参赛记录数量，非独立运动员人数 · 排除1906 · 点击时间点切换观察届次" @select="selectEdition"/><aside class="cover-observation"><span class="eyebrow">本期观察 / {{year}}</span><strong>{{num(current.records)}}</strong><span>条参赛记录</span><dl><div><dt>参赛代表团</dt><dd>{{current.nocs}}</dd></div><div><dt>女性记录占比</dt><dd>{{pct(current.femaleShare)}}</dd></div><div><dt>获奖代表团</dt><dd>{{current.winnerNocs}}</dd></div></dl><button class="text-button" @click="jump('landscape')">从图表开始<ArrowDown :size="15"/></button></aside></div>
+<div class="cover-visual"><Chart reading="横轴为夏奥届次，面积表示男女参赛记录条数（一人兼项记多条记录）。" interaction="点击年份切换全局届次 · 点击图例筛选性别" :option="coverChart" label="参赛规模扩张与女性参与增长" :height="270" source="口径：参赛记录数，非独立运动员人数 · 排除1906届间运动会 · 点击时间点切换届次" @select="selectEdition"/><aside class="cover-observation"><span class="eyebrow">本期观察 / {{year}}</span><strong>{{num(current.records)}}</strong><span>条参赛记录</span><dl><div><dt>参赛代表团</dt><dd>{{current.nocs}}</dd></div><div><dt>女性记录占比</dt><dd>{{pct(current.femaleShare)}}</dd></div><div><dt>获奖代表团</dt><dd>{{current.winnerNocs}}</dd></div></dl><button class="text-button" @click="jump('landscape')">从图表开始<ArrowDown :size="15"/></button></aside></div>
 </section>
 <section v-if="page==='landscape'" id="landscape" class="chapter section-wrap">
-<div class="section-heading"><span class="chapter-numeral" aria-hidden="true">01</span><div><p class="eyebrow">01 / THE MEDAL LANDSCAPE</p><h2>奖牌版图<span>规模之外，看份额。</span></h2></div><p>项目扩容会推高绝对数量。把各代表团放回当届总量中，才能比较它们在赛场上的位置。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-medals.webp" alt="奖牌与领奖台主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>
+<div class="section-heading"><span class="chapter-numeral" aria-hidden="true">01</span><div><p class="eyebrow">01 / THE MEDAL LANDSCAPE</p><h2>奖牌版图<span>规模之外，看份额。</span></h2></div><p>赛程规模会影响奖牌总量。比较跨届表现时，还要看各代表团占当届总量的份额。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-medals.webp" alt="奖牌与领奖台主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>
 <TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
 <template v-if="topic==='overview'">
 <div class="section-controls"><div class="control-group"><label for="rank-basis">统计口径</label><select id="rank-basis" v-model="rankBasis"><option value="records">运动员获奖记录</option><option value="official" :disabled="year!==2024">独立政府结果表 · 仅2024</option></select></div><div class="segmented" role="group" aria-label="排名指标"><button :class="{selected:rankMetric==='total'}" @click="rankMetric='total'">全部获奖</button><button :class="{selected:rankMetric==='gold'}" @click="rankMetric='gold'">金牌</button></div><span class="control-note">{{year}} 届 · {{rankOfficial?'单位：枚':'单位：条，团体成员分别计数'}}</span></div>
-<div class="chart-grid"><Chart reading="每条是一支代表团，条长是当前指标的数量。政府口径数奖牌枚数，成员口径数获奖记录条数，展示当届前十二名。" :option="rankOption(rankings,'value',d,rankOfficial)" :label="year+' 年代表团前十二位'" :height="390" :source="rankOfficial?'法国体育主管部门 · 小项获奖实体/队伍':'赛题 CSV · 排除1906 · 按所选记录数排序'"/><Chart reading="横轴是届次，纵轴是当届获奖记录最多的五支代表团合计占全球获奖记录的比例。" :option="landscapeLine" label="前五代表团占当届获奖记录的份额" :height="390"/></div>
-<div class="reading-note"><span>我们的读法</span><p>总量与份额是两个问题。参赛规模扩大时，获奖记录增长未必意味着份额上升；跨届变化还受到项目结构、缺席和历史代表团变迁影响。</p></div>
+<div class="chart-grid"><Chart reading="展示当届前十二名代表团，条长对应所选指标。政府口径统计奖牌枚数，成员口径统计获奖记录条数，单位见横轴。" :option="rankOption(rankings,'value',d,rankOfficial)" :label="year+' 年代表团前十二位'" :height="390" :source="rankOfficial?'法国体育主管部门 · 小项获奖实体/队伍':'赛题 CSV · 排除1906 · 按所选记录数排序'"/><Chart reading="横轴为届次，纵轴为当届前五名代表团占全球获奖记录总量的合计比例。" :option="landscapeLine" label="前五代表团占当届获奖记录的份额" :height="390"/></div>
+<div class="reading-note"><span>核心观察</span><p>绝对总量与相对份额回答不同的问题。赛场规模扩大时，获奖记录增加未必带来份额提升；跨届比较还需考虑项目结构、缺席与历史代表团变迁。</p></div>
 <ResearchContent chapter="landscape" :slices="['medal-ledger']" :context="researchContext" v-model:metric="bridgeMetric" :playing="playing==='ledger'" @ready="finishResearchJump('landscape')" @pick="applyResearch" @records="openRecords" @jump="followResearch" @play="playEditions('ledger')" @guide="startGuide" @pool="comparePools"/>
-<details class="data-details"><summary>查看 {{year}} 年统计表 <span>{{rankings.length}} 个代表团</span></summary><div class="table-scroll"><table><thead><tr><th>展示序号</th><th>代表团</th><th>金{{rankOfficial?'牌':'牌记录'}}</th><th>银{{rankOfficial?'牌':'牌记录'}}</th><th>铜{{rankOfficial?'牌':'牌记录'}}</th><th>{{rankOfficial?'总奖牌 / 枚':'总获奖记录 / 条'}}</th></tr></thead><tbody><tr v-for="(r,i) in rankings" :key="r.noc"><td>{{Number(i)+1}}</td><td><button class="table-country" @click="chooseCountry(r.noc);jump('countries')">{{cname(r.noc)}} <small>{{r.noc}}</small></button></td><td>{{r.gold}}</td><td>{{r.silver}}</td><td>{{r.bronze}}</td><td>{{num(rankOfficial?r.total:r.medalRecords)}}</td></tr></tbody></table></div><p class="chart-source">展示顺序按所选数量降序，同值按代码排列；不等同于官方金银铜字典序榜位。</p></details>
+<details class="data-details"><summary>查看 {{year}} 年统计表 <span>{{rankings.length}} 个代表团</span></summary><div class="table-scroll"><table><thead><tr><th>展示序号</th><th>代表团</th><th>金{{rankOfficial?'牌':'牌记录'}}</th><th>银{{rankOfficial?'牌':'牌记录'}}</th><th>铜{{rankOfficial?'牌':'牌记录'}}</th><th>{{rankOfficial?'总奖牌 / 枚':'总获奖记录 / 条'}}</th></tr></thead><tbody><tr v-for="(r,i) in rankings" :key="r.noc"><td>{{Number(i)+1}}</td><td><button class="table-country" @click="chooseCountry(r.noc);jump('countries')">{{cname(r.noc)}} <small>{{r.noc}}</small></button></td><td>{{r.gold}}</td><td>{{r.silver}}</td><td>{{r.bronze}}</td><td>{{num(rankOfficial?r.total:r.medalRecords)}}</td></tr></tbody></table></div><p class="chart-source">按所选数量降序排列，同值按代表团代码排序；展示顺序不等同于官方金银铜字典序榜位。</p></details>
 </template>
 <template v-if="topic==='compare'">
 <ResearchContent chapter="landscape" :slices="['rank-bridge']" :context="researchContext" v-model:metric="bridgeMetric" :playing="playing==='ledger'" @ready="finishResearchJump('landscape')" @pick="applyResearch" @records="openRecords" @jump="followResearch" @play="playEditions('ledger')" @guide="startGuide" @pool="comparePools"/>
@@ -441,7 +441,7 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 </template>
 <template v-if="topic==='history'">
 <MedalRace :d="d"/>
-<ExplorationPanel name="landscape" label="参赛覆盖与奖牌分布的更多对照">
+<ExplorationPanel name="landscape" label="参赛覆盖度与奖牌分布对照">
 
         <ResearchCharts :data="d" section="landscape" :year="year" :country="country" :sport="selectedSport" :official="rankOfficial" @pick="applyResearch"/>
 
@@ -454,26 +454,26 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 </template>
 </div></section>
 <section v-if="page==='countries'" id="countries" class="chapter section-wrap alt-section">
-<div class="section-heading"><span class="chapter-numeral" aria-hidden="true">02</span><div><p class="eyebrow">02 / NATIONAL FINGERPRINTS</p><h2>国家指纹<span>赢得多，也有不同的路径。</span></h2></div><p>把获奖表现拆回项目：广度告诉我们触及多少领域，均衡程度告诉我们是否依赖少数优势。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-countries.webp" alt="不同运动项目主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>
+<div class="section-heading"><span class="chapter-numeral" aria-hidden="true">02</span><div><p class="eyebrow">02 / NATIONAL FINGERPRINTS</p><h2>国家指纹<span>不同代表团，不同的获奖路径。</span></h2></div><p>将获奖表现拆回具体项目：广度表示覆盖多少项目组，均衡度描述获奖分布是否依赖少数项目。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-countries.webp" alt="不同运动项目主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>
 <TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
 <template v-if="topic==='body'">
 <CountryBodyAtlas ref="bodyAtlas" :research="true" :playing="playing==='body'" :data="d" :year="year" :country="country" :sport="selectedSport" @pick="applyResearch" @jump="followResearch" @play="playEditions('body')" @stop="stopPlayback('body')"/>
 </template>
 <template v-if="topic==='journey'">
 <CountryJourneys ref="journeyAtlas" :research="true" :country="country" :year="year" :names="d.meta.names" :athlete="stories?.athlete" @pick="applyResearch" @inspect="inspectJourney"/>
-<ExplorationPanel name="journey-waiting" label="那些仍在等待下一枚奖牌的代表团"><WatchmenBoard :d="d" @pick="applyResearch($event);jump('country-journeys')"/></ExplorationPanel>
+<ExplorationPanel name="journey-waiting" label="等待下一枚奖牌的代表团"><WatchmenBoard :d="d" @pick="applyResearch($event);jump('country-journeys')"/></ExplorationPanel>
 </template>
 <template v-if="topic==='structure'">
 <div class="country-pills" role="group" aria-label="选择代表团"><button v-for="noc in visibleCountries" :key="noc" :class="{selected:country===noc}" @click="chooseCountry(noc)">{{cname(noc)}}<small>{{noc}}</small></button><select v-model="country" aria-label="选择其他代表团"><option v-for="(name,noc) in d.meta.names" :value="noc">{{name}} · {{noc}}</option></select></div>
 <div class="profile-header"><div class="country-title"><span class="country-code">{{country}}</span><h3>{{cname(country)}}<small>{{year}} 届项目构成</small></h3></div><div class="control-group"><label for="profile-basis">图表口径</label><select id="profile-basis" v-model="basis"><option value="records">运动员获奖记录</option><option value="official" :disabled="year!==2024">独立政府结果表 · 2024</option></select></div><div class="profile-numbers"><div><strong>{{isOfficial?num(countryOfficial?.total??0):num(profile?.medalRecords??0)}}</strong><span>{{isOfficial?'奖牌 / 枚':'获奖记录 / 条'}}</span></div><div><strong>{{structure?.breadth??'—'}}</strong><span>获奖项目组</span></div><div><strong>{{structure?.effective?.toFixed(2)??'—'}}</strong><span>有效项目数</span></div></div></div>
-<p v-if="!profile" class="empty-state">该代表团本届没有参赛记录。未参赛与参赛但未获奖分别处理。</p>
-<div v-else-if="!composition.length" class="empty-state">所选口径没有该代表团的获奖记录，无法计算项目集中度。</div>
-<div v-else class="chart-grid"><Chart reading="每条是当前代表团的一个项目，条长是获奖数量，末端百分比是该项目占本队全部获奖的份额，单位见横轴。" :option="fingerprint" :label="cname(country)+'的主要获奖来源'" :height="345" :source="isOfficial?'法国体育主管部门 · 研究项目归组 · 枚':'赛题 CSV · 研究项目归组 · 获奖记录条数'"/><Chart reading="每点是一支当届代表团。越靠右表示获奖项目更多，越靠上表示获奖在项目间的分布更均衡。" interaction="点击散点选择代表团 · 下方滑块可放大密集区" :option="scatter" label="广度与均衡度：每个点是一支代表团" :height="345" :source="(isOfficial?'2024 独立结果表':'所选届次 CSV 获奖记录')+' · 点击散点可选择国家'" @select="selectPoint"/></div>
-<div class="insight-feature"><span class="insight-tag">发现 01</span><div><h3>项目更多，不等于分布更均衡。</h3><p>2024 年，按独立结果表及统一研究分组，美国在 <b>29</b> 组项目获奖，中国在 <b>21</b> 组获奖；有效项目数分别为 <b>7.20</b> 与 <b>12.05</b>。中国奖牌在项目间的分布更均衡，和“项目覆盖更广”是不同的描述。</p><p class="small-note">换用较细分组后，两者有效项目数约为 7.30 与 13.17，方向保持一致。该指标描述结构，不评价整体实力。</p></div></div>
-<details class="method-details"><summary>“有效项目数”如何计算？查看口径敏感性</summary><p>各项目获奖份额为 p，有效项目数 = 1 / Σp²。若份额平均分布在10个项目上，有效项目数就是10。团体成员计数与分组粗细会改变结果，因此同时核对政府结果口径和较细分组。</p><table v-if="sensitivity"><thead><tr><th>{{cname(country)}} · 2024</th><th>研究项目组</th><th>较细分组</th></tr></thead><tbody><tr><td>获奖记录口径</td><td>{{sensitivity.recordsGrouped.effective?.toFixed(2)}}</td><td>{{sensitivity.recordsFine.effective?.toFixed(2)}}</td></tr><tr><td>独立结果表口径</td><td>{{sensitivity.officialGrouped.effective?.toFixed(2)}}</td><td>{{sensitivity.officialFine.effective?.toFixed(2)}}</td></tr></tbody></table><p class="small-note">较细分组仍受早期 Sport 字段粗细差异影响，只用于同届敏感性检查；小样本代表团的集中度不作实力比较。</p></details>
-<ExplorationPanel name="countries" label="国家曲线、排名与结构的更多对照">
+<p v-if="!profile" class="empty-state">该代表团本届未见参赛记录；资料未见与参赛但未获奖分别处理。</p>
+<div v-else-if="!composition.length" class="empty-state">所选口径下该代表团无获奖记录，无法计算项目集中度。</div>
+<div v-else class="chart-grid"><Chart reading="条长表示各项目的获奖数量，末端百分比为该项目占本队总获奖数的份额；奖牌枚数或记录条数见横轴。" :option="fingerprint" :label="cname(country)+'的主要获奖来源'" :height="345" :source="isOfficial?'法国体育主管部门 · 研究项目归组 · 枚':'赛题 CSV · 研究项目归组 · 获奖记录条数'"/><Chart reading="每点代表一支当届代表团。横轴越靠右获奖项目越广，纵轴越靠上各项目间的分布越均衡。" interaction="点击散点选择代表团 · 拖动底部滑块放大密集区" :option="scatter" label="广度与均衡度：当届代表团夺牌结构分布" :height="345" :source="(isOfficial?'2024 独立结果表':'所选届次 CSV 获奖记录')+' · 点击散点可选择国家'" @select="selectPoint"/></div>
+<div class="insight-feature"><span class="insight-tag">发现 01</span><div><h3>覆盖项目更广，未必分布更均衡。</h3><p>2024年巴黎，按政府结果表与统一研究分组，美国在<b>29</b>个项目组获奖，中国在<b>21</b>个项目组获奖；有效项目数分别为<b>7.20</b>与<b>12.05</b>。美国覆盖面更广，中国奖牌在项目间的分布更均衡；两种指标描述不同的结构特征。</p><p class="small-note">改按较细分组测算，美、中有效项目数分别约为7.30与13.17，结构特征保持一致。该指标描述结构，不评价整体实力。</p></div></div>
+<details class="method-details"><summary>“有效项目数”计算方法与口径敏感性检验</summary><p>各项目获奖份额为p，有效项目数＝1 / Σp²。若平均分布于10个项目，有效项目数即为10。团体成员计数与分组粒度会影响结果，下表同时列出政府奖牌口径与较细分组的交叉检验。</p><table v-if="sensitivity"><thead><tr><th>{{cname(country)}} · 2024</th><th>研究项目组</th><th>较细分组</th></tr></thead><tbody><tr><td>获奖记录口径</td><td>{{sensitivity.recordsGrouped.effective?.toFixed(2)}}</td><td>{{sensitivity.recordsFine.effective?.toFixed(2)}}</td></tr><tr><td>独立结果表口径</td><td>{{sensitivity.officialGrouped.effective?.toFixed(2)}}</td><td>{{sensitivity.officialFine.effective?.toFixed(2)}}</td></tr></tbody></table><p class="small-note">早期Sport字段粒度不一，较细分组仅用于同届敏感性检验；小样本代表团的集中度不作实力比较。</p></details>
+<ExplorationPanel name="countries" label="国家曲线、排名与夺牌结构的扩展对照">
 
-        <Chart reading="八幅小图共用纵轴，表示各队获奖记录占当届全球获奖记录的比例。未见参赛记录时断线。" :min-width="760" :option="smallMultiples" label="八个代表团的百年轨迹 · 获奖记录份额" :height="360" source="同一纵轴范围 · 未参赛留空 · 历史 NOC 分别保留 · 记录口径"/>
+        <Chart reading="八幅小图共用纵轴，显示各队获奖记录占当届全球获奖记录总量的比例；未见参赛记录的届次留空。" :min-width="760" :option="smallMultiples" label="八支代表团的百年轨迹 · 获奖记录份额" :height="360" source="共用纵轴范围 · 未见参赛记录时留空 · 历史NOC独立统计 · 获奖记录口径"/>
 
         <ResearchCharts :data="d" section="countries" :year="year" :country="country" :sport="selectedSport" :official="isOfficial" @pick="applyResearch"/>
 
@@ -488,21 +488,21 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 </template>
 </div></section>
 <section v-if="page==='women'" id="women" class="chapter section-wrap">
-<div class="section-heading"><span class="chapter-numeral" aria-hidden="true">03</span><div><p class="eyebrow">03 / HER GAMES</p><h2>她的奥运<span>同一条上升曲线，不同的内部结构。</span></h2></div><p>女性记录占比接近一半，并不意味着每个国家、每个项目都同步变化。先看分母，再谈差距。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-women.webp" alt="女性运动员主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>
+<div class="section-heading"><span class="chapter-numeral" aria-hidden="true">03</span><div><p class="eyebrow">03 / HER GAMES</p><h2>她的奥运<span>总体接近半数，内部结构各异。</span></h2></div><p>全球女性参赛记录占比已逼近 50%，但各代表团与各项目间的演进并不均衡。辨析统计分母，是读懂性别结构的前提。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-women.webp" alt="女性运动员主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>
 <TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
 <template v-if="topic==='opportunities'">
 <ResearchContent chapter="women" :context="researchContext" v-model:metric="bridgeMetric" :playing="playing==='ledger'" @ready="finishResearchJump('women')" @pick="applyResearch" @records="openRecords" @jump="followResearch" @play="playEditions('ledger')" @guide="startGuide" @pool="comparePools"/>
 </template>
 <template v-if="topic==='structure'">
-<div class="chart-grid"><Chart reading="横轴是届次，纵轴是女性参赛记录占当届全部参赛记录的比例，分母为记录条数。" :option="femaleLine" label="女性参赛记录占比 · 百年变化" :height="330" source="女性参赛记录 / 全部记录 · 非独立运动员人数比例"/><Chart reading="每行是一支代表团。蓝点是女性参赛记录占比，橙点是女性获奖记录占比，两者各用自己的记录总量作分母。" :option="femaleCompare" :label="year+' 年女性参赛与获奖记录占比'" :height="330" source="同一代表团内，两个比例的分母分别为全部参赛记录与全部获奖记录"/></div>
-<div class="event-snapshots"><div><span class="eyebrow">项目机会的扩展</span><p>原始 Event 明确标注 Women's 的小项种类</p></div><div v-for="r in d.womenEventSnapshots" :key="r.year"><small>{{r.year}}</small><strong>{{r.count}}</strong><span>种</span></div></div>
-<p class="chart-source">代表届次文本统计，非全期官方小项数据库。2020/2024 的 Event 泛化，因此不延续该序列；混合及开放项目不按 Sex 反推。</p>
-<div class="insight-feature coral"><span class="insight-tag">发现 02</span><div><h3>巴西的女性获奖记录占比，为何从 14.0% 跃至 80.6%？</h3><p>2016 年为 <b>7 / 50</b>，2024 年为 <b>54 / 67</b>。巨大的变化值得追问，但团体项目会让每位成员都进入分母；这个指标不能直接当作独立女运动员的成功率或全面性别改善。</p><p class="small-note">2024年，足球与排球贡献35条女性获奖记录，占女性记录64.8%。独立结果表中女子小项奖牌为12/20=60%，另有1枚混合项目奖牌；小项性别和成员性别回答不同问题。</p></div></div>
-<ExplorationPanel name="women" label="女性参与的结构与变化分解">
+<div class="chart-grid"><Chart reading="横轴为届次，纵轴为女性参赛记录占当届全部参赛记录的比例。" :option="femaleLine" label="女性参赛记录占比 · 百年演进" :height="330" source="女性参赛记录 / 全部参赛记录 · 兼项及团体成员分别计数 · 非独立人数占比"/><Chart reading="哑铃图对比各代表团的女性参赛记录占比（蓝点）与女性获奖记录占比（橙点）。" :option="femaleCompare" :label="year+' 年女性参赛与获奖记录占比'" :height="330" source="参赛占比分母为本队全部参赛记录，获奖占比分母为本队全部获奖记录"/></div>
+<div class="event-snapshots"><div><span class="eyebrow">女性标签小项的文本记录</span><p>原始 Event 字段明确包含 Women's 标签的小项数量</p></div><div v-for="r in d.womenEventSnapshots" :key="r.year"><small>{{r.year}}</small><strong>{{r.count}}</strong><span>种</span></div></div>
+<p class="chart-source">代表性届次的原始Event文本统计，非官方完整赛程。2020与2024年标签泛化，未接入此序列；不按成员Sex反推混合或开放项目。</p>
+<div class="insight-feature coral"><span class="insight-tag">发现 02</span><div><h3>巴西女性获奖记录占比，为何从 14.0% 跃升至 80.6%？</h3><p>2016年，巴西女性获奖记录为<b>7 / 50</b>（14.0%）；2024年为<b>54 / 67</b>（80.6%）。团体成员分别计数，可能影响这一占比；不能直接将变化解释为独立女运动员获奖概率或全面性别改善，也不能仅凭两个端点判定原因。</p><p class="small-note">2024年，巴西女足与女排共贡献35条获奖记录，占其女性获奖记录的 64.8%。若切换为政府奖牌枚数口径，巴西20枚奖牌中女子小项占12枚（60.0%），混合项目占1枚。成员记录与小项奖牌从不同切面呈现了性别构成。</p></div></div>
+<ExplorationPanel name="women" label="女性参与的结构分布与变动分解">
 
         <ResearchCharts :data="d" section="women" :year="year" :country="country" :sport="selectedSport" :official="false" @pick="applyResearch"/>
 
-        <div class="analysis-split"><div><p class="eyebrow">进一步拆解 · {{cname(country)}}</p><h3>占比变化，来自项目之间<br/>还是项目内部？</h3><p>在 2016 与 2024 的共同项目组内，分别计算项目份额变化和项目内部女性占比变化。两项相加，等于共同项目范围的净变化。</p><p v-if="decomposition" class="small-note">共同项目覆盖：2016 {{pct(decomposition.coverage2016)}}，2024 {{pct(decomposition.coverage2024)}}。新增与退出项目不在该分解中；这是恒等式分解，不是因果估计。</p><p v-else class="small-note">当前代表团尚无两届共同项目的分解结果，请在国家画像中选择核心代表团。</p></div><Chart v-if="decomposition" reading="固定比较 2016 与 2024 的共同项目。前两条分别是项目份额和项目内女性比例的影响，合计为净变化，单位是百分点。" :option="decompositionChart" label="2016→2024 女性参赛记录占比变化分解" :height="235" source="共同项目组内重新归一分母 · 单位：百分点"/></div>
+        <div class="analysis-split"><div><p class="eyebrow">恒等式分解 · {{cname(country)}}</p><h3>占比变化，来自项目之间<br/>还是项目内部？</h3><p>在2016与2024均有记录的共同项目组内，将女性参赛记录占比的净变化拆为「项目份额变化项」与「项目内女性比例变化项」之和。</p><p v-if="decomposition" class="small-note">共同项目覆盖率：2016年{{pct(decomposition.coverage2016)}}，2024年{{pct(decomposition.coverage2024)}}。仅一届有记录的项目组不纳入；这是恒等式分解，不是因果估计。</p><p v-else class="small-note">当前代表团无两届共同项目分解数据，请切换至核心代表团查看。</p></div><Chart v-if="decomposition" reading="固定比较2016与2024共同项目。前两项分别为项目份额变化与项目内女性比例变化的分解项，相加等于共同项目范围内的净变化（单位：百分点）。" :option="decompositionChart" label="2016→2024 女性参赛记录占比变化分解" :height="235" source="基于两届共同项目组重新归一分母 · 单位：百分点"/></div>
 
         </ExplorationPanel>
 </template>
@@ -511,13 +511,13 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 </template>
 </div></section>
 <section v-if="page==='sports'" id="sports" class="chapter section-wrap river-section">
-<div class="section-heading"><span class="chapter-numeral" aria-hidden="true">04</span><div><p class="eyebrow">04 / A RIVER OF SPORTS</p><h2>项目之河<span>赛场的边界，一直在改变。</span></h2></div><p>从拔河与艺术竞赛到滑板和霹雳舞。河流的宽度呈现参赛记录结构，项目的加入与退出另作核验。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-sports.webp" alt="历史与新增运动项目主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>
+<div class="section-heading"><span class="chapter-numeral" aria-hidden="true">04</span><div><p class="eyebrow">04 / A RIVER OF SPORTS</p><h2>项目之河<span>赛场的边界，在百年间不断重塑。</span></h2></div><p>从早期的拔河、艺术竞赛，到当代的滑板、攀岩与霹雳舞。河流带宽呈现各项目的参赛记录结构，项目的加入与退出另作赛程核验。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-sports.webp" alt="历史与新增运动项目主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>
 <TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
 <template v-if="topic==='river'">
 <div class="section-controls"><div class="segmented" role="group" aria-label="河流图指标"><button :class="{selected:riverMode==='share'}" @click="riverMode='share'">当届记录占比</button><button :class="{selected:riverMode==='count'}" @click="riverMode='count'">参赛记录数</button></div><label class="control-group">选择项目<select v-model="selectedSport"><option v-for="(name,sport) in d.meta.sports" :value="sport">{{name}}</option></select></label></div>
-<Chart reading="横轴是届次，每种颜色是一类研究项目。带宽表示当前选择的参赛记录占比或条数。" interaction="点击河流或下拉框选择项目 · 点击图例可隐藏系列" :option="river" :label="'百年项目结构 · '+(riverMode==='share'?'带宽为当届参赛记录占比':'带宽为参赛记录条数')" :height="420" source="研究项目组 · 前十类、两个研究案例和所选项目 · 点击举重或板球查看小项变迁 · 实际届次间连线不生成观测" @select="selectRiver"/>
-<div class="era-notes"><div><span>1900—1920</span><strong>拔河曾是奥运项目</strong><p>历史项目会退出，不代表原始字段有误。</p></div><div><span>1912—1948</span><strong>艺术也曾走上领奖台</strong><p>不同作品可能留下相似记录，疑似重复需要核验。</p></div><div><span>2020</span><strong>改名，不等于新生</strong><p>体操、自行车等来源字段变细，不能画成旧项目消失。</p></div><div><span>2024</span><strong>附加，不等于首次</strong><p>滑板、冲浪、攀岩已在东京登场；霹雳舞首次加入。</p></div></div>
-<ExplorationPanel name="sports" label="项目参赛、获奖与存在矩阵"><div class="chart-grid"><Chart reading="每柱是一届，柱高是当前项目的参赛记录条数。没有记录的届次记 0。" :option="sportTimeline" :label="sname(selectedSport)+' · 各届参赛记录'" :height="290" source="在本数据中的出现情况；0不自动等同官方退出结论"/><Chart reading="固定巴黎 2024。蓝柱数参加该运动的代表团，橙柱数其中获得奖牌的代表团，单位均为支。" :min-width="440" :option="opportunityChart" label="2024 附加运动：参赛覆盖与获奖分布" :height="290" source="参赛来自 CSV，获奖代表团已对照政府结果表；只描述分布，不推断因果"/></div><div class="reading-note"><span>发现 03</span><p>2024 年滑板有 <b>23</b> 个参赛代表团，奖牌分布于 <b>5</b> 个；攀岩分别为 <b>22</b> 与 <b>8</b>。新增舞台提供机会，但获奖覆盖并不自动与参赛覆盖等宽，扩容和分散是不同的问题。</p></div>
+<Chart reading="横轴为届次，色带宽度代表各研究项目组的当届参赛记录占比或绝对条数。" interaction="点击色带或下拉菜单选择项目 · 点击图例显隐系列" :option="river" :label="'百年项目结构演进 · '+(riverMode==='share'?'带宽为当届参赛记录占比':'带宽为参赛记录条数')" :height="420" source="前十类研究项目组、两个案例及所选项目 · 点击举重或板球查看小项变迁 · 实际届次间连线不生成观测" @select="selectRiver"/>
+<div class="era-notes"><div><span>1900—1920</span><strong>拔河曾为正式项目</strong><p>拔河在1900至1920年的五届夏奥留下赛果，之后退出奥运赛程。历史项目不应仅因今天未设项而视为脏数据。</p></div><div><span>1912—1948</span><strong>缪斯走上领奖台</strong><p>建筑、文学、音乐、绘画与雕塑曾颁发奥运奖牌。同一艺术家可提交多件作品，相似记录需逐条核验。</p></div><div><span>2020</span><strong>分项拆细与跨期归一</strong><p>近两届体操、自行车、皮划艇等来源名称拆细，分析时按统一映射归组；改名不等于新项目加入。</p></div><div><span>2024</span><strong>新兴运动的不同首秀</strong><p>滑板、冲浪、运动攀岩继东京首秀后再度入围巴黎，霹雳舞则在巴黎完成奥运首秀。</p></div></div>
+<ExplorationPanel name="sports" label="项目参赛规模、获奖分布与存续矩阵"><div class="chart-grid"><Chart reading="每柱对应一届，柱高为所选项目组的参赛记录条数；资料中无记录的届次记为0，不据此判断正式设项。" :option="sportTimeline" :label="sname(selectedSport)+' · 历届参赛记录规模'" :height="290" source="赛题CSV各届项目组参赛记录 / 条 · 无记录不直接证明官方退出"/><Chart reading="固定巴黎 2024。对比四个新兴项目的参赛代表团数量（蓝柱）与获奖代表团数量（橙柱）。" :min-width="440" :option="opportunityChart" label="2024 四大新兴项目：参赛覆盖度与领奖台分布" :height="290" source="参赛数据取自赛题 CSV，获奖代表团依据法国政府结果表核定"/></div><div class="reading-note"><span>发现 03</span><p>2024年巴黎，滑板有<b>23</b>支代表团参赛，<b>5</b>支获奖；运动攀岩对应为<b>22</b>支与<b>8</b>支。参赛覆盖与获奖覆盖描述不同问题，不能由加入新项目直接推断奖牌更分散。</p></div>
 
         <ResearchCharts :data="d" section="sports" :year="year" :country="country" :sport="selectedSport" :official="isOfficial" @pick="applyResearch"/>
 
@@ -536,19 +536,19 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 </template>
 </div></section>
 <section v-if="page==='lab'" id="lab" class="chapter section-wrap alt-section">
-<div class="section-heading"><span class="chapter-numeral" aria-hidden="true">05</span><div><p class="eyebrow">05 / CHANGE THE UNIT</p><h2>专题研究<span>一个问题，一条研究路径。</span></h2></div><p>一枚团队奖牌，可以对应多条成员获奖记录。先理解统计单位，再理解榜单差异。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-lab.webp" alt="奖牌与观察方法主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>
+<div class="section-heading"><span class="chapter-numeral" aria-hidden="true">05</span><div><p class="eyebrow">05 / CHANGE THE UNIT</p><h2>专题研究<span>转换分母，重看赛场格局。</span></h2></div><p>一枚团体奖牌可衍生出数十条队员记录；一个国家的奖牌总量亦可放入人口与经济规模中重估。转换统计分母，往往能揭示被总量掩盖的结构特征。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-lab.webp" alt="奖牌与观察方法主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>
 <TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
 <template v-if="topic==='counting'">
-<div class="lab-banner"><div><span>2024 PARIS</span><h3>同是 <em>40</em> 金，<br/>记录里却是 <em>131</em> 与 <em>71</em>。</h3></div><p>美国与中国的官方金牌数相同。原始 CSV 中每位团体成员分别计数，得到不同的金牌记录数。差异不是一项“更真实”的排名，而是不同问题的答案。</p></div>
-<div class="section-controls"><div class="segmented" role="group" aria-label="口径实验奖牌类型"><button :class="{selected:experimentMetric==='gold'}" @click="experimentMetric='gold'">金牌</button><button :class="{selected:experimentMetric==='total'}" @click="experimentMetric='total'">全部奖牌</button></div><span class="control-note">固定 2024 届 · 两种统计单位分别标注</span></div>
-<div class="chart-grid"><Chart reading="固定巴黎 2024。每队两柱分别数奖牌枚数和成员获奖记录条数，上方可切换金牌与总牌。" :option="experimentChart" label="同一代表团的两种计数" :height="330" source="法国体育主管部门结果表（枚）与赛题 CSV（条），不将记录数称为奖牌数"/><div class="lab-explainer"><h3>“去重一下”为什么不够？</h3><div class="count-equation"><span><strong>131</strong>金牌记录</span><ChevronRight :size="20"/><span><strong>39</strong>机械去重组</span><span class="not-equal">≠</span><span><strong>40</strong>官方金牌</span></div><p>2024 美国数据按“年份＋NOC＋Sport＋Event＋Medal”去重，只得 39 组。泛化小项、并列获奖与源数据缺口都会影响结果。</p><p class="small-note">独立结果表中美国与德国有铁人三项获奖项，原始 CSV 的相应获奖组缺失。两种来源要对照解释，不能把不一致全归因于团体人数。</p></div></div>
-<ExplorationPanel name="lab-counts" label="继续看参赛与获奖记录的比例"><section id="dilution-lens" class="atlas-module" aria-labelledby="dilution-title">
+<div class="lab-banner"><div><span>2024 PARIS</span><h3>同为<em>40</em>枚金牌，<br/>成员记录却是<em>131</em>条与<em>71</em>条。</h3></div><p>巴黎2024，中美均获40枚金牌；赛题CSV中，美国有131条成员金牌记录，中国有71条。前者数获奖实体或队伍，后者数表中的成员获奖记录，不能互换为独立运动员人数。</p></div>
+<div class="section-controls"><div class="segmented" role="group" aria-label="口径实验奖牌类型"><button :class="{selected:experimentMetric==='gold'}" @click="experimentMetric='gold'">金牌</button><button :class="{selected:experimentMetric==='total'}" @click="experimentMetric='total'">全部奖牌</button></div><span class="control-note">固定 2024 届 · 并列对照两种统计单位</span></div>
+<div class="chart-grid"><Chart reading="固定巴黎2024。每队两柱分别表示政府奖牌枚数与CSV成员获奖记录条数，上方可切换金牌或全部奖牌。" :option="experimentChart" label="同一代表团在两种统计口径下的数量对照" :height="330" source="法国体育主管部门结果表（枚） vs 赛题 CSV 明细表（条）"/><div class="lab-explainer"><h3>为何不能靠简单去重还原官方奖牌榜？</h3><div class="count-equation"><span><strong>131</strong>条金牌记录</span><ChevronRight :size="20"/><span><strong>39</strong>个机械去重组</span><span class="not-equal">≠</span><span><strong>40</strong>枚官方金牌</span></div><p>2024年美国金牌记录按「年份＋NOC＋Sport＋Event＋Medal」机械去重，只得到39组。小项名称泛化、并列获奖与源数据缺口都可能影响结果。</p><p class="small-note">政府结果表中，美国与德国均有铁人三项获奖结果，赛题CSV却缺少相应获奖记录。需要对照独立结果表解释差异，不能将所有不一致归为团体人数。</p></div></div>
+<ExplorationPanel name="lab-counts" label="历届参赛记录与获奖记录比例演进"><section id="dilution-lens" class="atlas-module" aria-labelledby="dilution-title">
 
           <div class="atlas-module-heading">
 
-            <div><p class="eyebrow">INSIGHT / 概率稀释</p><h3 id="dilution-title">今天站上领奖台，比 1896 年难了一半以上。</h3></div>
+            <div><p class="eyebrow">INSIGHT / 获奖记录占比</p><h3 id="dilution-title">获奖记录占比，较1896年下降逾半。</h3></div>
 
-            <p>1896 年，37.6% 的参赛行最终获奖；1952 年降到 10.8% 的谷底，巴黎回升到 15.3%。平均每个获奖席位对应的参赛行，从 2.7 行涨到 1960 年前后的 9 行以上。回升不是夺牌变容易——是奖牌供给扩张得比参赛更快。</p>
+            <p>1896年，获奖记录占参赛记录的37.6%；1952年为10.8%，2024年巴黎为15.3%。近年获奖记录占比有所回升。这里统计运动员×小项记录，团体成员分别计数；变化的原因仍需按项目和计数规则进一步分解。</p>
 
           </div>
 
@@ -556,15 +556,15 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 
             <div>
 
-              <p class="eyebrow">怎么读这张图</p>
+              <p class="eyebrow">读图指南</p>
 
-              <p>蓝线是获奖行占全部参赛行的比例（左轴），橙虚线是平均每个获奖席位对应的参赛行数（右轴）。两条线讲同一件事：参赛扩张快于奖牌供给。</p>
+              <p>蓝线为获奖记录占全部参赛记录的比例（左轴），橙色虚线为参赛记录总数÷获奖记录总数（右轴）。两者互为倒数，是同一组数据的两种读法。</p>
 
-              <p class="small-note">口径：运动员×小项行（团体成员分别计入），排除 1906。该指标描述获奖概率被参赛规模稀释的程度，不衡量竞技水平高低。</p>
+              <p class="small-note">口径：运动员×小项记录，团体成员分别计数，排除1906。记录占比不等于独立运动员的获奖概率，也不衡量竞技水平。</p>
 
             </div>
 
-            <Chart reading="蓝线是每届获奖行占全部参赛行的比例（左轴），橙虚线是平均每个获奖席位对应的参赛行数（右轴）。两条线讲同一件事：参赛扩张快于奖牌供给。" interaction="触碰查看各届两个读数" :option="dilutionChart" label="夺牌概率的百年稀释 · 1896–2024" :height="330" source="赛题 CSV · 排除1906 · 成员记录口径"/>
+            <Chart reading="蓝线为获奖记录占参赛记录的比例（左轴）；橙色虚线为参赛记录总数÷获奖记录总数（右轴）。两者互为倒数，不是两项独立证据。" interaction="触碰查看各届两个读数" :option="dilutionChart" label="获奖记录占比与其倒数 · 1896–2024" :height="330" source="赛题 CSV · 排除1906 · 成员记录口径"/>
 
           </div>
 

@@ -41,8 +41,8 @@ onMounted(load)
 <template>
   <section class="athletics-details atlas-module" aria-labelledby="athletics-details-title">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">色块之下 / ATHLETICS · PARIS 2024</p><h4 id="athletics-details-title">田径里的跑、跳与投</h4></div>
-      <p>点选一类，查看两队在具体小项获得的奖牌。田径包含场地跑、公路与竞走、跳跃、投掷及全能。</p>
+      <div><p class="eyebrow">色块之下 / ATHLETICS · PARIS 2024</p><h4 id="athletics-details-title">田径赛场的跑、跳、投、全能</h4></div>
+      <p>田径涵盖场地跑、公路跑与竞走、跳跃、投掷及全能五类。点击类别，对比两队在具体小项上的奖牌分布。</p>
     </div>
     <p v-if="error" class="empty-state" role="alert">未能读取小项。 <button class="outline-button" @click="load">重试</button></p>
     <p v-else-if="!data" class="small-note" role="status">正在读取巴黎田径小项…</p>
@@ -75,8 +75,8 @@ onMounted(load)
           </tbody>
         </table>
       </div>
-      <p v-else class="empty-state" role="status">所选代表团在这个范围内没有获得田径奖牌。</p>
-      <p class="chart-source">法国政府巴黎 2024 奖牌结果 · 接力按队伍计一枚 · 跑跳投为阅读分组</p>
+      <p v-else class="empty-state" role="status">所选代表团在该类别下未获田径奖牌。</p>
+      <p class="chart-source">法国政府巴黎2024奖牌结果 · 接力按队伍计一枚 · 跑、跳、投等为阅读分组</p>
       <a class="story-source" :href="data.source" target="_blank" rel="noreferrer">核对原始小项表 <ArrowUpRight :size="12"/></a>
     </template>
   </section>

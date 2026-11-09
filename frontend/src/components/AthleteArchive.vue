@@ -36,8 +36,8 @@ function follow(row:Athlete,id:string){
 <template>
   <section id="athlete-archive" class="atlas-module" aria-labelledby="athlete-archive-title">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">S6 / ATHLETE FILES</p><h3 id="athlete-archive-title">一枚奖牌背后的人</h3></div>
-      <p>按协会与赛果核验的运动员档案。先读同名的两位渡边，再从个人赛历回到代表团和项目。</p>
+      <div><p class="eyebrow">S6 / ATHLETE FILES</p><h3 id="athlete-archive-title">奖牌背后的运动员档案</h3></div>
+      <p>经单项协会与官方赛果交叉核验的运动员样本。从同名辨析到跨届赛历，由个体轨迹回溯代表团与项目格局。</p>
     </div>
     <p v-if="failure" class="api-error" role="alert">{{failure}}</p>
     <p v-else-if="busy" class="small-note" role="status">正在读取人物档案…</p>
@@ -64,6 +64,6 @@ function follow(row:Athlete,id:string){
         <p class="story-links"><a :href="athlete.source.url" target="_blank" rel="noreferrer">{{athlete.source.label}} ↗</a></p>
       </article>
     </div>
-    <p class="chart-source">仅展示逐人核验的小样本。原始姓名和 player_id 用于定位课程记录，跨届关联取自所列资料。</p>
+    <p class="chart-source">仅展示逐人核验的小样本。原始姓名与player_id用于定位赛题CSV明细，跨届赛历依据所列协会与赛果资料核定。</p>
   </section>
 </template>

@@ -42,8 +42,8 @@ onMounted(load)
     <template v-else-if="chapter==='landscape'&&editions">
       <div v-if="!slices" class="editorial-aside supplement-opening">
         <span>导读 / 01</span>
-        <h3>荷兰的第 3 名，<br/>怎样变成第 6 名？</h3>
-        <div><p>从两张奖牌榜出发，沿赛程、人体色块和代表团首奖继续读。</p><div class="story-links"><button class="outline-button" @click="emit('guide')">跟着这条线索走 <ArrowDown :size="14"/></button></div></div>
+        <h3>荷兰的第3名，<br/>为何变为第6名？</h3>
+        <div><p>从两份榜单的排名差出发，串联赛程供给、人体色块与代表团首奖轨迹。</p><div class="story-links"><button class="outline-button" @click="emit('guide')">开启导读路线 <ArrowDown :size="14"/></button></div></div>
       </div>
       <RankBridge v-if="show('rank-bridge')" v-model="metric" :country="context.country" :sport="context.sport" :names="context.names" :sports="context.sports"
         @pick="emit('pick',$event)" @records="emit('records',$event)" @jump="emit('jump',$event)"/>
@@ -54,10 +54,10 @@ onMounted(load)
     <template v-else-if="chapter==='countries'">
       <section v-if="show('eight-profiles')" id="eight-profiles" class="atlas-module curated-profiles" aria-labelledby="profiles-title">
         <div class="atlas-module-heading">
-          <div><p class="eyebrow">B / EIGHT DELEGATIONS</p><h3 id="profiles-title">八支代表团，八条阅读路线</h3></div>
-          <p>小图共用奖牌枚数纵轴。对照首秀、首奖和断点，再跳回本章原有的时间轴和人体图谱。</p>
+          <div><p class="eyebrow">B / EIGHT DELEGATIONS</p><h3 id="profiles-title">八支代表团，八条典型路径</h3></div>
+          <p>八幅小图共用奖牌枚数纵轴。对照首秀、首奖与参赛断点，点击卡片联动时间轴和身体图谱。</p>
         </div>
-        <div class="section-controls"><button class="outline-button" @click="emit('pool')">在本章身体图谱比较游泳与跳水奖池 <ArrowUpRight :size="13"/></button></div>
+        <div class="section-controls"><button class="outline-button" @click="emit('pool')">在身体图谱中对比游泳与跳水奖池 <ArrowUpRight :size="13"/></button></div>
         <div class="journey-grid">
           <article v-for="item in context.profiles" :key="item.row.noc" class="curated-card">
             <button class="journey-thumbnail" :aria-pressed="context.country===item.row.noc" @click="emit('pick',{country:item.row.noc,year:item.profile.year});emit('jump','country-journeys')">
@@ -73,7 +73,7 @@ onMounted(load)
             <button class="curated-link" @click="emit('pick',{country:item.row.noc,year:item.profile.year,sport:item.profile.sport});emit('jump','body-atlas')">{{item.profile.year}} · {{item.profile.label}}色块 <ArrowUpRight :size="12"/></button>
           </article>
         </div>
-        <div class="reading-note"><span>读图</span><p>把苏联、东德、西德和德国各画一条线，可以先从时间轴的断点看到代表团代码如何随历史改变。对照 1988 届东德游泳、西德田径，再切到 1992 届德国赛艇，观察各自参与过的项目。折线按历史结果的奖牌枚数绘制，未见参赛证据的届次留空。点到身体图谱后，历史项目用课程获奖记录展开。柔道、乒乓球和跆拳道的文化资料提供教育、交流和传播背景，奖牌数量本身无法衡量这些因素的作用。</p></div>
+        <div class="reading-note"><span>读图</span><p>苏联（URS）、东德（GDR）、西德（FRG）与德国（GER）分别成线，断点保留历史代表团的统计边界。可对照1988年东德游泳、西德田径与1992年德国赛艇，观察各队的项目构成；这些图不能直接证明优势的承接。折线采用历史奖牌枚数，身体图谱展开成员获奖记录。文化资料提供背景线索，奖牌数量本身无法估计文化的作用。</p></div>
         <p class="story-links"><a href="https://www.olympics.com/ioc/news/barcelona-1992-a-city-turning-towards-the-sea-and-winning-the-hearts-of-the-world" target="_blank" rel="noreferrer">IOC 巴塞罗那届次背景 ↗</a></p>
       </section>
       <AthleteArchive v-if="show('athlete-archive')" :names="context.names" :sports="context.sports" @pick="emit('pick',$event)" @records="emit('records',$event)" @jump="emit('jump',$event)"/>

@@ -1,7 +1,7 @@
 {
-  "captured": "2026-11-07",
+  "captured": "2026-11-09",
   "dataVersion": "2026-11-06-v2",
-  "note": "Actual running frontend, scrolled to the story and topic cards; motion at rest.",
+  "note": "Actual running frontend after editorial copy revision, scrolled to the story and topic cards; motion at rest.",
   "pictures": [
     {
       "file": "docs/images/cards/desktop.png",
@@ -10,8 +10,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 1002784,
-      "sha256": "e7045c0ea98af702b60768c21ba40500e46d074fe58164da527b24640e1405c4"
+      "bytes": 990356,
+      "sha256": "e53a45cc44856a7227c13a1a0c69292e2770e9dcd0944ec4084d55fed6622a39"
     },
     {
       "file": "docs/images/cards/mobile.png",
@@ -20,8 +20,8 @@
         "width": 390,
         "height": 1100
       },
-      "bytes": 329412,
-      "sha256": "9282706381bad78e70ae8736a9a9bf85c5e24c0e6b5a201e8fc708d1e902419d"
+      "bytes": 339161,
+      "sha256": "18d5413ce9aebb1b3f80893c1dff4d090c035f09c3c01f7b6e77f28b41b0e120"
     }
   ]
 }

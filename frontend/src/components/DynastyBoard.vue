@@ -26,10 +26,10 @@ const ticks=[1896,1920,1948,1972,1996,2024]
 <template>
   <section id="dynasty-board" class="atlas-module dynasty-board" aria-labelledby="dynasty-title">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">DYNASTIES / 王朝链</p><h3 id="dynasty-title">一个小项，被同一支代表团统治多久？</h3></div>
-      <p>同一小项在连续实际届次中由同一代表团夺金的最长纪录。横轴是年份，圆点是每一次卫冕；停办届次自动跳过。</p>
+      <div><p class="eyebrow">DYNASTIES / 王朝连冠</p><h3 id="dynasty-title">单一小项的最长统治纪录</h3></div>
+      <p>追踪同一代表团在单一小项上跨届连续夺金的最长序列。横轴为年份，圆点代表历次卫冕（因战停办届次顺延计算）。</p>
     </div>
-    <p v-if="!chains.length" class="empty-state">当前快照没有连冠链结果。</p>
+    <p v-if="!chains.length" class="empty-state">当前快照未包含连冠链数据。</p>
     <template v-else>
       <div class="dynasty-scroll">
         <svg :viewBox="`0 0 ${WIDTH} ${viewHeight}`" role="img" aria-label="小项连冠链时间条">
@@ -48,8 +48,8 @@ const ticks=[1896,1920,1948,1972,1996,2024]
           </g>
         </svg>
       </div>
-      <p class="chart-source">小项金牌结果 · 团体与并列金按届收敛为一枚 · 仅含以 Men's/Women's 命名的小项，2020/2024 泛化小项不参与连冠，因此链条止于 2016 · 空缺届次（含战停）不中断计数也不补记卫冕</p>
-      <p class="scope-note">美国的男子撑杆跳从 1896 到 1968 连赢 16 届，直到 1972 慕尼黑才被打破；肯尼亚 3000 米障碍与韩国射箭女团的王朝延续到里约。连冠描述结果序列，不解释为训练制度或基因优势。</p>
+      <p class="chart-source">小项金牌结果，团体及并列金按届计一次 · 仅含明确以Men's/Women's命名的小项 · 2020/2024标签泛化，链条止于2016 · 无记录或停办届次不补记卫冕</p>
+      <p class="scope-note">美国男子撑杆跳高自1896年至1968年连续16届夺金，1972年终结；肯尼亚男子3000米障碍赛与韩国射箭女团的连冠延续至里约。这里只描述结果序列，不据此解释训练制度或其他原因。</p>
     </template>
   </section>
 </template>

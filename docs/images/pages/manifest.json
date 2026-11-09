@@ -8,8 +8,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 1691546,
-      "sha256": "e55e2a297249a3db50cb51a0b16a5d0102dff61dd597cf4d11c7a6bbe1705d52"
+      "bytes": 1693715,
+      "sha256": "971217f001122b62240d72014835c7d2aa28066b57ae20db9419ac08bce2f32a"
     },
     {
       "file": "docs/images/pages/medals.png",
@@ -18,8 +18,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 1020297,
-      "sha256": "601bf1b49c422fb90f5f48534c74e4b03b38ffb550decb365b92bbee023d7f3e"
+      "bytes": 1021051,
+      "sha256": "841b789fb983c4e439324b052a1c2f9a4e77a2f97f96ece673b08c10666a726c"
     },
     {
       "file": "docs/images/pages/countries.png",
@@ -28,8 +28,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 610920,
-      "sha256": "3519eaac0ecce07d92cb8019db0d81f2ea3a966c3a4211334403e57d9b22fcc2"
+      "bytes": 614251,
+      "sha256": "239329c7be9c4518302b1bec1467c1e5d4c387852a6eaee1e8e42205061cf710"
     },
     {
       "file": "docs/images/pages/journeys.png",
@@ -38,8 +38,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 818292,
-      "sha256": "8028cf5623d62dea78b2d9a55d010cf566d119715a7ea3422bde6a3b87d56291"
+      "bytes": 822178,
+      "sha256": "bf267ce79d029f78eb61676f2f9d69c853bf1f14d988d9d614bfe8cb60d8f3a6"
     },
     {
       "file": "docs/images/pages/country-structure.png",
@@ -48,8 +48,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 863579,
-      "sha256": "e04cf49e04b2611b0f6b5f576ba337c2c7aa386f9041435ff396142633184e00"
+      "bytes": 862655,
+      "sha256": "1cfd04c3b88c30451219961b1fdb5503a13901c8460e0d9593992c1da63c7718"
     },
     {
       "file": "docs/images/pages/women.png",
@@ -58,8 +58,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 946929,
-      "sha256": "77f27f3378cfd8f23b39a75f82e9e506034c3f02c70dffc9e3775a2d789f64a8"
+      "bytes": 948089,
+      "sha256": "de3ed3b4477be55ffb1bd0d9502569a2f3679d5e953eed8be743835e1acf888e"
     },
     {
       "file": "docs/images/pages/sports.png",
@@ -68,8 +68,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 976841,
-      "sha256": "66f01c94e4e31e6c4c00b830d8869d1c3aa5ec6e1b9b98197ddf2b4a7ad71fe2"
+      "bytes": 979756,
+      "sha256": "132722b9d693be8a7d16d542d87d907a0112ead0a9a9d92bbef99e3bbf6bec59"
     },
     {
       "file": "docs/images/pages/insights.png",
@@ -78,8 +78,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 889000,
-      "sha256": "97a989ed96e7a810641fa57c3c487021452ae2481bb4da459d56fc010c65d8b9"
+      "bytes": 914579,
+      "sha256": "9e6ac768d34c273aed467946922e04a34c880ddd2413ebfbab5f61c2b3190b96"
     },
     {
       "file": "docs/images/pages/methods.png",
@@ -88,8 +88,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 982278,
-      "sha256": "13fb1c801c829f19a52193b889bea5c18e3d7cc77e574870f91e0f76b3f8a275"
+      "bytes": 982760,
+      "sha256": "3f918d3d1387e37dc903e6599f280e21749da16a59299534a39cc5698235def3"
     },
     {
       "file": "docs/images/pages/sources.png",
@@ -98,8 +98,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 1073289,
-      "sha256": "c670a8e967b9b7522919992e0ad766d0e454794d59a9cdc806703782853781bb"
+      "bytes": 1073827,
+      "sha256": "df2d6afb5dd6d9d7cab241334f5d8a30a1ea470d59e0f77669cf566032c334f3"
     },
     {
       "file": "docs/images/pages/history.png",
@@ -108,8 +108,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 1010667,
-      "sha256": "ed3610ec440935f6ce93e7c1d5e20b558113f73167b9bf24be7c6c3ded274170"
+      "bytes": 1017441,
+      "sha256": "457da85ca01be8673a241af910521d0a504b47c1fcd33d07634f0041cb7844e4"
     },
     {
       "file": "docs/images/pages/dynasty.png",
@@ -118,8 +118,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 1188001,
-      "sha256": "e55ef6663e3a78da724c16df7143b1e6880b78a1ba873cc54254b88069725431"
+      "bytes": 1188134,
+      "sha256": "a33d9ec6b4121ab0c6d882c4803f110cf537a2371c134e371cf041403efb10ec"
     },
     {
       "file": "docs/images/pages/directory.png",
@@ -128,8 +128,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 434241,
-      "sha256": "7f07302dce554592e57654a76078c6de418ddb6d43d38552b85eca3eaeb3288d"
+      "bytes": 434585,
+      "sha256": "18110a5a94e4a337737a414cf852e76ca611b57d37fd3a442db478e076fd0164"
     },
     {
       "file": "docs/images/pages/reader-tools.png",
@@ -138,8 +138,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 938334,
-      "sha256": "1a93934bbae297355e964db3233dd6ca686d42fba736a90767c3b0d322757580"
+      "bytes": 938797,
+      "sha256": "2a313490b5549992f1fb825d33f78cc638cee723dda46036461e2dc5d5d7046e"
     },
     {
       "file": "docs/images/pages/nav-glass.png",
@@ -148,8 +148,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 1349818,
-      "sha256": "31ad1974189857da91dd7a025c652420964d8dde5afc048c3427e757b0b4a330"
+      "bytes": 1351973,
+      "sha256": "d8db59f2dda702e74f686f2092bdf72da65a6d084f8ae720a830a1b4142b4802"
     },
     {
       "file": "docs/images/pages/mobile-menu.png",
@@ -158,8 +158,8 @@
         "width": 390,
         "height": 950
       },
-      "bytes": 276508,
-      "sha256": "3b427e126030352a2be4ad06c38b9db1971659d697cb238b0832fe73070160aa"
+      "bytes": 277791,
+      "sha256": "bbf5c0dad86d8590365597b17a964c67f71c1e235941aba242ca8279cf2d427a"
     },
     {
       "file": "docs/images/pages/mobile-countries.png",
@@ -168,8 +168,8 @@
         "width": 390,
         "height": 950
       },
-      "bytes": 240465,
-      "sha256": "0044b7fb4f570a4b6ac964f7a5fc2246b2e930bc27da670759dc87656e17561d"
+      "bytes": 250363,
+      "sha256": "635db0a9263a325fcdb2ac3d4a601268c453819309d508d144805251ad9066f8"
     },
     {
       "file": "docs/images/pages/mobile-nav-glass.png",
@@ -178,8 +178,8 @@
         "width": 390,
         "height": 950
       },
-      "bytes": 315470,
-      "sha256": "5dbcf1fbde5bb5e67b76e09269a2edde609ca425c24a9e5e173bab739f6bc522"
+      "bytes": 317904,
+      "sha256": "77d049d3e80f6c7fb8bb3433bcb407fe1f4ebcb52d789c8bce4cca26b24aae71"
     }
   ]
 }

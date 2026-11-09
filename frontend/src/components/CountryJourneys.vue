@@ -213,10 +213,10 @@ function inspect() {
 <template>
   <section id="country-journeys" class="atlas-module country-journeys" aria-labelledby="journey-title" :aria-busy="busy">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">一队一条时间轴 / ROAD TO THE PODIUM</p><h3 id="journey-title">从首秀，到领奖台。</h3></div>
-      <p>每个点对应一届夏奥。沿着奖牌折线，看每支代表团何时第一次参赛、用了几届走到领奖台。</p>
+      <div><p class="eyebrow">一队一条时间轴 / ROAD TO THE PODIUM</p><h3 id="journey-title">从奥运首秀，到首登领奖台。</h3></div>
+      <p>沿着三十届夏奥时间线，观察各代表团何时首次亮相、历经几届夺得首牌，以及突破之后的长期走势。</p>
     </div>
-    <p v-if="busy" class="small-note" role="status">正在读取各队的奥运旅程…</p>
+    <p v-if="busy" class="small-note" role="status">正在读取代表团奥运时间轴…</p>
     <div v-else-if="failure" class="empty-state" role="alert">暂时无法读取代表团时间轴。 <button class="outline-button" @click="load">重试</button></div>
     <template v-else-if="data && team">
       <div ref="detail" class="journey-detail">
@@ -237,12 +237,12 @@ function inspect() {
             <small>累计 {{ team.editions }} 个有参赛证据的届次</small>
           </article>
           <article>
-            <Sparkles :size="17"/><span>首个获奖届次</span><strong>{{ team.firstMedal ?? '尚未获奖' }}</strong>
+            <Sparkles :size="17"/><span>首次获奖</span><strong>{{ team.firstMedal ?? '尚未获奖' }}</strong>
             <small>{{ team.firstMedalEdition ? `第 ${team.firstMedalEdition} 次参赛获奖` : '统计至巴黎 2024' }}</small>
           </article>
         </div>
-        <Chart reading="横轴每点是一届，纵轴是所选奖牌类别的枚数。圆点标首秀、菱形标首奖；断点表示未见参赛证据。" interaction="点年份查看当届金银铜 · 滑块可放大一段历史" :option="chart" :label="team.name+' · 夏奥奖牌逐届走势'" :height="320"
-          source="奖牌 / 枚 · 历史奖牌表与巴黎政府结果 · 圆标为首秀，菱形为首次获奖 · 折线断点表示未见参赛记录"
+        <Chart reading="横轴为届次，纵轴为所选类别的奖牌枚数。圆点标示首秀，菱形标示首奖；断点表示未见参赛证据。" interaction="点击年份查看当届金银铜明细 · 拖动滑块缩放历史区间" :option="chart" :label="team.name+' · 历届夏奥奖牌走势'" :height="320"
+          source="奖牌 / 枚 · 历史奖牌表与巴黎政府结果 · 圆点为首秀、菱形为首奖 · 断点表示未见参赛证据"
           @select="pickPoint"/>
         <div class="journey-stations" role="group" aria-label="查看各届参赛和奖牌状态">
           <button v-for="(edition, index) in data.years" :key="edition"
@@ -256,14 +256,14 @@ function inspect() {
             <strong>{{ year }} · {{ data.cities[pointIndex] }}</strong>
             <span>{{ labelFor(team, year, point) }}</span>
             <p v-if="point">共 {{ medalTotal(point) }} 枚 · 金 {{ point.medals[0] }} · 银 {{ point.medals[1] }} · 铜 {{ point.medals[2] }}</p>
-            <p v-if="point && point.records === null">该届参赛由奖牌表证实，课程数据无对应明细。</p>
+            <p v-if="point && point.records === null">该届参赛记录见于历史奖牌表，赛题 CSV 未载入明细。</p>
           </div>
           <button v-if="canInspect" class="outline-button" @click="inspect">查看同届身体图谱 <ArrowUpRight :size="13"/></button>
         </div>
         <details class="method-details journey-method">
           <summary>查看逐届明细与统计口径</summary>
-          <p>参赛以课程记录或奖牌表为证。历史与 2024 均用奖牌枚数，团体按小项结果计一枚。1956 墨尔本与斯德哥尔摩合计为一届，东京以届次名称 2020 标记。</p>
-          <p>缺少参赛证据时留空，有参赛证据且奖牌表为零时记 0。早期混合代表队单列。黎巴嫩 LIB/LBN 和难民代表团 ROT/EOR 的同队代码已对齐，其他历史代表团保留原代码。</p>
+          <p>参赛状态综合赛题CSV与历史奖牌表核定，奖牌数统一用「枚」（团体按小项结果计一枚）。1956年合并墨尔本与斯德哥尔摩，东京沿用届次年份2020。</p>
+          <p>缺少参赛证据时留空，有参赛证据且未获奖时记0。早期混合代表队单列；黎巴嫩LIB/LBN与难民代表团ROT/EOR的同队代码已对齐，其余历史代表团保留原代码。</p>
           <p class="story-links"><a :href="data.sources.historical" target="_blank" rel="noreferrer">历史奖牌表 <ArrowUpRight :size="12"/></a><a :href="data.sources.paris" target="_blank" rel="noreferrer">巴黎政府结果 <ArrowUpRight :size="12"/></a></p>
           <div class="table-scroll">
             <table>
@@ -279,12 +279,12 @@ function inspect() {
           </div>
         </details>
         <section id="first-medal-followup" class="journey-followup" aria-labelledby="followup-title">
-          <div class="atlas-module-heading"><div><p class="eyebrow">AFTER THE FIRST / 首奖之后</p><h4 id="followup-title">突破之后，奖牌有没有延续？</h4></div><p>从首奖届次往后，寻找两次有证据的实际参赛。这里固定展示全部奖牌枚数，便于比较突破是否延续。</p></div>
+          <div class="atlas-module-heading"><div><p class="eyebrow">AFTER THE FIRST / 首奖之后</p><h4 id="followup-title">零的突破之后，奖牌能否延续？</h4></div><p>追踪首奖之后的两次实际参赛，跳过未见参赛证据的届次。此处固定统计全部奖牌枚数，区分再次获奖、参赛无奖与观察不足。</p></div>
           <div class="route-picks" role="group" aria-label="首奖之后的案例"><button v-for="noc in ['FIJ','KOS','LCA','SMR']" :key="noc" :aria-pressed="country===noc" @click="openJourney(noc,2024)">{{data.teams.find(t=>t.noc===noc)?.name ?? noc}}</button></div>
           <p v-if="!team.firstMedal" class="scope-note">{{team.name}}截至巴黎2024未见夏奥获奖记录，尚不能观察首奖后的延续。</p>
           <template v-else>
             <div class="followup-stops" :data-followup-country="team.noc">
-              <button class="followup-stop breakthrough" @click="selectJourneyYear(team.firstMedal!)"><small>第一次获奖</small><strong>{{team.firstMedal}}</strong><span>{{medalTotal(team.points[data.years.indexOf(team.firstMedal)])}} 枚</span></button>
+              <button class="followup-stop breakthrough" @click="selectJourneyYear(team.firstMedal!)"><small>首次获奖</small><strong>{{team.firstMedal}}</strong><span>{{medalTotal(team.points[data.years.indexOf(team.firstMedal)])}} 枚</span></button>
               <template v-for="index in [0,1]" :key="index">
                 <button v-if="team.followup.participations[index]" class="followup-stop" :class="{zero:!team.followup.participations[index].total}" @click="selectJourneyYear(team.followup.participations[index].year)"><small>之后第 {{index+1}} 次实际参赛</small><strong>{{team.followup.participations[index].year}}</strong><span>{{team.followup.participations[index].total}} 枚</span><em v-if="!team.followup.participations[index].total">参赛，未获奖</em></button>
                 <article v-else class="followup-stop pending"><small>之后第 {{index+1}} 次实际参赛</small><strong>待观察</strong><span>截至2024无后续观测</span></article>
@@ -296,8 +296,8 @@ function inspect() {
         <AthleteRoute v-if="athlete && team.noc === athlete.noc" :story="athlete"/>
       </div>
       <div class="first-medal-notes">
-        <p class="eyebrow">巴黎 2024 / 等到第一枚</p>
-        <p>巴黎有 <b>{{ previouslyAwarded + stillWaiting }}</b> 支参赛代表团本届未获奖。其中 <b>{{ previouslyAwarded }}</b> 支以前获过奖，<b>{{ stillWaiting }}</b> 支至今未在这份夏奥奖牌表中获奖。</p>
+        <p class="eyebrow">巴黎 2024 / 首奖新军</p>
+        <p>巴黎2024有<b>{{ previouslyAwarded + stillWaiting }}</b>支参赛代表团未获奖：其中<b>{{ previouslyAwarded }}</b>支曾有奖牌记录，<b>{{ stillWaiting }}</b>支截至巴黎未在这份夏奥奖牌表中获奖。同届有四支代表团迎来首枚奖牌，可点下方案例查看。</p>
         <div class="route-picks" role="group" aria-label="巴黎首奖故事">
           <button v-for="row in firstTeams" :key="row.noc" :aria-pressed="team.noc === row.noc"
             @click="openJourney(row.noc, 2024)">{{ row.name }} · 第 {{ row.firstMedalEdition }} 次参赛获奖 <ArrowUpRight :size="12"/></button>
@@ -306,14 +306,14 @@ function inspect() {
       <ExplorationPanel name="journey-index" label="全部代表团的时间轴图集">
       <div class="journey-index">
         <div class="atlas-module-heading">
-          <div><p class="eyebrow">代表团图集 / {{ data.teams.length }} 条轨迹</p><h4>每一队，都有自己的曲线。</h4></div>
-          <p>小图按各队峰值缩放。选中一队，可以查阅同一条曲线的逐届枚数。</p>
+          <div><p class="eyebrow">代表团图集 / {{ data.teams.length }} 条轨迹</p><h4>232 支代表团的百年轨迹</h4></div>
+          <p>微型折线图按各队历史峰值独立缩放，点击任一卡片可展开该队逐届奖牌明细。</p>
         </div>
         <div class="journey-controls">
           <label class="control-group">查找代表团<input v-model="query" type="search" placeholder="输入名称或代码" aria-label="搜索代表团"/></label>
           <label class="control-group">筛选轨迹<select v-model="filter" aria-label="筛选首奖或未获奖代表团">
-            <option value="all">所有代表团</option><option value="first">巴黎迎来首枚奖牌</option>
-            <option value="waiting">巴黎参赛，至今未获奖</option><option value="return">曾获奖，巴黎未获奖</option>
+            <option value="all">全部代表团</option><option value="first">巴黎首夺奖牌</option>
+            <option value="waiting">巴黎参赛，夏奥尚无奖牌记录</option><option value="return">历史曾获奖，巴黎零奖牌</option>
           </select></label>
         </div>
         <div v-if="thumbnails.length" class="journey-grid">
@@ -329,7 +329,7 @@ function inspect() {
             <span class="journey-thumbnail-notes">首秀 {{ item.row.debut }} <i></i>{{ item.row.firstMedal ? '首奖 '+item.row.firstMedal : '尚未获奖' }}</span>
           </button>
         </div>
-        <p v-else class="empty-state" role="status">没有找到符合条件的代表团。</p>
+        <p v-else class="empty-state" role="status">未找到符合筛选条件的代表团。</p>
         <div v-if="results.length" class="journey-pagination">
           <span aria-live="polite">共 {{ results.length }} 队 · 第 {{ page }} / {{ pageCount }} 页</span>
           <button class="outline-button" :disabled="page === 1" @click="page--"><ChevronLeft :size="15"/>上一页</button>

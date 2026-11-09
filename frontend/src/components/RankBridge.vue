@@ -104,8 +104,8 @@ function inspect(){
 <template>
   <section id="rank-bridge" class="atlas-module rank-bridge" aria-labelledby="rank-bridge-title">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">S2 / CHANGE THE UNIT</p><h3 id="rank-bridge-title">荷兰的名次为什么会变？</h3></div>
-      <p>巴黎的荷兰有 67 条成员金牌记录，按该口径排第 3。改数实际颁发的奖牌，15 枚排第 6。把同一代表团的两个位置连起来，再拆到项目。</p>
+      <div><p class="eyebrow">S2 / CHANGE THE UNIT</p><h3 id="rank-bridge-title">荷兰的名次为何随口径改变？</h3></div>
+      <p>巴黎2024，荷兰有67条成员金牌记录，按此口径列第3；改数金牌枚数，15枚列第6。连接同一代表团在两种口径下的位置，再按项目查看差异。</p>
     </div>
     <div class="section-controls supplement-controls">
       <div class="segmented" role="group" aria-label="巴黎排名连线指标">
@@ -113,7 +113,7 @@ function inspect(){
         <button :class="{selected:metric==='total'}" :aria-pressed="metric==='total'" @click="metric='total'">总牌</button>
       </div>
       <label class="control-group">巴黎代表团<select :value="pair?.record.noc??''" aria-label="巴黎排名连线代表团" @change="pickTeam(($event.target as HTMLSelectElement).value)">
-        <option disabled value="">选择一支巴黎代表团</option><option v-for="noc in teams" :key="noc" :value="noc">{{cname(noc)}} · {{noc}}</option>
+        <option disabled value="">选择巴黎代表团</option><option v-for="noc in teams" :key="noc" :value="noc">{{cname(noc)}} · {{noc}}</option>
       </select></label>
       <button class="outline-button" @click="metric='gold';emit('pick',{year:2024,country:'NED',sport:'Hockey'})">定位荷兰曲棍球</button>
     </div>
@@ -121,7 +121,7 @@ function inspect(){
     <p v-else-if="rankBusy" class="small-note" role="status">正在对照巴黎名次…</p>
     <template v-else>
       <div class="bridge-workbench">
-        <Chart reading="固定巴黎 2024。每条线连接同一代表团在两种口径下的名次，越靠上排名越高，橙线为当前选择。" interaction="点击连线或下拉框选择队伍，再展开下方项目" :option="bridgePlot" label="同一代表团，在两张榜上的位置" :height="280" source="绘出任一口径前八及所选队。两侧各按所选指标降序，同值共享名次，指标为零无名次。" @select="pickLine"/>
+        <Chart reading="固定巴黎 2024。斜线连接同一代表团在两种统计口径下的排名，位置越靠上名次越高，橙线为当前选中队伍。" interaction="点击连线或下拉框选择代表团，展开下方项目明细" :option="bridgePlot" label="同一代表团在两种口径下的名次位移" :height="280" source="任一口径前八名及当前所选队伍 · 各按所选数量降序，同值共享名次，零值无名次" @select="pickLine"/>
         <div v-if="pair" class="bridge-readout">
           <p class="eyebrow">PARIS / {{pair.record.noc}}</p>
           <h4>{{cname(pair.record.noc)}}</h4>
@@ -130,14 +130,14 @@ function inspect(){
             <ArrowRight :size="18"/>
             <div><strong>{{pair.medal[metric]}}<small>枚</small></strong><span>{{rankText(pair.medal.rank)}}</span></div>
           </div>
-          <p v-if="pair.record.noc==='NED'">荷兰曲棍球的男队和女队各得一金，结果表共 2 枚。课程表为队员逐行留档，因此有 35 条该项目金牌记录。</p>
-          <p v-else>逐项展开两种计数。成员数、并列获奖、字段粒度和来源缺口都可能影响两表之间的差异。</p>
-          <button v-if="names[pair.record.noc]" class="outline-button" @click="emit('pick',{year:2024});emit('jump','body-atlas')">带着代表团看身体图谱<ArrowUpRight :size="14"/></button>
+          <p v-if="pair.record.noc==='NED'">荷兰男、女曲棍球队双双夺金，奖牌榜计2枚金牌；而运动员明细表为每位出场队员建档，共记入35条金牌记录。</p>
+          <p v-else>按项目对照两种计数。成员数、并列结果、字段粒度与来源覆盖缺口都可能影响两表差异。</p>
+          <button v-if="names[pair.record.noc]" class="outline-button" @click="emit('pick',{year:2024});emit('jump','body-atlas')">进入该代表团身体图谱<ArrowUpRight :size="14"/></button>
         </div>
-        <p v-else class="bridge-readout">当前观察队伍未出现在巴黎快照里。可从上方下拉框选择巴黎的 206 支代表团。</p>
+        <p v-else class="bridge-readout">当前代表团未出现在巴黎2024快照中，请从上方下拉菜单选择206支当届参赛队伍。</p>
       </div>
       <div v-if="pair" class="bridge-projects">
-        <div class="section-controls supplement-controls"><h4>拆到项目</h4><button v-if="selectedGroup?.records[metric]" class="outline-button" @click="inspect"><Search :size="14"/>查看{{sname(sport)}}原始获奖记录</button></div>
+        <div class="section-controls supplement-controls"><h4>拆解至项目</h4><button v-if="selectedGroup?.records[metric]" class="outline-button" @click="inspect"><Search :size="14"/>查看{{sname(sport)}}原始获奖记录</button></div>
         <p v-if="groupError" class="api-error" role="alert">{{groupError}}</p>
         <p v-else-if="groupBusy" class="small-note" role="status">正在展开项目…</p>
         <div v-else-if="visibleGroups.length" class="route-picks bridge-group-list">
@@ -145,7 +145,7 @@ function inspect(){
             <span>{{sname(group.sport)}}</span><strong>{{group.records[metric]}} 条 <i>→</i> {{group.medals[metric]}} 枚</strong>
           </button>
         </div>
-        <p v-else class="small-note">这支队伍在当前指标下没有获奖项目。</p>
+        <p v-else class="small-note">该代表团在当前指标下无获奖项目。</p>
       </div>
       <p class="story-links"><a :href="parisSource" target="_blank" rel="noreferrer">法国体育主管部门巴黎结果 ↗</a></p>
     </template>

@@ -90,8 +90,8 @@ onBeforeUnmount(()=>{stop();observer?.disconnect();chart?.dispose()})
 <template>
   <section id="medal-race" class="atlas-module medal-race" aria-labelledby="race-title">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">CENTURY IN MOTION / 百年追逐</p><h3 id="race-title">三十届奖牌榜，一场追逐赛。</h3></div>
-      <p>从雅典 1896 到巴黎 2024，看领奖台上的名字如何更替。历史代码分别保留：苏联、独联体、俄罗斯不是一条线。</p>
+      <div><p class="eyebrow">CENTURY IN MOTION / 百年追逐</p><h3 id="race-title">三十届奖牌榜，百年追逐。</h3></div>
+      <p>从1896年雅典到2024年巴黎，追踪领奖台格局的更替。历史代表团代码独立统计：苏联、独联体与俄罗斯分列。</p>
     </div>
     <p v-if="busy" class="small-note" role="status">正在读取百年奖牌序列…</p>
     <div v-else-if="failure" class="empty-state" role="alert">暂时无法读取奖牌序列。<button class="outline-button" @click="load">重试</button></div>

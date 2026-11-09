@@ -52,8 +52,8 @@ watch(()=>props.country,()=>{
 <template>
   <section id="medal-map" class="atlas-module" aria-labelledby="medal-map-title">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">PARIS / WHERE THE MEDALS WENT</p><h3 id="medal-map-title">奖牌的地理落点</h3></div>
-      <p>固定巴黎 2024。每点是一支代表团，圆面积表示奖牌枚数。先选地区放大，再点队伍查看其首秀与首奖。</p>
+      <div><p class="eyebrow">PARIS / WHERE THE MEDALS WENT</p><h3 id="medal-map-title">奖牌的地理分布</h3></div>
+      <p>固定巴黎 2024。圆点面积对应代表团奖牌枚数。可按区域缩放，点击代表团查看其首秀与首奖轨迹。</p>
     </div>
     <div class="section-controls supplement-controls">
       <label class="control-group">巴黎代表团<select :value="active?.noc??''" aria-label="奖牌地图代表团" @change="select(($event.target as HTMLSelectElement).value)">
@@ -66,11 +66,11 @@ watch(()=>props.country,()=>{
     <div class="map-controls" role="group" aria-label="地图缩放">
       <button class="outline-button" :disabled="zoom>=4" aria-label="放大奖牌地图" @click="zoom=Math.min(4,zoom*1.5)">＋ 放大</button>
       <button class="outline-button" :disabled="zoom<=1" aria-label="缩小奖牌地图" @click="zoom=Math.max(1,zoom/1.5)">− 缩小</button>
-      <button class="text-button" @click="reset">恢复完整世界</button>
-      <span>欧洲与加勒比海点位较密，可选地区或从下方名单定位</span>
+      <button class="text-button" @click="reset">还原世界视图</button>
+      <span>欧洲与加勒比地区点位密集，可切换区域放大或从下方列表定位</span>
     </div>
     <svg class="olympic-route-map medal-world-map" :viewBox="bounds.join(' ')" preserveAspectRatio="xMidYMid meet" role="group" aria-label="巴黎奖牌世界分布地图">
-      <title>巴黎 2024 · 奖牌按代表团所在地绘制</title>
+      <title>巴黎 2024 · 代表团奖牌地理分布</title>
       <image href="/media/olympic-map-land.svg" width="720" height="360"/>
       <path d="M0 180H720 M360 0V360" class="map-graticule" aria-hidden="true"/>
       <circle v-if="pin&&contains(bounds,pin)" :cx="pin.x" :cy="pin.y" :r="radius(Math.max(6,pin.r+4))" class="map-halo" aria-hidden="true"/>
@@ -81,22 +81,22 @@ watch(()=>props.country,()=>{
         <title>{{cname(row.noc)}} {{row.noc}} · {{row.medals}} 枚</title>
       </circle>
     </svg>
-    <div class="map-key"><span><i></i>获奖 · 圆越大奖牌越多</span><span><i class="zero"></i>零奖牌</span><span><i class="selected"></i>当前代表团</span></div>
+    <div class="map-key"><span><i></i>获奖 · 圆面积对应枚数</span><span><i class="zero"></i>零奖牌</span><span><i class="selected"></i>当前代表团</span></div>
     <div class="medal-map-reading" aria-live="polite">
-      <span>实心圆面积表示奖牌枚数，空心小圆表示本届零奖牌。</span>
+      <span>实心圆面积编码奖牌枚数，空心小圆代表本届零奖牌。</span>
       <template v-if="active">
-        <strong>{{cname(active.noc)}} · {{active.medals}} 枚<span v-if="!pin"> · 无单一地理落点</span><span v-else-if="!contains(bounds,pin)"> · 位于当前范围外</span></strong>
+        <strong>{{cname(active.noc)}} · {{active.medals}} 枚<span v-if="!pin"> · 无单一地理坐标</span><span v-else-if="!contains(bounds,pin)"> · 位于当前视图外</span></strong>
         <button v-if="pin&&!contains(bounds,pin)" class="outline-button" @click="reset">定位当前代表团</button>
         <button class="outline-button" @click="select(active.noc);emit('jump','country-journeys')">查看代表团时间轴<ArrowUpRight :size="13"/></button>
       </template>
     </div>
     <details class="data-details">
-      <summary>从名单定位 <span>当前范围 {{visible.length}} 支代表团</span></summary>
+      <summary>从列表定位 <span>当前范围 {{visible.length}} 支代表团</span></summary>
       <div class="map-team-list" role="group" aria-label="地图当前范围代表团">
         <button v-for="row in [...visible].sort((a,b)=>b.medals-a.medals)" :key="row.noc" :aria-pressed="row.noc===country" @click="select(row.noc)"><span>{{cname(row.noc)}}</span><small>{{row.noc}} · {{row.medals}} 枚</small></button>
       </div>
     </details>
-    <p class="chart-source">用 Natural Earth 地域标签坐标表示所在地域。AIN 和 EOR 收入名单，地图无点位。获奖筛选下，所选代表团仍可定位。</p>
+    <p class="chart-source">坐标取自Natural Earth地域标签。个人中立运动员（AIN）与难民代表团（EOR）收入列表，地图无单一落点；获奖筛选下仍保留当前所选代表团。</p>
     <p class="story-links"><a :href="data.source" target="_blank" rel="noreferrer">Natural Earth 地理数据快照 ↗</a><a :href="source" target="_blank" rel="noreferrer">巴黎奖牌结果 ↗</a></p>
   </section>
 </template>

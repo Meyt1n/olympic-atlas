@@ -19,10 +19,10 @@ const callouts=computed(()=>{
 <template>
  <figure class="body-figure" :data-body-figure="uid">
   <figcaption><span>{{name}}</span><small>{{profile.year}} · {{profile.noc}}</small><strong>{{profile.totals[metric]}}<i>{{profile.unit}}</i></strong></figcaption>
-  <p v-if="!profile.participated" class="body-no-entry">该届未见此代表团的参赛记录</p>
+  <p v-if="!profile.participated" class="body-no-entry">该届未见此代表团参赛记录</p>
   <svg class="body-svg" :viewBox="meta.viewBox" role="group" :aria-label="name+' '+profile.year+'运动项目身体图谱'" @mouseleave="emit('hover','')">
    <title>{{name}} {{profile.year}} 运动项目身体图谱</title>
-   <desc>每个研究项目占一个固定色块；颜色越深，当前指标越高。点击色块查看对应数据。部位和面积是设计隐喻。</desc>
+   <desc>53个研究项目组固定映射于人体色块。颜色越深，当前指标越高；点击色块查看明细。部位与面积是视觉隐喻，不编码数量。</desc>
    <defs>
     <clipPath v-for="r in meta.regions" :key="r.id" :id="uid+'-'+r.id"><path :d="r.path"/></clipPath>
     <pattern :id="uid+'-hatch'" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#f8f7f2"/><path d="M-1 1 5 7M3-1 9 5" stroke="#dbdcd7" stroke-width=".6"/></pattern>

@@ -12,7 +12,7 @@ const activePoint = computed(() => props.story.points[selected.value])
 <template>
   <article class="athlete-route" aria-labelledby="athlete-route-title">
     <div>
-      <p class="eyebrow">沿着首枚奖牌 / ATHLETE ROUTE</p>
+      <p class="eyebrow">首奖之路 / ATHLETE ROUTE</p>
       <h4 id="athlete-route-title">{{ story.name }} <small>{{ story.latin }}</small></h4>
       <p>{{ story.result }}</p>
       <div class="route-picks" role="group" aria-label="训练路线站点">
@@ -27,8 +27,8 @@ const activePoint = computed(() => props.story.points[selected.value])
       </p>
     </div>
     <figure>
-      <OlympicRouteMap :points="story.points" :active="selected" region="caribbean" label="圣卢西亚、牙买加、奥斯汀三地路线"/>
-      <figcaption>按成长地、求学地、训练地依次连线。上方按钮可逐站阅读 · Natural Earth 陆地底图</figcaption>
+      <OlympicRouteMap :points="story.points" :active="selected" region="caribbean" label="圣卢西亚、牙买加、奥斯汀三地成长与训练路线"/>
+      <figcaption>依次连接成长地、求学地与训练地 · 点击上方站点切换详情 · Natural Earth 底图</figcaption>
     </figure>
   </article>
 </template>

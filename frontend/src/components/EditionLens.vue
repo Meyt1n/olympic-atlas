@@ -72,10 +72,10 @@ function select(point:{name?:string}){
         <article v-for="item in supply" :key="item.name"><span>{{item.name}}</span><strong>{{item.unit==='%'?pct(item.get(current)):num(item.get(current))}}<small v-if="item.unit!=='%'">{{item.unit}}</small></strong></article>
       </div>
       <div class="chart-grid">
-        <Chart v-for="item in supply" :key="item.name" reading="横轴是实际举办的夏奥届次，纵轴的数量或份额见图名。虚线标出当前选择的届次。" interaction="点击年份切换全站届次" :option="plot([item],item.unit,item.unit==='%')" :label="item.name+' · 逐届'" :height="158"
+        <Chart v-for="item in supply" :key="item.name" reading="横轴为实际举办的夏奥届次，纵轴指标见图名。虚线标示当前所选届次。" interaction="点击年份切换全局届次" :option="plot([item],item.unit,item.unit==='%')" :label="item.name+' · 逐届'" :height="158"
           :source="item.unit==='项'?'IOC 赛程附表 / 项':'历史奖牌表与巴黎政府结果 / '+(item.unit==='%'?'份额':item.unit)" @select="select"/>
       </div>
-      <div class="reading-note"><span>读图</span><p>从悉尼到巴黎，正式小项从 300 项增到 329 项，奖牌发放从 927 枚增到 1,044 枚，获奖代表团由 80 支增到 92 支。两届各自前五名的奖牌份额却都约为 38.2%。领奖台覆盖的队伍变多，头部队伍拿走的比例仍接近。沿曲线回看中间各届，可以区分这一对端点的巧合与份额的实际波动。前五按当届奖牌总数选取，分母为当届全部已颁发奖牌。</p></div>
+      <div class="reading-note"><span>读图</span><p>从2000年悉尼到2024年巴黎，正式小项由300项增至329项，颁发奖牌由927枚增至1,044枚，获奖代表团由80支增至92支。两届各自前五名的合计奖牌份额均约38.2%。这是一对端点的比较，中间各届的波动需沿曲线查看。前五按当届奖牌总数选取，分母为当届全部已颁发奖牌。</p></div>
       <p class="story-links"><a :href="data.sources.programme.url" target="_blank" rel="noreferrer">IOC 历届赛程，第 4 页 ↗</a><a :href="data.sources.historical" target="_blank" rel="noreferrer">历史奖牌表 ↗</a><a :href="data.sources.paris" target="_blank" rel="noreferrer">巴黎奖牌结果 ↗</a></p>
       <AwardSupply :names="names??{}" @pick="emit('pick',$event)" @jump="emit('jump',$event)"/>
     </template>
@@ -87,11 +87,11 @@ function select(point:{name?:string}){
         <article><span>混合小项</span><strong>{{current.mixedEvents}}<small>项</small></strong><small>采用 IOC 历史附表分类</small></article>
       </div>
       <div class="chart-grid">
-        <Chart reading="两条线分别用女性人数和女性参赛记录作分子，各除以本来源的参赛总人数或记录总条数。" :option="womenShare" label="女性参与 · 人数与参赛记录的比例" :height="230" source="IOC 赛程附表 / 人；课程 CSV / 运动员–小项记录" @select="select"/>
-        <Chart reading="每柱是一届，紫色数女子小项，金色数混合小项，两部分合计为柱高，单位为项。" :option="womenEvents" label="女子与混合小项 · 逐届赛程" :height="230" source="IOC 女性参与资料，第 6 页夏奥附表；1896 年从 0 起算" @select="select"/>
+        <Chart reading="双线分别呈现 IOC 实际女性参赛人数占比与赛题 CSV 女性参赛记录占比。" :option="womenShare" label="女性参与度 · 实际人数占比与参赛记录占比" :height="230" source="IOC 赛程附表（人） vs 赛题 CSV（运动员–小项记录条数）" @select="select"/>
+        <Chart reading="堆叠柱展示历届女子小项（紫）与混合小项（金）的数量演进。" :option="womenEvents" label="女子与混合小项 · 历届赛程演进" :height="230" source="IOC 女性参与报告第 6 页附表 · 1896年为 0 项" @select="select"/>
       </div>
       <p v-if="year===2024" class="first-medal-notes">巴黎在同一份 IOC 资料里有两种分类。第 {{data.sources.women.page}} 页附表列女子 {{current.womenEvents}} 项、混合 {{current.mixedEvents}} 项。第 {{data.parisText.page}} 页正文列女子 {{data.parisText.womenEvents}} 项、混合 {{data.parisText.mixedEvents}} 项。总小项均为 {{current.events}}，历届图统一采用附表，分类差异待逐项核对。</p>
-      <div class="reading-note"><span>读图</span><p>巴黎的女性参赛记录占 49.1%，IOC 表里的实际女性运动员占约 49.0%。同一运动员可能报名多个小项，所以两条线各自使用本来源的分母。再看赛程，会发现机会也有不同形式。东京附表有 156 个女子小项、18 个混合小项，巴黎变为 151 和 22。比较两届时，应同时观察女性能进入的赛程类型、实际到场人数和参赛记录数量，这三项分别描述赛程机会、参加者与参赛活动。</p></div>
+      <div class="reading-note"><span>读图</span><p>巴黎2024，CSV女性参赛记录占49.1%，IOC实际女性参赛人数占约49.0%；这届两种口径的比例接近，不代表整条历史曲线吻合。两者分别以记录总条数和参赛总人数为分母。按IOC历史附表，东京至巴黎女子小项从156项变为151项，混合小项从18项增至22项。小项设置、实际人数与参赛记录分别描述赛程机会、参加者与参赛活动。</p></div>
       <p class="story-links"><a :href="data.sources.women.url" target="_blank" rel="noreferrer">IOC 女性参与资料，第 3、6 页 ↗</a><a :href="data.sources.programme.url" target="_blank" rel="noreferrer">IOC 参赛人数，第 4 页 ↗</a></p>
     </template>
     <template v-else>
@@ -100,11 +100,11 @@ function select(point:{name?:string}){
         <article><span>不同 Event 文本</span><strong>{{current.eventLabels}}<small>种</small></strong></article>
         <article><span>泛化小项标记</span><strong>{{num(current.genericRows)}}<small>条</small></strong></article>
       </div>
-      <Chart reading="横轴是届次，两条线分别数 IOC 正式比赛小项和课程 Event 字段的不同文本，两者统计对象不同。" :option="programmePlot" label="正式赛程与课程字段覆盖 · 逐届" :height="260" source="IOC 正式小项 vs 全届 CSV 不同 Event 字符串；1916、1940、1944 无实际届次" @select="select"/>
-      <div class="reading-note"><span>读图</span><p>东京赛程有 339 个小项，巴黎为 329 个。课程数据中的巴黎 Event 字段只有 289 种文本，且有 3,535 条记录使用了泛化标签。多个大项可能共用 Men 或 Women，同一小项也可能留下不同拼写，因此两条线的差值无法直接换算成漏录的小项数。往下看河流图时，带宽描述的是每个研究组有多少参赛记录。要观察规则怎样改变运动员的机会，可以再把举重拆到重量级、把板球拆到历史赛程与已确认的回归。</p></div>
+      <Chart reading="横轴为届次，两条线分别表示IOC正式小项数与赛题CSV中不同Event文本数；两者统计对象不同。" :option="programmePlot" label="IOC 正式小项数与源数据 Event 文本数对照" :height="260" source="IOC 正式赛程附表 vs 赛题 CSV 不同 Event 字符串数量（排除停办年份）" @select="select"/>
+      <div class="reading-note"><span>读图</span><p>东京与巴黎正式小项分别为339项与329项；赛题CSV中巴黎仅有289种Event文本，3,535条记录使用了泛化标签。多个大项可能共用Men或Women，同一小项也可能存在不同拼写，差值不能直接换算为漏录小项数。河流带宽描述参赛记录结构；正式规则变化可继续查看举重级别与板球回归专题。</p></div>
       <div class="section-controls supplement-controls">
-        <button class="outline-button" @click="emit('pick',{sport:'Weightlifting'});emit('jump','sport-programme')">下钻举重重量级 ↗</button>
-        <button class="outline-button" @click="emit('pick',{sport:'Cricket'});emit('jump','sport-programme')">沿板球看回归 ↗</button>
+        <button class="outline-button" @click="emit('pick',{sport:'Weightlifting'});emit('jump','sport-programme')">下钻举重公斤级变迁 ↗</button>
+        <button class="outline-button" @click="emit('pick',{sport:'Cricket'});emit('jump','sport-programme')">查看板球百年回归 ↗</button>
       </div>
       <p class="story-links"><a :href="data.sources.programme.url" target="_blank" rel="noreferrer">IOC 历届正式赛程，第 4 页 ↗</a></p>
     </template>
