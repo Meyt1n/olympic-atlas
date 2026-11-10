@@ -1,15 +1,16 @@
 <script setup lang="ts">
-import {computed,ref,toRefs,watch} from 'vue'
+import {computed,nextTick,onBeforeUnmount,ref,toRefs,watch} from 'vue'
 import {useObservation} from '../observation'
-import {ArrowUpRight,ChevronLeft,ChevronRight,Pause,Play} from 'lucide-vue-next'
+import {ArrowUp,ArrowUpRight,LocateFixed,Pause,Play} from 'lucide-vue-next'
 import {num} from '../charts'
 import {readJson,type MedalLedgerData,type RankedTeam,type Selection} from '../editionLens'
 
 const props=defineProps<{year:number;country:string;years:number[];names:Record<string,string>;playing:boolean}>()
 const emit=defineEmits<{pick:[selection:Selection];play:[]}>()
 const {ledgerScope:scope,ledgerBasis:basis,ledgerMetric:metric}=toRefs(useObservation())
-const query=ref(''),page=ref(0),ledger=ref<MedalLedgerData>(),busy=ref(true),failure=ref('')
-const pageSize=8
+const query=ref(''),ledger=ref<MedalLedgerData>(),busy=ref(true),failure=ref('')
+const scrollArea=ref<HTMLElement>(),canScroll=ref(false),scrolled=ref(false)
+let resize:ResizeObserver|undefined
 
 const name=(noc:string)=>props.names[noc]??(noc==='MIX'?'早期混合代表队':noc)
 const unit=computed(()=>ledger.value?.basis==='medals'?'枚':'条')
@@ -18,7 +19,7 @@ const filtered=computed(()=>{
   const term=query.value.trim().toLowerCase()
   return (ledger.value?.data??[]).filter(row=>!term||name(row.noc).toLowerCase().includes(term)||row.noc.toLowerCase().includes(term))
 })
-const visible=computed(()=>filtered.value.slice(page.value*pageSize,(page.value+1)*pageSize))
+const selectedInResults=computed(()=>filtered.value.some(row=>row.noc===props.country))
 const medalKinds=[{key:'gold',label:'金'},{key:'silver',label:'银'},{key:'bronze',label:'铜'}] as const
 const measure=computed(()=>ledger.value?.metric==='gold'?'金牌':'合计')
 function barShare(row:RankedTeam,key:'gold'|'silver'|'bronze'){
@@ -29,7 +30,6 @@ function barShare(row:RankedTeam,key:'gold'|'silver'|'bronze'){
 watch([()=>props.year,scope,basis,metric],async ([year,scope,basis,metric],_,onCleanup)=>{
   const controller=new AbortController()
   onCleanup(()=>controller.abort())
-  page.value=0
   busy.value=true
   failure.value=''
   try{
@@ -41,7 +41,26 @@ watch([()=>props.year,scope,basis,metric],async ([year,scope,basis,metric],_,onC
     if(!controller.signal.aborted)busy.value=false
   }
 },{immediate:true})
-watch(query,()=>{page.value=0})
+function updateScroll(){
+  const area=scrollArea.value
+  canScroll.value=!!area&&area.scrollHeight>area.clientHeight+2
+  scrolled.value=!!area&&area.scrollTop>2
+}
+watch(scrollArea,area=>{
+  resize?.disconnect()
+  if(area){resize=new ResizeObserver(updateScroll);resize.observe(area)}
+  updateScroll()
+})
+watch(filtered,async()=>{await nextTick();if(scrollArea.value)scrollArea.value.scrollTop=0;updateScroll()},{flush:'post'})
+onBeforeUnmount(()=>resize?.disconnect())
+function scrollTo(top:number){
+  scrollArea.value?.scrollTo({top:Math.max(0,top),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+}
+function locateSelected(){
+  const area=scrollArea.value,row=area?.querySelector<HTMLElement>('.ledger-current')
+  if(!area||!row)return
+  scrollTo(area.scrollTop+row.getBoundingClientRect().top-area.getBoundingClientRect().top-(area.clientHeight-row.offsetHeight)/2)
+}
 
 function selectTeam(noc:string){
   if(props.names[noc])emit('pick',{country:noc})
@@ -77,13 +96,13 @@ function selectTeam(noc:string){
           <figure class="ledger-art"><img src="/media/ledger/olympic-engraving-v1.webp" alt="铁饼、跑步与游泳运动员的奥运主题线刻版画" loading="lazy" decoding="async" width="1120" height="560"/><figcaption>AI 主题版画 · 非历史影像与统计图</figcaption></figure>
           <div class="ledger-reading"><span class="ledger-unit">{{ledger.basis==='medals'?'颁发奖牌':'成员获奖记录'}} / {{unit}}</span><p>条长对应{{measure}}<span v-if="ledger.metric==='total'"> · 三色展示金银铜构成</span><span v-if="busy" class="ledger-updating" role="status"> · 正在更新</span></p></div>
         </div>
-        <div class="table-scroll ledger-table">
+        <div ref="scrollArea" class="table-scroll ledger-table" :tabindex="canScroll?0:undefined" role="region" aria-label="奖牌簿代表团列表" aria-describedby="ledger-scroll-help" @scroll.passive="updateScroll">
           <table role="table">
             <caption class="ledger-sr-only">{{ledger.scope==='cumulative'?'1896—'+ledger.year:ledger.year+' 届'}} · {{ledger.basis==='medals'?'颁发奖牌':'成员获奖记录'}} / {{unit}}，按{{measure}}排序，同值共享名次</caption>
             <colgroup><col class="ledger-col-rank"/><col class="ledger-col-team"/><col v-for="kind in medalKinds" :key="kind.key" class="ledger-col-medal"/><col class="ledger-col-total"/></colgroup>
             <thead role="rowgroup"><tr role="row"><th scope="col">名次</th><th scope="col">代表团<span class="ledger-column-note">点击名称选择</span></th><th v-for="kind in medalKinds" :key="kind.key" scope="col"><span class="ledger-column-kind" :class="'is-'+kind.key"><span class="ledger-column-roman" aria-hidden="true">{{kind.key}}</span>{{kind.label}}</span></th><th scope="col">合计<span class="ledger-column-unit"> / {{unit}}</span></th></tr></thead>
-            <tbody :key="[ledger.scope,ledger.year,ledger.basis,ledger.metric,page,query].join('-')" role="rowgroup">
-              <tr v-for="(row,index) in visible" :key="row.noc" role="row" :data-noc="row.noc" :data-rank="row.rank" :style="{'--ledger-row-index':index}" :class="{'ledger-current':country===row.noc,'ledger-leading':row.rank!==null&&row.rank<=3}">
+            <tbody :key="[ledger.scope,ledger.year,ledger.basis,ledger.metric,query].join('-')" role="rowgroup">
+              <tr v-for="(row,index) in filtered" :key="row.noc" role="row" :data-noc="row.noc" :data-rank="row.rank" :style="{'--ledger-row-index':Math.min(index,7)}" :class="{'ledger-current':country===row.noc,'ledger-leading':row.rank!==null&&row.rank<=3}">
                 <td class="ledger-rank-cell" role="cell"><span class="ledger-rank" :data-place="row.rank">{{row.rank??'—'}}</span></td>
                 <th scope="row" class="ledger-country-cell" role="rowheader">
                   <div class="ledger-team-line"><button v-if="names[row.noc]" class="ledger-team" :aria-pressed="country===row.noc" :title="'选择'+name(row.noc)+'作为当前观察'" @click="selectTeam(row.noc)"><span>{{name(row.noc)}}</span><small>{{row.noc}}</small><ArrowUpRight class="ledger-team-arrow" :size="13" aria-hidden="true"/></button><span v-else class="ledger-team ledger-team-static"><span>{{name(row.noc)}}</span><small>{{row.noc}}</small></span><span v-if="country===row.noc" class="ledger-selected-label">当前观察</span></div>
@@ -94,13 +113,13 @@ function selectTeam(noc:string){
               </tr>
             </tbody>
           </table>
-          <p v-if="!visible.length" class="empty-state">当前范围内未找到匹配代表团。</p>
+          <p v-if="!filtered.length" class="empty-state">当前范围内未找到匹配代表团。</p>
         </div>
       </div>
       <div class="pagination ledger-pagination">
-        <span>{{filtered.length}} 支代表团 · {{filtered.length?page*pageSize+1:0}}—{{Math.min((page+1)*pageSize,filtered.length)}}</span>
-        <button class="outline-button" :disabled="page===0" @click="page--"><ChevronLeft :size="14"/>上一页</button>
-        <button class="outline-button" :disabled="(page+1)*pageSize>=filtered.length" @click="page++">下一页<ChevronRight :size="14"/></button>
+        <span id="ledger-scroll-help" aria-live="polite">{{filtered.length}} 支代表团<span v-if="canScroll" class="ledger-scroll-hint">表内上下滚动<span class="ledger-fixed-head-hint"> · 表头固定</span></span></span>
+        <button v-if="canScroll&&selectedInResults" class="outline-button" aria-label="定位当前观察代表团" @click="locateSelected"><LocateFixed :size="14"/>定位当前观察</button>
+        <button v-if="canScroll" class="outline-button" :disabled="!scrolled" @click="scrollTo(0)"><ArrowUp :size="14"/>回到顶部</button>
       </div>
       <p class="chart-source">条形长度对应所选数量，同值共享名次，零值显示破折号；此处名次不等同于官方金银铜字典序排名。累计榜保留历史代表团代码，1956年合并墨尔本与斯德哥尔摩赛果。</p>
       <p class="story-links"><a :href="ledger.sources.historical" target="_blank" rel="noreferrer">1896—2020 历史奖牌表 ↗</a><a :href="ledger.sources.paris" target="_blank" rel="noreferrer">巴黎 2024 政府结果表 ↗</a></p>

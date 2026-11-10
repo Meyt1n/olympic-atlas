@@ -1,0 +1,27 @@
+{
+  "dataVersion": "2026-11-10-v1",
+  "pictures": [
+    {
+      "file": "docs/images/ledger/scroll-desktop.png",
+      "url": "/medals?year=1948&ledgerScope=edition&noc=TUR&basis=records",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "tableScrollTop": 456,
+      "bytes": 566750,
+      "sha256": "8809bfd476821cef4ca3d26475fbfb4680dcc1e8482c4aa7f32168550dde00cf"
+    },
+    {
+      "file": "docs/images/ledger/scroll-mobile.png",
+      "url": "/medals?year=1948&ledgerScope=edition&noc=TUR&basis=records",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "tableScrollTop": 583,
+      "bytes": 320100,
+      "sha256": "4ea04911f2bd2679dda4eb442bec3a3515447c61e628510b503e2ffe5053f9b8"
+    }
+  ]
+}

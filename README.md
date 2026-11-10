@@ -227,7 +227,16 @@
 
 **百年奖牌簿与历史累计榜。**
 
-![结果枚数口径的历史累计奖牌簿，包含搜索、排序与分页](docs/images/tour/07-medal-ledger.png)
+奖牌簿在限定高度内连续展示全部匹配代表团，支持滚轮、触控及键盘滚动；桌面表头固定，手机沿用带金银铜标签的分行布局。可定位当前观察或回到顶部，搜索、切换届次和统计口径后自动回到列表起点，无需逐页翻找。
+
+![1948年奖牌簿，表内滚动查看全部59支代表团，表头固定](docs/images/ledger/scroll-desktop.png)
+
+<details>
+<summary>手机端连续滚动奖牌簿</summary>
+
+<img src="docs/images/ledger/scroll-mobile.png" width="300" alt="手机奖牌簿在独立区域内滚动，保留金银铜标签和定位入口">
+
+</details>
 
 **正式小项、颁发结果、获奖队伍和前五份额。**
 

@@ -16,11 +16,13 @@
 .ledger-unit{display:inline-block;padding:0 0 6px;border-bottom:1px solid #9eaeac;color:#557274;font-size:11px;letter-spacing:.5px}
 .ledger-reading>p{max-width:225px;margin-top:8px;color:#89938e;font-size:9px;line-height:1.8}
 .ledger-updating{color:#426f9b}
-.medal-ledger .ledger-table{padding:0 22px 8px;max-height:none;overflow-x:auto;overflow-y:visible}
-.medal-ledger .ledger-table table{width:100%;table-layout:fixed;border-collapse:collapse;border-spacing:0;font-size:13px}
+.medal-ledger .ledger-table{padding:0 22px 8px;max-height:min(620px,65vh);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#a9bbc3 #f2f2e9;scroll-padding-block:76px 12px;-webkit-overflow-scrolling:touch}
+.medal-ledger .ledger-table:focus-visible{outline:2px solid #7693ac;outline-offset:-2px}
+.medal-ledger .ledger-table::-webkit-scrollbar{width:7px;height:7px}.medal-ledger .ledger-table::-webkit-scrollbar-track{background:#f2f2e9}.medal-ledger .ledger-table::-webkit-scrollbar-thumb{background:#a9bbc3;border-radius:8px;border:1px solid #f2f2e9}
+.medal-ledger .ledger-table table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:13px}
 .ledger-col-rank{width:8%}.ledger-col-team{width:38%}.ledger-col-medal{width:12%}.ledger-col-total{width:18%}
-.medal-ledger .ledger-table thead{position:static}
-.medal-ledger .ledger-table thead th{height:61px;padding:12px 12px 13px;background:transparent;border:0;border-bottom:1px solid #c8d0cf;color:#7f8b91;font-size:10px;font-weight:400;text-align:right}
+.medal-ledger .ledger-table thead{position:sticky;top:0;z-index:3}
+.medal-ledger .ledger-table thead th{height:61px;padding:12px 12px 13px;background:#fcfbf6;border:0;border-bottom:1px solid #c8d0cf;color:#7f8b91;font-size:10px;font-weight:400;text-align:right}
 .medal-ledger .ledger-table thead th:nth-child(-n+2){text-align:left}
 .ledger-column-note{margin-left:12px;color:#a0a7a6;font-size:9px}
 .ledger-column-unit{color:#929b9d;font-size:9px}
@@ -58,6 +60,7 @@
 .ledger-mobile-kind,.ledger-mobile-total{display:none}
 .medal-ledger .ledger-pagination{margin-top:18px;align-items:center}
 .ledger-pagination>span{margin-right:auto;color:#89948f;font-size:10px;letter-spacing:.3px}
+.ledger-scroll-hint{margin-left:16px;color:#728998}
 .ledger-pagination>.outline-button{min-height:34px;padding:7px 13px;border-radius:1px;border-color:#d3dcd7;background:#fffdf875;font-size:10px;gap:7px;transition:background .2s,border-color .2s}
 .ledger-pagination>.outline-button>svg{transition:translate .2s}
 .ledger-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -88,7 +91,7 @@
  .ledger-art{grid-row:2;width:100%;height:132px;margin-top:2px}.ledger-art img{height:129px;object-position:right center}.ledger-art figcaption{right:0;bottom:0;font-size:6px}
  .ledger-reading{grid-row:3;display:flex;align-items:baseline;justify-content:space-between;gap:9px;margin-top:13px;padding:0;text-align:left}
  .ledger-unit{padding-bottom:4px;font-size:9px;white-space:nowrap}.ledger-reading>p{max-width:52%;margin:0;font-size:8px;line-height:1.7;text-align:right}
- .medal-ledger .ledger-table{padding:0;overflow:visible;max-height:none}
+ .medal-ledger .ledger-table{padding:0;overflow:auto;max-height:62vh;max-height:62svh;scroll-padding-block:10px}
  .medal-ledger .ledger-table table{display:block;width:100%;border-spacing:0}.medal-ledger .ledger-table colgroup{display:none}
  .medal-ledger .ledger-table thead{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
  .medal-ledger .ledger-table tbody{display:grid;gap:0}
@@ -105,7 +108,7 @@
  .medal-ledger .ledger-table tbody .ledger-medal-cell{grid-row:2;margin-top:14px;padding-top:9px;border-top:1px solid #cdd5d473!important}
  .medal-ledger .ledger-table tbody .ledger-medal-cell.is-gold{grid-column:1/3}.medal-ledger .ledger-table tbody .ledger-medal-cell.is-silver{grid-column:3/5}.medal-ledger .ledger-table tbody .ledger-medal-cell.is-bronze{grid-column:5/7}
  .ledger-medal-count{display:flex;justify-content:center;gap:8px;width:100%;min-width:0;padding:0;font-size:13px;line-height:1.4}.ledger-mobile-kind{display:inline;font:400 8px/1 var(--numerals),"Microsoft YaHei",sans-serif;opacity:.7}
- .medal-ledger .ledger-pagination{gap:7px;flex-wrap:wrap;margin-top:15px}.ledger-pagination>span{width:100%;margin:0 0 2px;font-size:8px}.ledger-pagination>.outline-button{min-height:34px;padding:7px 12px;font-size:9px}
+ .medal-ledger .ledger-pagination{gap:7px;flex-wrap:wrap;margin-top:15px}.ledger-pagination>span{width:100%;margin:0 0 2px;font-size:8px}.ledger-pagination>.outline-button{min-height:34px;padding:7px 12px;font-size:9px}.ledger-scroll-hint{margin-left:12px}.ledger-fixed-head-hint{display:none}
 }
 @media(max-width:360px){.ledger-art{height:116px}.ledger-art img{height:113px}.ledger-edition h4{font-size:25px}.ledger-edition h4>span{font-size:9px;letter-spacing:1px}}
 @media(prefers-reduced-motion:reduce){.ledger-sheet *,.ledger-pagination *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
