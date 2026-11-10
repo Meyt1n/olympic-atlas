@@ -4,7 +4,7 @@ import * as echarts from 'echarts'
 import {Download,Maximize2,X,RotateCcw} from 'lucide-vue-next'
 import {CHART_FONT_FAMILY,NUMERIC_FAMILY,embedSvgNumerals} from '../typography'
 import {fitChart} from '../chartPresentation'
-const props=withDefaults(defineProps<{option:any;label:string;height?:number;source?:string;reading?:string;interaction?:string;minWidth?:number}>(),{height:350,source:'赛题 CSV · 排除1906 · 记录口径',minWidth:0})
+const props=withDefaults(defineProps<{option:any;label:string;height?:number;source?:string;reading?:string;interaction?:string;minWidth?:number;compact?:boolean}>(),{height:350,source:'赛题 CSV · 排除1906 · 记录口径',minWidth:0,compact:false})
 const emit=defineEmits<{select:[params:any]}>()
 const el=ref<HTMLElement>();let chart:echarts.ECharts|undefined;let observer:ResizeObserver|undefined
 const dialog=ref<HTMLDialogElement>(),expandedEl=ref<HTMLElement>();let expandedChart:echarts.ECharts|undefined
@@ -16,7 +16,7 @@ const empty=computed(()=>Array.isArray(props.option.series)&&props.option.series
  &&props.option.series.every((series:any)=>Array.isArray(series.data)&&!series.data.some((value:any)=>value!=null)))
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches
 function options(instance:echarts.ECharts,large=false){
- const option=fitChart(props.option,instance.getWidth())
+ const option=fitChart(props.option,instance.getWidth(),props.compact&&!large)
  if(colourScale.value&&!large)option.visualMap={...option.visualMap,show:false}
  return {
   backgroundColor:'transparent',animation:!reduced,animationDurationUpdate:400,...option,

@@ -49,7 +49,7 @@ onMounted(load)
         @pick="emit('pick',$event)" @records="emit('records',$event)" @jump="emit('jump',$event)"/>
       <MedalLedger v-if="show('medal-ledger')" :year="context.year" :country="context.country" :years="context.years" :names="context.names" :playing="Boolean(playing)" @pick="emit('pick',$event)" @play="emit('play')"/>
       <EditionLens v-if="show('award-supply')" :data="editions" :year="context.year" :names="context.names" mode="supply" @pick="emit('pick',$event)" @jump="emit('jump',$event)"/>
-      <MedalMap v-if="show('medal-map')" :data="editions.medalMap" :names="context.names" :country="context.country" :source="editions.sources.paris" @pick="emit('pick',$event)" @jump="emit('jump',$event)"/>
+      <MedalMap v-if="show('medal-map')" :data="editions.medalMap" :names="context.names" :sports="context.sports" :country="context.country" :source="editions.sources.paris" @pick="emit('pick',$event)" @jump="emit('jump',$event)"/>
     </template>
     <template v-else-if="chapter==='countries'">
       <section v-if="show('eight-profiles')" id="eight-profiles" class="atlas-module curated-profiles" aria-labelledby="profiles-title">

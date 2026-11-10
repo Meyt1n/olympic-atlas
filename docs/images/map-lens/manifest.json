@@ -1,0 +1,73 @@
+{
+  "captured": "2026-11-10",
+  "dataVersion": "2026-11-06-v2",
+  "note": "Real local browser captures. Reduced motion for repeatable stills. No generated data or replacement screenshot mockups.",
+  "pictures": [
+    {
+      "file": "docs/images/map-lens/history-desktop.png",
+      "url": "/medals?tab=map&noc=USA",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "state": "USA; Paris totals; historical total-medal curve; 2024 selected; yearly ledger closed.",
+      "bytes": 603310,
+      "sha256": "008a9c93d1ee387a38ba724534f98e9805feffc262677f4b0d1d57684618a713"
+    },
+    {
+      "file": "docs/images/map-lens/projects-desktop.png",
+      "url": "/medals?tab=map",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "state": "CHN; project tab; all medals; all 21 awarded research groups, first six in the chart.",
+      "bytes": 591022,
+      "sha256": "6fbcec3704cca0e5133cef2328a5c9f04408b24acbf0db38b23def1bc0e01322"
+    },
+    {
+      "file": "docs/images/map-lens/projects-ledger-desktop.png",
+      "url": "/medals?tab=map",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "state": "CHN; same project tab scrolled down 220 CSS pixels to show medal ledger.",
+      "bytes": 592277,
+      "sha256": "214ad1f77fbf7df302c9d7fe66ac40d139a0e51433b6943a89c1abae3a37e8e1"
+    },
+    {
+      "file": "docs/images/map-lens/podiums-desktop.png",
+      "url": "/medals?tab=map",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "state": "CHN; Diving; all medals; 11 podium results; scroll at top.",
+      "bytes": 599659,
+      "sha256": "1020b93dd9c39a2bba1a2a0dc6eb2b6aa8617a9361ffa77cae808eb0035ecf8c"
+    },
+    {
+      "file": "docs/images/map-lens/projects-mobile.png",
+      "url": "/medals?tab=map",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": "CHN; bottom sheet; project tab; all medals; scroll at top.",
+      "bytes": 161710,
+      "sha256": "3a9f340d47d32db4659f84ce882541b86df8cbd5a60fc620773e44b88b9d918e"
+    },
+    {
+      "file": "docs/images/map-lens/podiums-mobile.png",
+      "url": "/medals?tab=map",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": "CHN; bottom sheet; Diving; all medals; scroll at top.",
+      "bytes": 164348,
+      "sha256": "d9f477d693e5b14565ff3528472d258f310caf8d7f82955ab76e5f2f41b7827a"
+    }
+  ]
+}

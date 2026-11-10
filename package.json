@@ -12,7 +12,8 @@
     "check:incremental": "node scripts/check_pages.cjs",
     "docs:screenshots": "node scripts/capture_readme.cjs",
     "check:pages": "node scripts/check_pages.cjs",
-    "check:tables": "node scripts/check_tables.cjs"
+    "check:tables": "node scripts/check_tables.cjs",
+    "check:map": "node scripts/check_map_lens.cjs"
   },
   "devDependencies": {
     "playwright": "^1.56.0"

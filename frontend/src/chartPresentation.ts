@@ -3,7 +3,7 @@ import {CHART_FONT_FAMILY} from './typography'
 const measure=document.createElement('canvas').getContext('2d')!
 
 /** Keep axes, legends and labels inside the available drawing area. */
-export function fitChart(option:any,width:number){
+export function fitChart(option:any,width:number,compact=false){
   const result={...option}
   const list=(value:any)=>Array.isArray(value)?value:[value]
   const singleGrid=option.grid&&!Array.isArray(option.grid)
@@ -57,9 +57,9 @@ export function fitChart(option:any,width:number){
     const slider=list(option.dataZoom??[]).some((zoom:any)=>zoom.type==='slider')
     result.grid={
       ...grid,
-      top:Math.max(Number(grid.top)||0,option.legend?legendHeight+34:38),
-      right:Math.max(Number(grid.right)||0,32),
-      bottom:Math.max(Number(grid.bottom)||0,xNamed?58:32,slider?64:0),
+      top:Math.max(Number(grid.top)||0,option.legend?legendHeight+34:compact?12:38),
+      right:Math.max(Number(grid.right)||0,compact?14:32),
+      bottom:Math.max(Number(grid.bottom)||0,xNamed?58:compact?24:32,slider?64:0),
       containLabel:true,
     }
   }
