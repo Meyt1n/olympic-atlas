@@ -1,0 +1,324 @@
+{
+  "commit": "ac7e0eb3259eb62aa6100c435607e2fe03896a97",
+  "iso": {
+    "AUS": "au",
+    "AUT": "at",
+    "BEL": "be",
+    "BUL": "bg",
+    "CAN": "ca",
+    "CHN": "cn",
+    "CUB": "cu",
+    "DEN": "dk",
+    "ESP": "es",
+    "FIN": "fi",
+    "FRA": "fr",
+    "FRG": "de",
+    "GBR": "gb",
+    "GER": "de",
+    "GRE": "gr",
+    "HUN": "hu",
+    "ITA": "it",
+    "JPN": "jp",
+    "KOR": "kr",
+    "NED": "nl",
+    "NOR": "no",
+    "POL": "pl",
+    "ROU": "ro",
+    "RUS": "ru",
+    "SUI": "ch",
+    "SWE": "se",
+    "TCH": "cz",
+    "UKR": "ua",
+    "USA": "us"
+  },
+  "assets": [
+    {
+      "file": "at.svg",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/flags/4x3/at.svg",
+      "license": "MIT",
+      "author": "Panayiotis Lipiridis / flag-icons",
+      "bytes": 195,
+      "sha256": "c0e5cb3c1d59fd002afd6e2b0dd03787677ca3c9e7b2321f4af6d9e28256ebcd"
+    },
+    {
+      "file": "au.svg",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/flags/4x3/au.svg",
+      "license": "MIT",
+      "author": "Panayiotis Lipiridis / flag-icons",
+      "bytes": 1296,
+      "sha256": "cbb2206c5e59a25d79228306af973666a191e163f0ae337681f447977e6edb18"
+    },
+    {
+      "file": "be.svg",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/flags/4x3/be.svg",
+      "license": "MIT",
+      "author": "Panayiotis Lipiridis / flag-icons",
+      "bytes": 302,
+      "sha256": "d6aff6fa4c913404eafd53f91c0a9b240fcecaddc8f0ac2160d362e38469342c"
+    },
+    {
+      "file": "bg.svg",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/flags/4x3/bg.svg",
+      "license": "MIT",
+      "author": "Panayiotis Lipiridis / flag-icons",
+      "bytes": 225,
+      "sha256": "b6d979fc96dc6b46c1697a5e05ecfe1fac1fa912ed480ca7a2a9b450f087faf6"
+    },
+    {
+      "file": "ca.svg",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/flags/4x3/ca.svg",
+      "license": "MIT",
+      "author": "Panayiotis Lipiridis / flag-icons",
+      "bytes": 625,
+      "sha256": "345ec9dac057e203f1331b2d3f9f473789864edaee1182a26bc261356bcf72f1"
+    },
+    {
+      "file": "ch.svg",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/flags/4x3/ch.svg",
+      "license": "MIT",
+      "author": "Panayiotis Lipiridis / flag-icons",
+      "bytes": 290,
+      "sha256": "ac676cd39d7032988598ef2dd73f6bebcd767738e3e469705d6a437835ac485c"
+    },
+    {
+      "file": "cn.svg",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/flags/4x3/cn.svg",
+      "license": "MIT",
+      "author": "Panayiotis Lipiridis / flag-icons",
+      "bytes": 813,
+      "sha256": "981da9bdf82d48e31691f20578cefcb26cf7d0bd95e4ebd5c0df00bdfe988c1a"
+    },
+    {
+      "file": "cu.svg",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/flags/4x3/cu.svg",
+      "license": "MIT",
+      "author": "Panayiotis Lipiridis / flag-icons",
+      "bytes": 610,
+      "sha256": "15013e0bb414c074af963bab167806dc81b7e1bb6dabc05dac20b2583511e535"
+    },
+    {
+      "file": "cz.svg",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/flags/4x3/cz.svg",
+      "license": "MIT",
+      "author": "Panayiotis Lipiridis / flag-icons",
+      "bytes": 225,
+      "sha256": "d601fcc2e5b1fd48b79d53c55108af4c0e90793f146db51f3ee449d8d69512bc"
+    },
+    {
+      "file": "de.svg",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/flags/4x3/de.svg",
+      "license": "MIT",
+      "author": "Panayiotis Lipiridis / flag-icons",
+      "bytes": 221,
+      "sha256": "efd480af5a154a7651f29da23ee0d09dbc892410fb4041898ddf8face336c575"
+    },
+    {
+      "file": "dk.svg",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/flags/4x3/dk.svg",
+      "license": "MIT",
+      "author": "Panayiotis Lipiridis / flag-icons",
+      "bytes": 236,
+      "sha256": "d2847c0bd7a1fb97977ee51f2f618c5ebc5898dd66ef9804f187613c27bdca1a"
+    },
+    {
+      "file": "es.svg",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/flags/4x3/es.svg",
+      "license": "MIT",
+      "author": "Panayiotis Lipiridis / flag-icons",
+      "bytes": 80958,
+      "sha256": "f9cfaff858e95f830733ade9591037b5322dfb5827a53b70956a3d190bb49b9a"
+    },
+    {
+      "file": "fi.svg",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/flags/4x3/fi.svg",
+      "license": "MIT",
+      "author": "Panayiotis Lipiridis / flag-icons",
+      "bytes": 234,
+      "sha256": "012edd984cf1879463c2855b7df02dea2f7de7f7a66b244fb1e22b4227f7aa65"
+    },
+    {
+      "file": "fr.svg",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/flags/4x3/fr.svg",
+      "license": "MIT",
+      "author": "Panayiotis Lipiridis / flag-icons",
+      "bytes": 241,
+      "sha256": "a526851c372e3372b1596be71af355ea72b1650bbc4c06e6e2c226900d3de6cc"
+    },
+    {
+      "file": "gb.svg",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/flags/4x3/gb.svg",
+      "license": "MIT",
+      "author": "Panayiotis Lipiridis / flag-icons",
+      "bytes": 504,
+      "sha256": "c8be1e7208798a4ae692ee1e937065d498bb29e741943f6172b29118b8ed8066"
+    },
+    {
+      "file": "gr.svg",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/flags/4x3/gr.svg",
+      "license": "MIT",
+      "author": "Panayiotis Lipiridis / flag-icons",
+      "bytes": 868,
+      "sha256": "a184070f7678b06777be8ac38cb05ba41829591a6dac9b64b2b72db66aec82f5"
+    },
+    {
+      "file": "hu.svg",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/flags/4x3/hu.svg",
+      "license": "MIT",
+      "author": "Panayiotis Lipiridis / flag-icons",
+      "bytes": 264,
+      "sha256": "4891ce591bf29b5b68609c29d973a30f1ef109032d8dab369208d0d5f615bc74"
+    },
+    {
+      "file": "it.svg",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/flags/4x3/it.svg",
+      "license": "MIT",
+      "author": "Panayiotis Lipiridis / flag-icons",
+      "bytes": 289,
+      "sha256": "9fa88118818d9b64838f578e2babcca3d0630aed21b5c33b34aff7ac5ce506bc"
+    },
+    {
+      "file": "jp.svg",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/flags/4x3/jp.svg",
+      "license": "MIT",
+      "author": "Panayiotis Lipiridis / flag-icons",
+      "bytes": 470,
+      "sha256": "bfea80baf9989383dc4bf7ca594ed95be0df0ff125bfc88d0bfa878eb0198022"
+    },
+    {
+      "file": "kr.svg",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/flags/4x3/kr.svg",
+      "license": "MIT",
+      "author": "Panayiotis Lipiridis / flag-icons",
+      "bytes": 1061,
+      "sha256": "7a6cd5b51d0e2841ed8b79b1147ad8a66cf3c09f6344d4a63b5e4413ffa5d15b"
+    },
+    {
+      "file": "nl.svg",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/flags/4x3/nl.svg",
+      "license": "MIT",
+      "author": "Panayiotis Lipiridis / flag-icons",
+      "bytes": 225,
+      "sha256": "8f691f17fe70894537af8e92f2ca47761d353639b0defc15cbe561eb503ab010"
+    },
+    {
+      "file": "no.svg",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/flags/4x3/no.svg",
+      "license": "MIT",
+      "author": "Panayiotis Lipiridis / flag-icons",
+      "bytes": 318,
+      "sha256": "ceea17af051dceefd5759a824213eb40ac8a8095aa88a6874a7bbc8de637357a"
+    },
+    {
+      "file": "pl.svg",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/flags/4x3/pl.svg",
+      "license": "MIT",
+      "author": "Panayiotis Lipiridis / flag-icons",
+      "bytes": 215,
+      "sha256": "06687a4b90fc00195d0795aea1c26a9f73f1b6ea6a76e358724b2f1f32b7c8f4"
+    },
+    {
+      "file": "ro.svg",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/flags/4x3/ro.svg",
+      "license": "MIT",
+      "author": "Panayiotis Lipiridis / flag-icons",
+      "bytes": 302,
+      "sha256": "17a3a747fc5e63302aaa670a667e5812f3676f46768e5a3e87b254bd41762840"
+    },
+    {
+      "file": "ru.svg",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/flags/4x3/ru.svg",
+      "license": "MIT",
+      "author": "Panayiotis Lipiridis / flag-icons",
+      "bytes": 225,
+      "sha256": "7100aaae51ff3b6a2bf0ca932b3bc518bdc760814725e7cca31d821a26c3dd7c"
+    },
+    {
+      "file": "se.svg",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/flags/4x3/se.svg",
+      "license": "MIT",
+      "author": "Panayiotis Lipiridis / flag-icons",
+      "bytes": 209,
+      "sha256": "b3b5071e6c1d4a0e3db828bab5c7dfd68d0e90fcf3b25b15e9a2c4f96c1f79c9"
+    },
+    {
+      "file": "ua.svg",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/flags/4x3/ua.svg",
+      "license": "MIT",
+      "author": "Panayiotis Lipiridis / flag-icons",
+      "bytes": 234,
+      "sha256": "b7892e2bee1b25eb5407d6f5249b020dcece29ee1c9cc1a8a6a10c4f38ce6801"
+    },
+    {
+      "file": "us.svg",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/flags/4x3/us.svg",
+      "license": "MIT",
+      "author": "Panayiotis Lipiridis / flag-icons",
+      "bytes": 648,
+      "sha256": "e7be4240cf57987926673708f09233be1ab6bdf35acc7b86bd32a263f197a2a7"
+    },
+    {
+      "file": "urs.svg",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Soviet_Union.svg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Flag_of_the_Soviet_Union.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "Public domain",
+      "author": "СССР",
+      "bytes": 3441,
+      "sha256": "f6741b67fcf8934c47f2482a54440ab406ae82763c9c7676b9972f476232127f"
+    },
+    {
+      "file": "gdr.svg",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_East_Germany.svg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Flag_of_East_Germany.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "Public domain",
+      "author": "<ul><li>Flaggenentwurf: unbekannt</li>\n<li>diese Datei: <a href=\"https://de.wikipedia.org/wiki/Benutzer:Jwnabd\" class=\"extiw\" title=\"de:Benutzer:Jwnabd\">Jwnabd</a></li></ul>",
+      "bytes": 28802,
+      "sha256": "a56cc5793f494284e649b5fcbfae6195fb1fe7cfe177eb9c7cacf32e2d9b585f"
+    },
+    {
+      "file": "roc.svg",
+      "source": "https://commons.wikimedia.org/wiki/File:Russian_Olympic_Committee_competing_flag.svg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Russian_Olympic_Committee_competing_flag.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "Public domain",
+      "author": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+      "bytes": 3864,
+      "sha256": "05469877d0633fcd17f6fffb865b43b2e46ba5b29d718716e41741aab4cd9a11"
+    },
+    {
+      "file": "olympic.svg",
+      "source": "https://commons.wikimedia.org/wiki/File:Olympic_flag.svg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Olympic_flag.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "Public domain",
+      "author": "Original author: <a href=\"https://en.wikipedia.org/wiki/Pierre_de_Coubertin\" class=\"extiw\" title=\"w:Pierre de Coubertin\">Pierre de Coubertin</a> (1863-1937)",
+      "bytes": 637,
+      "sha256": "8141c6ab021c9277fa36647dbfb79a4c2242fb3290f20478a5c8e418c1e00e2a"
+    },
+    {
+      "file": "nz.svg",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/flags/4x3/nz.svg",
+      "license": "MIT",
+      "author": "Panayiotis Lipiridis / flag-icons",
+      "bytes": 2172,
+      "sha256": "794a2c8c09796090ab748a74bc35aed825e701eaddc46b138f300401ac9a25cd"
+    },
+    {
+      "file": "anz.svg",
+      "source": "Local composition of au.svg and nz.svg",
+      "license": "MIT",
+      "author": "Olympic Atlas; flag-icons originals",
+      "note": "Two identification flags, not a reconstructed historical joint-team flag.",
+      "bytes": 3629,
+      "sha256": "27f26721cc35d0cc59a5da5ecd161d1db2496a0563b7009bffe962f2fa9dd72d"
+    },
+    {
+      "file": "mixed.svg",
+      "source": "Project-native SVG",
+      "license": "Project license",
+      "author": "Olympic Atlas",
+      "note": "Neutral group symbol for mixed teams, not a national flag.",
+      "bytes": 283,
+      "sha256": "46e164079bfa334106d6992cedcc525117ecfbc72d49cd4499df2c9b8002ad31"
+    }
+  ],
+  "captured": "2026-11-10",
+  "note": "Flags identify NOC entities, not a year-by-year historical flag reconstruction. Modern flags: flag-icons pinned commit. Historical flags: Wikimedia source and original license. ANZ: Australian/New Zealand pair; MIX: neutral group icon."
+}

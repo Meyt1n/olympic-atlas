@@ -2,6 +2,14 @@
 
 本项目使用下列开源软件，保留各自许可证及版权声明。数据许可独立于代码许可。
 
+## 追逐榜的旗帜图标
+
+现代国家旗帜来自[Panayiotis Lipiridis的flag-icons](https://github.com/lipis/flag-icons)，固定提交`ac7e0eb3259eb62aa6100c435607e2fe03896a97`，MIT许可。版权为Copyright (c) 2013 Panayiotis Lipiridis；完整声明保存在[LICENSE.flag-icons](frontend/public/media/flags/LICENSE.flag-icons)。仅收录追逐榜需要的SVG；澳新联合队图标组合其中澳大利亚和新西兰两幅图，保留原图的声明。
+
+历史代表团使用Wikimedia Commons的[苏联旗](https://commons.wikimedia.org/wiki/File:Flag_of_the_Soviet_Union.svg)、[东德旗](https://commons.wikimedia.org/wiki/File:Flag_of_East_Germany.svg)、[奥林匹克旗](https://commons.wikimedia.org/wiki/File:Olympic_flag.svg)与[俄奥委会旗](https://commons.wikimedia.org/wiki/File:Russian_Olympic_Committee_competing_flag.svg)。各文件来源页标注公共领域；作者和原始下载地址逐文件保存在[旗帜清单](frontend/public/media/flags/manifest.json)。独联体联队的奥林匹克旗身份参考[IOC巴塞罗那1992回顾](https://www.olympics.com/ioc/news/barcelona-1992-a-city-turning-towards-the-sea-and-winning-the-hearts-of-the-world)。
+
+旗帜用于区分代表团代码，非历届历史旗制复原。ANZ的两旗组合是本项目制作的识别图标，MIX中性组合图标是本项目原生SVG，均不宣称为正式国家旗帜。以上图片不来自imagegen；SHA-256、大小及许可随本地资产归档。
+
 ## vue 3.5.44
 
 许可证：MIT

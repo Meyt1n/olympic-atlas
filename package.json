@@ -13,7 +13,8 @@
     "docs:screenshots": "node scripts/capture_readme.cjs",
     "check:pages": "node scripts/check_pages.cjs",
     "check:tables": "node scripts/check_tables.cjs",
-    "check:map": "node scripts/check_map_lens.cjs"
+    "check:map": "node scripts/check_map_lens.cjs",
+    "check:race": "node scripts/check_medal_race.cjs"
   },
   "devDependencies": {
     "playwright": "^1.56.0"

@@ -1,0 +1,73 @@
+{
+  "captured": "2026-11-10",
+  "dataVersion": "2026-11-06-v2",
+  "note": "Real local browser captures with reduced motion for repeatable stills. Race controls set the local edition and mode described for each picture.",
+  "pictures": [
+    {
+      "file": "docs/images/race/cumulative-2024.png",
+      "url": "/medals?tab=history",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "state": "cumulative; 2024; total medals; paused.",
+      "bytes": 797374,
+      "sha256": "599f662702c777e43c6a5b7635619ebccee25b2dac3a87b81f7499c503812faa"
+    },
+    {
+      "file": "docs/images/race/edition-1896.png",
+      "url": "/medals?tab=history",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "state": "cumulative; 1896; total medals equal first-edition totals; paused.",
+      "bytes": 825321,
+      "sha256": "f7805bf353933dea0de1d2b91eb0edf48d56c1bd41fa932cd7ed597e58396ec1"
+    },
+    {
+      "file": "docs/images/race/edition-1908.png",
+      "url": "/medals?tab=history",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "state": "edition; 1908; total medals; paused.",
+      "bytes": 814001,
+      "sha256": "d3cccd06ca36a05ce429fe462a3d0b7c4e30f238542dd97b38ad1606269c3e50"
+    },
+    {
+      "file": "docs/images/race/edition-1988.png",
+      "url": "/medals?tab=history",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "state": "edition; 1988; URS, GDR and FRG separate; paused.",
+      "bytes": 797099,
+      "sha256": "b98a3280024bac9ea35db0fa4a4498c1bd9abae9c632983396959f4c74e64599"
+    },
+    {
+      "file": "docs/images/race/edition-2020.png",
+      "url": "/medals?tab=history",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "state": "edition; 2020 Olympic edition year; ROC flag; paused.",
+      "bytes": 800729,
+      "sha256": "2abefc3a7c997c0968bcc2b6f9dba56d3d3ee99509d9c889051db892996703ed"
+    },
+    {
+      "file": "docs/images/race/mobile-390.png",
+      "url": "/medals?tab=history",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": "edition; 2024; total medals; paused; mobile.",
+      "bytes": 277656,
+      "sha256": "31e2e5e8049b1081d7f7c82b1428d3b380766a6a6e8328bb0dff0074c39daa11"
+    }
+  ]
+}
