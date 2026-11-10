@@ -2,6 +2,7 @@
 import {computed,ref,watch} from 'vue'
 import {readJson,type MedalCounts} from '../editionLens'
 import type {BodyMetric} from '../body'
+import AtlasTable from './AtlasTable.vue'
 
 interface Podium {event:string;discipline:string;noc:string;medal:1|2|3;name:string}
 interface PodiumData {data:Podium[];pool:MedalCounts|null;source:string}
@@ -37,10 +38,10 @@ watch([expanded,()=>props.sport],async ([open,sport],_,onCleanup)=>{
     <p v-else-if="busy" class="small-note" role="status">正在读取巴黎小项赛果…</p>
     <template v-else-if="result">
       <p class="small-note">当前两队匹配 {{matched.length}} 条颁奖结果。该研究组同类奖牌池共 {{result.pool?.[metric]??0}} 枚。小项沿用来源中的名称。</p>
-      <div v-if="matched.length" class="table-scroll"><table>
+      <AtlasTable v-if="matched.length" :title="label+' · 小项结果'" kicker="PARIS / PODIUM" :meta="matched.length+'条颁奖结果'" :min-width="660" layout="stack" note="与上方两支代表团及奖牌范围同步。"><table role="table">
         <thead><tr><th scope="col">代表团</th><th scope="col">分项与小项</th><th scope="col">奖牌</th><th scope="col">获奖实体</th></tr></thead>
-        <tbody><tr v-for="(row,i) in matched" :key="i"><td>{{row.noc}}</td><td>{{row.event}}<small class="event-text">{{row.discipline}}</small></td><td>{{medalName[row.medal]}}</td><td>{{row.name}}</td></tr></tbody>
-      </table></div>
+        <tbody><tr v-for="(row,i) in matched" :key="i"><td data-label="代表团" class="table-code">{{row.noc}}</td><td data-label="分项与小项" class="table-key table-text">{{row.event}}<small class="event-text">{{row.discipline}}</small></td><td data-label="奖牌"><span class="table-medal" :data-medal="({1:'gold',2:'silver',3:'bronze'})[row.medal]">{{medalName[row.medal]}}</span></td><td data-label="获奖实体" class="table-text table-span">{{row.name}}</td></tr></tbody>
+      </table></AtlasTable>
       <p class="story-links"><a :href="result.source" target="_blank" rel="noreferrer">巴黎独立政府结果表 ↗</a></p>
     </template>
   </details>

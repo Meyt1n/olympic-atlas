@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {computed} from 'vue'
 import Chart from './Chart.vue'
+import AtlasTable from './AtlasTable.vue'
 import {colors,nameOf,num} from '../charts'
 
 const props=defineProps<{deep:any;d:any}>()
@@ -69,13 +70,13 @@ const cname=(noc:string)=>nameOf(props.d,noc)
         <Chart reading="横条是 2028 基线预测（东道主美国用橙色并含东道主乘数），两侧细竖线是 90% 经验区间；区间越宽说明该方法对该队的历史误差越大。" interaction="触碰查看 2024 实际、基线与区间" :option="chart" label="2028 洛杉矶奖牌基线预测 · 前十二" :height="360" :min-width="560" source="历史奖牌表与巴黎政府结果 · 加权基线 × 经验区间 · 不含赛程变化"/>
       </div>
       <details class="data-details"><summary>查看前八名预测明细</summary>
-        <div class="table-scroll"><table>
-          <thead><tr><th>代表团</th><th>2024 实际 / 枚</th><th>基线 / 枚</th><th>2028 预测 / 枚</th><th>90% 区间 / 枚</th><th>备注</th></tr></thead>
+        <AtlasTable title="历史外推 · 基线与经验区间" kicker="OUTLOOK / EXPLORATORY" meta="枚 · 前8队" :min-width="800" note="2028是探索性估计；与2024实际结果分列，不是已发生的赛果。"><table role="table" class="table-fixed">
+          <thead><tr><th>代表团</th><th data-numeric>2024实际 / 枚</th><th data-numeric>基线 / 枚</th><th data-numeric>2028预测 / 枚</th><th data-numeric>90%经验区间 / 枚</th><th>备注</th></tr></thead>
           <tbody><tr v-for="r in rowsTop" :key="r.noc">
-            <td>{{cname(r.noc)}} <small>{{r.noc}}</small></td><td>{{r.total2024}}</td><td>{{r.baseline}}</td><td><b>{{r.prediction}}</b></td><td>{{r.lo10}} – {{r.hi90}}</td>
-            <td>{{r.hostBoost?'东道主乘数':'—'}}</td>
+            <td class="table-key">{{cname(r.noc)}} <small>{{r.noc}}</small></td><td data-numeric>{{r.total2024}}</td><td data-numeric>{{r.baseline}}</td><td data-numeric class="table-key">{{r.prediction}}</td><td data-numeric class="table-interval">{{r.lo10}} – {{r.hi90}}</td>
+            <td><span class="table-status table-status--note">{{r.hostBoost?'东道主乘数':'—'}}</span></td>
           </tr></tbody>
-        </table></div>
+        </table></AtlasTable>
       </details>
     </template>
   </section>

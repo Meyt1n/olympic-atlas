@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {computed, onMounted, ref} from 'vue'
 import {ArrowUpRight} from 'lucide-vue-next'
+import AtlasTable from './AtlasTable.vue'
 
 interface PodiumRow {noc: string; medal: number; name: string}
 interface AthleticsEvent {event: string; label: string; family: string; podium: PodiumRow[]}
@@ -63,18 +64,18 @@ onMounted(load)
           </span>
         </button>
       </div>
-      <div class="table-scroll athletics-event-table" v-if="visible.length">
-        <table>
+      <AtlasTable class="athletics-event-table" v-if="visible.length" title="田径小项 · 奖牌明细" kicker="PARIS / ATHLETICS" :meta="visible.length+'枚 · 当前两队'" :min-width="640" layout="stack" note="接力按队伍计一枚，类别是阅读分组。">
+        <table role="table">
           <thead><tr><th>小项</th><th>代表团</th><th>奖牌</th><th>获奖运动员或队伍</th></tr></thead>
           <tbody>
             <tr v-for="row in visible" :key="[row.event, row.noc, row.medal, row.name].join('|')">
-              <td>{{ row.label }}</td><td>{{ nameOf(row.noc) }}</td>
-              <td><span class="athletics-medal" :data-medal="row.medal">{{ medalNames[row.medal] }}</span></td>
-              <td>{{ row.name }}</td>
+              <td data-label="小项" class="table-key table-text">{{ row.label }}</td><td data-label="代表团">{{ nameOf(row.noc) }}</td>
+              <td data-label="奖牌"><span class="table-medal" :data-medal="['','gold','silver','bronze'][row.medal]">{{ medalNames[row.medal] }}</span></td>
+              <td data-label="获奖运动员或队伍" class="table-text table-span">{{ row.name }}</td>
             </tr>
           </tbody>
         </table>
-      </div>
+      </AtlasTable>
       <p v-else class="empty-state" role="status">所选代表团在该类别下未获田径奖牌。</p>
       <p class="chart-source">法国政府巴黎2024奖牌结果 · 接力按队伍计一枚 · 跑、跳、投等为阅读分组</p>
       <a class="story-source" :href="data.source" target="_blank" rel="noreferrer">核对原始小项表 <ArrowUpRight :size="12"/></a>

@@ -28,8 +28,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 614251,
-      "sha256": "239329c7be9c4518302b1bec1467c1e5d4c387852a6eaee1e8e42205061cf710"
+      "bytes": 614236,
+      "sha256": "7412586f883d4bb8403c7b2fb644bec71667f7ddaf3894bce835cae63c71672c"
     },
     {
       "file": "docs/images/pages/journeys.png",
@@ -88,8 +88,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 982760,
-      "sha256": "3f918d3d1387e37dc903e6599f280e21749da16a59299534a39cc5698235def3"
+      "bytes": 1005677,
+      "sha256": "ca0ed34dfb40c648d49fc6ad1ab80ae7f767207c0996c54008bfcd92f0843746"
     },
     {
       "file": "docs/images/pages/sources.png",
@@ -128,8 +128,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 434585,
-      "sha256": "18110a5a94e4a337737a414cf852e76ca611b57d37fd3a442db478e076fd0164"
+      "bytes": 434180,
+      "sha256": "f587b3364696ef1eb2e627651ed89e729789451990ae90709085d6abe27a9752"
     },
     {
       "file": "docs/images/pages/reader-tools.png",
@@ -138,8 +138,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 938797,
-      "sha256": "2a313490b5549992f1fb825d33f78cc638cee723dda46036461e2dc5d5d7046e"
+      "bytes": 961556,
+      "sha256": "f1139fc07b94efcb27f07c81da4b800ca85d5fec03920f9ae146aa8d0c4f0404"
     },
     {
       "file": "docs/images/pages/nav-glass.png",

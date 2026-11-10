@@ -450,6 +450,92 @@ LQ的1是结构基准，不能单独解释为训练效率或夺牌概率。零�
 | 页面工具 | 顶栏「⋯」内复制当前页链接或重置选择，重置后保留当前页面。链接恢复原有筛选；分享给运行同一项目的人时，本地地址需改为接收者可访问的服务地址。 |
 | 移动端 | 导航折叠；宽热力图与双人体在组件内横向滚动，有操作提示；密集散点提供范围缩放，320—390像素宽度做过溢出检查。 |
 | 键盘与可读性 | 人体色块及地图支持键盘操作；数字使用本地Atlas Numerals等宽等高字形，保留中文、英文和手写标题字体。 |
+| 表格阅读 | 全站15处表格沿用线刻杂志风；奖牌簿保留专属版画，另外14处使用共享表格组件（2处年龄表随真实快照条件显示）。宽表支持固定首列、按列滚动与键盘浏览，长文本表在手机上按字段分行。 |
+
+### 全站表格的分类呈现
+
+2026-11-10以奖牌簿为视觉基准，统一纸色、墨蓝、细线、表头留白和数字字体，并按表格特点设计。完整数据、原始证据与计算口径继续保留；未将尚未启用的年龄表替换成演示数据。
+
+| 表格 | 针对内容的调整 |
+| --- | --- |
+| 当届代表团明细 | 金银铜分色，代表团下方显示按排序指标缩放的构成条；合计加重，保留点击进入画像。 |
+| 逐届奖牌账本 | 首秀圆点、首奖菱形、当前届次高亮；增加“定位当前届次”，保留未见参赛证据与零奖牌的区别。 |
+| 有效项目数敏感性表 | 两种口径与两种分组并列；数字右对齐，手机按字段对照。 |
+| 田径与巴黎其他小项明细 | 项目、代表团、奖牌及获奖实体分层；长姓名、小项和分项允许换行，手机逐条阅读。 |
+| 人体项目映射 | 项目名突出，部位与映射理由分层；长说明完整展示，保留视觉隐喻边界。 |
+| 人口经济背景 | 明确人口、GDP、人均GDP、奖牌与人均奖牌的单位，宽表在手机固定代表团列。 |
+| 获奖记录占比与历史外推 | 占比表补充比例短线；外推表分开实际、基线、预测和经验区间，不把估计作为赛果。 |
+| 体检样例、姓名核验与原始行弹窗 | 保留原始行号、姓名、项目与判定；长字段可换行，宽表按列查看。 |
+| 最年轻／最年长记录（条件模块） | 同步表头、年龄单位与手机字段标签；当前年龄快照未就位，入口保持隐藏。 |
+
+共享组件自动判断是否需要横向或纵向滚动，并显示相应提示。横向按钮按列定位，长字段超出剩余宽度时仍可继续查看；可滚动区域支持键盘聚焦。表头保持可见，手机上固定首列；映射、样例和小项等说明表在窄屏转为带字段标签的分行布局。入场与比例条动画支持系统“减少动态效果”。
+
+![当届明细的奖牌构成与数字层级](docs/images/tables/edition-desktop.png)
+
+<details>
+<summary>展开12类已启用表格的桌面与手机实拍</summary>
+
+当届代表团明细：
+
+![当届代表团明细桌面](docs/images/tables/edition-desktop.png)
+<img src="docs/images/tables/edition-mobile.png" width="300" alt="当届代表团明细手机横向浏览">
+
+有效项目数口径对照：
+
+![有效项目数口径对照桌面](docs/images/tables/sensitivity-desktop.png)
+<img src="docs/images/tables/sensitivity-mobile.png" width="300" alt="有效项目数手机字段对照">
+
+人口与经济背景：
+
+![人口经济表格桌面](docs/images/tables/economy-desktop.png)
+<img src="docs/images/tables/economy-mobile.png" width="300" alt="人口经济表格手机固定首列">
+
+数据体检样例：
+
+![原始样例桌面](docs/images/tables/quality-desktop.png)
+<img src="docs/images/tables/quality-mobile.png" width="300" alt="数据体检样例手机长文本分行">
+
+原始记录查询：
+
+![原始记录查询桌面](docs/images/tables/raw-desktop.png)
+<img src="docs/images/tables/raw-mobile.png" width="300" alt="原始记录查询手机横向浏览">
+
+田径小项：
+
+![田径小项桌面](docs/images/tables/athletics-desktop.png)
+<img src="docs/images/tables/athletics-mobile.png" width="300" alt="田径小项手机字段标签">
+
+巴黎其他项目小项：
+
+![巴黎小项结果桌面](docs/images/tables/paris-desktop.png)
+<img src="docs/images/tables/paris-mobile.png" width="300" alt="巴黎小项结果手机">
+
+人体项目映射：
+
+![人体项目映射桌面](docs/images/tables/mapping-desktop.png)
+<img src="docs/images/tables/mapping-mobile.png" width="300" alt="人体映射手机长表滚动">
+
+代表团逐届奖牌账本：
+
+![逐届奖牌账本桌面](docs/images/tables/journeys-desktop.png)
+<img src="docs/images/tables/journeys-mobile.png" width="300" alt="逐届奖牌账本手机定位2024">
+
+小代表团获奖记录占比：
+
+![获奖记录占比桌面](docs/images/tables/efficiency-desktop.png)
+<img src="docs/images/tables/efficiency-mobile.png" width="300" alt="获奖记录占比手机比例短线">
+
+历史外推：
+
+![历史外推桌面](docs/images/tables/forecast-desktop.png)
+<img src="docs/images/tables/forecast-mobile.png" width="300" alt="历史外推手机实际与估计分列">
+
+姓名核验候选：
+
+![姓名核验桌面](docs/images/tables/names-desktop.png)
+<img src="docs/images/tables/names-mobile.png" width="300" alt="姓名核验手机字段分行">
+
+</details>
 
 可恢复的URL参数见 [observation.ts](frontend/src/observation.ts)。一些组件内的临时筛选，例如风速开关、地图地区、原始行弹窗条件，不属于当前URL保存范围。
 
@@ -648,9 +734,10 @@ npm ci
 npm run check:pages
 npm run check:body
 npm run check:numbers
+npm run check:tables
 ```
 
-检查覆盖七个页面、各子栏目、旧链接迁移、跨页导览、前进后退、筛选恢复、人体交互、SVG字体和320—1440像素布局。已经移除四份只适用于旧长页结构的重复检查源码；原 `check:ui`、`check:magazine`、`check:color`、`check:incremental` 命令统一转发至 `check:pages`，有效的数据／API测试、人体检查及数字检查保留。
+检查覆盖七个页面、各子栏目、旧链接迁移、跨页导览、前进后退、筛选恢复、人体交互、SVG字体和320—1440像素布局。`check:tables`覆盖12类已启用表格在1440、390、320像素下的36种状态、表头与单元格对应、数字对齐、手机字段标签、首列固定、滚动按钮与届次定位；不启用缺少真实数据的年龄模块。已经移除四份只适用于旧长页结构的重复检查源码；原 `check:ui`、`check:magazine`、`check:color`、`check:incremental` 命令统一转发至 `check:pages`，有效的数据／API测试、人体检查及数字检查保留。
 
 ### 重拍README截图
 
@@ -682,4 +769,4 @@ python scripts/package_project.py
 - 字体：Ma Shan Zheng、Cormorant Garamond、Caveat与Roboto Mono均保留OFL声明；数字字体在CSS中使用别名Atlas Numerals，原字形二进制未修改。
 - 参考作品用于图文组织、叙事与交互研究；项目清单、核验到的能力、范围限制及奖项情况见 [项目复查与增量优化建议](docs/项目复查与增量优化建议.md)。
 
-本文截图核对日期：2026-11-06。截图展示已实现的页面；数据结论以对应固定快照和图旁口径为准。
+当前截图核对截至2026-11-10；旧细节图继续保留，日期与状态分别记录在各目录的截图清单中。截图展示已实现的页面；数据结论以对应固定快照和图旁口径为准。

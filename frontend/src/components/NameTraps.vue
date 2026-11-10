@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {computed} from 'vue'
 import {colors,nameOf} from '../charts'
+import AtlasTable from './AtlasTable.vue'
 
 interface NameCase{name:string;noc:string;editions:number;first:number;last:number;span:number;sports:string[];medalRows:number;verdict:string}
 interface NameSuspect{name:string;noc:string;editions:number;first:number;last:number;span:number;sports:string[]}
@@ -40,12 +41,12 @@ const verdictLabel:Record<string,{text:string;cls:string}>= {
     </div>
     <details class="data-details">
       <summary>跨度超限的其他高届数候选 <span>{{suspects.length}} 例</span></summary>
-      <div class="table-scroll"><table>
-        <thead><tr><th>姓名</th><th>NOC</th><th>届数</th><th>跨度</th><th>涉及项目</th><th>判定</th></tr></thead>
+      <AtlasTable title="同名记录 · 待核验索引" kicker="IDENTITY / NAME CHECK" :meta="suspects.length+'例候选'" :min-width="820" layout="stack" note="跨度用于发现疑点，不能单独确认个人身份。"><table role="table">
+        <thead><tr><th>姓名</th><th>NOC</th><th data-numeric>届数</th><th>跨度</th><th>涉及项目</th><th>判定</th></tr></thead>
         <tbody><tr v-for="s in suspects" :key="s.name+s.noc">
-          <td>{{s.name}}</td><td>{{cname(s.noc)}} <small>{{s.noc}}</small></td><td>{{s.editions}}</td><td>{{s.first}}–{{s.last}}（{{s.span}}年）</td><td>{{s.sports.join('、')}}</td><td class="merged-tag">多人合并候选</td>
+          <td data-label="原始姓名" class="table-key table-text">{{s.name}}</td><td data-label="代表团">{{cname(s.noc)}} <small>{{s.noc}}</small></td><td data-label="届数" data-numeric>{{s.editions}}</td><td data-label="跨度" class="table-code">{{s.first}}–{{s.last}}（{{s.span}}年）</td><td data-label="涉及项目" class="table-text">{{s.sports.join('、')}}</td><td data-label="判定"><span class="table-status table-status--note">多人合并候选</span></td>
         </tr></tbody>
-      </table></div>
+      </table></AtlasTable>
     </details>
     <p class="chart-source">跨度 = 同「Name＋NOC」组内最大年份 − 最小年份 · 判定阈值 40 年（大于人类运动生涯可行上限）· {{traps.impossibleCount}} 个超限姓名中 {{traps.impossibleEditions8}} 个跨 8 届以上 · 该检验只用于排除，不用于确认身份；确认依赖逐人核验（见人物档案）</p>
   </section>

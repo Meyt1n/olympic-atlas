@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {computed} from 'vue'
 import Chart from './Chart.vue'
+import AtlasTable from './AtlasTable.vue'
 import {colors,nameOf,sportName} from '../charts'
 
 const props=defineProps<{d:any}>()
@@ -77,11 +78,11 @@ const cname=(noc:string)=>nameOf(props.d,noc)
       <div class="age-facts">
         <div>
           <span class="eyebrow">最年轻的获奖记录</span>
-          <table><tbody><tr v-for="r in extremes.youngest" :key="'y'+r.name+r.event"><td><b>{{r.age}}</b> 岁</td><td>{{r.name}}</td><td>{{cname(r.noc)}}</td></tr></tbody></table>
+          <AtlasTable title="最年轻的获奖记录" kicker="AGES / YOUNGEST" meta="外部历史快照" :min-width="330" layout="stack" compact><table role="table"><thead><tr><th data-numeric>年龄 / 岁</th><th>姓名</th><th>代表团</th></tr></thead><tbody><tr v-for="r in extremes.youngest" :key="'y'+r.name+r.event"><td data-label="年龄 / 岁" data-numeric>{{r.age}}</td><td data-label="姓名" class="table-key table-text">{{r.name}}</td><td data-label="代表团">{{cname(r.noc)}}</td></tr></tbody></table></AtlasTable>
         </div>
         <div>
           <span class="eyebrow">最年长的获奖记录</span>
-          <table><tbody><tr v-for="r in extremes.oldest" :key="'o'+r.name+r.event"><td><b>{{r.age}}</b> 岁</td><td>{{r.name}}</td><td>{{cname(r.noc)}}</td></tr></tbody></table>
+          <AtlasTable title="最年长的获奖记录" kicker="AGES / OLDEST" meta="外部历史快照" :min-width="330" layout="stack" compact><table role="table"><thead><tr><th data-numeric>年龄 / 岁</th><th>姓名</th><th>代表团</th></tr></thead><tbody><tr v-for="r in extremes.oldest" :key="'o'+r.name+r.event"><td data-label="年龄 / 岁" data-numeric>{{r.age}}</td><td data-label="姓名" class="table-key table-text">{{r.name}}</td><td data-label="代表团">{{cname(r.noc)}}</td></tr></tbody></table></AtlasTable>
         </div>
         <p class="small-note">{{insight}} 姓名沿用该数据集原文；团体成员行让集体项目在分布中权重更大，读数时先看单位。</p>
       </div>

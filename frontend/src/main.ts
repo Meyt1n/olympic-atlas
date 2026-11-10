@@ -15,4 +15,5 @@ import './motion-cards.css'
 import './page-backgrounds.css'
 import './reader-tools.css'
 import './header-surface.css'
+import './atlas-tables.css'
 createApp(App).mount('#app')

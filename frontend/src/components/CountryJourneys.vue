@@ -2,6 +2,7 @@
 import {computed, nextTick, onMounted, ref, watch, toRefs} from 'vue'
 import {ArrowUpRight, ChevronLeft, ChevronRight, Flag, Sparkles} from 'lucide-vue-next'
 import Chart from './Chart.vue'
+import AtlasTable from './AtlasTable.vue'
 import AthleteRoute from './AthleteRoute.vue'
 import ExplorationPanel from './ExplorationPanel.vue'
 import {useObservation} from '../observation'
@@ -265,18 +266,18 @@ function inspect() {
           <p>参赛状态综合赛题CSV与历史奖牌表核定，奖牌数统一用「枚」（团体按小项结果计一枚）。1956年合并墨尔本与斯德哥尔摩，东京沿用届次年份2020。</p>
           <p>缺少参赛证据时留空，有参赛证据且未获奖时记0。早期混合代表队单列；黎巴嫩LIB/LBN与难民代表团ROT/EOR的同队代码已对齐，其余历史代表团保留原代码。</p>
           <p class="story-links"><a :href="data.sources.historical" target="_blank" rel="noreferrer">历史奖牌表 <ArrowUpRight :size="12"/></a><a :href="data.sources.paris" target="_blank" rel="noreferrer">巴黎政府结果 <ArrowUpRight :size="12"/></a></p>
-          <div class="table-scroll">
-            <table>
-              <thead><tr><th>届次</th><th>参赛状态</th><th>金</th><th>银</th><th>铜</th><th>共 / 枚</th></tr></thead>
-              <tbody><tr v-for="(edition, index) in data.years" :key="edition">
-                <td>{{ edition }}</td><td>{{ labelFor(team, edition, team.points[index]) }}</td>
-                <td>{{ team.points[index]?.medals[0] ?? '—' }}</td>
-                <td>{{ team.points[index]?.medals[1] ?? '—' }}</td>
-                <td>{{ team.points[index]?.medals[2] ?? '—' }}</td>
-                <td>{{ team.points[index] ? medalTotal(team.points[index]) : '—' }}</td>
+          <AtlasTable :title="team.name+' · 逐届奖牌账本'" kicker="JOURNEY / EDITION INDEX" meta="奖牌 / 枚 · 实际举办届次" :active-row="year" :min-width="570" note="圆点标首秀、菱形标首奖；「—」为未见参赛证据，0为参赛无奖。">
+            <table role="table">
+              <thead><tr><th>届次</th><th>参赛状态</th><th data-numeric data-medal="gold">金</th><th data-numeric data-medal="silver">银</th><th data-numeric data-medal="bronze">铜</th><th data-numeric>共 / 枚</th></tr></thead>
+              <tbody><tr v-for="(edition, index) in data.years" :key="edition" :class="{'table-current':edition===year,'table-muted':!team.points[index]}">
+                <td class="table-key"><span class="table-milestone" :class="{'table-milestone--first':edition===team.firstMedal,'table-milestone--debut':edition===team.debut&&edition!==team.firstMedal}">{{ edition }}</span></td><td><span class="table-status" :class="{'table-status--first':edition===team.firstMedal}">{{ labelFor(team, edition, team.points[index]) }}</span></td>
+                <td data-numeric data-medal="gold">{{ team.points[index]?.medals[0] ?? '—' }}</td>
+                <td data-numeric data-medal="silver">{{ team.points[index]?.medals[1] ?? '—' }}</td>
+                <td data-numeric data-medal="bronze">{{ team.points[index]?.medals[2] ?? '—' }}</td>
+                <td data-numeric class="table-key">{{ team.points[index] ? medalTotal(team.points[index]) : '—' }}</td>
               </tr></tbody>
             </table>
-          </div>
+          </AtlasTable>
         </details>
         <section id="first-medal-followup" class="journey-followup" aria-labelledby="followup-title">
           <div class="atlas-module-heading"><div><p class="eyebrow">AFTER THE FIRST / 首奖之后</p><h4 id="followup-title">零的突破之后，奖牌能否延续？</h4></div><p>追踪首奖之后的两次实际参赛，跳过未见参赛证据的届次。此处固定统计全部奖牌枚数，区分再次获奖、参赛无奖与观察不足。</p></div>

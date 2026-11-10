@@ -1,0 +1,271 @@
+{
+  "captured": "2026-11-10",
+  "dataVersion": "2026-11-06-v2",
+  "note": "Real site tables at desktop and mobile widths. Reduced motion for reproducible still images. Raw record table is inside its query modal; two unavailable age tables remain hidden.",
+  "pictures": [
+    {
+      "file": "docs/images/tables/edition-desktop.png",
+      "url": "/medals",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
+      "bytes": 265882,
+      "sha256": "68adae43ef5673b73a6d3f07d5963a726def1c68f5ba594ab5687fdb15c62e7a"
+    },
+    {
+      "file": "docs/images/tables/edition-mobile.png",
+      "url": "/medals",
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
+      "bytes": 126265,
+      "sha256": "07e48cb07c061e6b3e3643b4aabf94fe21c27dd25bf0901dcf873f7309d3485c"
+    },
+    {
+      "file": "docs/images/tables/sensitivity-desktop.png",
+      "url": "/countries?tab=structure",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
+      "bytes": 95365,
+      "sha256": "368884fc13064589e51ad5a318b96f8ee6e857d1ae4e067d1701d6398b8c0180"
+    },
+    {
+      "file": "docs/images/tables/sensitivity-mobile.png",
+      "url": "/countries?tab=structure",
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
+      "bytes": 82481,
+      "sha256": "e5eaffbd6d933cc1556721d74f7f4701bffb58548cc35eb1b367186c7afd2d9e"
+    },
+    {
+      "file": "docs/images/tables/economy-desktop.png",
+      "url": "/insights?tab=economy",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
+      "bytes": 320217,
+      "sha256": "ab8ac63ffbc21ae66224696b4a30e43a539b64bb703a5b52756f81223f9fa32a"
+    },
+    {
+      "file": "docs/images/tables/economy-mobile.png",
+      "url": "/insights?tab=economy",
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
+      "bytes": 127924,
+      "sha256": "edf9f232987c1c531490e0494c33dac51f5717e2c5bcc787a0b24fdae0f95e6e"
+    },
+    {
+      "file": "docs/images/tables/quality-desktop.png",
+      "url": "/methods",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
+      "bytes": 130359,
+      "sha256": "1f39ca37f244de3e4947f130e87f831e21ced6a2823770259ecbe13c0e3970d6"
+    },
+    {
+      "file": "docs/images/tables/quality-mobile.png",
+      "url": "/methods",
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
+      "bytes": 135758,
+      "sha256": "c126ab43026ec042ca13eeafb17612ec93b9b79cc93ecdfb39e0f632946f24d8"
+    },
+    {
+      "file": "docs/images/tables/raw-desktop.png",
+      "url": "/methods?tab=evidence",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
+      "bytes": 176810,
+      "sha256": "6e218c16891d16dafe76f3c6c0b6db0a4906ad07597d0423696066cfb5f2e9b8"
+    },
+    {
+      "file": "docs/images/tables/raw-mobile.png",
+      "url": "/methods?tab=evidence",
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
+      "bytes": 82938,
+      "sha256": "8999e6a83dcf669bf790b2601c30078d0a4423743339a315c26164adaec8f86f"
+    },
+    {
+      "file": "docs/images/tables/athletics-desktop.png",
+      "url": "/countries?noc=KEN&compare=JAM&sport=Athletics",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
+      "bytes": 177327,
+      "sha256": "3b27c4095c86ef9d387493a370725aa3c39404c14a692b6ce9d3b3e11e50266b"
+    },
+    {
+      "file": "docs/images/tables/athletics-mobile.png",
+      "url": "/countries?noc=KEN&compare=JAM&sport=Athletics",
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
+      "bytes": 104761,
+      "sha256": "f211edfb4fba1714ee0979e92b3703132d123ddf04edf3327784c5749a8e1481"
+    },
+    {
+      "file": "docs/images/tables/paris-desktop.png",
+      "url": "/countries?noc=CHN&sport=Diving",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
+      "bytes": 140352,
+      "sha256": "8ffb5e802eb41541a11b0ce2ef6adc262f22b2da3dceeb02821bd5fd63d8d45f"
+    },
+    {
+      "file": "docs/images/tables/paris-mobile.png",
+      "url": "/countries?noc=CHN&sport=Diving",
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
+      "bytes": 76103,
+      "sha256": "462f038d4435241b9631fef4102ab8163d66fe7b9474dbf984ded3931a93f076"
+    },
+    {
+      "file": "docs/images/tables/mapping-desktop.png",
+      "url": "/countries?explore=body-context",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
+      "bytes": 178799,
+      "sha256": "8477256e336bd194d08d15f222fa170311d8c1f9889d729caddfc07f7b2f72f9"
+    },
+    {
+      "file": "docs/images/tables/mapping-mobile.png",
+      "url": "/countries?explore=body-context",
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
+      "bytes": 111254,
+      "sha256": "da447b9f1c44aa676903aeaab38b5b52c48d7df42f7ad5114bb2e6ecad2dbb36"
+    },
+    {
+      "file": "docs/images/tables/journeys-desktop.png",
+      "url": "/countries?tab=journey&noc=FIJ",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
+      "bytes": 281714,
+      "sha256": "99de0aa5f5fb6bfae778fe93d0c54d9e7b601952764bba16208a2a2c447c417c"
+    },
+    {
+      "file": "docs/images/tables/journeys-mobile.png",
+      "url": "/countries?tab=journey&noc=FIJ",
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
+      "bytes": 120668,
+      "sha256": "9462d9140107f3f7189668c268b44eb9baca0231cc46c2f69ed15e91bc4c1f75"
+    },
+    {
+      "file": "docs/images/tables/efficiency-desktop.png",
+      "url": "/insights#efficiency-lens",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
+      "bytes": 119352,
+      "sha256": "fa1e5d7b451e25cc6a04c3435ce1ea0526660b578fe6e68e5f42449b4bccd2b7"
+    },
+    {
+      "file": "docs/images/tables/efficiency-mobile.png",
+      "url": "/insights#efficiency-lens",
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
+      "bytes": 84164,
+      "sha256": "db85d899860f09afe448679cffe6862b9a5c127f5320045926918378df8c3311"
+    },
+    {
+      "file": "docs/images/tables/forecast-desktop.png",
+      "url": "/insights?tab=forecast",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
+      "bytes": 263437,
+      "sha256": "b3f4032dc94d5f327c43f4e9f402d84bfa01b78aa2f2a2736a259d63571ad665"
+    },
+    {
+      "file": "docs/images/tables/forecast-mobile.png",
+      "url": "/insights?tab=forecast",
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
+      "bytes": 104744,
+      "sha256": "c8205182bc21335a695d316f74d13a93f79a771cd486421db1ce4a94259e6a7c"
+    },
+    {
+      "file": "docs/images/tables/names-desktop.png",
+      "url": "/methods#name-traps",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
+      "bytes": 277699,
+      "sha256": "b8dc01945a9d1fc8cad9cbbbb8a6edacbd6ae123ef51acad8769c695f8d8c977"
+    },
+    {
+      "file": "docs/images/tables/names-mobile.png",
+      "url": "/methods#name-traps",
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
+      "bytes": 153633,
+      "sha256": "3fef46de527eebb33a9ee21b9765d3263149437cb76e7f7e47b74c843fd5f4d9"
+    }
+  ]
+}
