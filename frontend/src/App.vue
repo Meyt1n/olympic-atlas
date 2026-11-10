@@ -89,7 +89,7 @@ const journeyAtlas=ref<InstanceType<typeof CountryJourneys>>()
 const bodyAtlas=ref<InstanceType<typeof CountryBodyAtlas>>()
 const researchAnchors:Partial<Record<string,ResearchChapter>>={
   'rank-bridge':'landscape','medal-ledger':'landscape','award-supply':'landscape','medal-map':'landscape',
-  'award-rules':'landscape',
+  'award-rules':'landscape','medal-growth':'landscape','gender-event-audit':'women',
   'eight-profiles':'countries','athlete-archive':'countries','women-opportunities':'women',
   'programme-lens':'sports','sprint-lens':'sports','host-lens':'lab','evidence-trail':'quality',
 }

@@ -3,8 +3,9 @@ import {computed} from 'vue'
 import {sportColor,nameOf,sportName} from '../charts'
 
 const props=defineProps<{d:any}>()
-interface DynastyChain{noc:string;event:string;sport:string;start:number;end:number;editions:number;wins:number[]}
+interface DynastyChain{noc:string;event:string;sport:string;start:number;end:number;editions:number;wins:number[];verifiedThrough:number;continuations:{year:number;url:string;publisher:string;evidence:string}[]}
 const chains=computed<DynastyChain[]>(()=>props.d?.dynasties??[])
+const verified=computed(()=>chains.value.filter(c=>c.continuations?.length))
 const WIDTH=1072,LEFT=236,RIGHT=970
 const rowHeight=40
 const viewHeight=computed(()=>chains.value.length*rowHeight+52)
@@ -26,8 +27,8 @@ const ticks=[1896,1920,1948,1972,1996,2024]
 <template>
   <section id="dynasty-board" class="atlas-module dynasty-board" aria-labelledby="dynasty-title">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">DYNASTIES / 王朝连冠</p><h3 id="dynasty-title">单一小项的最长统治纪录</h3></div>
-      <p>追踪同一代表团在单一小项上跨届连续夺金的最长序列。横轴为年份，圆点代表历次卫冕（因战停办届次顺延计算）。</p>
+      <div><p class="eyebrow">DYNASTIES / 王朝连冠</p><h3 id="dynasty-title">一个小项，跨多少届守住金牌？</h3></div>
+      <p>课表中连续夺金的精选长序列；韩国射箭女团、中国女子3米跳板和乒乓女单已逐项续接至2024，其余保留原数据范围。横轴为年份，圆点为夺金届次，因战停办顺延。</p>
     </div>
     <p v-if="!chains.length" class="empty-state">当前快照未包含连冠链数据。</p>
     <template v-else>
@@ -42,14 +43,15 @@ const ticks=[1896,1920,1948,1972,1996,2024]
             <text x="0" y="26" font-size="11" fill="#8a968b">{{eventName(chain).detail}}</text>
             <rect :x="x(chain.start)" :y="-6" :width="Math.max(x(chain.end)-x(chain.start),2)" height="16" rx="8"
               :fill="nocColor(chain.noc)" opacity="0.85"/>
-            <circle v-for="win in chain.wins" :key="win" :cx="x(win)" cy="2" r="3.4" fill="#fffdf7" :stroke="nocColor(chain.noc)" stroke-width="1.6"/>
+            <circle v-for="win in chain.wins" :key="win" :cx="x(win)" cy="2" :r="win>2016?4.4:3.4" :fill="win>2016?nocColor(chain.noc):'#fffdf7'" :stroke="win>2016?'#fffdf7':nocColor(chain.noc)" stroke-width="1.6"><title>{{nameOf(d,chain.noc)}} · {{eventName(chain).detail}} · {{win}}{{win>2016?' · 外部来源核验续接':''}}</title></circle>
             <text :x="RIGHT+14" y="8" font-size="12" fill="#334d3e">{{chain.editions}}连冠</text>
             <text :x="RIGHT+14" y="23" font-size="10.5" fill="#8a968b">{{chain.start}}–{{chain.end}}</text>
           </g>
         </svg>
       </div>
-      <p class="chart-source">小项金牌结果，团体及并列金按届计一次 · 仅含明确以Men's/Women's命名的小项 · 2020/2024标签泛化，链条止于2016 · 无记录或停办届次不补记卫冕</p>
-      <p class="scope-note">美国男子撑杆跳高自1896年至1968年连续16届夺金，1972年终结；肯尼亚男子3000米障碍赛与韩国射箭女团的连冠延续至里约。这里只描述结果序列，不据此解释训练制度或其他原因。</p>
+      <p class="chart-source">空心点：课程明确小项结果；实心点：2020/2024外部来源核验 · 同队同小项每届计一次 · 其余链在2016后的空白表示未续核，不能据此判断中断 · 这是精选序列，不是覆盖2024的完整全球纪录榜</p>
+      <p class="scope-note">韩国射箭女团、中国女子3米跳板、中国乒乓女单均由1988延续至2024，共十届。美国男子撑杆跳高1896至1968连续16届夺金。这里只描述结果序列，不解释训练制度或文化原因。</p>
+      <details class="method-details"><summary>查看三条续接链的逐届来源</summary><div v-for="chain in verified" :key="chain.event" class="dynasty-evidence"><h4>{{nameOf(d,chain.noc)}} · {{eventName(chain).sport}} · {{eventName(chain).detail}}</h4><p v-for="source in chain.continuations" :key="source.year"><a :href="source.url" target="_blank" rel="noreferrer">{{source.year}} · {{source.publisher}} ↗</a> {{source.evidence}}</p></div></details>
     </template>
   </section>
 </template>

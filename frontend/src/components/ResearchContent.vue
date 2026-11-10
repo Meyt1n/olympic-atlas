@@ -48,7 +48,7 @@ onMounted(load)
       <RankBridge v-if="show('rank-bridge')" v-model="metric" :country="context.country" :sport="context.sport" :names="context.names" :sports="context.sports"
         @pick="emit('pick',$event)" @records="emit('records',$event)" @jump="emit('jump',$event)"/>
       <MedalLedger v-if="show('medal-ledger')" :year="context.year" :country="context.country" :years="context.years" :names="context.names" :playing="Boolean(playing)" @pick="emit('pick',$event)" @play="emit('play')"/>
-      <EditionLens v-if="show('award-supply')" :data="editions" :year="context.year" :names="context.names" mode="supply" @pick="emit('pick',$event)" @jump="emit('jump',$event)"/>
+      <EditionLens v-if="show('award-supply')" :data="editions" :year="context.year" :names="context.names" :noc="context.country" mode="supply" @pick="emit('pick',$event)" @jump="emit('jump',$event)"/>
       <MedalMap v-if="show('medal-map')" :data="editions.medalMap" :names="context.names" :sports="context.sports" :country="context.country" :source="editions.sources.paris" @pick="emit('pick',$event)" @jump="emit('jump',$event)"/>
     </template>
     <template v-else-if="chapter==='countries'">

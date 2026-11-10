@@ -1,0 +1,12 @@
+{
+  "retrieved": "2026-11-10",
+  "programmeUrl": "https://stillmed.olympics.com/media/Documents/Olympic-Games/Paris-2024/Paris-2024-Event-Programme.pdf",
+  "programmeTitle": "IOC Official Programme of the Olympic Games Paris 2024（4页赛程方案）",
+  "programmeCounts": {"M": 157, "W": 152, "MX": 20},
+  "programmeNote": "第3页28个常设大项151/146/20，共317；第4页4个增设大项6/6/0，共12；合计157/152/20。花游团体列在女子栏；马术6项列在Mixed/Open栏。该赛程方案不是实际参赛性别表。",
+  "womenFactsheetUrl": "https://stillmed.olympics.com/media/Documents/Olympic-Movement/Factsheets/Women-in-the-Olympic-Movement.pdf",
+  "factsheet": {"version": "2026-08-19", "textPage": 3, "text": {"W": 152, "MX": 20}, "appendixPage": 6, "appendix": {"W": 151, "MX": 22}},
+  "aquaticsEligibilityUrl": "https://www.worldaquatics.com/news/2990453/for-the-first-time-men-eligible-to-compete-in-artistic-swimming-at-the-olympic-games-in-paris-2024",
+  "aquaticsEligibilityNote": "World Aquatics于2022-12-22宣布，巴黎花游团体每队最多允许2名男子。参赛资格与赛程归栏、实际参赛者性别是不同变量。",
+  "unresolved": "IOC女性资料历史附表只给出汇总，未附逐项映射，不能从151/22唯一反推出被重新归类的具体小项。历史曲线继续沿用附表；本表明确核验巴黎329项的结果代码及逐项赛程对照，不宣称附表差异已唯一归因。"
+}

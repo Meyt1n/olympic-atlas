@@ -1,0 +1,75 @@
+{
+  "dataVersion": "2026-11-10-v1",
+  "pictures": [
+    {
+      "file": "docs/images/research/growth-china.png",
+      "url": "/medals?tab=supply",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "bytes": 779731,
+      "sha256": "dd4cdf64dec61da613040301dd1217c5198b53f91f0eb89a913b57b0221d9cdd"
+    },
+    {
+      "file": "docs/images/research/growth-france.png",
+      "url": "/medals?tab=supply&growthStart=2020&noc=FRA&journey=FRA#award-supply",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "bytes": 779293,
+      "sha256": "64dc20299e87b0f8d8ed03128b408133784f76b94cb3ddbd099dfd8187a0c81e"
+    },
+    {
+      "file": "docs/images/research/gender-audit.png",
+      "url": "/women#women-opportunities",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "bytes": 699201,
+      "sha256": "cbf6f50114b5410e529763268bc4a955fa5b040e9afb7e2ac0e9fc7b69e8480d"
+    },
+    {
+      "file": "docs/images/research/dynasty-verified.png",
+      "url": "/sports?tab=dynasty#dynasty-board",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "bytes": 1030961,
+      "sha256": "7e67f41ad1f2b430be68960cc875794bc0da5c18416c4552a6b3919f857d070d"
+    },
+    {
+      "file": "docs/images/research/forecast-rolling.png",
+      "url": "/insights?tab=forecast",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "bytes": 650348,
+      "sha256": "b757beb9b90135174d901f0d7ac5d3c1d8cfb0eaed61143952475cb02021b0c3"
+    },
+    {
+      "file": "docs/images/research/growth-mobile.png",
+      "url": "/medals?tab=supply&noc=FRA&growthStart=2020#award-supply",
+      "viewport": {
+        "width": 390,
+        "height": 950
+      },
+      "bytes": 318137,
+      "sha256": "5031053ac8ef6fc9a08ec0be00798fe5eaf9bf19fd615fbb1f0dca6bea7ca80c"
+    },
+    {
+      "file": "docs/images/research/gender-audit-mobile.png",
+      "url": "/women#women-opportunities",
+      "viewport": {
+        "width": 390,
+        "height": 950
+      },
+      "bytes": 322505,
+      "sha256": "93269bfaadc0dc3d1f08d70864f8c95d350831e138e95a5f1f751d91504d85f1"
+    }
+  ]
+}

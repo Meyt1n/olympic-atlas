@@ -6,7 +6,7 @@ export const pages:AtlasPage[]=[
  {id:'landscape',path:'/medals',anchor:'landscape',label:'奖牌版图',question:'谁在领奖台上，榜单如何更替？',art:'chapter-medals',topics:[
   {id:'overview',label:'榜单与累计',description:'选择届次与统计口径，对照当届排名与历史累计。'},
   {id:'compare',label:'名次为何换位',description:'对照成员记录与奖牌枚数，按项目拆解名次差异。'},
-  {id:'supply',label:'奖牌供给',description:'看赛程规模、双铜牌规则与并列结果如何构成奖牌总量。'},
+  {id:'supply',label:'奖牌供给与增长',description:'从全球奖池到本队份额，分解颁发总量与国家奖牌变化。'},
   {id:'history',label:'百年追逐',description:'逐届播放百年榜单，按需展开历史排名与参赛覆盖。'},
   {id:'map',label:'奖牌地图',description:'按区域定位代表团，进入其奥运时间轴。'}]},
  {id:'countries',path:'/countries',anchor:'countries',label:'国家指纹',question:'每支代表团，各有怎样的竞技画像？',art:'chapter-countries',topics:[
@@ -15,7 +15,7 @@ export const pages:AtlasPage[]=[
   {id:'structure',label:'项目结构',description:'比较获奖来源、覆盖广度与分布均衡度。'},
   {id:'people',label:'人物档案',description:'从经核验的运动员赛历切入，连接代表团与项目脉络。'}]},
  {id:'women',path:'/women',anchor:'women',label:'她的奥运',question:'人数、记录与机会，各自怎样变化？',art:'chapter-women',topics:[
-  {id:'opportunities',label:'参与与机会',description:'区分女性参赛人数、记录占比与女子／混合小项设置。'},
+  {id:'opportunities',label:'参与与机会',description:'区分女性人数、记录与小项机会，逐项核验巴黎329项分类。'},
   {id:'structure',label:'国家与项目',description:'对比代表团与项目的女性参与，拆解共同项目内的结构变化。'},
   {id:'age',label:'年龄画像',description:'对照历史获奖记录的年龄分布，观察项目之间的年龄结构。'}]},
  {id:'sports',path:'/sports',anchor:'sports',label:'项目之河',question:'赛场的边界，如何被一代代改写？',art:'chapter-sports',topics:[
@@ -38,6 +38,7 @@ export const getPage=(id:PageId)=>pages.find(page=>page.id===id)!
 export const firstTopic=(page:PageId)=>getPage(page).topics[0]?.id??''
 export const topicValid=(page:PageId,topic:string)=>getPage(page).topics.some(row=>row.id===topic)
 const anchors:Record<string,[PageId,string]>={
+ 'medal-growth':['landscape','supply'],'gender-event-audit':['women','opportunities'],
  'rank-bridge':['landscape','compare'],'medal-ledger':['landscape','overview'],'award-supply':['landscape','supply'],'award-rules':['landscape','supply'],'medal-map':['landscape','map'],'medal-race':['landscape','history'],
  'body-atlas':['countries','body'],'country-journeys':['countries','journey'],'first-medal-followup':['countries','journey'],'watchmen-board':['countries','journey'],'eight-profiles':['countries','people'],'athlete-archive':['countries','people'],
  'women-opportunities':['women','opportunities'],'age-lens':['women','age'],

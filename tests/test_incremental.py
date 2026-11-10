@@ -68,6 +68,8 @@ def test_absence_zero_and_censoring_stay_separate():
 
 def test_snapshot_version_and_fingerprints_are_reproducible(tmp_path):
     assert verify_snapshots()['version']==validate_versions()['meta']['version']
+    from scripts.release_documents import verify_deliverables
+    assert verify_deliverables()['version']==validate_versions()['meta']['version']
     processed=tmp_path/'data/processed'
     processed.mkdir(parents=True)
     (processed/'atlas.json').write_text(json.dumps({'meta':{'version':'one'}}))

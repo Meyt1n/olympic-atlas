@@ -24,7 +24,8 @@ fs.mkdirSync(out,{recursive:true});
  async function shot(name){await page.waitForTimeout(100);await page.screenshot({path:path.join(out,name+'.png'),animations:'disabled'})}
  async function geometry(noc){
   await page.waitForFunction(()=>{const panel=document.querySelector('.map-lens-anchor'),card=panel?.firstElementChild;return card&&card.getBoundingClientRect().height>300});
-  await page.waitForTimeout(60);
+  // 国家内容与地图定位各在一次Vue更新/动画帧中完成，等待真实几何就绪，不依赖固定60ms。
+  await page.waitForFunction(noc=>{if(innerWidth<920)return true;const pin=document.querySelector(`[data-map-noc="${noc}"]`)?.getBoundingClientRect(),card=document.querySelector('#map-country-lens')?.getBoundingClientRect(),side=document.querySelector('.map-lens-anchor')?.dataset.side;return !pin||card&&(side==='right'?card.x>=pin.right:card.right<=pin.x)},noc);
   const data=await page.evaluate(noc=>{
    const stage=document.querySelector('.medal-map-stage').getBoundingClientRect(),card=document.querySelector('#map-country-lens').getBoundingClientRect(),pin=document.querySelector(`[data-map-noc="${noc}"]`)?.getBoundingClientRect();
    return {noc,width:innerWidth,height:innerHeight,side:document.querySelector('.map-lens-anchor').dataset.side,stage:{x:stage.x,y:stage.y,right:stage.right,bottom:stage.bottom},card:{x:card.x,y:card.y,right:card.right,bottom:card.bottom},pin:pin?{x:pin.x,right:pin.right}:null,client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth};

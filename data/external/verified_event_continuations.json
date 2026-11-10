@@ -1,0 +1,27 @@
+{
+  "retrieved": "2026-11-10",
+  "scope": "只续接已逐项核验的三条既有连冠链；不将泛化 Event 自动视为同一小项。",
+  "events": [
+    {
+      "noc": "KOR", "event": "Archery Women's Team", "discipline": "Archery", "parisEvent": "Women's Team",
+      "updates": [
+        {"year": 2020, "winner": "KOR", "url": "https://www.worldarchery.sport/news/201745/korea-wins-10th-olympics-row", "publisher": "World Archery", "evidence": "官方十连冠报道逐届列出1988至2024，包括Tokyo 2020。"},
+        {"year": 2024, "winner": "KOR", "url": "https://www.worldarchery.sport/news/201745/korea-wins-10th-olympics-row", "publisher": "World Archery", "evidence": "2024女子团体冠军韩国；同时与巴黎政府结果表核对。"}
+      ]
+    },
+    {
+      "noc": "CHN", "event": "Diving Women's Springboard", "discipline": "Diving", "parisEvent": "Women's 3m Springboard",
+      "updates": [
+        {"year": 2020, "winner": "CHN", "url": "https://library.olympics.com/digitalCollection/DigitalCollectionAttachmentDownloadHandler.ashx?documentId=849103&parentDocumentId=849101&skipCopyright=true&skipWatermark=true", "publisher": "Tokyo 2020 官方跳水结果册 / Olympic World Library", "evidence": "Women's 3m Springboard，SHI Tingmao (CHN)，383.50，金牌。"},
+        {"year": 2024, "winner": "CHN", "url": "https://data.education.gouv.fr/explore/dataset/paris-2024-results-medals-oly-eng/", "publisher": "法国体育主管部门", "evidence": "Diving / Women's 3m Springboard / Gold Medal，CHEN Yiwen (CHN)。"}
+      ]
+    },
+    {
+      "noc": "CHN", "event": "Table Tennis Women's Singles", "discipline": "Table Tennis", "parisEvent": "Women's Singles",
+      "updates": [
+        {"year": 2020, "winner": "CHN", "url": "https://www.ittf.com/2021/07/29/review-day-six-chen-meng-adds-name-illustrious-order/", "publisher": "International Table Tennis Federation", "evidence": "2021-07-29 Tokyo 2020 女单冠军陈梦。"},
+        {"year": 2024, "winner": "CHN", "url": "https://data.education.gouv.fr/explore/dataset/paris-2024-results-medals-oly-eng/", "publisher": "法国体育主管部门", "evidence": "Table Tennis / Women's Singles / Gold Medal，CHEN Meng (CHN)。"}
+      ]
+    }
+  ]
+}

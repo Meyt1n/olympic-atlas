@@ -9,6 +9,7 @@ import sys
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from scripts.snapshot_manifest import verify_snapshots
+from scripts.release_documents import verify_deliverables
 
 EXCLUDED={'.venv','node_modules','.local','.git','.pytest_cache','__pycache__','.ruff_cache','.mypy_cache'}
 
@@ -33,9 +34,13 @@ def release_files(root=ROOT):
 
 def package(output,root=ROOT):
     manifest=verify_snapshots(root)
+    documents=verify_deliverables(root)
     files=list(release_files(root))
     inventory={rel.as_posix():hashlib.sha256(file.read_bytes()).hexdigest() for file,rel in files}
-    required={'data/processed/records.parquet','data/processed/atlas.json','data/processed/deep.json','requirements.lock.txt'}
+    required={'data/processed/records.parquet','data/processed/atlas.json','data/processed/deep.json','requirements.lock.txt',
+              'config/release.json','deliverables/manifest.json','deliverables/数说奥运_答卷_百年奥运.docx',
+              'deliverables/数说奥运_答卷_百年奥运.pdf','frontend/src/components/CountryMapLens.vue',
+              'frontend/src/medalRace.ts','frontend/public/media/flags/manifest.json'}
     if not required.issubset(inventory):
         raise ValueError('提交包缺少运行快照或锁定依赖')
     output=Path(output).resolve()
@@ -44,7 +49,7 @@ def package(output,root=ROOT):
         for file,rel in files:
             archive.write(file,Path('olympic-atlas')/rel)
         archive.writestr('olympic-atlas/RELEASE_MANIFEST.json',json.dumps({
-            'version':manifest['version'],'files':inventory,
+            'version':manifest['version'],'files':inventory,'deliverables':documents,
             'start':'Windows: setup.ps1 then start.ps1; macOS/Linux: see README',
         },ensure_ascii=False,indent=2))
     return {'file':str(output),'version':manifest['version'],'files':len(files),'bytes':output.stat().st_size}

@@ -5,8 +5,8 @@ const out=path.join(__dirname,'../artifacts/qa/pages');fs.mkdirSync(out,{recursi
  const browser=await chromium.launch({headless:true,...(process.platform==='win32'?{channel:'msedge'}:{})});
  const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'}),errors=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
- page.on('response',r=>{if(r.status()>=400&&r.url().includes('127.0.0.1:8000'))errors.push(r.status()+' '+r.url())});
- const base='http://127.0.0.1:8000';
+ const base=process.env.ATLAS_URL||'http://127.0.0.1:8000';
+ page.on('response',r=>{if(r.status()>=400&&r.url().startsWith(base))errors.push(r.status()+' '+r.url())});
  async function go(url,selector='main'){const response=await page.goto(base+url,{waitUntil:'networkidle'});assert.equal(response.status(),200);await page.locator(selector).first().waitFor();await page.evaluate(()=>document.fonts.ready)}
  async function settle(){await page.waitForTimeout(180)}
  async function shot(file,selector){await page.locator(selector).evaluate(e=>e.scrollIntoView({block:'start',behavior:'instant'}));await page.waitForTimeout(160);await page.screenshot({path:path.join(out,file+'.png')})}

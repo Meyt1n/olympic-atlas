@@ -1,5 +1,5 @@
 {
-  "dataVersion": "2026-11-06-v2",
+  "dataVersion": "2026-11-10-v1",
   "pictures": [
     {
       "file": "docs/images/pages/home.png",
@@ -8,8 +8,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 1693715,
-      "sha256": "971217f001122b62240d72014835c7d2aa28066b57ae20db9419ac08bce2f32a"
+      "bytes": 1693846,
+      "sha256": "ab06f567b72a21a783f3e6fe5e1f46ce9c2cf07fe6dcde9777c1064a86b3c1bc"
     },
     {
       "file": "docs/images/pages/medals.png",
@@ -18,8 +18,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 1021051,
-      "sha256": "841b789fb983c4e439324b052a1c2f9a4e77a2f97f96ece673b08c10666a726c"
+      "bytes": 1021860,
+      "sha256": "47426bb202727daba5f1b2797308b25091128dee847acc4bf93e06a3d203db7d"
     },
     {
       "file": "docs/images/pages/countries.png",
@@ -58,8 +58,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 948089,
-      "sha256": "de3ed3b4477be55ffb1bd0d9502569a2f3679d5e953eed8be743835e1acf888e"
+      "bytes": 949172,
+      "sha256": "9470fb80d75039767e27cad69bd85779c93e2b49749fdaa3a723051ef4d8adb1"
     },
     {
       "file": "docs/images/pages/sports.png",
@@ -98,8 +98,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 1073827,
-      "sha256": "df2d6afb5dd6d9d7cab241334f5d8a30a1ea470d59e0f77669cf566032c334f3"
+      "bytes": 1102855,
+      "sha256": "e5d15204e83927b53a402664502bf70d0487f07f37b55efa5a74c1f0f9f90ccc"
     },
     {
       "file": "docs/images/pages/history.png",
@@ -118,8 +118,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 1188134,
-      "sha256": "a33d9ec6b4121ab0c6d882c4803f110cf537a2371c134e371cf041403efb10ec"
+      "bytes": 1193400,
+      "sha256": "9a7965850d06816134886f674b5256ef87c294c891e0fc043b02e9c9d5f38d7f"
     },
     {
       "file": "docs/images/pages/directory.png",
@@ -128,8 +128,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 434180,
-      "sha256": "f587b3364696ef1eb2e627651ed89e729789451990ae90709085d6abe27a9752"
+      "bytes": 434585,
+      "sha256": "18110a5a94e4a337737a414cf852e76ca611b57d37fd3a442db478e076fd0164"
     },
     {
       "file": "docs/images/pages/reader-tools.png",

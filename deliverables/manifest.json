@@ -1,0 +1,23 @@
+{
+  "version": "2026-11-10-v1",
+  "snapshotSha256": "173444f16c49a3c01433a77e3b309bede60c6a8a8e76350ca698b64c781061bc",
+  "pdfPages": 19,
+  "renderVerified": true,
+  "figures": 13,
+  "sources": 22,
+  "files": {
+    "deliverables/数说奥运_答卷_百年奥运.docx": {
+      "bytes": 1723734,
+      "sha256": "2989cb86597cc7c93ff9b9284b68fdf249b195b4bb32431d942007c97872c8b8"
+    },
+    "deliverables/数说奥运_答卷_百年奥运.pdf": {
+      "bytes": 1525816,
+      "sha256": "4bd7ca8976c11c2d2ad5b22415ada4d1873816408f6b20c390f0eac4a57a2bf5"
+    }
+  },
+  "deferred": [
+    "海报",
+    "视频"
+  ],
+  "renderMethod": "Microsoft Word只读导出，复用render_docx.py以144dpi逐页渲染；已检查19页。"
+}

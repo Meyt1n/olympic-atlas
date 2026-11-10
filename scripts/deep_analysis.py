@@ -17,52 +17,68 @@ def overlap(a:dict,b:dict)->float:
 HOST_EDITIONS=[(1988,'KOR'),(1992,'ESP'),(1996,'USA'),(2000,'AUS'),(2004,'GRE'),(2008,'CHN'),(2012,'GBR'),(2016,'BRA'),(2020,'JPN')]
 
 def medal_totals(base):
-    years=set(base['meta']['years'])
-    totals=defaultdict(dict)
-    with (ROOT/'data/external/historical_medal_table.csv').open(encoding='utf-8-sig',newline='') as src:
-        for row in csv.DictReader(src):
-            if row['season']!='Summer':continue
-            year=int(row['year'])
-            if year not in years or year==2024:continue
-            counts=totals[row['noc']]
-            counts[year]=counts.get(year,0)+int(row['gold'])+int(row['silver'])+int(row['bronze'])
-    for row in base['official']:
-        totals[row['noc']][2024]=row['total']
-    return {noc:{year:value for year,value in counts.items() if value} for noc,counts in totals.items()}
+    from backend.country_journeys import build_country_journeys
+    journeys=build_country_journeys(base)
+    # 与首奖时间轴同源：有参赛证据的零奖牌届次保留，缺席不补零。
+    return {team['noc']:{year:sum(point['medals']) for year,point in zip(journeys['years'],team['points'])
+                        if point is not None} for team in journeys['teams']}
 
 def baseline_before(totals,noc,year):
-    """最近最多三个有奖牌届次的加权均值（1:2:3）；不足两届不预测。"""
+    """最近最多三个实际参赛届次的加权均值（含零，1:2:3）；不足两届不预测。"""
     previous=sorted(y for y in totals.get(noc,{}) if y<year)[-3:]
     if len(previous)<2:return None
     weights=[1,2,3][-len(previous):]
     return sum(totals[noc][y]*w for y,w in zip(previous,weights))/sum(weights)
 
-def build_forecast(base):
-    totals=medal_totals(base)
-    years=base['meta']['years']
+def host_factor_before(totals,year):
+    factors=[]
+    for host_year,noc in HOST_EDITIONS:
+        if host_year>=year:continue
+        baseline=baseline_before(totals,noc,host_year)
+        actual=totals.get(noc,{}).get(host_year)
+        if baseline is not None and baseline>0 and actual is not None:
+            factors.append(actual/baseline)
+    return (float(np.median(factors)) if factors else 1.0),len(factors)
+
+
+def rolling_forecast(totals,years):
+    """每届先预测和验证，再纳入该届误差；所有拟合信息严格早于被测届次。"""
+    hosts=dict([*HOST_EDITIONS,(2024,'FRA')])
     pairs=[]
-    for i in range(3,len(years)):
-        year=years[i]
-        for noc,counts in totals.items():
+    past=[]
+    for year in sorted(years):
+        factor,windows=host_factor_before(totals,year)
+        calibration=[p['ratio'] for p in past]
+        ready=len(calibration)>=30 and len({p['year'] for p in past})>=3
+        bounds=np.quantile(calibration,[.1,.25,.75,.9]).tolist() if ready else None
+        current=[]
+        for noc,counts in sorted(totals.items()):
             if year not in counts:continue
             baseline=baseline_before(totals,noc,year)
-            if baseline and baseline>=1:
-                pairs.append({'year':year,'noc':noc,'actual':counts[year],'baseline':baseline,'ratio':counts[year]/baseline})
-    ratios=np.array([p['ratio'] for p in pairs])
+            if baseline is None:continue
+            prediction=baseline*(factor if hosts.get(year)==noc else 1.0)
+            ratio=counts[year]/prediction if prediction>0 else None
+            pair={'year':year,'noc':noc,'actual':counts[year],'baseline':baseline,'prediction':prediction,
+                  'ratio':ratio,'calibrationPairs':len(calibration),'trainingLastYear':max((p['year'] for p in past),default=None),
+                  'hostWindows':windows if hosts.get(year)==noc else 0,
+                  'lo10':prediction*bounds[0] if bounds and prediction>0 else None,
+                  'hi90':prediction*bounds[3] if bounds and prediction>0 else None,
+                  'inIQR':bounds[1]<=ratio<=bounds[2] if bounds and ratio is not None else None}
+            pairs.append(pair)
+            if ratio is not None:current.append(pair)
+        past.extend(current)
+    return pairs
+
+
+def build_forecast(base):
+    totals=medal_totals(base)
+    pairs=rolling_forecast(totals,base['meta']['years'])
+    ratios=[p['ratio'] for p in pairs if p['ratio'] is not None]
     q10,q25,q75,q90=[float(np.quantile(ratios,k)) for k in (.1,.25,.75,.9)]
-    # 留一届回测：该届的区间用其余各届的比率分位构造，覆盖率不使用当届自身信息。
-    inside=0;checked=0
-    for year in sorted({p['year'] for p in pairs}):
-        others=np.array([p['ratio'] for p in pairs if p['year']!=year])
-        lo,hi=np.quantile(others,.25),np.quantile(others,.75)
-        subset=[p for p in pairs if p['year']==year]
-        inside+=sum(lo<=p['ratio']<=hi for p in subset);checked+=len(subset)
-    host_factors=[]
-    for year,noc in HOST_EDITIONS:
-        baseline=baseline_before(totals,noc,year)
-        if baseline and baseline>=1 and year in totals.get(noc,{}):
-            host_factors.append(totals[noc][year]/baseline)
-    host_factor=float(np.median(host_factors))
+    checked=[p for p in pairs if p['lo10'] is not None]
+    cold=[p for p in pairs if p['ratio'] is None]
+    errors=[abs(p['actual']-p['prediction']) for p in pairs]
+    host_factor,host_windows=host_factor_before(totals,2028)
     rows=[]
     for noc,counts in totals.items():
         if 2024 not in counts:continue
@@ -72,14 +88,34 @@ def build_forecast(base):
         prediction=baseline*(host_factor if host else 1.0)
         rows.append({'noc':noc,'total2024':counts[2024],'baseline':round(baseline,1),
           'hostBoost':host,'prediction':round(prediction,1),
-          'lo10':round(prediction*q10,1),'hi90':round(prediction*q90,1)})
-    rows.sort(key=lambda r:-r['baseline'])
-    return {'definition':'基线＝该队最近最多三个有奖牌届次枚数的加权均值（1:2:3）。区间＝历届预测/实际比率的经验分位，不吸收赛程、抵制或赛制变化。',
-      'method':'透明加权基线；不使用机器学习，不做小项分解。东道主乘数来自9个主办窗口的实际/基线中位比率，仅应用于2028美国。',
+          'lo10':round(prediction*q10,1) if prediction>0 else None,
+          'hi90':round(prediction*q90,1) if prediction>0 else None})
+    rows.sort(key=lambda r:(-r['prediction'],r['noc']))
+    validation=[]
+    for year in sorted({p['year'] for p in pairs}):
+        subset=[p for p in pairs if p['year']==year]
+        eligible=[p for p in subset if p['lo10'] is not None]
+        validation.append({'year':year,'pairs':len(subset),'intervalPairs':len(eligible),
+          'coverage80':sum(p['lo10']<=p['actual']<=p['hi90'] for p in eligible)/len(eligible) if eligible else None,
+          'mae':float(np.mean([abs(p['actual']-p['prediction']) for p in subset])),
+          'trainingLastYear':subset[0]['trainingLastYear']})
+    return {'nominalCoverage':.8,'quantiles':[.1,.9],
+      'definition':'基线＝最近最多三个实际参赛届次奖牌枚数的加权均值（1:2:3），包含参赛零奖牌，不把缺席当零；至少需要两次既往参赛。范围取实际／预测比率的10%与90%分位，对应80%中央经验范围，不是概率保证。',
+      'method':'逐届向前验证：基线、东道主乘数与误差分位仅使用被测年之前的数据。累计至少30个正预测队次且跨3个既往届次才构造范围。东道主乘数取1988—2020可用既往主办窗口实际／基线的中位数；2028仅用于美国。',
       'backtest':{'editions':len({p['year'] for p in pairs}),'pairs':len(pairs),
-        'coverageIQR':round(inside/checked,3),'q10':round(q10,3),'q25':round(q25,3),'q75':round(q75,3),'q90':round(q90,3),
-        'mape':round(float(np.mean(np.abs([p['ratio']-1 for p in pairs]))),3)},
-      'hostBoost':{'factor':round(host_factor,3),'windows':len(host_factors)},
+        'intervalPairs':len(checked),'zeroActualPairs':sum(p['actual']==0 for p in pairs),
+        'coldStartPairs':len(cold),'coldStartBreakthroughs':sum(p['actual']>0 for p in cold),
+        'warmupPairs':sum(p['ratio'] is not None and p['lo10'] is None for p in pairs),
+        'coverage80':round(sum(p['lo10']<=p['actual']<=p['hi90'] for p in checked)/len(checked),4),
+        'coverageIQR':round(sum(p['inIQR'] for p in checked)/len(checked),4),
+        'q10':q10,'q25':q25,'q75':q75,'q90':q90,
+        'mae':round(float(np.mean(errors)),3),
+        'wape':round(sum(errors)/sum(p['actual'] for p in pairs),4),
+        'validation':validation,'scheme':'past-only-rolling','ratio':'actual/prediction'},
+      'sample':{'participants2024':sum(2024 in c for c in totals.values()),'candidates2028':len(rows),
+        'zeroBaseline2028':sum(r['baseline']==0 for r in rows),
+        'note':'仅在已实际参赛的队次上验证，不能预测未来参赛资格。零基线无法用乘法范围描述首奖，单独计数，不参与范围命中率；2028图只列预测较高的14队。'},
+      'hostBoost':{'factor':round(host_factor,3),'windows':host_windows},
       'rows':rows[:14]}
 
 def build_deep_analysis(verbose=True):

@@ -17,6 +17,9 @@ def validate_versions(root=ROOT):
     deep=json.loads((data/'deep.json').read_text('utf-8'))
     if atlas['meta']['version'] != deep['version']:
         raise ValueError('分析快照版本不一致；请先运行 python scripts/sync_snapshots.py，再启动服务。')
+    release=root/'config/release.json'
+    if release.exists() and json.loads(release.read_text('utf-8'))['version']!=atlas['meta']['version']:
+        raise ValueError('提交版本与网站快照版本不一致；请运行 python scripts/sync_snapshots.py。')
     return atlas
 
 

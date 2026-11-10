@@ -34,5 +34,23 @@
     "retrieved": "2026-11-02",
     "file": "wb_gdp.json",
     "sha256": "50fa049dcf60d211048948b4a07243562d05e98a95fac585e22598da07f6493a"
+  },
+  {
+    "id": "verified_event_continuations",
+    "url": "https://www.worldarchery.sport/news/201745/korea-wins-10th-olympics-row",
+    "publisher": "World Archery、东京官方结果册、ITTF、法国体育主管部门（逐项人工核验索引）",
+    "license": "本地人工核验与映射；链接来源内容不随仓库复制，权利归原发布者",
+    "retrieved": "2026-11-10",
+    "file": "verified_event_continuations.json",
+    "sha256": "8b094234b0d2d6a869a9132e96e7c1ba42e06794277bc9451cdd13ebe8a18158"
+  },
+  {
+    "id": "paris_programme_audit",
+    "url": "https://stillmed.olympics.com/media/Documents/Olympic-Games/Paris-2024/Paris-2024-Event-Programme.pdf",
+    "publisher": "IOC逐项赛程、女性资料与World Aquatics规则（分类核验配置）",
+    "license": "本地人工核验与映射；链接来源内容不随仓库复制，权利归原发布者",
+    "retrieved": "2026-11-10",
+    "file": "paris_programme_audit.json",
+    "sha256": "92312248483d9766d4c61fe12a012fd9d2ac1a494817f852cb43c8eb0fcc7107"
   }
 ]

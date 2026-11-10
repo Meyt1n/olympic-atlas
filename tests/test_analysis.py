@@ -136,19 +136,31 @@ def test_dynasty_chains_stay_within_held_editions_and_gender_events():
     for chain in dyn:
         assert chain['editions']==len(chain['wins'])>=6
         assert all(year in years for year in chain['wins'])
-        assert chain['wins']==sorted(chain['wins']) and chain['end']<=2016
+        assert chain['wins']==sorted(chain['wins'])
+        if chain['continuations']:
+            assert chain['end']==chain['verifiedThrough']==2024 and chain['editions']==10
+            assert [r['year'] for r in chain['continuations']]==[2020,2024]
+            assert all(r['url'].startswith('https://') for r in chain['continuations'])
+        else:
+            assert chain['end']<=2016 and chain['verifiedThrough']==2016
     top=dyn[0]
     assert (top['noc'],top['event'],top['start'],top['end'],top['editions'])==(
         'USA',"Athletics Men's Pole Vault",1896,1968,16)
     assert any(c['noc']=='KEN' and c['editions']==9 and 'Steeplechase' in c['event'] for c in dyn)
     assert any(c['noc']=='HUN' and 'Sabre' in c['event'] and c['editions']==9 for c in dyn)
-    assert any(c['noc']=='CHN' and 'Diving' in c['event'] and c['editions']==8 for c in dyn)
-    assert any(c['noc']=='KOR' and 'Archery' in c['event'] and c['editions']==8 for c in dyn)
+    assert any(c['noc']=='CHN' and 'Diving' in c['event'] and c['editions']==10 for c in dyn)
+    assert any(c['noc']=='KOR' and 'Archery' in c['event'] and c['editions']==10 for c in dyn)
+    assert sum(bool(c['continuations']) for c in dyn)==3
 
 def test_forecast_is_transparent_baseline_with_backtested_interval():
     deep=client.get('/api/deep').json()
     fc=deep['forecast2028']
     assert fc['backtest']['pairs']>1000 and fc['backtest']['editions']>=25
+    assert fc['nominalCoverage']==.8 and fc['quantiles']==[.1,.9]
+    assert fc['backtest']['scheme']=='past-only-rolling'
+    assert fc['backtest']['ratio']=='actual/prediction'
+    assert fc['backtest']['zeroActualPairs']>0 and fc['backtest']['coldStartPairs']>0
+    assert 0<fc['backtest']['coverage80']<=1
     assert 0<fc['backtest']['coverageIQR']<1
     assert fc['backtest']['q10']<fc['backtest']['q25']<1<fc['backtest']['q75']<fc['backtest']['q90']
     assert fc['hostBoost']['factor']>1 and fc['hostBoost']['windows']==9

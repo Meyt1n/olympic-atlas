@@ -15,6 +15,7 @@ from backend.edition_lens import edition_lens, medal_index, medal_ledger, paris_
 from backend.olympic_stories import olympic_stories,paris_athletics
 from backend.paris_medals import paris_medal_index
 from backend.award_supply import award_supply
+from backend.research_updates import programme_audit, growth_decomposition
 from scripts.snapshot_manifest import verify_snapshots
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -139,6 +140,27 @@ def medal_ledger_api(year: int = 2024, scope: str = Query('edition', pattern='^(
 @lru_cache(maxsize=1)
 def edition_lens_api():
     return edition_lens(atlas(), medal_indexes(), deep()['hosts'])
+
+@app.get('/api/paris-programme-audit')
+def programme_audit_api():
+    return {**programme_audit(),'version':atlas()['meta']['version']}
+
+@app.get('/api/paris-programme-audit.csv')
+def programme_audit_csv():
+    fields=['discipline','event','resultCode','resultLabel','programmeCode','programmeLabel','programmePage','eligibility','note','resultSource','programmeSource','eligibilitySource']
+    output=io.StringIO(newline='')
+    writer=csv.DictWriter(output,fieldnames=fields,extrasaction='ignore')
+    writer.writeheader();writer.writerows(programme_audit()['events'])
+    return Response(('\ufeff'+output.getvalue()).encode('utf-8'),media_type='text/csv',headers={'Content-Disposition':'attachment; filename="paris-2024-programme-audit.csv"'})
+
+@app.get('/api/medal-growth')
+def medal_growth_api(noc:str='CHN',start:int=2000,end:int=2024):
+    index=medal_indexes()
+    if start not in index['medals'] or end not in index['medals'] or start>=end:
+        raise HTTPException(422,'请选择两个实际举办的夏奥届次，起始届次须早于结束届次')
+    if not any(noc in entries for entries in index['medals'].values()):
+        raise HTTPException(422,'未知代表团；历史代表团请使用其独立代码')
+    return {**growth_decomposition(index,noc,start,end),'version':atlas()['meta']['version']}
 
 @app.get('/api/paris-medal-groups')
 def paris_medal_groups_api(noc: str):

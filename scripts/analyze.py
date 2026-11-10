@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from backend.rules import (group_sport, fine_sport, SPORT_NAMES, COUNTRIES, CORE, FOCUS,
                            GENERIC, NO_ECONOMY, WB_OVERRIDES)
+from scripts.dynasties import continue_dynasties
 OUT = ROOT / 'data' / 'processed'
 EXT = ROOT / 'data' / 'external'
 
@@ -84,6 +85,7 @@ def build():
     chains.sort(key=lambda c:(-len(c['wins']),-c['wins'][-1]))
     dynasties=[{'noc':c['noc'],'event':c['event'],'sport':c['sport'],'start':c['wins'][0],'end':c['wins'][-1],
       'editions':len(c['wins']),'wins':c['wins']} for c in chains[:12]]
+    dynasties=continue_dynasties(dynasties,years)
 
     # 奖牌守望者：曾获奖、巴黎仍在场，但已连续多届无奖；空窗期内的实际参赛届数单独给出，不把缺席当作失败。
     last_medal=medal.groupby('NOC').Year.max()
@@ -281,7 +283,8 @@ def build():
     sources.insert(0,{'id':'original','publisher':'Stefany De Oliveira / Kaggle；Nitish Sharma；Petro Ivaniuk',
       'url':'https://www.kaggle.com/datasets/stefanydeoliveira/summer-olympics-medals-1896-2024',
       'license':'CC BY-NC-SA 4.0（赛题声明）','retrieved':'课程提供原始文件','sha256':hashlib.sha256(rawpath.read_bytes()).hexdigest()})
-    data={'meta':{'title':'百年奥运 · 机会与版图','version':'2026-11-06-v2','rawRows':len(raw),'rows':len(clean),'rawMedalRecords':int(raw.medalled.sum()),
+    version=json.loads((ROOT/'config/release.json').read_text('utf-8'))['version']
+    data={'meta':{'title':'百年奥运 · 机会与版图','version':version,'rawRows':len(raw),'rows':len(clean),'rawMedalRecords':int(raw.medalled.sum()),
       'years':years,'names':names,'sports':SPORT_NAMES,'core':CORE,'focus':FOCUS,'excluded1906':int(raw.Year.eq(1906).sum()),
       'basis':'运动员参赛记录；主分析排除1906；研究项目组；疑似重复保留标记',
       'officialBasis':'法国体育主管部门巴黎2024小项获奖实体/队伍表；团体计一项',
