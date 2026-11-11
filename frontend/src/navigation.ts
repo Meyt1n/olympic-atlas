@@ -38,6 +38,7 @@ export const getPage=(id:PageId)=>pages.find(page=>page.id===id)!
 export const firstTopic=(page:PageId)=>getPage(page).topics[0]?.id??''
 export const topicValid=(page:PageId,topic:string)=>getPage(page).topics.some(row=>row.id===topic)
 const anchors:Record<string,[PageId,string]>={
+ 'country-record-trajectories':['countries','structure'],
  'medal-growth':['landscape','supply'],'gender-event-audit':['women','opportunities'],
  'rank-bridge':['landscape','compare'],'medal-ledger':['landscape','overview'],'award-supply':['landscape','supply'],'award-rules':['landscape','supply'],'medal-map':['landscape','map'],'medal-race':['landscape','history'],
  'body-atlas':['countries','body'],'country-journeys':['countries','journey'],'first-medal-followup':['countries','journey'],'watchmen-board':['countries','journey'],'eight-profiles':['countries','people'],'athlete-archive':['countries','people'],

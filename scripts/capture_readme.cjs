@@ -15,6 +15,9 @@ const origin=process.env.ATLAS_URL||'http://127.0.0.1:8000',out=path.resolve('do
  await go('/');await page.evaluate(()=>scrollTo({top:450,behavior:'instant'}));await page.waitForFunction(()=>document.querySelector('.site-header').hasAttribute('data-scrolled'));await save('nav-glass');
  await page.setViewportSize({width:390,height:950});await go('/');await page.getByLabel('展开页面导航',{exact:true}).click();await save('mobile-menu');await go('/countries');await save('mobile-countries');
  await go('/sports');await page.evaluate(()=>scrollTo({top:400,behavior:'instant'}));await page.waitForFunction(()=>document.querySelector('.site-header').hasAttribute('data-scrolled'));await save('mobile-nav-glass');
+ await go('/countries');await save('mobile-body-overview','.body-workbench .body-pair');
+ await go('/methods');await save('mobile-audit');
+ await go('/');await page.getByRole('button',{name:'开始5分钟导览',exact:true}).click();await page.locator('.reader-guide-dock').waitFor();await page.waitForTimeout(200);await save('mobile-guide');
  if(errors.length)throw Error(JSON.stringify(errors));const health=await page.evaluate(async()=>{const r=await fetch('/api/health');return r.json()});
  fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify({dataVersion:health.version,pictures},null,2)+'\n');await browser.close();console.log(JSON.stringify({screenshots:pictures.length,errors}));
 })().catch(e=>{console.error(e);process.exit(1)});

@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import {useLensState} from '../observation'
 import {computed,ref,watch,onMounted} from 'vue'
 import Chart from './Chart.vue'
 import {colors,nameOf,sportName,pct,num,baseGrid} from '../charts'
 const props=defineProps<{data:any;section:string;year:number;country:string;sport:string;official:boolean}>()
 const emit=defineEmits<{pick:[value:{country?:string;sport?:string;year?:number}]}>()
-const since=ref(1984),comparison=ref('USA'),measure=ref('share'),heatMode=ref('share'),sportMode=ref('recent'),economicMeasure=ref('total')
+const {since,comparison,measure,heatMode,sportMode,economicMeasure}=useLensState('research',{since:1984,comparison:'USA',measure:'share',heatMode:'share',sportMode:'recent',economicMeasure:'total'})
 const genderRows=ref<any[]>([]),taxonomy=ref<any[]>([]),apiError=ref('')
 const cname=(n:string)=>nameOf(props.data,n),sname=(s:string)=>sportName(props.data,s)
 const grid={left:54,right:25,top:45,bottom:48,containLabel:true}

@@ -17,4 +17,6 @@ import './reader-tools.css'
 import './header-surface.css'
 import './atlas-tables.css'
 import './research-updates.css'
+import './readability.css'
+import './visual-system.css'
 createApp(App).mount('#app')

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {useLensState} from '../observation'
 import {computed, ref} from 'vue'
 import {ArrowUpRight, MoveRight} from 'lucide-vue-next'
 import OlympicRouteMap from './OlympicRouteMap.vue'
@@ -6,7 +7,7 @@ import type {VenueStory} from '../olympicStories'
 
 const props = defineProps<{cases: VenueStory[]}>()
 const emit = defineEmits<{records: [story: VenueStory]}>()
-const selected = ref(props.cases.at(-1)?.year)
+const {selected}=useLensState('venue',{selected:2024})
 const story = computed(() => props.cases.find(item => item.year === selected.value))
 </script>
 

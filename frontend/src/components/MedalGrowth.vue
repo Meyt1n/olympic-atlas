@@ -3,17 +3,18 @@ import {computed,ref,watch} from 'vue'
 import Chart from './Chart.vue'
 import {readJson,type Selection} from '../editionLens'
 import {num,pct} from '../charts'
+import {useLensState} from '../observation'
 
 const props=defineProps<{years:number[];names:Record<string,string>;noc?:string}>()
 const emit=defineEmits<{pick:[selection:Selection]}>()
 interface Point{year:number;participated:boolean;medals:number|null;pool:number;share:number|null}
 interface Growth{noc:string;start:Point;end:Point;comparable:boolean;delta:number|null;components:{pool:number;share:number}|null;formula:string;basis:string;interpretation:string;reason?:string;version:string;sources:{historical:string;paris:string}}
-const initial=new URL(location.href),a=Number(initial.searchParams.get('growthStart')??2000),b=Number(initial.searchParams.get('growthEnd')??2024)
-const valid=props.years.includes(a)&&props.years.includes(b)&&a<b
-const country=ref(props.noc??'CHN'),start=ref(valid?a:2000),end=ref(valid?b:2024),data=ref<Growth>(),error=ref(''),loading=ref(false)
+const {start,end}=useLensState('growth',{start:2000,end:2024})
+if(!props.years.includes(start.value)||!props.years.includes(end.value)||start.value>=end.value){start.value=2000;end.value=2024}
+const country=ref(props.noc??'CHN'),data=ref<Growth>(),error=ref(''),loading=ref(false)
 let request=0
 const countries=computed(()=>Object.entries(props.names).filter(([code])=>!['LIB','ROT'].includes(code)))
-async function load(){const id=++request;loading.value=true;error.value='';const url=new URL(location.href);for(const [key,value,fallback] of [['growthStart',start.value,2000],['growthEnd',end.value,2024]] as const){if(value===fallback)url.searchParams.delete(key);else url.searchParams.set(key,String(value))}history.replaceState(history.state,'',url);try{const value=await readJson<Growth>(`/api/medal-growth?noc=${encodeURIComponent(country.value)}&start=${start.value}&end=${end.value}`);if(id===request)data.value=value}catch(e){if(id===request){data.value=undefined;error.value=(e as Error).message}}finally{if(id===request)loading.value=false}}
+async function load(){const id=++request;loading.value=true;error.value='';try{const value=await readJson<Growth>(`/api/medal-growth?noc=${encodeURIComponent(country.value)}&start=${start.value}&end=${end.value}`);if(id===request)data.value=value}catch(e){if(id===request){data.value=undefined;error.value=(e as Error).message}}finally{if(id===request)loading.value=false}}
 watch(()=>props.noc,noc=>{if(noc)country.value=noc})
 watch([country,start,end],load,{immediate:true,flush:'post'})
 function preset(noc:string,a:number,b:number){country.value=noc;start.value=a;end.value=b;emit('pick',{country:noc})}

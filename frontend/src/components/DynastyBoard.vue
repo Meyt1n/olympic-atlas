@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import {computed} from 'vue'
-import {sportColor,nameOf,sportName} from '../charts'
+import {computed,onBeforeUnmount,onMounted,ref} from 'vue'
+import {ArrowLeft,ArrowRight} from 'lucide-vue-next'
+import {nameOf,sportName} from '../charts'
 
 const props=defineProps<{d:any}>()
 interface DynastyChain{noc:string;event:string;sport:string;start:number;end:number;editions:number;wins:number[];verifiedThrough:number;continuations:{year:number;url:string;publisher:string;evidence:string}[]}
@@ -22,6 +23,12 @@ function eventName(chain:any){
   return {sport,detail}
 }
 const ticks=[1896,1920,1948,1972,1996,2024]
+const timeline=ref<HTMLElement>(),scrollable=ref(false),atStart=ref(true),atEnd=ref(true)
+let resize:ResizeObserver|undefined
+function updateScroll(){const el=timeline.value;if(!el)return;scrollable.value=el.scrollWidth>el.clientWidth+2;atStart.value=el.scrollLeft<2;atEnd.value=el.scrollLeft+el.clientWidth>=el.scrollWidth-2}
+function move(direction:number){timeline.value?.scrollBy({left:direction*timeline.value.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
+onMounted(()=>{resize=new ResizeObserver(updateScroll);if(timeline.value)resize.observe(timeline.value);void document.fonts.ready.then(updateScroll)})
+onBeforeUnmount(()=>resize?.disconnect())
 </script>
 
 <template>
@@ -32,7 +39,8 @@ const ticks=[1896,1920,1948,1972,1996,2024]
     </div>
     <p v-if="!chains.length" class="empty-state">当前快照未包含连冠链数据。</p>
     <template v-else>
-      <div class="dynasty-scroll">
+      <div v-if="scrollable" class="timeline-scroll-tools"><span>左右滑动，查看1896—2024完整时间线</span><button :disabled="atStart" aria-label="连冠时间线向左查看" @click="move(-1)"><ArrowLeft :size="16"/></button><button :disabled="atEnd" aria-label="连冠时间线向右查看" @click="move(1)"><ArrowRight :size="16"/></button></div>
+      <div ref="timeline" class="dynasty-scroll" :tabindex="scrollable?0:undefined" :role="scrollable?'region':undefined" :aria-label="scrollable?'小项连冠链，可左右滚动':undefined" @scroll.passive="updateScroll">
         <svg :viewBox="`0 0 ${WIDTH} ${viewHeight}`" role="img" aria-label="小项连冠链时间条">
           <g v-for="tick in ticks" :key="tick">
             <line :x1="x(tick)" :x2="x(tick)" y1="30" :y2="viewHeight-18" stroke="#dfe3d8" stroke-width="1"/>
@@ -40,12 +48,12 @@ const ticks=[1896,1920,1948,1972,1996,2024]
           </g>
           <g v-for="(chain,i) in chains" :key="chain.event+chain.noc" :transform="`translate(0 ${i*rowHeight+44})`">
             <text x="0" y="10" font-size="13" fill="#334d3e">{{nameOf(d,chain.noc)}} · {{eventName(chain).sport}}</text>
-            <text x="0" y="26" font-size="11" fill="#8a968b">{{eventName(chain).detail}}</text>
+            <text x="0" y="26" font-size="12" fill="#5c707a">{{eventName(chain).detail}}</text>
             <rect :x="x(chain.start)" :y="-6" :width="Math.max(x(chain.end)-x(chain.start),2)" height="16" rx="8"
               :fill="nocColor(chain.noc)" opacity="0.85"/>
             <circle v-for="win in chain.wins" :key="win" :cx="x(win)" cy="2" :r="win>2016?4.4:3.4" :fill="win>2016?nocColor(chain.noc):'#fffdf7'" :stroke="win>2016?'#fffdf7':nocColor(chain.noc)" stroke-width="1.6"><title>{{nameOf(d,chain.noc)}} · {{eventName(chain).detail}} · {{win}}{{win>2016?' · 外部来源核验续接':''}}</title></circle>
             <text :x="RIGHT+14" y="8" font-size="12" fill="#334d3e">{{chain.editions}}连冠</text>
-            <text :x="RIGHT+14" y="23" font-size="10.5" fill="#8a968b">{{chain.start}}–{{chain.end}}</text>
+            <text :x="RIGHT+14" y="23" font-size="12" fill="#5c707a">{{chain.start}}–{{chain.end}}</text>
           </g>
         </svg>
       </div>

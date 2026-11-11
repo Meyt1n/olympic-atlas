@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {useLensState} from '../observation'
 import {computed, nextTick, onMounted, ref, watch, toRefs} from 'vue'
 import {ArrowUpRight, ChevronLeft, ChevronRight, Flag, Sparkles} from 'lucide-vue-next'
 import Chart from './Chart.vue'
@@ -19,9 +20,7 @@ const observation = useObservation()
 const country = ref(observation.journeyCountry || props.country)
 const year = ref(props.year)
 const {journeyMetric: metric} = toRefs(observation)
-const query = ref('')
-const filter = ref('all')
-const page = ref(1)
+const {query,filter,page}=useLensState('journeys',{query:'',filter:'all',page:1})
 const pageSize = 8
 const detail = ref<HTMLElement>()
 const recommended = ['CHN', 'USA', 'ALB', 'LCA', 'DMA', 'CPV', 'SMR', 'EOR']

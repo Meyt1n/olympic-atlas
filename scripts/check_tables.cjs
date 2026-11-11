@@ -14,7 +14,7 @@ const cases=[
  {id:'mapping',url:'/countries?explore=body-context',selector:'.body-mapping .atlas-table',open:'.body-mapping>summary'},
  {id:'journeys',url:'/countries?tab=journey&noc=FIJ',selector:'.journey-method .atlas-table',open:'.journey-method>summary'},
  {id:'efficiency',url:'/insights#efficiency-lens',selector:'#efficiency-lens .atlas-table'},
- {id:'forecast',url:'/insights?tab=forecast',selector:'#forecast-lens .atlas-table',open:'#forecast-lens .data-details>summary'},
+ {id:'forecast',url:'/insights?tab=forecast',selector:'#forecast-lens .atlas-table',open:['#forecast-lens>.forecast-outlook>summary','#forecast-lens .forecast-outlook .data-details>summary']},
  {id:'names',url:'/methods#name-traps',selector:'#name-traps .atlas-table',open:'#name-traps .data-details>summary'},
 ];
 (async()=>{
@@ -23,7 +23,7 @@ const cases=[
  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
  async function open(item,width){
   await page.setViewportSize({width,height:1100});await page.goto(origin+item.url,{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);
-  if(item.open){const summary=page.locator(item.open);await summary.waitFor({state:'attached'});if(!await summary.evaluate(e=>e.parentElement.open))await summary.click()}
+  if(item.open)for(const selector of Array.isArray(item.open)?item.open:[item.open]){const summary=page.locator(selector);await summary.waitFor({state:'attached'});if(!await summary.evaluate(e=>e.parentElement.open))await summary.click()}
   if(item.button)await page.getByRole('button',{name:item.button,exact:true}).click();
   const table=page.locator(item.selector);await table.waitFor();await table.locator('tbody tr').first().waitFor();await table.scrollIntoViewIfNeeded();
   for(const image of await table.locator('img').all())await image.evaluate(e=>e.decode());

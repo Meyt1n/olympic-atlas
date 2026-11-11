@@ -39,6 +39,17 @@ const relevantCases=computed(()=>meta.value?.culture||[])
 const valueText=(value:number)=>share.value?pct(value):String(value)
 const cname=(noc:string)=>nameOf(props.data,noc)
 const labelOf=(sport:string)=>props.data.meta.sports[sport]||sport
+const settingsOpen=ref(false)
+const mobileView=ref<'overview'|'detail'>('overview')
+function topSports(profile:BodyProfile){return [...profile.sports].filter(row=>row[metric.value]>0).sort((x,y)=>y[metric.value]-x[metric.value]||labelOf(x.sport).localeCompare(labelOf(y.sport),'zh-CN')).slice(0,3)}
+const comparisonNote=computed(()=>{
+ if(!a.value||!b.value)return ''
+ return [a.value,b.value].map(profile=>{
+  if(!profile.participated)return `${cname(profile.noc)} ${profile.year}未见参赛，不能按零获奖比较。`
+  const lead=topSports(profile)[0]
+  return lead?`${cname(profile.noc)} ${profile.year}的${labelOf(lead.sport)}居数量首位：${lead[metric.value]}${profile.unit}，占本队${pct(lead[metric.value]/profile.totals[metric.value])}。`:`${cname(profile.noc)} ${profile.year}在当前奖牌范围内为0。`
+ }).join(' ')
+})
 function cultureObservation(c:CultureCase){
  const profile=c.noc===a.value?.noc?a.value:b.value
  if(!profile?.participated)return '该届未见此代表团的参赛记录，不能据浅色判断其文化。'
@@ -95,7 +106,8 @@ async function download(){
  text('共用线性色阶：0',150,670);text(valueText(maximum.value),596,670)
  text('53个研究项目固定一块；部位、左右和面积为设计隐喻，不表示真实发力或民族身体特性。',28,706)
  text('斜线：当届资料未见该项目；圆点：该队未见参赛记录；浅底：参赛但当前指标为0。',28,728)
- text('来源：课程CSV / 法国体育主管部门巴黎2024结果；映射版本 body-map-v1；面积不编码数量。',28,750)
+ text('来源：课程CSV / 巴黎政府结果；'+props.data.meta.version+'；映射 body-map-v1；面积不编码数量。',28,750)
+ const metadata=document.createElementNS(ns,'metadata');metadata.textContent=JSON.stringify({url:location.href,version:props.data.meta.version});svg.prepend(metadata)
  await embedSvgNumerals(svg);
  const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download=`身体图谱_${a.value.noc}${a.value.year}_${b.value.noc}${b.value.year}.svg`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
@@ -103,7 +115,12 @@ async function download(){
 <template>
  <section id="body-atlas" class="country-body-atlas" aria-labelledby="body-atlas-title" :aria-busy="busy">
   <div class="body-intro"><div><p class="eyebrow">BODIES OF SPORT / 项目的人体映射</p><h3 id="body-atlas-title">同一副身体，读出不同的运动专长。</h3></div><p>53个研究项目组固定对应人体色块，颜色深浅表示获奖数量或份额。并排对照两幅图谱，比较代表团的获奖重心，再沿历史与文化证据继续追问。</p><span class="body-handnote" aria-hidden="true">Bodies of sport.</span></div>
-  <p class="scope-note">读图指南 · 先选两队或两个届次，再选数量或份额，最后点色块查看明细。两图共用线性色阶；浅底与纹理的含义见图例。</p>
+  <p class="scope-note">先看两侧的数量前三，再点击项目定位色块。两图共用色阶；数量与份额可在下方展开调整。</p>
+  <section v-if="a&&b&&!busy&&!failure" class="body-comparison-summary" aria-label="两侧获奖结构摘要">
+   <p class="body-comparison-note">{{comparisonNote}}</p>
+   <div class="body-leaders"><article v-for="profile in [a,b]" :key="profile.noc+'-'+profile.year"><h4>{{cname(profile.noc)}} <small>{{profile.year}} · {{profile.unit}}</small></h4><ol v-if="profile.participated&&topSports(profile).length"><li v-for="row in topSports(profile)" :key="row.sport"><button :aria-pressed="sport===row.sport" @click="chooseSport(row.sport)"><span>{{labelOf(row.sport)}}</span><b>{{row[metric]}}<small>{{profile.unit}}</small></b></button></li></ol><p v-else>{{profile.participated?'当前范围无获奖':'该届未见参赛'}}</p></article></div>
+   <p class="body-summary-basis">按{{bodyMetricNames[metric]}}数量列前三，同值按项目名称排列。{{queryBasis==='official'?'巴黎政府结果，团体计一枚。':'课程CSV，团体成员分别计条。'}}点击项目后查看两侧同一项目的明细。</p>
+  </section>
   <div class="body-controls">
    <label>观察代表团<select :value="country" aria-label="身体图谱观察国家" @change="stop();emit('pick',{country:($event.target as HTMLSelectElement).value})"><option v-for="noc in nocs" :value="noc" :key="noc">{{cname(noc)}} · {{noc}}</option></select></label>
    <label>观察届次<select :value="year" aria-label="身体图谱观察届次" @change="setEdition"><option v-for="y in data.meta.years" :key="y" :value="y">{{y}}</option></select></label>
@@ -112,13 +129,16 @@ async function download(){
    <label v-else>对照届次<select v-model.number="compareYear" aria-label="身体图谱对照届次"><option v-for="y in data.meta.years" :key="y" :value="y">{{y}}</option></select></label>
    <button class="body-swap" @click="swap" aria-label="交换身体图谱两侧观察"><ArrowLeftRight :size="15"/>交换</button>
   </div>
+  <details class="body-advanced" :open="settingsOpen" @toggle="settingsOpen=($event.target as HTMLDetailsElement).open"><summary>调整口径与颜色 <span>{{queryBasis==='official'?'政府奖牌 / 枚':'CSV获奖记录 / 条'}} · {{bodyMetricNames[metric]}} · {{scaleName}}</span></summary>
   <div class="body-settings"><label>统计单位<select :value="queryBasis" aria-label="身体图谱统计口径" @change="basis=($event.target as HTMLSelectElement).value as 'official'|'records'" :disabled="year!==2024||secondYear!==2024"><option value="official">政府奖牌 / 枚 · 仅2024</option><option value="records">CSV获奖记录 / 条</option></select></label><label>奖牌范围<select v-model="metric" aria-label="身体图谱奖牌范围"><option value="total">全部奖牌</option><option value="gold">金牌</option><option value="silver">银牌</option><option value="bronze">铜牌</option></select></label><div class="segmented" role="group" aria-label="身体图谱颜色指标"><button :class="{selected:scale==='count'}" @click="scale='count'">数量</button><button :class="{selected:scale==='share'}" @click="scale='share'">队内份额</button><button v-if="research" :class="{selected:activeScale==='pool'}" :disabled="!canUsePool" @click="scale='pool'">项目奖池份额</button></div><button class="body-play" @click="play" :aria-label="playing?'暂停身体图谱届次播放':'播放身体图谱届次变化'"><Pause v-if="playing" :size="14"/><Play v-else :size="14"/>{{playing?'暂停':'逐届播放'}}</button><button class="body-zoom" @click="expand" :disabled="!a||!b" aria-label="放大身体图谱"><Maximize2 :size="14"/>放大</button><button class="body-export" @click="download" :disabled="!a||!b"><Download :size="14"/>导出双人图</button></div>
+  </details>
   <p class="body-method"><Info :size="13"/>{{queryBasis==='official'?'法国体育主管部门2024获奖实体/队伍表；团体计一项。':'历史与跨届比较统一为CSV获奖记录；团体成员分别计数，不能直接称奖牌枚数。'}}部位映射为视觉隐喻，面积与左右不编码数量，深浅表示所选指标。<template v-if="research">项目奖池份额仅适用于巴黎 2024 政府结果表口径。</template></p>
   <p v-if="basis==='official'&&queryBasis==='records'" class="scope-note">历史或跨届对照统一使用成员获奖记录，保持两侧单位一致；双国同届比较巴黎2024时可切回奖牌枚数。</p>
   <p v-if="failure" class="api-error" role="alert">{{failure}}</p><p v-else-if="busy||!meta" class="body-loading" role="status">正在生成身体图谱…</p>
   <template v-else-if="a&&b&&meta">
-   <p class="body-mobile-hint">← 左右滑动对比双图，点击色块查阅项目详情 →</p>
-   <div class="body-workbench"><div class="body-pair"><BodySilhouette :meta="meta" :profile="a" :selected="sport" :active="hovered" :metric="metric" :scale="activeScale" :maximum="maximum" :name="cname(a.noc)" uid="body-a" @pick="chooseSport" @hover="hovered=$event"/><BodySilhouette :meta="meta" :profile="b" :selected="sport" :active="hovered" :metric="metric" :scale="activeScale" :maximum="maximum" :name="cname(b.noc)" uid="body-b" @pick="chooseSport" @hover="hovered=$event"/></div>
+   <div class="body-mobile-controls"><div class="segmented" role="group" aria-label="手机人体图谱显示方式"><button :class="{selected:mobileView==='overview'}" :aria-pressed="mobileView==='overview'" @click="mobileView='overview'">双图概览</button><button :class="{selected:mobileView==='detail'}" :aria-pressed="mobileView==='detail'" @click="mobileView='detail'">逐图细看</button></div><button class="body-zoom" @click="expand" aria-label="放大双人体图谱"><Maximize2 :size="14"/>放大对照</button></div>
+   <p class="body-mobile-hint">{{mobileView==='overview'?'两图共用色阶。点击色块，或在下方选择项目查看数值。':'左右滑动查看另一侧；点击色块，继续读取下方项目明细。'}}</p>
+   <div class="body-workbench"><div class="body-pair" :class="{'is-mobile-overview':mobileView==='overview'}"><BodySilhouette :meta="meta" :profile="a" :selected="sport" :active="hovered" :metric="metric" :scale="activeScale" :maximum="maximum" :name="cname(a.noc)" uid="body-a" @pick="chooseSport" @hover="hovered=$event"/><BodySilhouette :meta="meta" :profile="b" :selected="sport" :active="hovered" :metric="metric" :scale="activeScale" :maximum="maximum" :name="cname(b.noc)" uid="body-b" @pick="chooseSport" @hover="hovered=$event"/></div>
     <aside class="body-reading"><div class="body-selection"><p class="eyebrow">色块明细 / READ A PATCH</p><label class="body-project-label">选择研究项目<select :value="sport" aria-label="身体图谱选择项目" @change="chooseSport(($event.target as HTMLSelectElement).value)"><option v-for="t in meta.tiles" :key="t.sport" :value="t.sport">{{t.label}} · {{t.part}}</option></select></label><h4>{{tile?.label}}<span>{{tile?.part}}</span></h4><p>{{tile?.reason}}</p><div v-if="rowA&&rowB" class="body-patch-values" aria-live="polite"><div v-for="(profile,i) in [a,b]" :key="i"><span>{{cname(profile.noc)}} {{profile.year}}</span><strong>{{(i?rowB:rowA)[metric]}}<small>{{profile.unit}}</small></strong><p>{{bodyStatus(i?rowB:rowA,metric,profile.unit)}}</p><em class="body-pool-share" v-if="activeScale==='pool'">{{(i?rowB:rowA)[metric]}} / {{(i?rowB:rowA).pool?.[metric]??0}} 枚 · {{(i?rowB:rowA).pool?.[metric]?pct(bodyValue(i?rowB:rowA,profile,metric,'pool')):'该颜色无奖池'}}</em><em v-else-if="profile.totals[metric]">占该队{{bodyMetricNames[metric]}} {{pct((i?rowB:rowA)[metric]/profile.totals[metric])}}</em></div></div></div>
      <div class="body-scale"><p>双图共用线性色阶 <b>{{activeScale==='pool'?scaleName:share?'队内份额':bodyMetricNames[metric]+'数量'}}</b></p><div class="body-scale-gradient"></div><div class="body-scale-ticks"><span>0</span><span>{{valueText(maximum)}}{{share?'':a.unit}}</span></div><p v-if="!hasValues">两侧当前指标均为0，不把相同浅色解释为结构相同。</p><p v-else-if="activeScale==='pool'">以该项目全球同类奖牌总数为分母，色阶固定在0—100%；分母为0时另行标明。游泳组含马拉松游泳。</p><p v-else>双图中相同数值使用相同颜色，色阶范围随当前对照重算；色块面积固定，不比较着色面积。</p><div class="body-status-key"><span><i class="zero"></i>参赛，当前指标为0</span><span><i class="absent"></i>该队未见参赛记录</span><span><i class="unavailable"></i>当届资料未见项目</span></div></div>
     </aside>

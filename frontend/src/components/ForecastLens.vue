@@ -38,17 +38,30 @@ const chart=computed(()=>{
 const backtest=computed(()=>forecast.value?.backtest)
 const rowsTop=computed(()=>forecast.value?.rows.slice(0,8)??[])
 const usa=computed(()=>forecast.value?.rows.find((row:any)=>row.noc==='USA'))
+const benchmark=computed(()=>forecast.value?.benchmarks)
+const overviewBenchmarks=computed(()=>benchmark.value?.rows.slice(0,3)??[])
+const benchmarkConclusion=computed(()=>{
+ const better=overviewBenchmarks.value.filter((row:any)=>row.modelMAE<row.lastEditionMAE).map((row:any)=>row.label)
+ const other=overviewBenchmarks.value.filter((row:any)=>row.modelMAE>=row.lastEditionMAE).map((row:any)=>row.label)
+ return (other.length?other.join('、')+'中，加权外推尚未优于朴素基线。':'')+(better.length?better.join('、')+'的误差较低。':'')+'结合多个时期及分组误差判断，作为方法探索阅读。'
+})
 const cname=(noc:string)=>nameOf(props.d,noc)
 </script>
 
 <template>
   <section id="forecast-lens" class="atlas-module forecast-lens" aria-labelledby="forecast-title">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">LOOK AHEAD / 2028 洛杉矶</p><h3 id="forecast-title">用最透明的方法，给一个诚实的区间。</h3></div>
-      <p>每队最近最多三次实际参赛，按 1:2:3 加权。用早于被测届次的“实际／预测”误差构造80%中央经验范围，先看这套方法在过去表现怎样。</p>
+      <div><p class="eyebrow">探索性附录 / HISTORICAL BASELINE</p><h3 id="forecast-title">历史外推，能超过最简单的基线吗？</h3></div>
+      <p>先与“沿用上次参赛成绩”比较，再展开2028估计。每队最多三次既往参赛按1:2:3加权，所有回测仅使用目标届之前的数据。</p>
     </div>
     <div v-if="!forecast" class="empty-state">当前快照未包含预测结果。</div>
     <template v-else>
+      <section v-if="benchmark" class="forecast-benchmark" aria-labelledby="benchmark-title">
+        <h4 id="benchmark-title">先检验方法有没有带来改善。</h4><p>{{benchmark.definition}}</p>
+        <table><thead><tr><th>验证范围</th><th>队次</th><th>加权外推<br/>MAE / 枚</th><th>沿用上次<br/>MAE / 枚</th></tr></thead><tbody><tr v-for="row in overviewBenchmarks" :key="row.id"><td>{{row.label}}</td><td>{{num(row.pairs)}}</td><td :class="{better:row.modelMAE<row.lastEditionMAE}">{{row.modelMAE.toFixed(3)}}</td><td :class="{better:row.lastEditionMAE<row.modelMAE}">{{row.lastEditionMAE.toFixed(3)}}</td></tr></tbody></table>
+        <p class="small-note">{{benchmarkConclusion}}</p>
+        <details class="method-details"><summary>检查零基线与高奖牌队伍的分组误差</summary><table><thead><tr><th>诊断分组</th><th>队次</th><th>加权外推</th><th>沿用上次</th></tr></thead><tbody><tr v-for="row in benchmark.rows.slice(3)" :key="row.id"><td>{{row.label}}</td><td>{{num(row.pairs)}}</td><td>{{row.modelMAE.toFixed(3)}}</td><td>{{row.lastEditionMAE.toFixed(3)}}</td></tr></tbody></table><p>{{benchmark.groupingNote}}大量零或低奖牌队次会降低总体平均误差，不能据总体数值推断强队预测同样精确。</p></details>
+      </section>
       <div class="forecast-stats" role="group" aria-label="回测指标">
         <div><strong>{{num(forecast.backtest.pairs)}}</strong><span>队次回测（含零奖牌）</span></div>
         <div><strong>{{forecast.backtest.editions}}</strong><span>覆盖届次</span></div>
@@ -56,6 +69,8 @@ const cname=(noc:string)=>nameOf(props.d,noc)
         <div><strong>{{backtest.mae.toFixed(1)}}<small> 枚</small></strong><span>平均绝对误差</span></div>
         <div><strong>×{{forecast.hostBoost.factor}}</strong><span>东道主乘数（{{forecast.hostBoost.windows}}窗口中位）</span></div>
       </div>
+      <p class="small-note forecast-range-note">80%中央经验范围的命中率仅在 {{num(backtest.intervalPairs)}} 个可构造范围的队次上评估；范围越宽也越容易覆盖实际值。结合上方点误差与朴素基线判断，避免把范围命中率当成具体赛果的准确率。</p>
+      <details class="data-details forecast-outlook"><summary>展开2028基线、经验范围与方法限制</summary>
       <div class="analysis-split">
         <div>
           <p class="eyebrow">怎么读这张图</p>
@@ -80,6 +95,7 @@ const cname=(noc:string)=>nameOf(props.d,noc)
             <td><span class="table-status table-status--note">{{r.hostBoost?'东道主乘数':'—'}}</span></td>
           </tr></tbody>
         </table></AtlasTable>
+      </details>
       </details>
     </template>
   </section>

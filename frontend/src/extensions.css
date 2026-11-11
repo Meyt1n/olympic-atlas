@@ -12,7 +12,7 @@
 
 /* ---------- 王朝链 ---------- */
 .dynasty-board .dynasty-scroll{overflow-x:auto;margin:16px 0 6px}
-.dynasty-board svg{min-width:860px;width:100%;height:auto;display:block}
+.dynasty-board .dynasty-scroll>svg{min-width:860px;width:100%;height:auto;display:block}
 .dynasty-board .scope-note{margin-top:10px}
 
 /* ---------- 年龄透镜 ---------- */

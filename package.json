@@ -2,6 +2,8 @@
   "name": "olympic-atlas-tooling",
   "private": true,
   "scripts": {
+    "check:visual": "node scripts/check_visual.cjs",
+    "check:reading": "node scripts/check_reading.cjs",
     "check:ui": "node scripts/check_pages.cjs",
     "check:magazine": "node scripts/check_pages.cjs",
     "export": "node scripts/export_deliverables.cjs",

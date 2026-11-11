@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {useLensState} from '../observation'
 import {computed,onMounted,ref} from 'vue'
 import Chart from './Chart.vue'
 import {readJson,type Selection} from '../editionLens'
@@ -8,7 +9,8 @@ interface AwardEvent {id:string;discipline:string;sport:string;label:string;even
 interface AwardData {year:number;eventCount:number;baseline:number;total:number;categories:{id:Category;label:string;events:number;extra:number}[];residual:number;events:AwardEvent[];counts:{gold:number;silver:number;bronze:number};source:string;version:string}
 const props=defineProps<{names:Record<string,string>}>()
 const emit=defineEmits<{pick:[selection:Selection];jump:[id:string]}>()
-const data=ref<AwardData>(),failure=ref(''),category=ref<Category>('double-bronze'),sport=ref('all'),page=ref(0)
+const data=ref<AwardData>(),failure=ref('')
+const {category,sport,page}=useLensState('award',{category:'double-bronze' as Category,sport:'all',page:0})
 const pageSize=6
 async function load(){failure.value='';try{data.value=await readJson('/api/award-supply')}catch(e){failure.value=(e as Error).message}}
 onMounted(load)

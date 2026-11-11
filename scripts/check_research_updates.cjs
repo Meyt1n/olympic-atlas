@@ -10,7 +10,7 @@ fs.mkdirSync(out,{recursive:true});
  async function go(url,selector){await page.goto(base+url,{waitUntil:'networkidle'});await page.locator(selector).waitFor();await page.evaluate(()=>document.fonts.ready)}
  async function ready(){await page.locator('#medal-growth .growth-summary').waitFor();await page.waitForTimeout(200)}
  async function shot(name,selector){
-  const el=page.locator(selector);await el.scrollIntoViewIfNeeded();for(const chart of await el.locator('.chart-canvas').all()){await chart.scrollIntoViewIfNeeded();await chart.locator('svg').waitFor()}
+  const el=page.locator(selector);await el.scrollIntoViewIfNeeded();for(const chart of await el.locator('.chart-canvas').all()){if(!await chart.isVisible())continue;await chart.scrollIntoViewIfNeeded();await chart.locator('svg').waitFor()}
   await page.waitForTimeout(160);const file=path.join(out,name+'.png');await el.screenshot({path:file,animations:'disabled',style:'.site-header,.reader-guide-dock{visibility:hidden!important}'});
   const bytes=fs.readFileSync(file);pictures.push({file:'docs/images/research/'+name+'.png',url:page.url().replace(base,''),viewport:page.viewportSize(),bytes:bytes.length,sha256:crypto.createHash('sha256').update(bytes).digest('hex')});
  }

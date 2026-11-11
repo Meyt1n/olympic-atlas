@@ -35,7 +35,7 @@ export function riverOption(d:any,mode:string,selected:string){
    legend:{top:0,left:0,itemWidth:12,itemHeight:8,textStyle:{fontSize:11},data:groups.map(label)},
    graphic:[1896,1924,1948,1972,1996,2024].map(year=>({
      type:'text',...(year===2024?{right:'5%'}:{left:(5+(year-1896)/128*90)+'%'}),bottom:7,
-     style:{text:String(year),fontFamily:'"Atlas Numerals", Arial, "Microsoft YaHei", sans-serif',fontSize:11,fill:'#68765f',align:year===2024?'right':'left'},
+     style:{text:String(year),fontFamily:'Atlas Numerals, Arial, Microsoft YaHei, sans-serif',fontSize:12,fill:'#526b77',align:year===2024?'right':'left'},
    })),
    singleAxis:{left:'5%',right:'5%',top:74,bottom:32,type:'time',min:Date.UTC(1896,6,1),max:Date.UTC(2024,6,1),axisLabel:{show:false},axisTick:{show:false},splitLine:{show:false},axisLine:{lineStyle:{color:'#c7cec1'}}},
    series:[{type:'themeRiver',data:values,emphasis:{focus:'self'},label:{show:false},itemStyle:{opacity:.85},boundaryGap:['1%','1%']}],

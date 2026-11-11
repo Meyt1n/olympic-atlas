@@ -1,12 +1,12 @@
 <script setup lang="ts">
+import {useLensState} from '../observation'
 import {computed, ref} from 'vue'
 import {ArrowUpRight} from 'lucide-vue-next'
 import type {OlympicStories, WeightEdition} from '../olympicStories'
 
 const props = defineProps<{sport: string; story: OlympicStories}>()
 const emit = defineEmits<{pick: [sport: string]}>()
-const gender = ref<'men'|'women'>('men')
-const chosen = ref('')
+const {gender,chosen}=useLensState('programme',{gender:'men' as 'men'|'women',chosen:''})
 const editions = computed(() => props.story.weightlifting)
 const isCricket = computed(() => props.sport === 'Cricket')
 const genderLabel = computed(() => gender.value === 'men' ? '男子' : '女子')

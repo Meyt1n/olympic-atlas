@@ -11,7 +11,7 @@ export function fitChart(option:any,width:number,compact=false){
 
   if(option.legend){
     const legends=list(option.legend).map((legend:any)=>{
-      const size=legend.textStyle?.fontSize??11
+      const size=Math.max(legend.textStyle?.fontSize??12,compact?11:12)
       measure.font=size+'px '+CHART_FONT_FAMILY
       const names=legend.data??list(option.series??[]).filter((series:any)=>series.name).map((series:any)=>series.name)
       let rows=1,used=0
@@ -33,7 +33,7 @@ export function fitChart(option:any,width:number,compact=false){
   for(const key of ['xAxis','yAxis']){
     if(!option[key])continue
     const axes=list(option[key]).map((axis:any)=>{
-      const fitted={...axis,axisLabel:{...axis.axisLabel,hideOverlap:true}}
+      const fitted={...axis,axisLabel:{...axis.axisLabel,fontSize:Math.max(axis.axisLabel?.fontSize??12,compact?11:12),hideOverlap:true}}
       if(axis.type==='value'||axis.type==='log'){
         fitted.axisLabel.showMinLabel=true
         fitted.axisLabel.showMaxLabel=true

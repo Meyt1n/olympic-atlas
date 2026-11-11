@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {useLensState} from '../observation'
 import {computed,onMounted,ref,watch} from 'vue'
 import {ArrowUpRight,ChevronDown,RefreshCw,X} from 'lucide-vue-next'
 import Chart from './Chart.vue'
@@ -9,7 +10,7 @@ import type {Selection} from '../editionLens'
 
 const props=defineProps<{noc:string;name:string;sports:Record<string,string>;unmapped:boolean}>()
 const emit=defineEmits<{close:[];jump:[id:string,selection:Selection];ready:[]}>()
-const tab=ref<'history'|'sports'|'podium'>('history'),metric=ref<'total'|'gold'>('total'),year=ref(2024),sport=ref('')
+const {tab,metric,year,sport}=useLensState('mapCountry',{tab:'history' as 'history'|'sports'|'podium',metric:'total' as 'total'|'gold',year:2024,sport:''})
 const data=ref<CountryMapData>(),busy=ref(false),failure=ref(''),retry=ref(0)
 const podium=ref<MapPodium[]>([]),podiumBusy=ref(false),podiumError=ref(''),podiumRetry=ref(0)
 onMounted(()=>emit('ready'))

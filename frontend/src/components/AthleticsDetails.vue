@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {useLensState} from '../observation'
 import {computed, onMounted, ref} from 'vue'
 import {ArrowUpRight} from 'lucide-vue-next'
 import AtlasTable from './AtlasTable.vue'
@@ -9,7 +10,7 @@ interface AthleticsData {source: string; families: {id: string; label: string}[]
 
 const props = defineProps<{countries: string[]; names: Record<string, string>}>()
 const data = ref<AthleticsData>()
-const family = ref('')
+const {family}=useLensState('athletics',{family:''})
 const error = ref(false)
 const medalNames = ['','金牌','银牌','铜牌']
 const teams = computed(() => [...new Set(props.countries)])

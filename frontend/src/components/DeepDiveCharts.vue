@@ -1,15 +1,17 @@
 <script setup lang="ts">
+import {useLensState} from '../observation'
 import {ref,computed,watch} from 'vue'
 import Chart from './Chart.vue'
 import {colors,nameOf,sportName,pct,sportColor} from '../charts'
 const props=defineProps<{data:any;deep:any;section:string;country:string}>()
 const emit=defineEmits<{pick:[value:{country?:string;year?:number}]}>()
-const interval=ref('2016-2024'),minSample=ref(20),neighbor=ref('USA'),pendingNeighbor=ref('')
+const {interval,minSample,neighbor}=useLensState('deep',{interval:'2016-2024',minSample:20,neighbor:'USA'})
+const pendingNeighbor=ref('')
 const cname=(noc:string)=>nameOf(props.data,noc)
 const sname=(s:string)=>sportName(props.data,s)
 const chosen=computed(()=>props.deep.focus.includes(props.country)?props.country:'CHN')
 const neighbors=computed(()=>props.deep.similarity.filter((r:any)=>r.a===chosen.value&&r.b!==chosen.value).sort((a:any,b:any)=>b.overlap-a.overlap))
-watch(chosen,()=>{neighbor.value=pendingNeighbor.value||neighbors.value[0]?.b||'USA';pendingNeighbor.value=''},{immediate:true})
+watch(chosen,(_,previous)=>{if(previous===undefined&&neighbors.value.some((row:any)=>row.b===neighbor.value))return;neighbor.value=pendingNeighbor.value||neighbors.value[0]?.b||'USA';pendingNeighbor.value=''},{immediate:true})
 const splitLine={lineStyle:{color:'#e4e7ec'}},grid={left:60,right:28,top:35,bottom:45,containLabel:true}
 function selectCountry(p:any){if(p.data?.noc)emit('pick',{country:p.data.noc,...(p.data.year?{year:p.data.year}:{})})}
 function selectPair(p:any){if(p.data?.a&&p.data.a!==p.data.b){if(p.data.a===chosen.value)neighbor.value=p.data.b;else{pendingNeighbor.value=p.data.b;emit('pick',{country:p.data.a});}}}

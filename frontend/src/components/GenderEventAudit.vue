@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import {useLensState} from '../observation'
 import {computed,onMounted,ref} from 'vue'
 import AtlasTable from './AtlasTable.vue'
 import {readJson} from '../editionLens'
 interface Event{ id:string;discipline:string;event:string;resultCode:string;resultLabel:string;programmeLabel:string;programmePage:number;exception:boolean;note:string;eligibility:string;resultSource:string;programmeSource:string;eligibilitySource:string|null }
 interface Audit{total:number;version:string;resultCounts:Record<string,number>;programmeCounts:Record<string,number>;programmeUrl:string;womenFactsheetUrl:string;aquaticsEligibilityUrl:string;unresolved:string;events:Event[];mappingRule:string}
-const data=ref<Audit>(),error=ref(''),query=ref(''),code=ref('O'),page=ref(0)
+const data=ref<Audit>(),error=ref('')
+const {query,code,page}=useLensState('audit',{query:'',code:'O',page:0})
 const pageSize=10
 async function load(){error.value='';try{data.value=await readJson('/api/paris-programme-audit')}catch(e){error.value=(e as Error).message}}
 onMounted(load)

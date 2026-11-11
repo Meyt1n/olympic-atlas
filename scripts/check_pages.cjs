@@ -16,7 +16,8 @@ const out=path.join(__dirname,'../artifacts/qa/pages');fs.mkdirSync(out,{recursi
  await page.locator('.desktop-nav a').filter({hasText:'国家指纹'}).click();await page.waitForURL(/\/countries/);await page.locator('.body-workbench').waitFor();
  assert.equal(await page.locator('.body-workbench .body-patch').count(),106);assert.equal(await page.locator('#country-journeys').count(),0);
  await page.getByLabel('身体图谱选择项目',{exact:true}).selectOption('Diving');await settle();assert.match(await page.locator('[data-lq-country="CHN"] strong').innerText(),/5.26/);
- await page.getByRole('button',{name:'项目奖池份额',exact:true}).click();await settle();await page.reload({waitUntil:'networkidle'});await page.locator('[data-lq-country="CHN"]').waitFor();
+ await page.locator('.body-advanced>summary').click();
+ await page.getByRole('button',{name:'项目奖池份额',exact:true}).click();await settle();await page.reload({waitUntil:'networkidle'});await page.locator('[data-lq-country="CHN"]').waitFor();await page.locator('.body-advanced>summary').click();
  assert.equal(await page.getByLabel('身体图谱选择项目',{exact:true}).inputValue(),'Diving');assert.equal(await page.getByRole('button',{name:'项目奖池份额',exact:true}).getAttribute('class'),'selected');
  await shot('body','#countries');
  await page.getByRole('navigation',{name:'国家指纹内容分类'}).getByRole('link',{name:'首秀与首奖',exact:true}).click();await page.locator('#country-journeys .journey-readout').waitFor();await settle();assert.equal(await page.locator('#body-atlas').count(),0);

@@ -39,3 +39,11 @@ jobs:
         run: python scripts/prepare_runtime.py
       - name: Validate data and API
         run: python -m pytest -q
+      - name: Validate reading interactions and exported SVG
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          python -m uvicorn backend.app:app --host 127.0.0.1 --port 8000 > /tmp/atlas-qa.log 2>&1 &
+          curl --fail --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/api/health
+          npm run check:reading
+          npm run check:visual

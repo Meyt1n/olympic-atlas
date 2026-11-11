@@ -1,6 +1,7 @@
 // 与numeric.css一致。仅数字/标点使用该字体，其余字符继续回退到原文字字体。
 export const NUMERIC_FAMILY='Atlas Numerals'
-export const CHART_FONT_FAMILY='"Atlas Numerals", Arial, "Microsoft YaHei", sans-serif'
+// 多词字体名可直接使用CSS标识符序列，避免图形库把双引号原样写入SVG属性。
+export const CHART_FONT_FAMILY='Atlas Numerals, Arial, Microsoft YaHei, sans-serif'
 let fontData:Promise<string>|undefined
 export async function embedSvgNumerals(svg:Element){
  const ns='http://www.w3.org/2000/svg'

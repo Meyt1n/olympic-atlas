@@ -7,6 +7,7 @@ const OUT=path.join(__dirname,'../artifacts/qa');fs.mkdirSync(OUT,{recursive:tru
  page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
  await page.goto('http://127.0.0.1:8000/?view=body#countries',{waitUntil:'networkidle'});
  const body=page.locator('.country-body-atlas');await body.locator('.body-svg').first().waitFor();
+ await body.locator('.body-advanced>summary').click();
  await body.scrollIntoViewIfNeeded();await page.evaluate(()=>document.fonts.ready);
  if(await body.locator('.body-patch').count()!==106)throw Error('两幅人体应包含106个固定项目色块');
  await page.locator('select[aria-label="身体图谱选择项目"]').selectOption('Table Tennis');

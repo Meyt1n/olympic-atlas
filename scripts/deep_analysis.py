@@ -70,6 +70,31 @@ def rolling_forecast(totals,years):
     return pairs
 
 
+def forecast_benchmarks(totals,pairs):
+    """相同可评估队次上的朴素基线；每个对照值只取目标届之前的最近实际参赛。"""
+    latest=max(p['year'] for p in pairs)
+    groups=[('all','全部回测',pairs),
+            ('modern','1988—2024',[p for p in pairs if p['year']>=1988]),
+            ('latest',f'仅{latest}',[p for p in pairs if p['year']==latest]),
+            ('positive','正基线队次',[p for p in pairs if p['baseline']>0]),
+            ('zero','零基线队次',[p for p in pairs if p['baseline']==0]),
+            ('large','实际获奖≥20枚',[p for p in pairs if p['actual']>=20])]
+    rows=[]
+    for id,label,subset in groups:
+        if not subset:continue
+        model=[];naive=[]
+        for p in subset:
+            previous=max(y for y in totals[p['noc']] if y<p['year'])
+            model.append(abs(p['actual']-p['prediction']))
+            naive.append(abs(p['actual']-totals[p['noc']][previous]))
+        rows.append({'id':id,'label':label,'pairs':len(subset),
+                     'modelMAE':round(float(np.mean(model)),3),'lastEditionMAE':round(float(np.mean(naive)),3),
+                     'modelBetter':sum(model)<sum(naive)})
+    return {'definition':'朴素基线＝该代表团上一次实际参赛的奖牌枚数。两种方法使用完全相同的可评估队次，缺席不补零，误差单位为枚，越低越好。',
+            'groupingNote':'正／零基线按预测时已有数据分组；实际获奖≥20枚为事后诊断分组，不作为预测输入。',
+            'rows':rows}
+
+
 def build_forecast(base):
     totals=medal_totals(base)
     pairs=rolling_forecast(totals,base['meta']['years'])
@@ -112,6 +137,7 @@ def build_forecast(base):
         'mae':round(float(np.mean(errors)),3),
         'wape':round(sum(errors)/sum(p['actual'] for p in pairs),4),
         'validation':validation,'scheme':'past-only-rolling','ratio':'actual/prediction'},
+      'benchmarks':forecast_benchmarks(totals,pairs),
       'sample':{'participants2024':sum(2024 in c for c in totals.values()),'candidates2028':len(rows),
         'zeroBaseline2028':sum(r['baseline']==0 for r in rows),
         'note':'仅在已实际参赛的队次上验证，不能预测未来参赛资格。零基线无法用乘法范围描述首奖，单独计数，不参与范围命中率；2028图只列预测较高的14队。'},

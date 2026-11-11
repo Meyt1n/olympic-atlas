@@ -9,6 +9,7 @@ const selected=[
  {noc:'JPN',year:1964,sport:'Judo',label:'柔道',note:'从东京主办届读柔道进入奥运的历史。'},
  {noc:'KOR',year:2000,sport:'Taekwondo',label:'跆拳道',note:'从正式奖牌项目起点追问跨国传播。'},
 ]
+export const representativeNOCs=selected.map(profile=>profile.noc)
 export function buildProfiles(data:JourneyData):ProfileCase[]{
  const teams=selected.flatMap(profile=>{const row=data.teams.find(row=>row.noc===profile.noc);return row?[{profile,row}]:[]})
  const max=Math.max(1,...teams.flatMap(({row})=>row.points.map(medalTotal)))

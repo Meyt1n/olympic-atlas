@@ -3,7 +3,7 @@ import {onBeforeUnmount,onMounted,ref,watch} from 'vue'
 import {Ellipsis} from 'lucide-vue-next'
 
 const props=defineProps<{context:string;message:string}>()
-const emit=defineEmits<{copy:[];reset:[];opened:[]}>()
+const emit=defineEmits<{copy:[];reset:[];resetPage:[];opened:[]}>()
 const root=ref<HTMLElement>(),trigger=ref<HTMLButtonElement>(),open=ref(false),notice=ref(false)
 let timer:ReturnType<typeof setTimeout>|undefined
 function toggle(){open.value=!open.value;if(open.value)emit('opened')}
@@ -29,7 +29,8 @@ onBeforeUnmount(()=>{clearTimeout(timer);document.removeEventListener('pointerdo
     <section v-if="open" id="reader-tools-panel" class="reader-tools-panel" aria-label="页面操作">
       <p>页面工具</p>
       <button type="button" @click="emit('copy')">复制当前页链接</button>
-      <button type="button" @click="emit('reset')">重置选择</button>
+      <button type="button" @click="emit('resetPage')">重置本页选择</button>
+      <button type="button" @click="emit('reset')">重置全部选择</button>
       <p v-if="message" class="reader-tools-feedback" role="status">{{message}}</p>
     </section>
     <p v-if="message&&notice&&!open" class="reader-tools-notice" role="status">{{message}}</p>

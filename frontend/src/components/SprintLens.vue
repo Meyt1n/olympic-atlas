@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {useLensState} from '../observation'
 import {computed,ref} from 'vue'
 import Chart from './Chart.vue'
 import {colors} from '../charts'
@@ -6,7 +7,7 @@ import type {Selection,SprintData,SprintResult} from '../editionLens'
 
 const props=defineProps<{data:SprintData}>()
 const emit=defineEmits<{pick:[selection:Selection];jump:[id:string]}>()
-const withinLimit=ref(false),selected=ref(1988)
+const {withinLimit,selected}=useLensState('sprint',{withinLimit:false,selected:1988})
 const visible=computed(()=>props.data.finals.filter(row=>!withinLimit.value||row.wind<=props.data.windLimit))
 const current=computed(()=>visible.value.find(row=>row.year===selected.value)??visible.value.at(-1)!)
 const wind=(v:number)=>(v>0?'+':'')+v.toFixed(1)+' m/s'

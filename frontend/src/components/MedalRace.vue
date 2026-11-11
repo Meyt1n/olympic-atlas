@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {useLensState} from '../observation'
 import {ref,computed,onMounted,onBeforeUnmount,watch,useId} from 'vue'
 import {Play,Pause,RotateCcw} from 'lucide-vue-next'
 import {nameOf,num} from '../charts'
@@ -8,7 +9,8 @@ import '../medal-race.css'
 
 const props=defineProps<{d:any}>()
 const journeys=ref<JourneyData>(),frames=ref<RaceFrames>(),failure=ref(false),busy=ref(true)
-const mode=ref<RaceMode>('cumulative'),frame=ref(0),playing=ref(false)
+const {mode}=useLensState('race',{mode:'cumulative' as RaceMode})
+const frame=ref(0),playing=ref(false)
 const el=ref<HTMLElement>(),size=ref({width:1100,height:430}),displayValues=ref<Record<string,number>>({})
 const clipId='race-clip-'+useId()
 let timer:ReturnType<typeof setInterval>|undefined,observer:ResizeObserver|undefined,numberFrame=0,request:AbortController|undefined

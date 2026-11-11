@@ -6,9 +6,22 @@ import pytest
 from fastapi.testclient import TestClient
 from backend.app import app, medal_indexes
 from backend.research_updates import growth_decomposition
-from scripts.deep_analysis import baseline_before, rolling_forecast
+from scripts.deep_analysis import baseline_before, rolling_forecast, forecast_benchmarks
 
 client=TestClient(app)
+
+
+def test_benchmark_uses_same_pairs_and_previous_actual_participation():
+    totals={'ABC':{2000:10,2004:0,2012:20,2016:5}}
+    pairs=[{'noc':'ABC','year':2012,'actual':20,'prediction':5,'baseline':5},
+           {'noc':'ABC','year':2016,'actual':5,'prediction':15,'baseline':15}]
+    result=forecast_benchmarks(totals,pairs)
+    all_rows=result['rows'][0]
+    assert all_rows['pairs']==2
+    assert all_rows['modelMAE']==12.5
+    assert all_rows['lastEditionMAE']==17.5  # 2012沿用2004的0，不能把2008缺席补零或用未来值。
+    changed=deepcopy(totals);changed['ABC'][2024]=99999
+    assert forecast_benchmarks(changed,pairs)==result
 
 
 def test_rolling_forecast_never_uses_later_results():

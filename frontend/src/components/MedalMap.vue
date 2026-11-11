@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {useLensState} from '../observation'
 import {computed,defineAsyncComponent,nextTick,onBeforeUnmount,onMounted,ref,watch} from 'vue'
 import {ArrowUpRight} from 'lucide-vue-next'
 import type {MedalMapData,Selection} from '../editionLens'
@@ -10,8 +11,8 @@ const emit=defineEmits<{pick:[selection:Selection];jump:[id:string]}>()
 const root=ref<HTMLElement>(),stage=ref<HTMLElement>(),mapSvg=ref<SVGSVGElement>(),panel=ref<HTMLElement>()
 const lensOpen=ref(false),placement=ref({left:12,top:12,height:560,side:'right',line:''})
 let observer:ResizeObserver|undefined,frame=0,trigger:Element|null=null,focusOnReady=false
-const winnersOnly=ref(true)
-const region=ref('world'),zoom=ref(1)
+const {winnersOnly,region}=useLensState('map',{winnersOnly:true as boolean,region:'world'})
+const zoom=ref(1)
 const regions=[
   {id:'world',label:'完整世界',bounds:[-12,-8,744,376]},
   {id:'europe',label:'欧洲',bounds:[310,25,165,100]},

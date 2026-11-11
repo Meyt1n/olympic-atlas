@@ -1,23 +1,23 @@
 {
-  "version": "2026-11-10-v1",
-  "snapshotSha256": "173444f16c49a3c01433a77e3b309bede60c6a8a8e76350ca698b64c781061bc",
+  "version": "2026-11-11-v1",
+  "snapshotSha256": "b2504783c21333fd6f544c185d09a5f579c6105c1ccac187c2a28002559cba32",
   "pdfPages": 19,
   "renderVerified": true,
   "figures": 13,
   "sources": 22,
   "files": {
     "deliverables/数说奥运_答卷_百年奥运.docx": {
-      "bytes": 1723734,
-      "sha256": "2989cb86597cc7c93ff9b9284b68fdf249b195b4bb32431d942007c97872c8b8"
+      "bytes": 1729464,
+      "sha256": "aaa8c66aa3872cf75b4ffecb1b9174d132c21cf8ec0df2d3fbf661ed9fcceb04"
     },
     "deliverables/数说奥运_答卷_百年奥运.pdf": {
-      "bytes": 1525816,
-      "sha256": "4bd7ca8976c11c2d2ad5b22415ada4d1873816408f6b20c390f0eac4a57a2bf5"
+      "bytes": 1502121,
+      "sha256": "ecde721ebbb6cb71809beb589d0317c4fed994ab06202c0639028e4b894d4c0f"
     }
   },
   "deferred": [
     "海报",
     "视频"
   ],
-  "renderMethod": "Microsoft Word只读导出，复用render_docx.py以144dpi逐页渲染；已检查19页。"
+  "renderMethod": "Microsoft Word只读导出；复用render_docx.py以110dpi渲染19页并逐页检查。"
 }

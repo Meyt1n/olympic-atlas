@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {useLensState} from '../observation'
 import {computed,onMounted,ref} from 'vue'
 import {ArrowUpRight,Search} from 'lucide-vue-next'
 import {readJson,type RecordsScope,type Selection} from '../editionLens'
@@ -9,7 +10,8 @@ interface Athlete {
 }
 const props=defineProps<{names:Record<string,string>;sports:Record<string,string>}>()
 const emit=defineEmits<{pick:[selection:Selection];records:[scope:RecordsScope];jump:[id:string]}>()
-const archive=ref<Athlete[]>([]),chosen=ref('watanabe-badminton'),chosenYear=ref(2024),busy=ref(true),failure=ref('')
+const archive=ref<Athlete[]>([]),busy=ref(true),failure=ref('')
+const {chosen,chosenYear}=useLensState('athlete',{chosen:'watanabe-badminton',chosenYear:2024})
 const athlete=computed(()=>archive.value.find(row=>row.id===chosen.value))
 onMounted(async ()=>{
   try{

@@ -1,5 +1,5 @@
 {
-  "dataVersion": "2026-11-10-v1",
+  "dataVersion": "2026-11-11-v1",
   "pictures": [
     {
       "file": "docs/images/pages/home.png",
@@ -8,8 +8,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 1693846,
-      "sha256": "ab06f567b72a21a783f3e6fe5e1f46ce9c2cf07fe6dcde9777c1064a86b3c1bc"
+      "bytes": 1167207,
+      "sha256": "9e42ea4c88221bb5b49538312bee4421d6502089ba56634889bdcd4f476f23c1"
     },
     {
       "file": "docs/images/pages/medals.png",
@@ -18,8 +18,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 1021860,
-      "sha256": "47426bb202727daba5f1b2797308b25091128dee847acc4bf93e06a3d203db7d"
+      "bytes": 425210,
+      "sha256": "6c721a7f885012642a11ab77b0bc6b7beb44f19a8f6350681dca9c5a38441296"
     },
     {
       "file": "docs/images/pages/countries.png",
@@ -28,8 +28,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 614236,
-      "sha256": "7412586f883d4bb8403c7b2fb644bec71667f7ddaf3894bce835cae63c71672c"
+      "bytes": 329185,
+      "sha256": "d9a187529e87819774194396633e6e8baf84d72f0e81970ca4dfc8dcea4b6faf"
     },
     {
       "file": "docs/images/pages/journeys.png",
@@ -38,8 +38,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 822178,
-      "sha256": "bf267ce79d029f78eb61676f2f9d69c853bf1f14d988d9d614bfe8cb60d8f3a6"
+      "bytes": 360170,
+      "sha256": "dd8b0f3da68ee5b05bee7fa118a47d1acb3b81815a358177d61205f3e1bf07c0"
     },
     {
       "file": "docs/images/pages/country-structure.png",
@@ -48,8 +48,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 862655,
-      "sha256": "1cfd04c3b88c30451219961b1fdb5503a13901c8460e0d9593992c1da63c7718"
+      "bytes": 375513,
+      "sha256": "4327ebd427a3ec1837d5fc7d9630fde97857ed1cf5f3fda974334f0a823a48bd"
     },
     {
       "file": "docs/images/pages/women.png",
@@ -58,8 +58,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 949172,
-      "sha256": "9470fb80d75039767e27cad69bd85779c93e2b49749fdaa3a723051ef4d8adb1"
+      "bytes": 459517,
+      "sha256": "bd840c3f23cff80e4fbcb48d1556a6b7bfab32b0c55c0d50f47267a6c34d82b9"
     },
     {
       "file": "docs/images/pages/sports.png",
@@ -68,8 +68,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 979756,
-      "sha256": "132722b9d693be8a7d16d542d87d907a0112ead0a9a9d92bbef99e3bbf6bec59"
+      "bytes": 493044,
+      "sha256": "0bec98c18d00cba88130ff0ef5864c06b70810b5467724f29c6d5d0c49c2cba5"
     },
     {
       "file": "docs/images/pages/insights.png",
@@ -78,8 +78,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 914579,
-      "sha256": "9e6ac768d34c273aed467946922e04a34c880ddd2413ebfbab5f61c2b3190b96"
+      "bytes": 482061,
+      "sha256": "5835c1c84e6d302bc7a766e787ae1b16c06802631c87e4a5527fd73f22714193"
     },
     {
       "file": "docs/images/pages/methods.png",
@@ -88,8 +88,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 1005677,
-      "sha256": "ca0ed34dfb40c648d49fc6ad1ab80ae7f767207c0996c54008bfcd92f0843746"
+      "bytes": 375634,
+      "sha256": "8c2dbfad9b10f8381379810b76ded9414bbdf7879c46633330fe237db02e123c"
     },
     {
       "file": "docs/images/pages/sources.png",
@@ -98,8 +98,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 1102855,
-      "sha256": "e5d15204e83927b53a402664502bf70d0487f07f37b55efa5a74c1f0f9f90ccc"
+      "bytes": 395374,
+      "sha256": "a34d26a774eb3f4e9af674318bbc70666b9e4167377a7c95026e1045fdc61bd8"
     },
     {
       "file": "docs/images/pages/history.png",
@@ -108,8 +108,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 1017441,
-      "sha256": "457da85ca01be8673a241af910521d0a504b47c1fcd33d07634f0041cb7844e4"
+      "bytes": 420564,
+      "sha256": "beb2103de8b78cda6d2d7376b5ab83d9803a12427479cdbb1d5e5e511f16b97d"
     },
     {
       "file": "docs/images/pages/dynasty.png",
@@ -118,8 +118,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 1193400,
-      "sha256": "9a7965850d06816134886f674b5256ef87c294c891e0fc043b02e9c9d5f38d7f"
+      "bytes": 481756,
+      "sha256": "bf982b6ca846f16dddc2ad15138433d51450d9b98264a9969ede8b6a1d5b79d3"
     },
     {
       "file": "docs/images/pages/directory.png",
@@ -128,8 +128,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 434585,
-      "sha256": "18110a5a94e4a337737a414cf852e76ca611b57d37fd3a442db478e076fd0164"
+      "bytes": 354679,
+      "sha256": "3b1a7ba2744e91e9644e795e965e68e85091d97e71d7ce1a04ca4dae36c2d4b6"
     },
     {
       "file": "docs/images/pages/reader-tools.png",
@@ -138,8 +138,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 961556,
-      "sha256": "f1139fc07b94efcb27f07c81da4b800ca85d5fec03920f9ae146aa8d0c4f0404"
+      "bytes": 335601,
+      "sha256": "9e071489167d2f0bf86e8ae688489ed527bc884bf80a09aa0818b7ed9058cf8a"
     },
     {
       "file": "docs/images/pages/nav-glass.png",
@@ -148,8 +148,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 1351973,
-      "sha256": "d8db59f2dda702e74f686f2092bdf72da65a6d084f8ae720a830a1b4142b4802"
+      "bytes": 1190782,
+      "sha256": "8e315409eb993cfdf82e6679514a414114263715fca559b01aa0eb7e601ce8af"
     },
     {
       "file": "docs/images/pages/mobile-menu.png",
@@ -158,8 +158,8 @@
         "width": 390,
         "height": 950
       },
-      "bytes": 277791,
-      "sha256": "bbf5c0dad86d8590365597b17a964c67f71c1e235941aba242ca8279cf2d427a"
+      "bytes": 156894,
+      "sha256": "04aa7aabcda2d38b5035d3394f216478b706be4ae40e6592ecac2b608557bdad"
     },
     {
       "file": "docs/images/pages/mobile-countries.png",
@@ -168,8 +168,8 @@
         "width": 390,
         "height": 950
       },
-      "bytes": 250363,
-      "sha256": "635db0a9263a325fcdb2ac3d4a601268c453819309d508d144805251ad9066f8"
+      "bytes": 149164,
+      "sha256": "461d33062ad371537a9db1c8adc41123ffd36a25e63b15455e00fadd8f2beb85"
     },
     {
       "file": "docs/images/pages/mobile-nav-glass.png",
@@ -178,8 +178,38 @@
         "width": 390,
         "height": 950
       },
-      "bytes": 317904,
-      "sha256": "77d049d3e80f6c7fb8bb3433bcb407fe1f4ebcb52d789c8bce4cca26b24aae71"
+      "bytes": 151996,
+      "sha256": "b495e17398d2846c031de5dba8b8de51596a6e33c11902298ff20519e422ae2e"
+    },
+    {
+      "file": "docs/images/pages/mobile-body-overview.png",
+      "url": "/countries",
+      "viewport": {
+        "width": 390,
+        "height": 950
+      },
+      "bytes": 30796,
+      "sha256": "5db9d4aa5dd3df242b6706e10db38389a976a87e76729aad888196802df282b0"
+    },
+    {
+      "file": "docs/images/pages/mobile-audit.png",
+      "url": "/methods",
+      "viewport": {
+        "width": 390,
+        "height": 950
+      },
+      "bytes": 153767,
+      "sha256": "a2b4372cba57ab5b8f94391482c3493c038f5a07c6a5954a25a1b7be7b8bd2ce"
+    },
+    {
+      "file": "docs/images/pages/mobile-guide.png",
+      "url": "/methods",
+      "viewport": {
+        "width": 390,
+        "height": 950
+      },
+      "bytes": 154764,
+      "sha256": "8a47f27aad3a36afffe5b2ef7a789f3db5dbb9826769430c7834865237156445"
     }
   ]
 }

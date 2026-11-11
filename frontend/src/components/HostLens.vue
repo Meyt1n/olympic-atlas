@@ -1,13 +1,14 @@
 <script setup lang="ts">
-import {computed,ref} from 'vue'
+import {computed} from 'vue'
+import {useLensState} from '../observation'
 import Chart from './Chart.vue'
 import {colors,num,pct} from '../charts'
 import type {EditionData,HostPoint,Selection} from '../editionLens'
 
 const props=defineProps<{data:EditionData;names:Record<string,string>}>()
 const emit=defineEmits<{pick:[selection:Selection]}>()
-const selected=ref(1996),measure=ref<'count'|'share'>('count')
-const window=computed(()=>props.data.hosts.find(row=>row.year===selected.value)!)
+const {selected,measure}=useLensState('host',{selected:1996,measure:'count' as 'count'|'share'})
+const window=computed(()=>props.data.hosts.find(row=>row.year===selected.value)??props.data.hosts.find(row=>row.year===1996)!)
 const axes=['主办前','主办届','主办后']
 const labels=computed(()=>window.value.points.map((point,i)=>axes[i]+'\n'+(point?.year??'待观测')))
 const fields=[
@@ -47,9 +48,10 @@ function pick(point:{dataIndex:number}){
         <button :class="{selected:measure==='count'}" :aria-pressed="measure==='count'" @click="measure='count'">各自数量</button>
         <button :class="{selected:measure==='share'}" :aria-pressed="measure==='share'" @click="measure='share'">占当届总量</button>
       </div>
+      <button class="text-button" @click="selected=1996;measure='count'">重置本图选择</button>
     </div>
     <div class="chart-grid">
-      <Chart v-for="field in fields" :key="field.key" reading="每点是东道主的一届夏奥表现。两图各使用图名所示单位，上方可切换数量或占当届全球总量的份额。" interaction="点击数据点联动代表团与届次" :option="chart(field)" :label="field.label+' · '+(measure==='share'?'当届份额':field.unit)" :height="190"
+      <Chart v-for="field in fields" :key="field.key" reading="每点是东道主的一届夏奥表现。两图各使用图名所示单位，上方可切换数量或占当届全球总量的份额。" interaction="点击数据点联动代表团与届次" :option="chart(field)" :label="(names[window.noc]??window.noc)+' '+window.year+'主办窗口 · '+field.label+' · '+(measure==='share'?'当届份额':field.unit)" :height="190"
         :source="field.key==='medals'?'历史奖牌表与巴黎政府结果':'课程 CSV · 团体成员逐条计数'" @select="pick"/>
     </div>
     <div class="journey-milestones supplement-stats supplement-stats-three" aria-live="polite">

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {useLensState} from '../observation'
 import {computed,nextTick,onBeforeUnmount,ref,toRefs,watch} from 'vue'
 import {useObservation} from '../observation'
 import {ArrowUp,ArrowUpRight,LocateFixed,Pause,Play} from 'lucide-vue-next'
@@ -8,7 +9,8 @@ import {readJson,type MedalLedgerData,type RankedTeam,type Selection} from '../e
 const props=defineProps<{year:number;country:string;years:number[];names:Record<string,string>;playing:boolean}>()
 const emit=defineEmits<{pick:[selection:Selection];play:[]}>()
 const {ledgerScope:scope,ledgerBasis:basis,ledgerMetric:metric}=toRefs(useObservation())
-const query=ref(''),ledger=ref<MedalLedgerData>(),busy=ref(true),failure=ref('')
+const {query}=useLensState('ledger',{query:''})
+const ledger=ref<MedalLedgerData>(),busy=ref(true),failure=ref('')
 const scrollArea=ref<HTMLElement>(),canScroll=ref(false),scrolled=ref(false)
 let resize:ResizeObserver|undefined
 

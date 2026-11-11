@@ -7,7 +7,7 @@ const open=computed({get:()=>state.explorations.includes(props.name),set:value=>
 </script>
 <template>
  <details class="data-details exploration-panel" :data-exploration="name" :open="open" @toggle="open=($event.currentTarget as HTMLDetailsElement).open">
-  <summary>{{label}}<span>原有图表与资料，展开继续探索</span></summary>
+  <summary>{{label}}<span>{{open?'收起补充分析':'展开图表与证据'}}</span></summary>
   <div v-if="open" class="exploration-content"><slot/></div>
  </details>
 </template>

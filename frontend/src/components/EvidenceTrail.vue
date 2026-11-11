@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {useLensState} from '../observation'
 import {computed,ref} from 'vue'
 import {ArrowRight,Search} from 'lucide-vue-next'
 import type {EditionData,RecordsScope} from '../editionLens'
@@ -6,7 +7,7 @@ import type {VenueStory} from '../olympicStories'
 
 const props=defineProps<{data:EditionData;venues?:VenueStory[]}>()
 const emit=defineEmits<{records:[scope:RecordsScope];jump:[id:string]}>()
-const active=ref('event')
+const {active}=useLensState('evidence',{active:'event'})
 const cases=computed(()=>{
   const paris=props.data.editions.at(-1)!
   const surfing=props.venues?.find(venue=>venue.year===2024&&venue.sport==='Surfing')

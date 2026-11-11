@@ -1,5 +1,5 @@
 {
-  "dataVersion": "2026-11-10-v1",
+  "dataVersion": "2026-11-11-v1",
   "pictures": [
     {
       "file": "docs/images/research/growth-china.png",
@@ -8,18 +8,18 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 779731,
-      "sha256": "dd4cdf64dec61da613040301dd1217c5198b53f91f0eb89a913b57b0221d9cdd"
+      "bytes": 794954,
+      "sha256": "dd17f30914805e709d2f75f9a0ed33d3de570b24ea6e695c23ab75d3f2799fd5"
     },
     {
       "file": "docs/images/research/growth-france.png",
-      "url": "/medals?tab=supply&growthStart=2020&noc=FRA&journey=FRA#award-supply",
+      "url": "/medals?tab=supply&noc=FRA&journey=FRA&lenses=%7B%22growth%22%3A%7B%22start%22%3A2020%7D%7D#award-supply",
       "viewport": {
         "width": 1440,
         "height": 1100
       },
-      "bytes": 779293,
-      "sha256": "64dc20299e87b0f8d8ed03128b408133784f76b94cb3ddbd099dfd8187a0c81e"
+      "bytes": 794590,
+      "sha256": "ef74b73e883b4ab5afabde8045335575c218f2879ff3b69bfa1cd2778018cd28"
     },
     {
       "file": "docs/images/research/gender-audit.png",
@@ -28,8 +28,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 699201,
-      "sha256": "cbf6f50114b5410e529763268bc4a955fa5b040e9afb7e2ac0e9fc7b69e8480d"
+      "bytes": 724535,
+      "sha256": "f82e7bc0b433010e2f0539a11f02876d9679b1de75f8f47d65e92dc024692259"
     },
     {
       "file": "docs/images/research/dynasty-verified.png",
@@ -38,8 +38,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 1030961,
-      "sha256": "7e67f41ad1f2b430be68960cc875794bc0da5c18416c4552a6b3919f857d070d"
+      "bytes": 1035180,
+      "sha256": "bf409d0ad9b2590db2cf652b64ee6f230d5353f05fe663d3a7779ad609287e2d"
     },
     {
       "file": "docs/images/research/forecast-rolling.png",
@@ -48,18 +48,18 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 650348,
-      "sha256": "b757beb9b90135174d901f0d7ac5d3c1d8cfb0eaed61143952475cb02021b0c3"
+      "bytes": 255164,
+      "sha256": "60ce39a0bb545067624df6566b5d89df2ebfb0fd088d514cbacca5c6dfda51dc"
     },
     {
       "file": "docs/images/research/growth-mobile.png",
-      "url": "/medals?tab=supply&noc=FRA&growthStart=2020#award-supply",
+      "url": "/medals?tab=supply&noc=FRA&lenses=%7B%22growth%22%3A%7B%22start%22%3A2020%7D%7D#award-supply",
       "viewport": {
         "width": 390,
         "height": 950
       },
-      "bytes": 318137,
-      "sha256": "5031053ac8ef6fc9a08ec0be00798fe5eaf9bf19fd615fbb1f0dca6bea7ca80c"
+      "bytes": 323990,
+      "sha256": "4efd597e4e5cfd48139594588d8aef8d645199799b2a282093bd2bd3798adfdf"
     },
     {
       "file": "docs/images/research/gender-audit-mobile.png",
@@ -68,8 +68,8 @@
         "width": 390,
         "height": 950
       },
-      "bytes": 322505,
-      "sha256": "93269bfaadc0dc3d1f08d70864f8c95d350831e138e95a5f1f751d91504d85f1"
+      "bytes": 326701,
+      "sha256": "98733f0b17771c8c66374efd18e18f4977a77bacfdc5ce079cd8d07f76902aa2"
     }
   ]
 }
