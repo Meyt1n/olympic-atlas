@@ -12,9 +12,11 @@ fs.mkdirSync(out,{recursive:true});
  async function settle(){await page.waitForTimeout(200)}
  async function reset(scope){await page.getByLabel('页面工具',{exact:true}).click();await page.getByRole('button',{name:scope,exact:true}).click();await page.keyboard.press('Escape');await settle()}
  await go('/');
+ assert.equal(await page.locator('#intro').evaluate(el=>el.lastElementChild.classList.contains('cover-start--closing')),true);
+ await page.getByRole('button',{name:'开始5分钟导览',exact:true}).scrollIntoViewIfNeeded();
  const cta=await page.getByRole('button',{name:'开始5分钟导览',exact:true}).boundingBox();
  assert.ok(cta&&cta.y>70&&cta.y+cta.height<768,JSON.stringify(cta));
- await page.screenshot({path:path.join(out,'home-desktop.png')});checks.push('首屏导览入口');
+ await page.screenshot({path:path.join(out,'home-desktop.png')});checks.push('页尾导览入口');
 
  for(const [url,label] of [['/medals','medals'],['/women','women'],['/sports','sports'],['/insights?tab=host','host']]){
   await go(url,'.chart-figure');
@@ -56,6 +58,8 @@ fs.mkdirSync(out,{recursive:true});
 
  for(const width of [390,320]){
   await page.setViewportSize({width,height:844});await go('/');
+  assert.equal(await page.locator('#intro').evaluate(el=>el.lastElementChild.classList.contains('cover-start--closing')),true);
+  await page.getByRole('button',{name:'开始5分钟导览',exact:true}).scrollIntoViewIfNeeded();
   const box=await page.getByRole('button',{name:'开始5分钟导览',exact:true}).boundingBox();assert.ok(box&&box.y+box.height<844,JSON.stringify(box));await page.screenshot({path:path.join(out,'home-'+width+'.png')});
   await go('/countries','.body-comparison-summary');assert.equal(await page.locator('.body-leaders article').count(),2);
   assert.ok(await page.locator('.body-method').evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=12));

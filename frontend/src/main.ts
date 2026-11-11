@@ -19,4 +19,7 @@ import './atlas-tables.css'
 import './research-updates.css'
 import './readability.css'
 import './visual-system.css'
+import './liquid-glass.css'
+import {installLiquidGlass} from './liquidGlass'
 createApp(App).mount('#app')
+installLiquidGlass(document.getElementById('app')!)

@@ -7,10 +7,10 @@ withDefaults(defineProps<{
   description?:string;image:string
 }>(),{variant:'theme'})
 const emit=defineEmits<{activate:[]}>()
-const root=ref<HTMLElement>()
-const hovered=ref(false),pressed=ref(false)
+const root=ref<HTMLElement>(),surface=ref<HTMLElement>()
+const hovered=ref(false),pressed=ref(false),bouncing=ref(false)
 let motion:MediaQueryList,finePointer:MediaQueryList,reduce=false,canTilt=false
-let frame=0,bounds:DOMRect|undefined
+let frame=0,bounce:Animation|undefined,disposed=false,bounds:DOMRect|undefined
 let x=0,y=0
 
 function reset(){
@@ -24,6 +24,7 @@ function reset(){
 function syncMotion(){
   reduce=motion.matches;canTilt=finePointer.matches&&!reduce
   if(!canTilt)reset()
+  if(reduce&&bounce?.playState==='running')bounce.finish()
 }
 function move(event:PointerEvent){
   if(!canTilt||event.pointerType==='touch')return
@@ -42,17 +43,27 @@ function move(event:PointerEvent){
 function enter(event:PointerEvent){
   if(canTilt&&event.pointerType!=='touch'){hovered.value=true;bounds=undefined;move(event)}
 }
-function down(event:PointerEvent){if(event.isPrimary&&event.button===0)pressed.value=true}
+function down(event:PointerEvent){if(event.isPrimary&&event.button===0&&!bouncing.value)pressed.value=true}
 function keyDown(event:KeyboardEvent){
   if(event.key==='Enter'||(event.key===' '&&root.value?.tagName==='BUTTON'))pressed.value=true
 }
-function activate(event:MouseEvent){
+async function activate(event:MouseEvent){
   // 保留链接的 Ctrl/Command 点击、新标签打开等浏览器行为。
   if(root.value?.tagName==='A'&&(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey))return
   event.preventDefault()
+  if(bouncing.value)return
   pressed.value=false
-  // 导航立即发生；悬停反馈由CSS承担，不用回弹动画延迟阅读。
-  emit('activate')
+  if(reduce||!surface.value){emit('activate');return}
+  bouncing.value=true
+  bounce=surface.value.animate([
+    {transform:'translateY(3px) scale(.975)',offset:0},
+    {transform:'translateY(-9px) scale(1.018)',offset:.38},
+    {transform:'translateY(3px) scale(.995)',offset:.68},
+    {transform:'translateY(-2px) scale(1.005)',offset:.86},
+    {transform:'translateY(0) scale(1)',offset:1},
+  ],{duration:340,easing:'cubic-bezier(.22,.65,.35,1)'})
+  try{await bounce.finished}catch{return}
+  if(!disposed){bouncing.value=false;emit('activate')}
 }
 onMounted(()=>{
   motion=matchMedia('(prefers-reduced-motion: reduce)')
@@ -60,20 +71,20 @@ onMounted(()=>{
   syncMotion();motion.addEventListener('change',syncMotion);finePointer.addEventListener('change',syncMotion)
 })
 onBeforeUnmount(()=>{
-  cancelAnimationFrame(frame)
+  disposed=true;cancelAnimationFrame(frame);bounce?.cancel()
   motion?.removeEventListener('change',syncMotion);finePointer?.removeEventListener('change',syncMotion)
 })
 </script>
 
 <template>
   <component :is="href?'a':'button'" ref="root" :href="href" :type="href?undefined:'button'"
-    class="motion-card" :class="{'is-hovered':hovered,'is-pressed':pressed}"
+    class="motion-card" :class="{'is-hovered':hovered,'is-pressed':pressed,'is-bouncing':bouncing}"
     :data-tone="tone" :data-variant="variant"
     :draggable="false" @pointerenter="enter" @pointermove="move" @pointerdown="down"
     @pointerup="pressed=false" @pointerleave="reset" @pointercancel="reset" @blur="reset"
     @keydown="keyDown" @keyup="pressed=false" @click="activate">
     <span class="motion-card__tilt">
-      <span class="motion-card__surface">
+      <span ref="surface" class="motion-card__surface">
         <span class="motion-card__glaze" aria-hidden="true"></span>
         <span class="motion-card__copy">
           <span class="motion-card__eyebrow">{{eyebrow}}</span>

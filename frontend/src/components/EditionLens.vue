@@ -93,8 +93,7 @@ function select(point:{name?:string}){
         <Chart reading="双线分别呈现 IOC 实际女性参赛人数占比与赛题 CSV 女性参赛记录占比。" :option="womenShare" label="女性参与度 · 实际人数占比与参赛记录占比" :height="230" source="IOC 赛程附表（人） vs 赛题 CSV（运动员–小项记录条数）" @select="select"/>
         <Chart reading="堆叠柱展示历届女子小项（紫）与混合小项（金）的数量演进。" :option="womenEvents" label="女子与混合小项 · 历届赛程演进" :height="230" source="IOC 女性参与报告第 6 页附表 · 1896年为 0 项" @select="select"/>
       </div>
-      <p v-if="year===2024" class="first-medal-notes">巴黎在同一份 IOC 资料里有两种分类。第 {{data.sources.women.page}} 页附表列女子 {{current.womenEvents}} 项、混合 {{current.mixedEvents}} 项。第 {{data.parisText.page}} 页正文列女子 {{data.parisText.womenEvents}} 项、混合 {{data.parisText.mixedEvents}} 项。总小项均为 {{current.events}}，历届图统一采用附表；下方逐项表对照结果代码与赛程方案，保留附表尚不能唯一归因的差异。</p>
-      <div class="reading-note"><span>读图</span><p>巴黎2024，CSV女性参赛记录占49.1%，IOC实际女性参赛人数占约49.0%；这届两种口径的比例接近，不代表整条历史曲线吻合。两者分别以记录总条数和参赛总人数为分母。按IOC历史附表，东京至巴黎女子小项从156项变为151项，混合小项从18项增至22项。小项设置、实际人数与参赛记录分别描述赛程机会、参加者与参赛活动。</p></div>
+      <div class="reading-note"><span>读图</span><p>巴黎2024，女性参赛记录占49.1%，IOC统计的女性参赛人数占约49.0%。按IOC历史附表，东京至巴黎女子小项由156项变为151项，混合小项由18项增至22项。</p></div>
       <p class="story-links"><a :href="data.sources.women.url" target="_blank" rel="noreferrer">IOC 女性参与资料，第 3、6 页 ↗</a><a :href="data.sources.programme.url" target="_blank" rel="noreferrer">IOC 参赛人数，第 4 页 ↗</a></p>
       <GenderEventAudit/>
     </template>

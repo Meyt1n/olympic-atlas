@@ -75,12 +75,7 @@ button svg,a svg{flex-shrink:0}
 .cover-story-art>figcaption{font:11px/1.6 var(--ui-font);background:#fffdf8ef;color:#4f626b;padding:3px 10px;bottom:10px;left:12px}
 .story-entry-picks{gap:18px;margin:22px 0 24px}
 .motion-card{--card-radius:12px 30px 12px 12px}
-.motion-card::before{display:none}
-.motion-card__surface{min-height:195px;box-shadow:none;padding:22px;border-color:#d9e1df}
-.motion-card__tilt{transform:translateY(var(--card-lift));transition:transform .2s ease}
-.motion-card.is-hovered{--card-lift:-3px}
-.motion-card.is-hovered .motion-card__surface{box-shadow:0 9px 25px #2944540d}
-.motion-card.is-hovered .motion-card__art img{animation:none}
+.motion-card__surface{min-height:195px;padding:22px}
 .motion-card__title{color:#2e4e60;font-size:25px}
 .motion-card__description{font-size:13px;color:#526a76;line-height:1.8}
 .motion-card__eyebrow{font-size:11px;color:#607682}

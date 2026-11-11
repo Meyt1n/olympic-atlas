@@ -4,6 +4,7 @@ import * as echarts from '../chartEngine'
 import {Download,Maximize2,X,RotateCcw} from 'lucide-vue-next'
 import {CHART_FONT_FAMILY,NUMERIC_FAMILY,embedSvgNumerals} from '../typography'
 import {fitChart} from '../chartPresentation'
+import {liquidChart,liquidChartIdentity} from '../liquidCharts'
 const props=withDefaults(defineProps<{option:any;label:string;height?:number;source?:string;reading?:string;interaction?:string;minWidth?:number;compact?:boolean}>(),{height:350,source:'赛题 CSV · 排除1906 · 记录口径',minWidth:0,compact:false})
 const emit=defineEmits<{select:[params:any]}>()
 const el=ref<HTMLElement>();let chart:echarts.ECharts|undefined;let observer:ResizeObserver|undefined
@@ -17,13 +18,14 @@ const colourScale=computed(()=>props.minWidth&&props.option.visualMap?.inRange?.
 const empty=computed(()=>Array.isArray(props.option.series)&&props.option.series.length>0
  &&props.option.series.every((series:any)=>Array.isArray(series.data)&&!series.data.some((value:any)=>value!=null)))
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const identity=computed(()=>liquidChartIdentity(props.option))
 function options(instance:echarts.ECharts,large=false){
- const option=fitChart(props.option,instance.getWidth(),props.compact&&!large)
+ const option=liquidChart(fitChart(props.option,instance.getWidth(),props.compact&&!large))
  if(colourScale.value&&!large)option.visualMap={...option.visualMap,show:false}
  return {
-  backgroundColor:'transparent',animation:!reduced,animationDurationUpdate:400,...option,
+  backgroundColor:'transparent',animationDuration:760,animationDurationUpdate:460,animationEasing:'cubicOut',...option,animation:!reduced,
   textStyle:{fontSize:large?13:12,color:'#5b685f',...option.textStyle,fontFamily:CHART_FONT_FAMILY},
-  tooltip:{backgroundColor:'#fffefbf5',borderColor:'#cadade',padding:[10,12],...option.tooltip,confine:true,extraCssText:'max-width:min(350px,calc(100vw - 58px));white-space:normal;overflow-wrap:anywhere;line-height:1.8;box-shadow:0 5px 24px #253d4b18;',textStyle:{fontSize:13,color:'#355265',...option.tooltip?.textStyle,fontFamily:CHART_FONT_FAMILY}},
+  tooltip:{backgroundColor:'#f9fcfff0',borderColor:'#ffffff',padding:[10,12],...option.tooltip,confine:true,extraCssText:'max-width:min(350px,calc(100vw - 58px));white-space:normal;overflow-wrap:anywhere;line-height:1.8;border-radius:14px;backdrop-filter:blur(18px) saturate(145%);box-shadow:inset 0 1px 1px #fff,0 8px 28px #253d4b24;',textStyle:{fontSize:13,color:'#355265',...option.tooltip?.textStyle,fontFamily:CHART_FONT_FAMILY}},
  }
 }
 function update(){
@@ -88,8 +90,8 @@ async function download(){
 defineExpose({getInstance:()=>chart})
 </script>
 <template>
- <figure class="chart-figure">
-  <div class="chart-heading"><figcaption>{{label}}</figcaption><div class="chart-tools">
+ <figure class="chart-figure" :data-chart-kind="identity.kind" :class="{'chart-figure--compact':compact}">
+  <div class="chart-heading"><div class="chart-title"><span class="chart-mark" aria-hidden="true"><img :src="'/media/chart-emblems/'+identity.kind+'.webp'" alt="" width="96" height="96" loading="lazy" decoding="async"/></span><div><figcaption>{{label}}</figcaption><span v-if="!compact" class="chart-kind">{{identity.label}}</span></div></div><div class="chart-tools">
    <button class="icon-button" @click="restore" :aria-label="'重置'+label" title="重置本图图例与缩放"><RotateCcw :size="13"/></button>
    <button class="icon-button" @click="expand" :aria-label="'放大'+label" title="放大查看"><Maximize2 :size="14"/></button>
    <button class="icon-button" @click="download" :disabled="exporting" :aria-label="'导出'+label+'的SVG'" title="导出 SVG"><Download :size="14"/></button>

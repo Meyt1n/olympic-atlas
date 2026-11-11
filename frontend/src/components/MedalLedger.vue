@@ -95,7 +95,7 @@ function selectTeam(noc:string){
         <div class="ledger-sheet-heading">
           <svg class="ledger-traces" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true"><path d="M-30 158 C180 195 344 9 630 60 S1015 190 1240 63"/><path d="M-30 172 C210 190 350 24 635 72 S1000 200 1240 82"/><path class="ledger-trace-moving" d="M-30 158 C180 195 344 9 630 60 S1015 190 1240 63"/></svg>
           <div class="ledger-edition"><span class="ledger-kicker">OLYMPIC ARCHIVE / MEDAL INDEX</span><h4>{{ledger.scope==='cumulative'?'1896—'+ledger.year:ledger.year+' 届'}}<span>{{ledger.scope==='cumulative'?'历史累计':'当届榜单'}}</span></h4><p class="ledger-intro">一页奖牌簿，读一段奥运史。</p></div>
-          <figure class="ledger-art"><img src="/media/ledger/olympic-engraving-v1.webp" alt="铁饼、跑步与游泳运动员的奥运主题线刻版画" loading="lazy" decoding="async" width="1120" height="560"/><figcaption>AI 主题版画 · 非历史影像与统计图</figcaption></figure>
+          <figure class="ledger-art"><img src="/media/ledger/olympic-engraving-v1.webp" alt="铁饼、跑步与游泳运动员的奥运主题线刻版画" loading="lazy" decoding="async" width="1120" height="560"/></figure>
           <div class="ledger-reading"><span class="ledger-unit">{{ledger.basis==='medals'?'颁发奖牌':'成员获奖记录'}} / {{unit}}</span><p>条长对应{{measure}}<span v-if="ledger.metric==='total'"> · 三色展示金银铜构成</span><span v-if="busy" class="ledger-updating" role="status"> · 正在更新</span></p></div>
         </div>
         <div ref="scrollArea" class="table-scroll ledger-table" :tabindex="canScroll?0:undefined" role="region" aria-label="奖牌簿代表团列表" aria-describedby="ledger-scroll-help" @scroll.passive="updateScroll">

@@ -7,7 +7,8 @@ import Chart from './Chart.vue'
 import AtlasTable from './AtlasTable.vue'
 import BodySilhouette from './BodySilhouette.vue'
 import AthleticsDetails from './AthleticsDetails.vue'
-import {bodyColor,bodyValue,bodyStatus,bodyMetricNames,bodyScaleNames,type BodyScale,type BodyProfile,type BodyMeta,type BodyMetric,type CultureCase} from '../body'
+import {bodyColor,bodyValue,bodyStatus,bodyMetricNames,bodyScaleNames,type BodyScale,type BodyProfile,type BodyMeta,type BodyMetric} from '../body'
+import {cultureStories} from '../cultureStories'
 import {nameOf,pct,colors} from '../charts'
 import {CHART_FONT_FAMILY,embedSvgNumerals} from '../typography'
 const ParisSportDetails=defineAsyncComponent(()=>import('./ParisSportDetails.vue'))
@@ -50,15 +51,6 @@ const comparisonNote=computed(()=>{
   return lead?`${cname(profile.noc)} ${profile.year}的${labelOf(lead.sport)}居数量首位：${lead[metric.value]}${profile.unit}，占本队${pct(lead[metric.value]/profile.totals[metric.value])}。`:`${cname(profile.noc)} ${profile.year}在当前奖牌范围内为0。`
  }).join(' ')
 })
-function cultureObservation(c:CultureCase){
- const profile=c.noc===a.value?.noc?a.value:b.value
- if(!profile?.participated)return '该届未见此代表团的参赛记录，不能据浅色判断其文化。'
- const row=profile.sports.find(r=>r.sport===c.sport)!,total=profile.totals[metric.value]
- if(!total)return `当前${bodyMetricNames[metric.value]}总量为0，奖牌图谱不能代表其全部体育参与或文化。`
- const lead=Math.max(...profile.sports.map(r=>r[metric.value])),leaders=profile.sports.filter(r=>r[metric.value]===lead).map(r=>labelOf(r.sport)).slice(0,3).join('、')
- const intro=`${labelOf(c.sport)}贡献${row[metric.value]}/${total}${profile.unit}（${pct(row[metric.value]/total)}）。`
- return intro+(row[metric.value]<lead?`本届最高为${leaders}（${lead}${profile.unit}），这条文化线索与最大获奖来源并不重合。`:'该项目位居当前获奖来源前列；项目集中仍不能直接证明文化或培养制度的作用。')
-}
 function chooseSport(sport:string){hovered.value='';emit('pick',{sport})}
 function useCase(noc:string,sport:string){stop();emit('pick',{country:noc,sport,year:2024});compareMode.value='country';basis.value='official'}
 function comparePools(){hovered.value='';useCase('CHN','Diving');metric.value='total';scale.value='pool'}
@@ -160,10 +152,17 @@ async function download(){
      <button class="outline-button" @click="emit('jump','country-journeys')">查看{{cname(country)}}的首奖轨迹 <ArrowUpRight :size="13"/></button>
    </div>
    <ExplorationPanel name="body-context" label="项目历史走势与文化脉络">
-   <div class="body-history"><div><p class="eyebrow">FOLLOW ONE SPORT</p><h4>{{labelOf(sport)}}的跨届演变</h4><p>追踪同一项目色块的跨届走势。历史序列固定采用CSV全部获奖记录（条），不接入2024政府奖牌枚数；未见该队参赛记录的届次留空。</p></div><Chart reading="横轴为届次，纵轴为该项目全部获奖记录条数（团体成员分别计数）。" interaction="点击年份切换身体图谱届次" :option="history" :label="labelOf(sport)+' · 两队获奖记录逐届走势'" :height="235" source="CSV全部获奖记录 / 条 · 0表示未见获奖，不反推参赛 · 点击年份切换届次" @select="historyPick"/></div>
-   <div class="body-culture-heading"><div><p class="eyebrow">FROM PATTERN TO CONTEXT</p><h4>数据背后的历史与制度脉络</h4></div><p>结合可核验的历史、学校体育与人才培养资料，为数据分布提供背景线索；色块深浅本身不能证明文化的作用。</p></div>
+   <div class="body-history"><div><p class="eyebrow">FOLLOW ONE SPORT</p><h4>{{labelOf(sport)}}的跨届演变</h4><p>沿着届次，看两队在{{labelOf(sport)}}项目上的获奖记录如何变化。</p></div><Chart reading="横轴为届次，纵轴为该项目全部获奖记录条数（团体成员分别计数）。" interaction="点击年份切换身体图谱届次" :option="history" :label="labelOf(sport)+' · 两队获奖记录逐届走势'" :height="235" source="CSV全部获奖记录 / 条 · 点击年份切换届次" @select="historyPick"/></div>
+   <div class="body-culture-heading"><div><p class="eyebrow">SPORT & CULTURE</p><h4>赛场之外，运动怎样生长？</h4></div><p>从道场、校园到民间传承，读一读这些运动的文化故事。</p></div>
    <div class="body-case-pills"><span>典型案例切入</span><button v-for="c in relevantCases" :key="c.noc" :class="{selected:country===c.noc}" @click="useCase(c.noc,c.sport)">{{cname(c.noc)}} · {{labelOf(c.sport)}}<ArrowUpRight :size="12"/></button></div>
-   <div class="body-culture-grid"><article v-for="c in cultures" :key="c.noc" class="body-culture-card"><span class="body-culture-noc">{{cname(c.noc)}} / CONTEXT</span><h5>{{c.title}}</h5><div class="body-evidence"><small>数据观察 · {{year}}</small><p>{{cultureObservation(c)}}</p><button @click="chooseSport(c.sport)">在人体上定位{{labelOf(c.sport)}}<ArrowUpRight :size="12"/></button></div><p><b>来源事实</b>{{c.fact}}</p><p><b>继续追问</b>{{c.question}}</p><p class="body-boundary"><b>解释边界</b>{{c.boundary}}</p><a :href="c.url" target="_blank" rel="noreferrer">{{c.publisher}} · {{c.sourceTitle}}<ArrowUpRight :size="12"/></a><a v-if="c.extraUrl" :href="c.extraUrl" target="_blank" rel="noreferrer">补充来源：IOC<ArrowUpRight :size="12"/></a><small class="body-source-date">检索日期 {{c.retrieved}} · 背景史料不随届次自动变化</small></article><article v-if="!cultures.length" class="body-culture-card body-culture-empty"><h5>待补充制度与文化史料</h5><p>当前代表团暂未收录可核验的专项文化资料。可先比较其项目结构，再查学校、俱乐部与培养制度背景；不自动生成国家文化结论。</p></article></div>
+   <div class="body-culture-grid" :class="{'body-culture-grid--single':cultures.length===1}">
+    <article v-for="c in cultures" :key="c.noc" class="body-culture-card">
+     <div class="culture-card-heading"><span class="body-culture-noc">{{cname(c.noc)}} / SPORT CULTURE</span><h5>{{cultureStories[c.noc]?.title??c.title}}</h5><div class="culture-story-tags"><span v-for="tag in cultureStories[c.noc]?.tags??[]" :key="tag">{{tag}}</span></div></div>
+     <div class="culture-card-story"><p v-for="paragraph in cultureStories[c.noc]?.paragraphs??[c.fact]" :key="paragraph">{{paragraph}}</p></div>
+     <div class="culture-card-footer"><div><a :href="c.url" target="_blank" rel="noreferrer">{{c.publisher}} · {{c.sourceTitle}}<ArrowUpRight :size="12"/></a><a v-if="c.extraUrl" :href="c.extraUrl" target="_blank" rel="noreferrer">国际奥委会 · 项目历史<ArrowUpRight :size="12"/></a></div><button v-if="c.noc!=='BRA'" class="outline-button" @click="chooseSport(c.sport)">在图谱上看{{labelOf(c.sport)}}<ArrowUpRight :size="12"/></button></div>
+    </article>
+    <article v-if="!cultures.length" class="body-culture-card body-culture-empty"><h5>继续发现运动文化</h5><p>从上方案例选择一个代表团，阅读它的项目历史与文化故事。</p></article>
+   </div>
    <details class="body-mapping"><summary>人体部位映射规则 <span>{{meta.tiles.length}}个研究项目组，固定对应</span></summary><p>{{meta.definition}}田径涵盖跑、跳、投与全能，综合项目不拆分，每条记录只计入一个研究项目组。资料未见项目或参赛记录均描述数据覆盖，不直接证明官方退出或真实缺席。</p><AtlasTable title="将项目放回身体轮廓" kicker="BODY / MAPPING INDEX" :meta="meta.tiles.length+'个固定研究组'" :min-width="650" layout="stack" note="部位是视觉隐喻；映射理由不解释国家文化或运动能力。"><table role="table"><thead><tr><th>研究项目</th><th>人体位置</th><th>映射理由与边界</th></tr></thead><tbody><tr v-for="t in meta.tiles" :key="t.sport"><td data-label="研究项目" class="table-key">{{t.label}}</td><td data-label="人体位置">{{t.part}}</td><td data-label="映射理由与边界" class="table-text table-text--wide table-span">{{t.reason}}</td></tr></tbody></table></AtlasTable></details>
    </ExplorationPanel>
    <dialog v-if="expanded" ref="bodyDialog" class="body-dialog" aria-labelledby="body-dialog-title" @cancel.prevent="close"><div class="body-dialog-heading"><div><p class="eyebrow">BODIES OF SPORT</p><h3 id="body-dialog-title">{{cname(a.noc)}} {{a.year}} × {{cname(b.noc)}} {{b.year}}</h3></div><button class="icon-button" aria-label="关闭身体图谱放大视图" @click="close"><X :size="23"/></button></div><p class="body-dialog-method">{{queryBasis==='official'?'政府奖牌 / 枚':'CSV获奖记录 / 条'}} · {{bodyMetricNames[metric]}} · {{scaleName}}共用色阶 0—{{valueText(maximum)}} · 选择：{{labelOf(activeSport)}} · 部位与面积为设计隐喻</p><div class="body-pair"><BodySilhouette :meta="meta" :profile="a" :selected="sport" :active="hovered" :metric="metric" :scale="activeScale" :maximum="maximum" :name="cname(a.noc)" uid="body-zoom-a" @pick="chooseSport" @hover="hovered=$event"/><BodySilhouette :meta="meta" :profile="b" :selected="sport" :active="hovered" :metric="metric" :scale="activeScale" :maximum="maximum" :name="cname(b.noc)" uid="body-zoom-b" @pick="chooseSport" @hover="hovered=$event"/></div><p class="body-dialog-method">斜线：当届资料未见项目；圆点：未见该队参赛记录；浅底：已参赛且当前指标为0。点击色块同步项目，按ESC关闭。</p></dialog>

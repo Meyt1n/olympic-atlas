@@ -1,0 +1,95 @@
+{
+  "generatedOn": "2026-11-11",
+  "assets": [
+    {
+      "key": "bar",
+      "prompt": "Use case: stylized-concept. Asset type: a small standalone 3D editorial emblem used at the upper left of a real Olympic data chart, displayed at 48px. Make one polished cohesive sculptural object, legible silhouette, generous transparent margin, centered square composition. Materials: luminous translucent liquid glass with smooth bevels, pale sapphire, warm champagne gold, soft teal and lavender details. Gentle studio light, restrained contact shadow, elegant finely crafted museum object. Not a flat line icon. No background tile, no frame, no words, numbers, letters, logos, watermarks or UI. Subject: A miniature three-step podium of translucent sapphire glass columns with a small warm gold laurel accent, representing medal rankings.",
+      "source": "artifacts/illustrations/chart-emblems/bar.png",
+      "original": "bar.png",
+      "web": "/media/chart-emblems/bar.webp",
+      "generator": "built-in image_gen",
+      "transparentBackground": true
+    },
+    {
+      "key": "stacked",
+      "prompt": "Use case: stylized-concept. Asset type: a small standalone 3D editorial emblem used at the upper left of a real Olympic data chart, displayed at 48px. Make one polished cohesive sculptural object, legible silhouette, generous transparent margin, centered square composition. Materials: luminous translucent liquid glass with smooth bevels, pale sapphire, warm champagne gold, soft teal and lavender details. Gentle studio light, restrained contact shadow, elegant finely crafted museum object. Not a flat line icon. No background tile, no frame, no words, numbers, letters, logos, watermarks or UI. Subject: Three interlocking stacked glass prisms in champagne gold, silver blue and warm copper, representing the composition of medals.",
+      "source": "artifacts/illustrations/chart-emblems/stacked.png",
+      "original": "stacked.png",
+      "web": "/media/chart-emblems/stacked.webp",
+      "generator": "built-in image_gen",
+      "transparentBackground": true
+    },
+    {
+      "key": "line",
+      "prompt": "Use case: stylized-concept. Asset type: a small standalone 3D editorial emblem used at the upper left of a real Olympic data chart, displayed at 48px. Make one polished cohesive sculptural object, legible silhouette, generous transparent margin, centered square composition. Materials: luminous translucent liquid glass with smooth bevels, pale sapphire, warm champagne gold, soft teal and lavender details. Gentle studio light, restrained contact shadow, elegant finely crafted museum object. Not a flat line icon. No background tile, no frame, no words, numbers, letters, logos, watermarks or UI. Subject: A single sapphire glass ribbon rising in a clear zigzag trajectory from left to right, with two tiny warm gold beads at turning points, representing change through time.",
+      "source": "artifacts/illustrations/chart-emblems/line.png",
+      "original": "line.png",
+      "web": "/media/chart-emblems/line.webp",
+      "generator": "built-in image_gen",
+      "transparentBackground": true
+    },
+    {
+      "key": "area",
+      "prompt": "Use case: stylized-concept. Asset type: a small standalone 3D editorial emblem used at the upper left of a real Olympic data chart, displayed at 48px. Make one polished cohesive sculptural object, legible silhouette, generous transparent margin, centered square composition. Materials: luminous translucent liquid glass with smooth bevels, pale sapphire, warm champagne gold, soft teal and lavender details. Gentle studio light, restrained contact shadow, elegant finely crafted museum object. Not a flat line icon. No background tile, no frame, no words, numbers, letters, logos, watermarks or UI. Subject: Two layered flowing glass waves, one pale sapphire and one soft coral, folded into a compact sculpture, representing growth in men's and women's participation.",
+      "source": "artifacts/illustrations/chart-emblems/area.png",
+      "original": "area.png",
+      "web": "/media/chart-emblems/area.webp",
+      "generator": "built-in image_gen",
+      "transparentBackground": true
+    },
+    {
+      "key": "scatter",
+      "prompt": "Use case: stylized-concept. Asset type: a small standalone 3D editorial emblem used at the upper left of a real Olympic data chart, displayed at 48px. Make one polished cohesive sculptural object, legible silhouette, generous transparent margin, centered square composition. Materials: luminous translucent liquid glass with smooth bevels, pale sapphire, warm champagne gold, soft teal and lavender details. Gentle studio light, restrained contact shadow, elegant finely crafted museum object. Not a flat line icon. No background tile, no frame, no words, numbers, letters, logos, watermarks or UI. Subject: A compact constellation of three different sized luminous glass spheres in lavender and sapphire, with one small champagne sphere, representing comparisons of distributions.",
+      "source": "artifacts/illustrations/chart-emblems/scatter.png",
+      "original": "scatter.png",
+      "web": "/media/chart-emblems/scatter.webp",
+      "generator": "built-in image_gen",
+      "transparentBackground": true
+    },
+    {
+      "key": "matrix",
+      "prompt": "Use case: stylized-concept. Asset type: a small standalone 3D editorial emblem used at the upper left of a real Olympic data chart, displayed at 48px. Make one polished cohesive sculptural object, legible silhouette, generous transparent margin, centered square composition. Materials: luminous translucent liquid glass with smooth bevels, pale sapphire, warm champagne gold, soft teal and lavender details. Gentle studio light, restrained contact shadow, elegant finely crafted museum object. Not a flat line icon. No background tile, no frame, no words, numbers, letters, logos, watermarks or UI. Subject: A gently curved 3 by 3 array of beveled glass mosaic tiles, changing from pale teal through jade to lavender, representing a heatmap. One coherent small square sculpture.",
+      "source": "artifacts/illustrations/chart-emblems/matrix.png",
+      "original": "matrix.png",
+      "web": "/media/chart-emblems/matrix.webp",
+      "generator": "built-in image_gen",
+      "transparentBackground": true
+    },
+    {
+      "key": "river",
+      "prompt": "Use case: stylized-concept. Asset type: a small standalone 3D editorial emblem used at the upper left of a real Olympic data chart, displayed at 48px. Make one polished cohesive sculptural object, legible silhouette, generous transparent margin, centered square composition. Materials: luminous translucent liquid glass with smooth bevels, pale sapphire, warm champagne gold, soft teal and lavender details. Gentle studio light, restrained contact shadow, elegant finely crafted museum object. Not a flat line icon. No background tile, no frame, no words, numbers, letters, logos, watermarks or UI. Subject: Three graceful interwoven ribbons of teal, sapphire and champagne glass flowing horizontally, representing the changing river of Olympic sports.",
+      "source": "artifacts/illustrations/chart-emblems/river.png",
+      "original": "river.png",
+      "web": "/media/chart-emblems/river.webp",
+      "generator": "built-in image_gen",
+      "transparentBackground": true
+    },
+    {
+      "key": "mixed",
+      "prompt": "Use case: stylized-concept. Asset type: a small standalone 3D editorial emblem used at the upper left of a real Olympic data chart, displayed at 48px. Make one polished cohesive sculptural object, legible silhouette, generous transparent margin, centered square composition. Materials: luminous translucent liquid glass with smooth bevels, pale sapphire, warm champagne gold, soft teal and lavender details. Gentle studio light, restrained contact shadow, elegant finely crafted museum object. Not a flat line icon. No background tile, no frame, no words, numbers, letters, logos, watermarks or UI. Subject: A compact sculptural combination of three sapphire glass columns and one warm coral curved ribbon sweeping across their tops, representing a comparison of two measures.",
+      "source": "artifacts/illustrations/chart-emblems/mixed.png",
+      "original": "mixed.png",
+      "web": "/media/chart-emblems/mixed.webp",
+      "generator": "built-in image_gen",
+      "transparentBackground": true
+    },
+    {
+      "key": "custom",
+      "prompt": "Use case: stylized-concept. Asset type: a small standalone 3D editorial emblem used at the upper left of a real Olympic data chart, displayed at 48px. Make one polished cohesive sculptural object, legible silhouette, generous transparent margin, centered square composition. Materials: luminous translucent liquid glass with smooth bevels, pale sapphire, warm champagne gold, soft teal and lavender details. Gentle studio light, restrained contact shadow, elegant finely crafted museum object. Not a flat line icon. No background tile, no frame, no words, numbers, letters, logos, watermarks or UI. Subject: Three luminous lavender and teal glass nodes joined by thin champagne glass arcs in a compact elegant network, representing relationships between delegations and sports.",
+      "source": "artifacts/illustrations/chart-emblems/custom.png",
+      "original": "custom.png",
+      "web": "/media/chart-emblems/custom.webp",
+      "generator": "built-in image_gen",
+      "transparentBackground": true
+    },
+    {
+      "key": "programme",
+      "prompt": "Use case: stylized-concept. Asset type: a small standalone 3D editorial emblem used at the upper left of a real Olympic data chart, displayed at 48px. Make one polished cohesive sculptural object, legible silhouette, generous transparent margin, centered square composition. Materials: luminous translucent liquid glass with smooth bevels, pale sapphire, warm champagne gold, soft teal and lavender details. Gentle studio light, restrained contact shadow, elegant finely crafted museum object. Not a flat line icon. No background tile, no frame, no words, numbers, letters, logos, watermarks or UI. Subject: A miniature equestrian rider beside an artistic swimmer and a running athlete, reduced to three elegant flowing sculptural forms made of pearl, lavender and soft coral glass. A few interleaved glass classification cards below them. An editorial ornament for the Paris Olympic event classification table. No writing or chart numbers.",
+      "source": "artifacts/illustrations/chart-emblems/programme.png",
+      "original": "programme.png",
+      "web": "/media/chart-emblems/programme.webp",
+      "generator": "built-in image_gen",
+      "transparentBackground": true
+    }
+  ]
+}

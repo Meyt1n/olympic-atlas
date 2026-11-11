@@ -26,7 +26,7 @@ fs.mkdirSync(out,{recursive:true});
  await page.getByLabel('增量分解代表团',{exact:true}).selectOption('LCA');await ready();await page.waitForFunction(()=>document.querySelector('.growth-summary')?.textContent.includes('0 → 2'));
  await go('/women','#gender-event-audit .audit-comparison');await page.locator('.audit-details summary').click();
  assert.equal(await page.locator('.audit-details tbody tr').count(),7);await shot('gender-audit','#gender-event-audit');
- await page.getByLabel('小项核验分类',{exact:true}).selectOption('all');assert.equal(await page.locator('.audit-details tbody tr').count(),10);
+ await page.getByLabel('小项核验分类',{exact:true}).selectOption('all');assert.equal(await page.locator('.audit-details tbody tr').count(),329);assert.equal(await page.locator('.audit-details .table-pagination').count(),0);assert.ok(await page.locator('.audit-details .atlas-table-scroll').evaluate(el=>el.scrollHeight>el.clientHeight));
  await page.getByLabel('搜索核验小项',{exact:true}).fill('Artistic Swimming');assert.equal(await page.locator('.audit-details tbody tr').count(),2);assert.match(await page.locator('.audit-details tbody').innerText(),/最多2名男子/);
  const csv=await page.evaluate(async()=>{const r=await fetch('/api/paris-programme-audit.csv');return r.text()});assert.equal(csv.trim().split(/\r?\n/).length,330);
  await go('/sports?tab=dynasty','#dynasty-board svg');assert.equal(await page.locator('#dynasty-board svg text').filter({hasText:/^10连冠$/}).count(),3);

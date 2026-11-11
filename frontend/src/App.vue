@@ -457,8 +457,7 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 <div class="cover-meta"><span>数据专题 / DATA JOURNAL</span><span>1896—2024 · 夏季奥运会</span><span>VOL. 01</span></div>
 <EditorialOrnament variant="motion" class="cover-motion"/>
 <div class="cover-heading"><div><p class="eyebrow">THE CHANGING GAMES</p><h1>百年奥运，<em>机会与版图。</em></h1></div><div class="cover-editorial"><span class="issue-script" aria-hidden="true">A century in motion</span><p>一场延续128年的比赛，胜负之外，还有怎样的变化？从项目结构、国家路径和女性参与，观察奥运机会的分配。</p><p class="cover-byline">30 届夏奥 · 232 条代表团轨迹 · 53 个项目色块</p></div></div>
-<div class="cover-start"><div><strong>同一届巴黎，荷兰从第3变为第6。</strong><p>67条金牌成员记录，对应15枚小项金牌。先辨清单位，再读百年变化。</p><small>按金牌数量排名，同值共享名次；不等同于官方金银铜逐级排名。</small></div><button class="primary-button" @click="startCompetitionGuide">开始5分钟导览 <ArrowRight :size="16"/></button></div>
-<figure class="cover-story-art"><img src="/media/cover-sports.webp" alt="从古典运动场景延伸至现代田径、游泳、自行车等项目的彩色主题插画" fetchpriority="high"/><figcaption>AI 主题插画 · 非历史照片与统计图</figcaption></figure>
+<figure class="cover-story-art"><img src="/media/cover-sports.webp" alt="从古典运动场景延伸至现代田径、游泳、自行车等项目的彩色主题插画" width="1800" height="600" fetchpriority="high"/></figure>
 <div class="story-entry-picks" aria-label="从三个核心发现切入">
   <MotionCard variant="story" tone="counts" eyebrow="01 / 名次与口径" title="荷兰的67条金牌记录，为何对应15枚金牌？" image="/media/navigation/story-counts.webp" @activate="startGuide">
     <template #title><span class="motion-card__phrase">荷兰的67条</span><wbr/><span class="motion-card__phrase">金牌记录，</span><wbr/><span class="motion-card__phrase">为何对应15枚金牌？</span></template>
@@ -503,6 +502,7 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 
         </details>
 <div class="cover-visual"><Chart reading="横轴为夏奥届次，面积表示男女参赛记录条数（一人兼项记多条记录）。" interaction="点击年份切换全局届次 · 点击图例筛选性别" :option="coverChart" label="参赛规模扩张与女性参与增长" :height="270" source="口径：参赛记录数，非独立运动员人数 · 排除1906届间运动会 · 点击时间点切换届次" @select="selectEdition"/><aside class="cover-observation"><span class="eyebrow">本期观察 / {{year}}</span><strong>{{num(current.records)}}</strong><span>条参赛记录</span><dl><div><dt>参赛代表团</dt><dd>{{current.nocs}}</dd></div><div><dt>女性记录占比</dt><dd>{{pct(current.femaleShare)}}</dd></div><div><dt>获奖代表团</dt><dd>{{current.winnerNocs}}</dd></div></dl><button class="text-button" @click="jump('landscape')">从图表开始<ArrowDown :size="15"/></button></aside></div>
+<div class="cover-start cover-start--closing"><div><span class="eyebrow">ONE EDITION, TWO PERSPECTIVES</span><strong>同一届巴黎，荷兰从第3变为第6。</strong><p>67条金牌成员记录，对应15枚小项金牌。先辨清单位，再读百年变化。</p><small>按金牌数量排名，同值共享名次；不等同于官方金银铜逐级排名。</small></div><button class="primary-button" @click="startCompetitionGuide">开始5分钟导览 <ArrowRight :size="16"/></button></div>
 </section>
 <section v-if="page==='landscape'" id="landscape" class="chapter section-wrap">
 <div class="section-heading"><span class="chapter-numeral" aria-hidden="true">01</span><div><p class="eyebrow">01 / THE MEDAL LANDSCAPE</p><h2>奖牌版图<span>规模之外，看份额。</span></h2></div><p>赛程规模会影响奖牌总量。比较跨届表现时，还要看各代表团占当届总量的份额。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-medals.webp" alt="奖牌与领奖台主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>

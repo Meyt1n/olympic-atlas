@@ -4,8 +4,8 @@ import {ArrowLeft,ArrowRight,LocateFixed} from 'lucide-vue-next'
 
 withDefaults(defineProps<{
  title:string;kicker?:string;meta?:string;note?:string;minWidth?:number;activeRow?:number|string
- layout?:'scroll'|'stack';compact?:boolean;art?:boolean
-}>(),{kicker:'DATA INDEX',meta:'',note:'',minWidth:640,layout:'scroll',compact:false,art:false})
+ layout?:'scroll'|'stack';compact?:boolean;art?:boolean;artSrc?:string;hideFooter?:boolean
+}>(),{kicker:'DATA INDEX',meta:'',note:'',minWidth:640,layout:'scroll',compact:false,art:false,artSrc:'',hideFooter:false})
 const id=useId(),viewport=ref<HTMLElement>(),frame=ref<HTMLElement>()
 const overflow=ref(false),verticalOverflow=ref(false),atStart=ref(true),atEnd=ref(true),visible=ref(false)
 const controls=computed(()=>overflow.value)
@@ -48,6 +48,7 @@ onMounted(async()=>{
 })
 onUpdated(schedule)
 onBeforeUnmount(()=>{resize?.disconnect();intersection?.disconnect();cancelAnimationFrame(animationFrame)})
+defineExpose({scrollToStart:()=>viewport.value?.scrollTo({top:0,left:0,behavior:'instant'})})
 </script>
 
 <template>
@@ -55,12 +56,12 @@ onBeforeUnmount(()=>{resize?.disconnect();intersection?.disconnect();cancelAnima
   <div class="atlas-table-heading">
    <div><span class="atlas-table-kicker">{{kicker}}</span><h4 :id="id+'-title'">{{title}}</h4></div>
    <div v-if="meta||activeRow!==undefined" class="atlas-table-meta"><span v-if="meta">{{meta}}</span><button v-if="activeRow!==undefined" type="button" class="atlas-table-locate" :aria-controls="id+'-viewport'" @click="locate"><LocateFixed :size="12"/>定位{{activeRow}}</button></div>
-   <img v-if="art" class="atlas-table-art" src="/media/ledger/olympic-engraving-v1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1120" height="560"/>
+   <img v-if="art||artSrc" class="atlas-table-art" :src="artSrc||'/media/ledger/olympic-engraving-v1.webp'" alt="" aria-hidden="true" loading="lazy" decoding="async" :width="artSrc?320:1120" :height="artSrc?320:560"/>
   </div>
   <div class="atlas-table-window">
    <div :id="id+'-viewport'" ref="viewport" class="table-scroll atlas-table-scroll" :tabindex="overflow||verticalOverflow?0:undefined" :role="overflow||verticalOverflow?'region':undefined" :aria-label="overflow||verticalOverflow?title+'，可滚动查阅':undefined" @scroll.passive="update"><slot/></div>
   </div>
-  <div v-if="controls||verticalOverflow||note" class="atlas-table-footer">
+  <div v-if="!hideFooter&&(controls||verticalOverflow||note)" class="atlas-table-footer">
    <p v-if="note" class="atlas-table-note">{{note}}</p>
    <span v-if="verticalOverflow" class="atlas-table-row-hint">上下滚动查看全部行</span>
    <div v-if="controls" class="atlas-table-navigation"><span>左右滑动查看其余列</span><button type="button" :disabled="atStart" :aria-label="title+'：向左查看'" :aria-controls="id+'-viewport'" @click="move(-1)"><ArrowLeft :size="13"/></button><button type="button" :disabled="atEnd" :aria-label="title+'：向右查看'" :aria-controls="id+'-viewport'" @click="move(1)"><ArrowRight :size="13"/></button></div>
