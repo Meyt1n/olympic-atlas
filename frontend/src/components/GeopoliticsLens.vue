@@ -37,11 +37,10 @@ const option=computed(()=>{
   <section id="geopolitics-lens" class="atlas-module geopolitics-lens" aria-labelledby="geo-title">
     <div class="atlas-module-heading">
       <div><p class="eyebrow">GEO SHIFTS / 地缘的投影</p><h3 id="geo-title">两次抵制，奖牌版图上的断层。</h3></div>
-      <p>1980 莫斯科与 1984 洛杉矶互相缺席：参赛代表团数先跌到 80 再冲上 140。"缺席"用前后两邻届均在场的代表团衡量，不把自然退出算作抵制。</p>
     </div>
     <div v-if="!boycotts.length" class="empty-state">当前快照没有地缘数据。</div>
     <template v-else>
-      <Chart reading="两根柱比较 1980 与 1984 的参赛代表团数；橙色是前后两邻届都在场、唯独该届缺席的代表团数量。" :option="option" label="抵制潮前后的参赛断层 · 1980 / 1984" :height="300" source="赛题 CSV · 排除1906 · 参赛代表团=该届有课程参赛记录的 NOC"/>
+      <Chart :interaction="false" :option="option" label="抵制潮前后的参赛断层 · 1980 / 1984" :height="300" source="赛题 CSV · 排除1906 · 参赛代表团=该届有课程参赛记录的 NOC"/>
       <div class="boycott-lists">
         <div v-for="b in boycotts" :key="b.year">
           <p class="eyebrow">{{b.year}} 缺席 {{b.absent}} 支</p>
@@ -53,12 +52,11 @@ const option=computed(()=>{
           <p class="eyebrow">假设的镜子 / MERGE TEST</p>
           <h3>把苏联一脉全部合并，也追不上美国。</h3>
           <p>将 URS＋EUN＋RUS＋ROC 的 {{num(merge.sovietLineRecords)}} 行获奖记录全部加总，只有美国 {{num(merge.usaRecords)}} 行的 {{(merge.sovietLineRecords/merge.usaRecords*100).toFixed(0)}}%。冷战叙事里"苏联与美国势均力敌"的直觉，在百年累计口径下并不成立——势均力敌的是 1952–1988 的特定窗口，不是整部奥运史。</p>
-          <p class="small-note">{{merge.note}} 政体变迁线索：URS（1952–1988）→ EUN（1992）→ RUS → ROC（2020）。合并仅为思想实验，各代码在所有正式图表中始终分列。</p>
         </div>
         <div class="merge-bars">
           <div class="merge-row"><span>美国 · 1896–2024</span><i :style="{width:'100%'}"></i><b>{{num(merge.usaRecords)}}</b></div>
           <div class="merge-row soviet"><span>苏联一脉（4 个代码合并）</span><i :style="{width:(merge.sovietLineRecords/merge.usaRecords*100)+'%'}"></i><b>{{num(merge.sovietLineRecords)}}</b></div>
-          <p class="chart-source">获奖记录行口径（条），团体成员分别计入 · 排除1906 · 思想实验，不替代任何正式口径</p>
+          <p class="chart-source">获奖记录行口径（条），团体成员分别计入 · 排除1906</p>
         </div>
       </div>
     </template>

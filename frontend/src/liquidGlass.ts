@@ -2,7 +2,7 @@
 const surfaces=[
   '.chart-figure','.atlas-table','.cover-observation','.cover-start',
   '.insight-feature','.editorial-aside','.lab-banner','.profile-header',
-  '.athlete-profile','.athlete-index>button','.curated-card','.trap-card',
+  '.athlete-profile','.athlete-index>button',
   '.country-body-atlas','.body-figure','.body-comparison-summary','.body-culture-card','.body-specialization',
   '.body-reading','.body-leaders','.body-no-entry','.lq-values>article',
   '.supplement-stats>article','.journey-milestones>article','.forecast-stats>div','.forecast-stats>article',

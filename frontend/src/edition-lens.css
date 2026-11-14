@@ -65,11 +65,6 @@
 .research-content .bridge-group-list button { display: grid; justify-items: start; gap: 2px; }
 .research-content .bridge-group-list strong { font-weight: 500; }
 .research-content .bridge-group-list i { font-style: normal; color: var(--muted); }
-.research-content .curated-profiles { margin-block: 0 24px; padding-top: 0; border: 0; }
-.research-content .curated-card { padding: 5px 7px 9px; min-width: 0; border: 1px solid var(--line); border-radius: 10px 23px 10px 10px; }
-.research-content .curated-card .journey-thumbnail { width: 100%; border-color: transparent; }
-.research-content .curated-card p { margin: 4px 5px; color: var(--muted); font-size: 11px; line-height: 1.65; }
-.research-content .curated-link { display: inline-flex; align-items: center; gap: 4px; padding: 5px; border: 0; background: transparent; color: var(--chapter); font-size: 11px; text-align: left; }
 .country-body-atlas .body-related { margin-top: 16px; }
 .country-body-atlas .body-pool-share { font-size: 11px; color: #426e82; }
 .country-body-atlas .paris-podiums .table-scroll { max-height: 330px; }

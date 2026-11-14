@@ -35,7 +35,6 @@ onBeforeUnmount(()=>resize?.disconnect())
   <section id="dynasty-board" class="atlas-module dynasty-board" aria-labelledby="dynasty-title">
     <div class="atlas-module-heading">
       <div><p class="eyebrow">DYNASTIES / 王朝连冠</p><h3 id="dynasty-title">一个小项，跨多少届守住金牌？</h3></div>
-      <p>课表中连续夺金的精选长序列；韩国射箭女团、中国女子3米跳板和乒乓女单已逐项续接至2024，其余保留原数据范围。横轴为年份，圆点为夺金届次，因战停办顺延。</p>
     </div>
     <p v-if="!chains.length" class="empty-state">当前快照未包含连冠链数据。</p>
     <template v-else>
@@ -57,8 +56,8 @@ onBeforeUnmount(()=>resize?.disconnect())
           </g>
         </svg>
       </div>
-      <p class="chart-source">空心点：课程明确小项结果；实心点：2020/2024外部来源核验 · 同队同小项每届计一次 · 其余链在2016后的空白表示未续核，不能据此判断中断 · 这是精选序列，不是覆盖2024的完整全球纪录榜</p>
-      <p class="scope-note">韩国射箭女团、中国女子3米跳板、中国乒乓女单均由1988延续至2024，共十届。美国男子撑杆跳高1896至1968连续16届夺金。这里只描述结果序列，不解释训练制度或文化原因。</p>
+      <p class="chart-source">空心点：课程明确小项结果；实心点：2020/2024外部来源核验 · 同队同小项每届计一次</p>
+      <p class="scope-note">韩国射箭女团、中国女子3米跳板、中国乒乓女单均由1988延续至2024，共十届。美国男子撑杆跳高1896至1968连续16届夺金。</p>
       <details class="method-details"><summary>查看三条续接链的逐届来源</summary><div v-for="chain in verified" :key="chain.event" class="dynasty-evidence"><h4>{{nameOf(d,chain.noc)}} · {{eventName(chain).sport}} · {{eventName(chain).detail}}</h4><p v-for="source in chain.continuations" :key="source.year"><a :href="source.url" target="_blank" rel="noreferrer">{{source.year}} · {{source.publisher}} ↗</a> {{source.evidence}}</p></div></details>
     </template>
   </section>

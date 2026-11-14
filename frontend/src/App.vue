@@ -15,7 +15,6 @@ import TopicNav from './components/TopicNav.vue'
 import MotionCard from './components/MotionCard.vue'
 import PageBackdrop from './components/PageBackdrop.vue'
 import {pages,getPage,firstTopic,topicValid,anchorDestination,type PageId} from './navigation'
-import {buildProfiles} from './profiles'
 import SportProgramme from './components/SportProgramme.vue'
 import VenueAtlas from './components/VenueAtlas.vue'
 import ExplorationPanel from './components/ExplorationPanel.vue'
@@ -25,10 +24,9 @@ import AgeLens from './components/AgeLens.vue'
 import ForecastLens from './components/ForecastLens.vue'
 import EfficiencyLens from './components/EfficiencyLens.vue'
 import WatchmenBoard from './components/WatchmenBoard.vue'
-import NameTraps from './components/NameTraps.vue'
 import GeopoliticsLens from './components/GeopoliticsLens.vue'
 import {defaults,readObservation,observationURL,observationKey,useLensState,type Observation} from './observation'
-import type {ProfileCase,OlympicStories} from './olympicStories'
+import type {OlympicStories} from './olympicStories'
 import type {MedalMetric,RecordsScope,ResearchChapter,ResearchContext,Selection} from './editionLens'
 import {readJson,type MedalLedgerData} from './editionLens'
 import {colors,nameOf,sportName,pct,num,baseGrid,lineOption,rankOption,fingerprintOption,riverOption} from './charts'
@@ -53,7 +51,7 @@ const teamInfo=ref<any>({members:[]}),deepData=ref<any>(null)
 const stories=ref<OlympicStories>()
 const optional=reactive({deep:{busy:false,error:''},stories:{busy:false,error:''}})
 const optionalRequests=new Map<string,AbortController>()
-const needsDeep=computed(()=>(page.value==='lab'&&(topic.value==='forecast'||(topic.value==='host'&&observation.explorations.includes('host-more'))))||(page.value==='landscape'&&topic.value==='history'&&observation.explorations.includes('landscape'))||(page.value==='countries'&&topic.value==='structure'&&observation.explorations.includes('countries')))
+const needsDeep=computed(()=>(page.value==='lab'&&(topic.value==='forecast'||topic.value==='host'))||(page.value==='landscape'&&topic.value==='history'&&observation.explorations.includes('landscape'))||(page.value==='countries'&&topic.value==='structure'&&observation.explorations.includes('countries')))
 const needsStories=computed(()=>(page.value==='sports'&&topic.value==='programme')||(page.value==='countries'&&topic.value==='journey')||(page.value==='quality'&&topic.value==='evidence'))
 async function loadOptional(kind:'deep'|'stories'){
  if(optional[kind].busy||(kind==='deep'?deepData.value:stories.value))return
@@ -83,20 +81,9 @@ const topicPages=pages.filter(p=>p.id!=='home')
 const pageIndex=computed(()=>pages.findIndex(p=>p.id===page.value))
 const previousPage=computed(()=>pages[pageIndex.value-1])
 const nextPage=computed(()=>pages[pageIndex.value+1])
-const profileCases=ref<ProfileCase[]>([]),profileFailure=ref('')
-let profileRequest:Promise<void>|undefined
-async function ensureProfiles(){
- if(profileCases.value.length)return
- if(!profileRequest)profileRequest=fetch('/api/country-journeys').then(async response=>{
-  if(!response.ok)throw Error('代表团资料暂未读取')
-  profileCases.value=buildProfiles(await response.json());profileFailure.value=''
- }).catch(error=>{profileFailure.value=error.message}).finally(()=>{profileRequest=undefined})
- await profileRequest
-}
 watch([page,topic],()=>{
  const selected=getPage(page.value),label=selected.topics.find(t=>t.id===topic.value)?.label
  document.title=page.value==='home'?'百年奥运 · 机会与版图':selected.label+(label?' · '+label:'')+' | 百年奥运'
- if(page.value==='countries'&&topic.value==='people')void ensureProfiles()
  if(page.value==='quality'&&topic.value==='sources')sourceOpen.value=true
  if(data.value)ensureOptional()
 },{immediate:true})
@@ -125,11 +112,10 @@ const topicHref=(tab:string)=>pageHref(page.value,tab)
 const chapters=[{id:'landscape',no:'01',name:'奖牌版图'},{id:'countries',no:'02',name:'国家指纹'},{id:'women',no:'03',name:'她的奥运'},{id:'sports',no:'04',name:'项目之河'},{id:'lab',no:'05',name:'口径实验'},{id:'quality',no:'06',name:'数据体检'}] as const
 const researchOpen=ref<Record<ResearchChapter,boolean>>({landscape:false,countries:false,women:false,sports:false,lab:false,quality:false})
 const journeyAtlas=ref<InstanceType<typeof CountryJourneys>>()
-const bodyAtlas=ref<InstanceType<typeof CountryBodyAtlas>>()
 const researchAnchors:Partial<Record<string,ResearchChapter>>={
   'rank-bridge':'landscape','medal-ledger':'landscape','award-supply':'landscape','medal-map':'landscape',
   'award-rules':'landscape','medal-growth':'landscape','gender-event-audit':'women',
-  'eight-profiles':'countries','athlete-archive':'countries','women-opportunities':'women',
+  'athlete-archive':'countries','women-opportunities':'women',
   'programme-lens':'sports','sprint-lens':'sports','host-lens':'lab','evidence-trail':'quality',
 }
 interface GuideStop{id:string;title:string;note?:string;evidence?:string}
@@ -164,7 +150,7 @@ const d=computed(()=>data.value)
 const researchContext=computed<ResearchContext>(()=>({
   year:year.value,country:country.value,sport:selectedSport.value,
   years:d.value?.meta.years??[],names:d.value?.meta.names??{},sports:d.value?.meta.sports??{},
-  profiles:profileCases.value,venues:stories.value?.venues,
+  venues:stories.value?.venues,
 }))
 const cname=(n:string)=>data.value?nameOf(data.value,n):n
 const sname=(s:string)=>data.value?sportName(data.value,s):s
@@ -244,7 +230,7 @@ async function jump(id:string,instant=false){
     active.value=getPage(destination.page).anchor
   }
   observation.anchor=id
-  const expanded:Record<string,string>={'eight-profiles':'profiles','watchmen-board':'journey-waiting','dilution-lens':'lab-counts','efficiency-lens':'lab-counts','name-traps':'quality-identity'}
+  const expanded:Record<string,string>={'watchmen-board':'journey-waiting','dilution-lens':'lab-counts','efficiency-lens':'lab-counts'}
   if(expanded[id]&&!observation.explorations.includes(expanded[id]))observation.explorations.push(expanded[id])
   const revision=++jumpRevision
   pendingJump=undefined
@@ -294,9 +280,6 @@ function startGuide(){
   applyResearch({year:2024,country:'NED',sport:'Hockey'})
   bridgeMetric.value='gold'
   void goGuide(0)
-}
-async function comparePools(){
-  stopPlayback();await jump('body-atlas');await nextTick();bodyAtlas.value?.comparePools()
 }
 
 function stopPlayback(source?:PlaybackSource){
@@ -613,14 +596,14 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 </div>
 <div class="reading-note"><span>核心观察</span><p>绝对总量与相对份额回答不同的问题。赛场规模扩大时，获奖记录增加未必带来份额提升；跨届比较还需考虑项目结构、缺席与历史代表团变迁。</p></div>
 <div class="evidence-boundary"><p><b>课程CSV直接观察 · 固定巴黎2024：</b>法国有 {{parisEvidence[0]?.records}} 条获奖成员记录，中国有 {{parisEvidence[1]?.records}} 条，法国在这一单位下更多。</p><p><b>外部结果核验：</b>小项奖牌为中国 {{parisEvidence[1]?.medals}} 枚、法国 {{parisEvidence[0]?.medals}} 枚。团体成员与获奖队伍分别计数，两种排名回答不同的问题。</p><button class="text-button" @click="openRecords({year:2024,noc:'FRA',medal:'awarded',label:'法国2024获奖成员记录'})">查看法国获奖记录，复核课程数据 <ArrowUpRight :size="14"/></button></div>
-<ResearchContent chapter="landscape" :slices="['medal-ledger']" :context="researchContext" v-model:metric="bridgeMetric" :playing="playing==='ledger'" @ready="finishResearchJump('landscape')" @pick="applyResearch" @records="openRecords" @jump="followResearch" @play="playEditions('ledger')" @guide="startGuide" @pool="comparePools"/>
+<ResearchContent chapter="landscape" :slices="['medal-ledger']" :context="researchContext" v-model:metric="bridgeMetric" :playing="playing==='ledger'" @ready="finishResearchJump('landscape')" @pick="applyResearch" @records="openRecords" @jump="followResearch" @play="playEditions('ledger')" @guide="startGuide"/>
 <details v-show="rankReady" class="data-details edition-records"><summary>查看 {{year}} 年统计表 <span>{{rankings.length}} 个代表团</span></summary><AtlasTable :title="year+'年代表团明细'" kicker="EDITION / DELEGATIONS" :meta="(rankUsesMedals?'奖牌 / 枚':'成员获奖 / 条')+' · '+rankings.length+'队'" :min-width="700" note="点击代表团进入国家画像；条长为排序数量，合计时按金银铜分色。" art><table role="table" class="table-fixed"><thead><tr><th class="table-ordinal">展示序号</th><th>代表团</th><th data-numeric data-medal="gold">金{{rankUsesMedals?'牌':'牌记录'}}</th><th data-numeric data-medal="silver">银{{rankUsesMedals?'牌':'牌记录'}}</th><th data-numeric data-medal="bronze">铜{{rankUsesMedals?'牌':'牌记录'}}</th><th data-numeric>{{rankUsesMedals?'总奖牌 / 枚':'总获奖记录 / 条'}}</th></tr></thead><tbody><tr v-for="(r,i) in rankings" :key="r.noc" :data-noc="r.noc" :class="{'table-current':country===r.noc}"><td class="table-muted">{{Number(i)+1}}</td><td><button class="table-country" @click="chooseCountry(r.noc);jump('countries')">{{cname(r.noc)}} <small>{{r.noc}}</small></button><span class="table-composition" aria-hidden="true"><span :style="{width:100*r.value/(rankings[0]?.value||1)+'%'}"><i :style="{width:(rankMetric==='gold'?100:100*r.gold/(r.value||1))+'%'}"></i><i v-if="rankMetric!=='gold'" :style="{width:100*r.silver/(r.value||1)+'%'}"></i><i v-if="rankMetric!=='gold'" :style="{width:100*r.bronze/(r.value||1)+'%'}"></i></span></span></td><td data-numeric data-medal="gold">{{num(r.gold)}}</td><td data-numeric data-medal="silver">{{num(r.silver)}}</td><td data-numeric data-medal="bronze">{{num(r.bronze)}}</td><td data-numeric class="table-key">{{num(rankUsesMedals?r.total:r.medalRecords)}}</td></tr></tbody></table></AtlasTable><p class="chart-source">按所选数量降序排列，同值按代表团代码排序；展示顺序不等同于官方金银铜字典序榜位。</p></details>
 </template>
 <template v-if="topic==='compare'">
-<ResearchContent chapter="landscape" :slices="['rank-bridge']" :context="researchContext" v-model:metric="bridgeMetric" :playing="playing==='ledger'" @ready="finishResearchJump('landscape')" @pick="applyResearch" @records="openRecords" @jump="followResearch" @play="playEditions('ledger')" @guide="startGuide" @pool="comparePools"/>
+<ResearchContent chapter="landscape" :slices="['rank-bridge']" :context="researchContext" v-model:metric="bridgeMetric" :playing="playing==='ledger'" @ready="finishResearchJump('landscape')" @pick="applyResearch" @records="openRecords" @jump="followResearch" @play="playEditions('ledger')" @guide="startGuide"/>
 </template>
 <template v-if="topic==='supply'">
-<ResearchContent chapter="landscape" :slices="['award-supply']" :context="researchContext" v-model:metric="bridgeMetric" :playing="playing==='ledger'" @ready="finishResearchJump('landscape')" @pick="applyResearch" @records="openRecords" @jump="followResearch" @play="playEditions('ledger')" @guide="startGuide" @pool="comparePools"/>
+<ResearchContent chapter="landscape" :slices="['award-supply']" :context="researchContext" v-model:metric="bridgeMetric" :playing="playing==='ledger'" @ready="finishResearchJump('landscape')" @pick="applyResearch" @records="openRecords" @jump="followResearch" @play="playEditions('ledger')" @guide="startGuide"/>
 </template>
 <template v-if="topic==='history'">
 <MedalRace :d="d"/>
@@ -633,7 +616,7 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
         </ExplorationPanel>
 </template>
 <template v-if="topic==='map'">
-<ResearchContent chapter="landscape" :slices="['medal-map']" :context="researchContext" v-model:metric="bridgeMetric" :playing="playing==='ledger'" @ready="finishResearchJump('landscape')" @pick="applyResearch" @records="openRecords" @jump="followResearch" @play="playEditions('ledger')" @guide="startGuide" @pool="comparePools"/>
+<ResearchContent chapter="landscape" :slices="['medal-map']" :context="researchContext" v-model:metric="bridgeMetric" :playing="playing==='ledger'" @ready="finishResearchJump('landscape')" @pick="applyResearch" @records="openRecords" @jump="followResearch" @play="playEditions('ledger')" @guide="startGuide"/>
 </template>
 </div></section>
 <section v-if="page==='countries'" id="countries" class="chapter section-wrap alt-section">
@@ -641,7 +624,7 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 <CountryTrajectories overview :data="d" :country="country" @pick="applyResearch"/>
 <TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
 <template v-if="topic==='body'">
-<CountryBodyAtlas ref="bodyAtlas" :research="true" :playing="playing==='body'" :data="d" :year="year" :country="country" :sport="selectedSport" @pick="applyResearch" @jump="followResearch" @play="playEditions('body')" @stop="stopPlayback('body')"/>
+<CountryBodyAtlas :research="true" :playing="playing==='body'" :data="d" :year="year" :country="country" :sport="selectedSport" @pick="applyResearch" @play="playEditions('body')" @stop="stopPlayback('body')"/>
 </template>
 <template v-if="topic==='journey'">
 <CountryJourneys ref="journeyAtlas" :research="true" :country="country" :year="year" :names="d.meta.names" :athlete="stories?.athlete" @pick="applyResearch" @inspect="inspectJourney"/>
@@ -653,12 +636,11 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 <div class="profile-header"><div class="country-title"><span class="country-code">{{country}}</span><h3>{{cname(country)}}<small>{{year}} 届项目构成</small></h3></div><div class="control-group"><label for="profile-basis">图表口径</label><select id="profile-basis" v-model="basis"><option value="records">运动员获奖记录</option><option value="official" :disabled="year!==2024">独立政府结果表 · 2024</option></select></div><div class="profile-numbers"><div><strong>{{isOfficial?num(countryOfficial?.total??0):num(profile?.medalRecords??0)}}</strong><span>{{isOfficial?'奖牌 / 枚':'获奖记录 / 条'}}</span></div><div><strong>{{structure?.breadth??'—'}}</strong><span>获奖项目组</span></div><div><strong>{{structure?.effective?.toFixed(2)??'—'}}</strong><span>有效项目数</span></div></div></div>
 <p v-if="!profile" class="empty-state">该代表团本届未见参赛记录；资料未见与参赛但未获奖分别处理。</p>
 <div v-else-if="!composition.length" class="empty-state">所选口径下该代表团无获奖记录，无法计算项目集中度。</div>
-<div v-else class="chart-grid"><Chart reading="条长表示各项目的获奖数量，末端百分比为该项目占本队总获奖数的份额；奖牌枚数或记录条数见横轴。" :option="fingerprint" :label="cname(country)+'的主要获奖来源'" :height="345" :source="isOfficial?'法国体育主管部门 · 研究项目归组 · 枚':'赛题 CSV · 研究项目归组 · 获奖记录条数'"/><Chart reading="每点代表一支当届代表团。横轴越靠右获奖项目越广，纵轴越靠上各项目间的分布越均衡。" interaction="点击散点选择代表团 · 拖动底部滑块放大密集区" :option="scatter" label="广度与均衡度：当届代表团夺牌结构分布" :height="345" :source="(isOfficial?'2024 独立结果表':'所选届次 CSV 获奖记录')+' · 点击散点可选择国家'" @select="selectPoint"/></div>
-<div class="insight-feature"><span class="insight-tag">发现 01</span><div><h3>覆盖项目更广，未必分布更均衡。</h3><p>2024年巴黎，按政府结果表与统一研究分组，美国在<b>29</b>个项目组获奖，中国在<b>21</b>个项目组获奖；有效项目数分别为<b>7.20</b>与<b>12.05</b>。美国覆盖面更广，中国奖牌在项目间的分布更均衡；两种指标描述不同的结构特征。</p><p class="small-note">改按较细分组测算，美、中有效项目数分别约为7.30与13.17，结构特征保持一致。该指标描述结构，不评价整体实力。</p></div></div>
+<div v-else class="chart-grid"><Chart :option="fingerprint" :label="cname(country)+'的主要获奖来源'" :height="345" :source="isOfficial?'法国体育主管部门 · 研究项目归组 · 枚':'赛题 CSV · 研究项目归组 · 获奖记录条数'"/><Chart interaction="点击散点选择代表团 · 拖动底部滑块放大密集区" :option="scatter" label="广度与均衡度：当届代表团夺牌结构分布" :height="345" :source="isOfficial?'2024 独立结果表':'所选届次 CSV 获奖记录'" @select="selectPoint"/></div>
 <details class="method-details structure-sensitivity"><summary>“有效项目数”计算方法与口径敏感性检验</summary><p>各项目获奖份额为p，有效项目数＝1 / Σp²。若平均分布于10个项目，有效项目数即为10。团体成员计数与分组粒度会影响结果，下表同时列出政府奖牌口径与较细分组的交叉检验。</p><AtlasTable v-if="sensitivity" :title="cname(country)+' · 有效项目数'" kicker="STRUCTURE / CROSS-CHECK" meta="固定巴黎2024" :min-width="340" layout="stack" compact><table role="table"><thead><tr><th>统计口径</th><th data-numeric>研究项目组</th><th data-numeric>较细分组</th></tr></thead><tbody><tr><td data-label="统计口径" class="table-key">获奖记录口径</td><td data-label="研究项目组" data-numeric>{{sensitivity.recordsGrouped.effective?.toFixed(2)}}</td><td data-label="较细分组" data-numeric>{{sensitivity.recordsFine.effective?.toFixed(2)}}</td></tr><tr><td data-label="统计口径" class="table-key">独立结果表口径</td><td data-label="研究项目组" data-numeric>{{sensitivity.officialGrouped.effective?.toFixed(2)}}</td><td data-label="较细分组" data-numeric>{{sensitivity.officialFine.effective?.toFixed(2)}}</td></tr></tbody></table></AtlasTable><p class="small-note">早期Sport字段粒度不一，较细分组仅用于同届敏感性检验；小样本代表团的集中度不作实力比较。</p></details>
 <ExplorationPanel name="countries" label="国家曲线、排名与夺牌结构的扩展对照">
 
-        <Chart reading="八幅小图共用纵轴，显示各队获奖记录占当届全球获奖记录总量的比例；未见参赛记录的届次留空。" :min-width="760" :option="smallMultiples" label="八支代表团的百年轨迹 · 获奖记录份额" :height="360" source="共用纵轴范围 · 未见参赛记录时留空 · 历史NOC独立统计 · 获奖记录口径"/>
+        <Chart :interaction="false" :min-width="760" :option="smallMultiples" label="八支代表团的百年轨迹 · 获奖记录份额" :height="360" source="共用纵轴范围 · 未见参赛记录时留空 · 历史NOC独立统计 · 获奖记录口径"/>
 
         <ResearchCharts :data="d" section="countries" :year="year" :country="country" :sport="selectedSport" :official="isOfficial" @pick="applyResearch"/>
 
@@ -667,9 +649,7 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
         </ExplorationPanel>
 </template>
 <template v-if="topic==='people'">
-<p v-if="profileFailure" class="api-error">{{profileFailure}} <button class="outline-button" @click="ensureProfiles">重试</button></p>
-<ResearchContent chapter="countries" :slices="['athlete-archive']" :context="researchContext" v-model:metric="bridgeMetric" :playing="playing==='ledger'" @ready="finishResearchJump('countries')" @pick="applyResearch" @records="openRecords" @jump="followResearch" @play="playEditions('ledger')" @guide="startGuide" @pool="comparePools"/>
-<ExplorationPanel name="profiles" label="八支代表团的精选阅读路线"><ResearchContent chapter="countries" :slices="['eight-profiles']" :context="researchContext" v-model:metric="bridgeMetric" :playing="playing==='ledger'" @ready="finishResearchJump('countries')" @pick="applyResearch" @records="openRecords" @jump="followResearch" @play="playEditions('ledger')" @guide="startGuide" @pool="comparePools"/></ExplorationPanel>
+<ResearchContent chapter="countries" :slices="['athlete-archive']" :context="researchContext" v-model:metric="bridgeMetric" :playing="playing==='ledger'" @ready="finishResearchJump('countries')" @pick="applyResearch" @records="openRecords" @jump="followResearch" @play="playEditions('ledger')" @guide="startGuide"/>
 </template>
 </div></section>
 <section v-if="page==='women'" id="women" class="chapter section-wrap">
@@ -677,20 +657,23 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 <ChapterOverview mode="women" :year="year" @year="applyResearch({year:$event})"/>
 <TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
 <template v-if="topic==='opportunities'">
-<ResearchContent chapter="women" :context="researchContext" v-model:metric="bridgeMetric" :playing="playing==='ledger'" @ready="finishResearchJump('women')" @pick="applyResearch" @records="openRecords" @jump="followResearch" @play="playEditions('ledger')" @guide="startGuide" @pool="comparePools"/>
+<ResearchContent chapter="women" :context="researchContext" v-model:metric="bridgeMetric" :playing="playing==='ledger'" @ready="finishResearchJump('women')" @pick="applyResearch" @records="openRecords" @jump="followResearch" @play="playEditions('ledger')" @guide="startGuide"/>
 </template>
 <template v-if="topic==='structure'">
-<div class="chart-grid"><Chart reading="横轴为届次，纵轴为女性参赛记录占当届全部参赛记录的比例。" :option="femaleLine" label="女性参赛记录占比 · 百年演进" :height="330" source="女性参赛记录 / 全部参赛记录 · 兼项及团体成员分别计数 · 非独立人数占比"/><Chart reading="哑铃图对比各代表团的女性参赛记录占比（蓝点）与女性获奖记录占比（橙点）。" :option="femaleCompare" :label="year+' 年女性参赛与获奖记录占比'" :height="330" source="参赛占比分母为本队全部参赛记录，获奖占比分母为本队全部获奖记录"/></div>
-<div class="event-snapshots"><div><span class="eyebrow">女性标签小项的文本记录</span><p>原始 Event 字段明确包含 Women's 标签的小项数量</p></div><div v-for="r in d.womenEventSnapshots" :key="r.year"><small>{{r.year}}</small><strong>{{r.count}}</strong><span>种</span></div></div>
-<p class="chart-source">代表性届次的原始Event文本统计，非官方完整赛程。2020与2024年标签泛化，未接入此序列；不按成员Sex反推混合或开放项目。</p>
-<div class="insight-feature coral"><span class="insight-tag">发现 02</span><div><h3>巴西女性获奖记录占比，为何从 14.0% 跃升至 80.6%？</h3><p>2016年，巴西女性获奖记录为<b>7 / 50</b>（14.0%）；2024年为<b>54 / 67</b>（80.6%）。团体成员分别计数，可能影响这一占比；不能直接将变化解释为独立女运动员获奖概率或全面性别改善，也不能仅凭两个端点判定原因。</p><p class="small-note">2024年，巴西女足与女排共贡献35条获奖记录，占其女性获奖记录的 64.8%。若切换为政府奖牌枚数口径，巴西20枚奖牌中女子小项占12枚（60.0%），混合项目占1枚。成员记录与小项奖牌从不同切面呈现了性别构成。</p></div></div>
-<ExplorationPanel name="women" label="女性参与的结构分布与变动分解">
+<div class="chart-grid">
+  <Chart :option="femaleLine" label="女性参赛记录占比 · 百年演进" :height="330" source="女性参赛记录 / 全部参赛记录 · 兼项及团体成员分别计数 · 非独立人数占比" :interaction="false"/>
+  <Chart :option="femaleCompare" :label="year+' 年女性参赛与获奖记录占比'" :height="330" source="参赛占比分母为本队全部参赛记录，获奖占比分母为本队全部获奖记录" :interaction="false"/>
+</div>
+<section class="data-details exploration-panel" aria-labelledby="women-structure-title">
+<h3 id="women-structure-title" class="exploration-heading">女性参与的结构分布与变动分解</h3>
+<div class="exploration-content">
 
         <ResearchCharts :data="d" section="women" :year="year" :country="country" :sport="selectedSport" :official="false" @pick="applyResearch"/>
 
-        <div class="analysis-split"><div><p class="eyebrow">恒等式分解 · {{cname(country)}}</p><h3>占比变化，来自项目之间<br/>还是项目内部？</h3><p>在2016与2024均有记录的共同项目组内，将女性参赛记录占比的净变化拆为「项目份额变化项」与「项目内女性比例变化项」之和。</p><p v-if="decomposition" class="small-note">共同项目覆盖率：2016年{{pct(decomposition.coverage2016)}}，2024年{{pct(decomposition.coverage2024)}}。仅一届有记录的项目组不纳入；这是恒等式分解，不是因果估计。</p><p v-else class="small-note">当前代表团无两届共同项目分解数据，请切换至核心代表团查看。</p></div><Chart v-if="decomposition" reading="固定比较2016与2024共同项目。前两项分别为项目份额变化与项目内女性比例变化的分解项，相加等于共同项目范围内的净变化（单位：百分点）。" :option="decompositionChart" label="2016→2024 女性参赛记录占比变化分解" :height="235" source="基于两届共同项目组重新归一分母 · 单位：百分点"/></div>
+        <div class="analysis-split"><div><p class="eyebrow">恒等式分解 · {{cname(country)}}</p><h3>占比变化，来自项目之间<br/>还是项目内部？</h3><p>在2016与2024均有记录的共同项目组内，将女性参赛记录占比的净变化拆为「项目份额变化项」与「项目内女性比例变化项」之和。</p><p v-if="decomposition" class="small-note">共同项目覆盖率：2016年{{pct(decomposition.coverage2016)}}，2024年{{pct(decomposition.coverage2024)}}。仅一届有记录的项目组不纳入；这是恒等式分解，不是因果估计。</p><p v-else class="small-note">当前代表团无两届共同项目分解数据，请切换至核心代表团查看。</p></div><Chart v-if="decomposition" :interaction="false" :option="decompositionChart" label="2016→2024 女性参赛记录占比变化分解" :height="235" source="基于两届共同项目组重新归一分母 · 单位：百分点"/></div>
 
-        </ExplorationPanel>
+</div>
+</section>
 </template>
 <template v-if="topic==='age'">
 <AgeLens :d="d"/>
@@ -702,24 +685,26 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 <TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
 <template v-if="topic==='river'">
 <div class="section-controls"><div class="segmented" role="group" aria-label="河流图指标"><button :class="{selected:riverMode==='share'}" @click="riverMode='share'">当届记录占比</button><button :class="{selected:riverMode==='count'}" @click="riverMode='count'">参赛记录数</button></div><label class="control-group">选择项目<select v-model="selectedSport"><option v-for="(name,sport) in d.meta.sports" :value="sport">{{name}}</option></select></label></div>
-<Chart reading="横轴为届次，色带宽度代表各研究项目组的当届参赛记录占比或绝对条数。" interaction="点击色带或下拉菜单选择项目 · 点击图例显隐系列" :option="river" :label="'百年项目结构演进 · '+(riverMode==='share'?'带宽为当届参赛记录占比':'带宽为参赛记录条数')" :height="420" source="前十类研究项目组、两个案例及所选项目 · 点击举重或板球查看小项变迁 · 实际届次间连线不生成观测" @select="selectRiver"/>
+<Chart interaction="点击色带或下拉菜单选择项目 · 点击图例显隐系列" :option="river" :label="'百年项目结构演进 · '+(riverMode==='share'?'带宽为当届参赛记录占比':'带宽为参赛记录条数')" :height="420" source="" @select="selectRiver"/>
 <div class="era-notes"><div><span>1900—1920</span><strong>拔河曾为正式项目</strong><p>拔河在1900至1920年的五届夏奥留下赛果，之后退出奥运赛程。历史项目不应仅因今天未设项而视为脏数据。</p></div><div><span>1912—1948</span><strong>缪斯走上领奖台</strong><p>建筑、文学、音乐、绘画与雕塑曾颁发奥运奖牌。同一艺术家可提交多件作品，相似记录需逐条核验。</p></div><div><span>2020</span><strong>分项拆细与跨期归一</strong><p>近两届体操、自行车、皮划艇等来源名称拆细，分析时按统一映射归组；改名不等于新项目加入。</p></div><div><span>2024</span><strong>新兴运动的不同首秀</strong><p>滑板、冲浪、运动攀岩继东京首秀后再度入围巴黎，霹雳舞则在巴黎完成奥运首秀。</p></div></div>
-<ExplorationPanel name="sports" label="项目参赛规模、获奖分布与存续矩阵"><div class="chart-grid"><Chart reading="每柱对应一届，柱高为所选项目组的参赛记录条数；资料中无记录的届次记为0，不据此判断正式设项。" :option="sportTimeline" :label="sname(selectedSport)+' · 历届参赛记录规模'" :height="290" source="赛题CSV各届项目组参赛记录 / 条 · 无记录不直接证明官方退出"/><Chart reading="固定巴黎 2024。对比四个新兴项目的参赛代表团数量（蓝柱）与获奖代表团数量（橙柱）。" :min-width="440" :option="opportunityChart" label="2024 四大新兴项目：参赛覆盖度与领奖台分布" :height="290" source="参赛数据取自赛题 CSV，获奖代表团依据法国政府结果表核定"/></div><div class="reading-note"><span>发现 03</span><p>2024年巴黎，滑板有<b>23</b>支代表团参赛，<b>5</b>支获奖；运动攀岩对应为<b>22</b>支与<b>8</b>支。参赛覆盖与获奖覆盖描述不同问题，不能由加入新项目直接推断奖牌更分散。</p></div>
-
-        <ResearchCharts :data="d" section="sports" :year="year" :country="country" :sport="selectedSport" :official="isOfficial" @pick="applyResearch"/>
-
-        </ExplorationPanel>
+<section class="data-details exploration-panel" aria-labelledby="sport-coverage-title">
+  <h3 id="sport-coverage-title" class="exploration-heading">项目参赛规模、获奖分布与存续矩阵</h3>
+  <div class="exploration-content">
+    <div class="chart-grid"><Chart :interaction="false" :option="sportTimeline" :label="sname(selectedSport)+' · 历届参赛记录规模'" :height="290" source="赛题CSV各届项目组参赛记录 / 条"/><Chart :interaction="false" :min-width="440" :option="opportunityChart" label="2024 四大新兴项目：参赛覆盖度与领奖台分布" :height="290" source="参赛数据取自赛题 CSV，获奖代表团依据法国政府结果表核定"/></div>
+    <ResearchCharts :data="d" section="sports" :year="year" :country="country" :sport="selectedSport" :official="isOfficial" @pick="applyResearch"/>
+  </div>
+</section>
 <p class="source-link">项目身份依据：<a href="https://www.olympics.com/ioc/news/paris-2024-record-breaking-olympic-games-on-and-off-the-field" target="_blank" rel="noreferrer">IOC 巴黎2024总结<ExternalLink :size="12"/></a>；记录来源：赛题 CSV 与法国体育主管部门。1916、1940、1944 未举办，不补成正常届次。</p>
 </template>
 <template v-if="topic==='programme'">
-<ResearchContent chapter="sports" :slices="['programme-lens']" :context="researchContext" v-model:metric="bridgeMetric" :playing="playing==='ledger'" @ready="finishResearchJump('sports')" @pick="applyResearch" @records="openRecords" @jump="followResearch" @play="playEditions('ledger')" @guide="startGuide" @pool="comparePools"/>
+<ResearchContent chapter="sports" :slices="['programme-lens']" :context="researchContext" v-model:metric="bridgeMetric" :playing="playing==='ledger'" @ready="finishResearchJump('sports')" @pick="applyResearch" @records="openRecords" @jump="followResearch" @play="playEditions('ledger')" @guide="startGuide"/>
 <SportProgramme v-if="stories" :sport="selectedSport" :story="stories" @pick="selectedSport=$event"/>
 </template>
 <template v-if="topic==='dynasty'">
 <DynastyBoard :d="d"/>
 </template>
 <template v-if="topic==='sprints'">
-<ResearchContent chapter="sports" :slices="['sprint-lens']" :context="researchContext" v-model:metric="bridgeMetric" :playing="playing==='ledger'" @ready="finishResearchJump('sports')" @pick="applyResearch" @records="openRecords" @jump="followResearch" @play="playEditions('ledger')" @guide="startGuide" @pool="comparePools"/>
+<ResearchContent chapter="sports" :slices="['sprint-lens']" :context="researchContext" v-model:metric="bridgeMetric" :playing="playing==='ledger'" @ready="finishResearchJump('sports')" @pick="applyResearch" @records="openRecords" @jump="followResearch" @play="playEditions('ledger')" @guide="startGuide"/>
 </template>
 </div></section>
 <section v-if="page==='lab'" id="lab" class="chapter section-wrap alt-section">
@@ -727,15 +712,18 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 <TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
 <template v-if="topic==='counting'">
 <div class="lab-banner"><div><span>2024 PARIS</span><h3>同为<em>40</em>枚金牌，<br/>成员记录却是<em>131</em>条与<em>71</em>条。</h3></div><p>巴黎2024，中美均获40枚金牌；赛题CSV中，美国有131条成员金牌记录，中国有71条。前者数获奖实体或队伍，后者数表中的成员获奖记录，不能互换为独立运动员人数。</p></div>
-<div class="section-controls"><div class="segmented" role="group" aria-label="口径实验奖牌类型"><button :class="{selected:experimentMetric==='gold'}" @click="experimentMetric='gold'">金牌</button><button :class="{selected:experimentMetric==='total'}" @click="experimentMetric='total'">全部奖牌</button></div><span class="control-note">固定 2024 届 · 并列对照两种统计单位</span></div>
-<div class="chart-grid"><Chart reading="固定巴黎2024。每队两柱分别表示政府奖牌枚数与CSV成员获奖记录条数，上方可切换金牌或全部奖牌。" :option="experimentChart" label="同一代表团在两种统计口径下的数量对照" :height="330" source="法国体育主管部门结果表（枚） vs 赛题 CSV 明细表（条）"/><div class="lab-explainer"><h3>为何不能靠简单去重还原官方奖牌榜？</h3><div class="count-equation"><span><strong>131</strong>条金牌记录</span><ChevronRight :size="20"/><span><strong>39</strong>个机械去重组</span><span class="not-equal">≠</span><span><strong>40</strong>枚官方金牌</span></div><p>2024年美国金牌记录按「年份＋NOC＋Sport＋Event＋Medal」机械去重，只得到39组。小项名称泛化、并列获奖与源数据缺口都可能影响结果。</p><p class="small-note">政府结果表中，美国与德国均有铁人三项获奖结果，赛题CSV却缺少相应获奖记录。需要对照独立结果表解释差异，不能将所有不一致归为团体人数。</p></div></div>
+<div class="section-controls"><div class="segmented" role="group" aria-label="口径实验奖牌类型"><button :class="{selected:experimentMetric==='gold'}" @click="experimentMetric='gold'">金牌</button><button :class="{selected:experimentMetric==='total'}" @click="experimentMetric='total'">全部奖牌</button></div></div>
+<div class="chart-grid">
+  <Chart :option="experimentChart" label="同一代表团在两种统计口径下的数量对照" :height="330" source="法国体育主管部门结果表（枚） vs 赛题 CSV 明细表（条）" :interaction="false"/>
+  <div class="lab-explainer"><h3>为何不能靠简单去重还原官方奖牌榜？</h3><div class="count-equation"><span><strong>131</strong>条金牌记录</span><ChevronRight :size="20"/><span><strong>39</strong>个机械去重组</span><span class="not-equal">≠</span><span><strong>40</strong>枚官方金牌</span></div><p>2024年美国金牌记录按「年份＋NOC＋Sport＋Event＋Medal」机械去重，只得到39组。小项名称泛化、并列获奖与源数据缺口都可能影响结果。</p><p class="small-note">政府结果表中，美国与德国均有铁人三项获奖结果，赛题CSV却缺少相应获奖记录。需要对照独立结果表解释差异，不能将所有不一致归为团体人数。</p></div>
+</div>
 <ExplorationPanel name="lab-counts" label="历届参赛记录与获奖记录比例演进"><section id="dilution-lens" class="atlas-module" aria-labelledby="dilution-title">
 
           <div class="atlas-module-heading">
 
             <div><p class="eyebrow">INSIGHT / 获奖记录占比</p><h3 id="dilution-title">获奖记录占比，较1896年下降逾半。</h3></div>
 
-            <p>1896年，获奖记录占参赛记录的37.6%；1952年为10.8%，2024年巴黎为15.3%。近年获奖记录占比有所回升。这里统计运动员×小项记录，团体成员分别计数；变化的原因仍需按项目和计数规则进一步分解。</p>
+            <p>1896年，获奖记录占参赛记录的37.6%；1952年为10.8%，2024年巴黎为15.3%。近年获奖记录占比有所回升。这里统计运动员×小项记录，团体成员分别计数。</p>
 
           </div>
 
@@ -747,22 +735,40 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 
               <p>蓝线为获奖记录占全部参赛记录的比例（左轴），橙色虚线为参赛记录总数÷获奖记录总数（右轴）。两者互为倒数，是同一组数据的两种读法。</p>
 
-              <p class="small-note">口径：运动员×小项记录，团体成员分别计数，排除1906。记录占比不等于独立运动员的获奖概率，也不衡量竞技水平。</p>
+              <p class="small-note">口径：运动员×小项记录，团体成员分别计数，排除1906。</p>
 
             </div>
 
-            <Chart reading="蓝线为获奖记录占参赛记录的比例（左轴）；橙色虚线为参赛记录总数÷获奖记录总数（右轴）。两者互为倒数，不是两项独立证据。" interaction="触碰查看各届两个读数" :option="dilutionChart" label="获奖记录占比与其倒数 · 1896–2024" :height="330" source="赛题 CSV · 排除1906 · 成员记录口径"/>
+            <Chart :option="dilutionChart" label="获奖记录占比与其倒数 · 1896–2024" :height="330" source="赛题 CSV · 排除1906 · 成员记录口径" :interaction="false"/>
 
           </div>
 
         </section><EfficiencyLens :d="d"/></ExplorationPanel>
 </template>
 <template v-if="topic==='host'">
-<ResearchContent chapter="lab" :context="researchContext" v-model:metric="bridgeMetric" :playing="playing==='ledger'" @ready="finishResearchJump('lab')" @pick="applyResearch" @records="openRecords" @jump="followResearch" @play="playEditions('ledger')" @guide="startGuide" @pool="comparePools"/>
-<ExplorationPanel name="host-more" label="九个完整窗口的历史对照"><DeepDiveCharts v-if="deepData" :data="d" :deep="deepData" section="lab" :country="country" @pick="applyResearch"/></ExplorationPanel>
+<ResearchContent chapter="lab" :context="researchContext" v-model:metric="bridgeMetric" :playing="playing==='ledger'" @ready="finishResearchJump('lab')" @pick="applyResearch" @records="openRecords" @jump="followResearch" @play="playEditions('ledger')" @guide="startGuide"/>
+<section v-if="deepData" class="data-details exploration-panel" aria-labelledby="host-history-title">
+  <h3 id="host-history-title" class="exploration-heading">九个完整窗口的历史对照</h3>
+  <div class="exploration-content">
+    <DeepDiveCharts :data="d" :deep="deepData" section="lab" :country="country" @pick="applyResearch"/>
+  </div>
+</section>
 </template>
 <template v-if="topic==='economy'">
-<div class="analysis-split economy-block"><div><p class="eyebrow">真实外部数据 · WORLD BANK</p><h3>把国家放回它的规模里。</h3><p>人口多，奖牌就一定多吗？将巴黎奖牌表与世界银行 2024 年人口、2015 年不变价 GDP 匹配，查看同届背景。</p><p class="small-note">匹配 {{economyCoverage.matched}} / {{economyCoverage.total}} 个参赛 NOC；保留零奖牌样本。人口为对数坐标。历史或非国家代表团、代码未匹配及缺失值不补零。相关性不代表因果。</p><details class="method-details"><summary>查看匹配缺口</summary><p>{{economyCoverage.unmatched.join('、')}}</p><p>显式映射 NOC→世界银行经济体代码，并排除地区、收入组汇总值；个别地区经济体与奥委会管辖范围仍可能有差异。</p></details></div><Chart reading="固定巴黎 2024。每点是一支匹配到世界银行数据的代表团，横轴为人口，纵轴为奖牌枚数。对数横轴相邻大刻度相差十倍。" interaction="点击散点选择代表团 · 用滑块放大人口密集区" :option="economyChart" label="2024 人口与官方奖牌数量" :height="330" source="世界银行 SP.POP.TOTL（2024）＋法国体育主管部门奖牌表 · 点击选择代表团" @select="selectPoint"/></div>
+<div class="analysis-split economy-block">
+  <div>
+    <p class="eyebrow">真实外部数据 · WORLD BANK</p>
+    <h3>把国家放回它的规模里。</h3>
+    <p>人口多，奖牌就一定多吗？将巴黎奖牌表与世界银行 2024 年人口、2015 年不变价 GDP 匹配，查看同届背景。</p>
+    <p class="small-note">匹配 {{economyCoverage.matched}} / {{economyCoverage.total}} 个参赛 NOC；保留零奖牌样本。人口为对数坐标。</p>
+    <details class="method-details">
+      <summary>查看匹配缺口</summary>
+      <p>{{economyCoverage.unmatched.join('、')}}</p>
+      <p>显式映射 NOC→世界银行经济体代码，并排除地区、收入组汇总值；个别地区经济体与奥委会管辖范围仍可能有差异。</p>
+    </details>
+  </div>
+  <Chart interaction="点击散点选择代表团 · 用滑块放大人口密集区" :option="economyChart" label="2024 人口与官方奖牌数量" :height="330" source="世界银行 SP.POP.TOTL（2024）＋法国体育主管部门奖牌表 · 点击选择代表团" @select="selectPoint"/>
+</div>
 <ExplorationPanel name="lab" label="计数口径与外部背景的更多对照">
 
         <ResearchCharts :data="d" section="lab" :year="year" :country="country" :sport="selectedSport" :official="true" @pick="applyResearch"/>
@@ -784,22 +790,21 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 <TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
 <template v-if="topic==='audit'">
 <div class="quality-layout"><label class="quality-mobile-picker">选择检查项<select v-model="qualityOpen" aria-label="选择数据体检项目"><option v-for="q in d.quality" :key="q.id" :value="q.id">{{q.title}} · {{num(q.value)}}{{q.unit}}</option></select><span>{{d.quality.length}}项检查 · 切换后在下方查看处理决定和样例</span></label><div class="quality-list" role="group" aria-label="数据体检项目"><button v-for="q in d.quality" :key="q.id" :class="{selected:qualityOpen===q.id}" :aria-pressed="qualityOpen===q.id" @click="qualityOpen=q.id"><span>{{q.title}}</span><strong>{{num(q.value)}}<small>{{q.unit}}</small></strong><ChevronRight :size="15"/></button></div><div v-if="qdetail" class="quality-detail" aria-live="polite"><p class="eyebrow">检查结果</p><h3>{{qdetail.title}}</h3><p>{{qdetail.decision}}</p><details class="method-details"><summary>查看检查规则</summary><code>{{qdetail.code}}</code></details><AtlasTable v-if="qdetail.examples.length" :title="qdetail.title+' · 原始样例'" kicker="AUDIT / EVIDENCE" :meta="qdetail.examples.length+'条展示样例'" :min-width="520" layout="stack" compact note="保留原始姓名、项目与行号，便于回到CSV核验。"><table role="table"><thead><tr><th>原始行号</th><th>届次 / NOC</th><th>姓名</th><th>原始项目</th></tr></thead><tbody><tr v-for="r in qdetail.examples" :key="r.record_id"><td data-label="原始行号" class="table-key table-code">{{r.record_id}}</td><td data-label="届次 / NOC" class="table-code">{{r.Year}} / {{r.NOC}}</td><td data-label="姓名" class="table-text">{{r.Name}}</td><td data-label="原始项目与小项" class="table-text table-span">{{r.Sport}}<small class="event-text">{{r.Event}} · {{r.Medal}}</small></td></tr></tbody></table></AtlasTable><p v-else class="small-note">完整检查与规则可通过下方分析文件下载复核。</p></div></div>
-<ExplorationPanel name="quality" label="数据质量概览图">
-
-        <ResearchCharts :data="d" section="quality" :year="year" :country="country" :sport="selectedSport" :official="false" @pick="applyResearch"/>
-
-        </ExplorationPanel>
-<ExplorationPanel name="quality-identity" label="从姓名跨度进一步检查身份"><NameTraps :d="d"/></ExplorationPanel>
+<section class="data-details exploration-panel" aria-labelledby="quality-overview-title">
+  <h3 id="quality-overview-title" class="exploration-heading">数据质量概览图</h3>
+  <div class="exploration-content">
+    <ResearchCharts :data="d" section="quality" :year="year" :country="country" :sport="selectedSport" :official="false" @pick="applyResearch"/>
+  </div>
+</section>
 </template>
 <template v-if="topic==='evidence'">
-<ResearchContent chapter="quality" :context="researchContext" v-model:metric="bridgeMetric" :playing="playing==='ledger'" @ready="finishResearchJump('quality')" @pick="applyResearch" @records="openRecords" @jump="followResearch" @play="playEditions('ledger')" @guide="startGuide" @pool="comparePools"/>
+<ResearchContent chapter="quality" :context="researchContext" v-model:metric="bridgeMetric" :playing="playing==='ledger'" @ready="finishResearchJump('quality')" @pick="applyResearch" @records="openRecords" @jump="followResearch" @play="playEditions('ledger')" @guide="startGuide"/>
 <VenueAtlas v-if="stories" :cases="stories.venues" @records="openRecords"/>
 </template>
 <template v-if="topic==='sources'">
 <div class="method-grid"><article><Database :size="22"/><h3>原始记录保留</h3><p>{{num(d.meta.rawRows)}} 条原始记录；排除1906的 {{num(d.meta.excluded1906)}} 条后，分析 {{num(d.meta.rows)}} 条。疑似重复保留标签，Sport 原值与规范值并存。</p></article><article><Check :size="22"/><h3>结果可以复算</h3><p>图表来自同一分析版本 {{d.meta.version}}。代码、映射表、质量检查及外部数据哈希随项目保存。</p></article></div>
 <div class="download-row"><a class="outline-button" href="/api/download/analysis" download><Download :size="15"/>分析数据</a><a class="outline-button" href="/api/download/mapping" download><Download :size="15"/>项目映射表</a><a class="outline-button" href="/api/download/country-year" download><Download :size="15"/>国家逐届统计</a><button class="outline-button" @click="openRecords()"><Search :size="15"/>查询原始记录</button><button class="text-button" @click="sourceOpen=!sourceOpen">{{sourceOpen?'收起':'查看'}}来源与引用<ArrowDown :size="15"/></button></div>
 <div v-if="sourceOpen" class="source-list"><article v-for="s in d.sources" :key="s.id"><a :href="s.url" target="_blank" rel="noreferrer">{{s.publisher}}<ExternalLink :size="13"/></a><p>{{s.license}} · 获取：{{s.retrieved}}</p><details class="source-fingerprint"><summary>查看文件校验值</summary><code>SHA-256 {{s.sha256}}</code></details></article></div>
-<details class="method-details"><summary>复现与性能记录</summary><article><ArrowUpRight :size="22"/><h3>优化有实测</h3><p>明细 {{num(d.performance.runs.scan.rows)}} 行预聚合为 {{num(d.performance.runs.aggregate.rows)}} 行；查询中位数 {{d.performance.runs.scan.medianMs}} → {{d.performance.runs.aggregate.medianMs}} ms，结果一致。</p><small>同机同连接各30次；首次不保证系统冷缓存。</small></article></details>
 </template>
 </div></section>
 <nav v-if="page!=='home'" class="page-pagination" aria-label="继续阅读其他页面"><a v-if="previousPage" :href="pageHref(previousPage.id)" @click.prevent="openPage(previousPage.id)"><small>上一页</small>{{previousPage.label}}</a><a v-if="nextPage" :href="pageHref(nextPage.id)" @click.prevent="openPage(nextPage.id)"><small>下一页</small>{{nextPage.label}} <ArrowRight :size="15"/></a></nav>

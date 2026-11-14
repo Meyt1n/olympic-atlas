@@ -43,11 +43,10 @@ function pickPoint(point:{data?:{result?:SprintResult}}){
   <section id="sprint-lens" class="atlas-module" aria-labelledby="sprint-lens-title">
     <div class="atlas-module-heading">
       <div><p class="eyebrow">EVENT FILE / WOMEN'S 100 M</p><h3 id="sprint-lens-title">女子百米：计时与风速对读</h3></div>
-      <p>选取七届女子100米决赛，同图对照夺冠成绩与当场风速。点击数据点切换届次，冠军卡片可打开世界田联官方赛果。</p>
     </div>
     <div class="section-controls supplement-controls"><label class="wind-control"><input v-model="withinLimit" type="checkbox"/>仅显示顺风 ≤ {{data.windLimit.toFixed(1)}} m/s 的决赛</label></div>
     <div class="bridge-workbench">
-      <Chart reading="横轴为年份，纵轴为夺冠用时（秒，越低越快）。菱形标示决赛顺风超出世界田联纪录认可上限（+2.0 m/s）。" interaction="点击数据点查看冠军姓名、风速与官方赛果" :option="chart" label="女子百米决赛冠军成绩 · 七届典型观测" :height="245" source="世界田联官方赛果 · 统一采用电子计时" @select="pickPoint"/>
+      <Chart :interaction="false" :option="chart" label="女子百米决赛冠军成绩 · 七届典型观测" :height="245" source="世界田联官方赛果 · 统一采用电子计时" @select="pickPoint"/>
       <div class="sprint-readout" aria-live="polite">
         <p class="eyebrow">{{current.year}} · {{current.city}} · {{current.noc}}</p>
         <h4>{{current.name}}</h4>

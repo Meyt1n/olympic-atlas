@@ -28,7 +28,7 @@ const out=path.join(__dirname,'../artifacts/qa/pages');fs.mkdirSync(out,{recursi
  await page.goForward({waitUntil:'networkidle'});await page.locator('#country-journeys .journey-readout').waitFor();
  const checks=[
   ['/medals','#medal-ledger tbody tr'],['/medals?tab=compare','#rank-bridge .chart-canvas'],['/medals?tab=supply','.award-category-picks'],['/medals?tab=history','.race-canvas svg'],['/medals?tab=map','.medal-world-map'],
-  ['/countries?tab=structure','.profile-header'],['/countries?tab=people','#athlete-archive .athlete-profile'],['/women','#women-opportunities .chart-canvas'],['/women?tab=structure','.event-snapshots'],
+  ['/countries?tab=structure','.profile-header'],['/countries?tab=people','#athlete-archive .athlete-profile'],['/women','#women-opportunities .chart-canvas'],['/women?tab=structure','#women .topic-content .chart-canvas'],
   ['/sports','#sports .chart-canvas'],['/sports?tab=programme','#sport-programme'],['/sports?tab=dynasty','#dynasty-board'],['/sports?tab=sprints','#sprint-lens'],
   ['/insights','.lab-banner'],['/insights?tab=host','#host-lens'],['/insights?tab=economy','.economy-block'],['/insights?tab=history','#geopolitics-lens'],['/insights?tab=forecast','#forecast-lens'],
   ['/methods','.quality-layout'],['/methods?tab=evidence','#evidence-trail'],['/methods?tab=sources','.source-list']
@@ -36,9 +36,9 @@ const out=path.join(__dirname,'../artifacts/qa/pages');fs.mkdirSync(out,{recursi
  const routes=[];
  for(const [url,selector] of checks){await go(url,selector);assert.equal(await page.locator('main>.chapter').count(),1);routes.push(url);console.log('Checked '+url)}
  await go('/women?tab=age','#women-opportunities');assert.equal(await page.locator('#age-lens').count(),0);assert.equal(await page.locator('main').getAttribute('data-topic'),'opportunities');
- await go('/countries?tab=people','#athlete-archive .athlete-profile');await page.locator('[data-exploration="profiles"]>summary').click();await page.locator('.curated-card').first().waitFor();assert.equal(await page.locator('.curated-card').count(),8);
+ await go('/countries?tab=people','#athlete-archive .athlete-profile');assert.equal(await page.locator('[data-exploration="profiles"],#eight-profiles').count(),0);
  await go('/#award-rules','.award-category-picks');assert.equal(new URL(page.url()).pathname,'/medals');assert.equal(await page.locator('.award-event').first().isVisible(),false);await page.locator('.award-podium-details>summary').click();await page.getByRole('button',{name:'看男子单杠',exact:true}).click();assert.equal(await page.locator('.award-event').count(),1);
- await go('/#eight-profiles','.curated-card');assert.equal(new URL(page.url()).pathname,'/countries');
+ await go('/#eight-profiles','#athlete-archive .athlete-profile');assert.equal(new URL(page.url()).pathname,'/countries');
  await go('/?view=body#body-atlas','.body-workbench');assert.equal(new URL(page.url()).pathname,'/countries');
  await go('/?year=1988&noc=JPN&sport=Judo&bodyCompare=year&compareYear=1964&bodyBasis=records&scale=share#body-atlas','.body-workbench');
  assert.equal(await page.getByLabel('身体图谱对照届次',{exact:true}).inputValue(),'1964');assert.equal(await page.locator('.body-specialization').count(),0);await page.reload({waitUntil:'networkidle'});await page.locator('.body-workbench').waitFor();assert.equal(await page.getByLabel('身体图谱观察届次',{exact:true}).inputValue(),'1988');

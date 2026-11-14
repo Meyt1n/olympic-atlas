@@ -73,13 +73,12 @@ function select(point:{name?:string}){
         <template v-else-if="mode==='women'">
           <Chart :option="participation" :label="year+' 年女性参赛记录占比 '+pct(womenShare(selected)??0)"
             :height="250" compact :source="'赛题 CSV · '+num(selected.femaleRecords)+' / '+num(selected.records)+' 条参赛记录'"
-            reading="每位运动员兼项时会产生多条记录。" @select="select"/>
+            :interaction="false" @select="select"/>
           <Chart :option="womenEvents" label="女子与混合小项 · 逐届对照" :height="250" compact
-            :source="'IOC 历史赛程附表 · '+year+' 年女子 '+selected.womenEvents+' 项，混合 '+selected.mixedEvents+' 项'"
-            @select="select"/>
+            source="" :interaction="false" @select="select"/>
         </template>
         <template v-else>
-          <Chart :option="events" label="历届夏奥正式小项" :height="250" compact
+          <Chart :interaction="false" :option="events" label="历届夏奥正式小项" :height="250" compact
             source="IOC 历届正式赛程附表 · 项 · 按实际举办届次排列" @select="select"/>
           <aside class="chapter-overview-edition" :aria-label="year+' 年赛程'">
             <p class="eyebrow">{{year}} 年赛程</p>

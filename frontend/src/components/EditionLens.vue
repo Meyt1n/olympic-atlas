@@ -12,8 +12,8 @@ const emit=defineEmits<{pick:[selection:Selection];jump:[id:string]}>()
 const current=computed(()=>props.data.editions.find(row=>row.year===props.year)!)
 const headings={
   supply:{id:'award-supply',kicker:'A / PODIUMS AND SHARE',title:'领奖台变多之后',intro:'正式小项、实际颁发、获奖队伍和头部份额，放在同一条夏奥时间线上。'},
-  women:{id:'women-opportunities',kicker:'C / ACCESS TO THE GAMES',title:'多少人来了，又有多少小项可比？',intro:'用两幅图分别读参赛与赛程。逐届切换可查看分子、分母和资料表。'},
-  programme:{id:'programme-lens',kicker:'D / PROGRAMME AND LABELS',title:'赛程的尺度，字段的尺度',intro:'把 IOC 的正式小项总量放在原始 Event 字段旁边，看看项目之河里的名字能够解释什么。'},
+  women:{id:'women-opportunities',kicker:'C / ACCESS TO THE GAMES',title:'多少人来了，又有多少小项可比？',intro:''},
+  programme:{id:'programme-lens',kicker:'D / PROGRAMME AND LABELS',title:'赛程的尺度，字段的尺度',intro:''},
 }
 const heading=computed(()=>headings[props.mode])
 const seriesYears=computed(()=>props.data.editions.map(row=>String(row.year)))
@@ -63,11 +63,11 @@ function select(point:{name?:string}){
 <template>
   <section :id="heading.id" class="atlas-module" :aria-labelledby="heading.id+'-title'">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">{{heading.kicker}}</p><h3 :id="heading.id+'-title'">{{heading.title}}</h3></div><p>{{heading.intro}}</p>
+      <div><p class="eyebrow">{{heading.kicker}}</p><h3 :id="heading.id+'-title'">{{heading.title}}</h3></div><p v-if="heading.intro">{{heading.intro}}</p>
     </div>
     <div class="section-controls supplement-controls">
       <label class="control-group">观察届次<select :value="year" :aria-label="heading.title+'届次'" @change="emit('pick',{year:Number(($event.target as HTMLSelectElement).value)})"><option v-for="row in data.editions" :key="row.year" :value="row.year">{{row.year}}</option></select></label>
-      <span class="small-note">点击折线或柱形可切换全站届次</span>
+      <span v-if="mode==='supply'" class="small-note">点击折线或柱形可切换全站届次</span>
     </div>
     <template v-if="mode==='supply'">
       <div class="journey-milestones supplement-stats" aria-live="polite">
@@ -90,8 +90,8 @@ function select(point:{name?:string}){
         <article><span>混合小项</span><strong>{{current.mixedEvents}}<small>项</small></strong><small>采用 IOC 历史附表分类</small></article>
       </div>
       <div class="chart-grid">
-        <Chart reading="双线分别呈现 IOC 实际女性参赛人数占比与赛题 CSV 女性参赛记录占比。" :option="womenShare" label="女性参与度 · 实际人数占比与参赛记录占比" :height="230" source="IOC 赛程附表（人） vs 赛题 CSV（运动员–小项记录条数）" @select="select"/>
-        <Chart reading="堆叠柱展示历届女子小项（紫）与混合小项（金）的数量演进。" :option="womenEvents" label="女子与混合小项 · 历届赛程演进" :height="230" source="IOC 女性参与报告第 6 页附表 · 1896年为 0 项" @select="select"/>
+        <Chart :option="womenShare" label="女性参与度 · 实际人数占比与参赛记录占比" :height="230" source="" :interaction="false" @select="select"/>
+        <Chart :option="womenEvents" label="女子与混合小项 · 历届赛程演进" :height="230" source="" :interaction="false" @select="select"/>
       </div>
       <div class="reading-note"><span>读图</span><p>巴黎2024，女性参赛记录占49.1%，IOC统计的女性参赛人数占约49.0%。按IOC历史附表，东京至巴黎女子小项由156项变为151项，混合小项由18项增至22项。</p></div>
       <p class="story-links"><a :href="data.sources.women.url" target="_blank" rel="noreferrer">IOC 女性参与资料，第 3、6 页 ↗</a><a :href="data.sources.programme.url" target="_blank" rel="noreferrer">IOC 参赛人数，第 4 页 ↗</a></p>
@@ -103,12 +103,7 @@ function select(point:{name?:string}){
         <article><span>不同 Event 文本</span><strong>{{current.eventLabels}}<small>种</small></strong></article>
         <article><span>泛化小项标记</span><strong>{{num(current.genericRows)}}<small>条</small></strong></article>
       </div>
-      <Chart reading="横轴为届次，两条线分别表示IOC正式小项数与赛题CSV中不同Event文本数；两者统计对象不同。" :option="programmePlot" label="IOC 正式小项数与源数据 Event 文本数对照" :height="260" source="IOC 正式赛程附表 vs 赛题 CSV 不同 Event 字符串数量（排除停办年份）" @select="select"/>
-      <div class="reading-note"><span>读图</span><p>东京与巴黎正式小项分别为339项与329项；赛题CSV中巴黎仅有289种Event文本，3,535条记录使用了泛化标签。多个大项可能共用Men或Women，同一小项也可能存在不同拼写，差值不能直接换算为漏录小项数。河流带宽描述参赛记录结构；正式规则变化可继续查看举重级别与板球回归专题。</p></div>
-      <div class="section-controls supplement-controls">
-        <button class="outline-button" @click="emit('pick',{sport:'Weightlifting'});emit('jump','sport-programme')">下钻举重公斤级变迁 ↗</button>
-        <button class="outline-button" @click="emit('pick',{sport:'Cricket'});emit('jump','sport-programme')">查看板球百年回归 ↗</button>
-      </div>
+      <Chart :option="programmePlot" label="IOC 正式小项数与源数据 Event 文本数对照" :height="260" source="IOC 正式赛程附表 vs 赛题 CSV 不同 Event 字符串数量（排除停办年份）" @select="select"/>
       <p class="story-links"><a :href="data.sources.programme.url" target="_blank" rel="noreferrer">IOC 历届正式赛程，第 4 页 ↗</a></p>
     </template>
   </section>

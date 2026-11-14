@@ -58,7 +58,7 @@ const hoveredPodium=ref<number>(0)
           </table></AtlasTable>
           <p class="small-note">对照：美国 854 行 / 321 行（37.6%），中国 460 行 / 168 行。记录占比高不等于奖牌多：斐济 {{fiji?num(fiji.rows):36}} 行参赛换来 {{fiji?fiji.medalRows:14}} 行银牌，全部来自一枚男子七人制橄榄球团体银牌；按枚数口径，斐济巴黎为1枚银牌。</p>
         </div>
-        <Chart reading="每点为一支2024参赛代表团，两轴均为对数坐标。相同参赛记录数下，点越靠上，获奖记录占比越高；无获奖记录的队伍不能显示在对数纵轴上。" interaction="触碰查看该队两个读数 · 滑块可放大小代表团区域" :option="option" label="参赛记录与获奖记录 · 2024" :height="340" source="赛题 CSV · 排除1906 · 成员记录口径（条），非奖牌枚数"/>
+        <Chart interaction="触碰查看该队两个读数 · 滑块可放大小代表团区域" :option="option" label="参赛记录与获奖记录 · 2024" :height="340" source="赛题 CSV · 排除1906 · 成员记录口径（条），非奖牌枚数"/>
       </div>
       <div class="crowded-podiums">
         <div><p class="eyebrow">团体金牌的成员记录</p><p>本数据中，一枚团体金牌对应多少条成员记录？</p></div>

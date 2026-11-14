@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {computed} from 'vue'
+import {RotateCcw} from 'lucide-vue-next'
 import {useLensState} from '../observation'
 import Chart from './Chart.vue'
 import {colors,num,pct} from '../charts'
@@ -40,18 +41,20 @@ function pick(point:{dataIndex:number}){
   <section id="host-lens" class="atlas-module" aria-labelledby="host-lens-title">
     <div class="atlas-module-heading">
       <div><p class="eyebrow">S1 / BEFORE AND AFTER</p><h3 id="host-lens-title">主办那年，峰值在哪里？</h3></div>
-      <p>为每个东道主并排看前、中、后三个实际届次。两张图各用自己的单位，也可同时切到占当届总量的比例。</p>
     </div>
-    <div class="section-controls supplement-controls">
+    <div class="section-controls supplement-controls host-controls">
       <label class="control-group">主办案例<select v-model.number="selected" aria-label="主办对照案例"><option v-for="row in data.hosts" :key="row.year" :value="row.year">{{row.year}} · {{names[row.noc]??row.noc}}</option></select></label>
       <div class="segmented" role="group" aria-label="主办对照指标">
         <button :class="{selected:measure==='count'}" :aria-pressed="measure==='count'" @click="measure='count'">各自数量</button>
         <button :class="{selected:measure==='share'}" :aria-pressed="measure==='share'" @click="measure='share'">占当届总量</button>
       </div>
-      <button class="text-button" @click="selected=1996;measure='count'">重置本图选择</button>
+      <button type="button" class="outline-button" @click="selected=1996;measure='count'">
+        <RotateCcw :size="15" aria-hidden="true" />
+        重置本图选择
+      </button>
     </div>
     <div class="chart-grid">
-      <Chart v-for="field in fields" :key="field.key" reading="每点是东道主的一届夏奥表现。两图各使用图名所示单位，上方可切换数量或占当届全球总量的份额。" interaction="点击数据点联动代表团与届次" :option="chart(field)" :label="(names[window.noc]??window.noc)+' '+window.year+'主办窗口 · '+field.label+' · '+(measure==='share'?'当届份额':field.unit)" :height="190"
+      <Chart v-for="field in fields" :key="field.key" :interaction="false" :option="chart(field)" :label="(names[window.noc]??window.noc)+' '+window.year+'主办窗口 · '+field.label+' · '+(measure==='share'?'当届份额':field.unit)" :height="190"
         :source="field.key==='medals'?'历史奖牌表与巴黎政府结果':'课程 CSV · 团体成员逐条计数'" @select="pick"/>
     </div>
     <div class="journey-milestones supplement-stats supplement-stats-three" aria-live="polite">
@@ -61,3 +64,13 @@ function pick(point:{dataIndex:number}){
     <p class="story-links"><a :href="data.sources.historical" target="_blank" rel="noreferrer">历史奖牌表 ↗</a><a :href="data.sources.paris" target="_blank" rel="noreferrer">巴黎奖牌结果 ↗</a></p>
   </section>
 </template>
+
+<style scoped>
+.host-controls {
+  align-items: flex-end;
+}
+
+.host-controls :is(select, .segmented, .outline-button) {
+  min-height: 48px;
+}
+</style>

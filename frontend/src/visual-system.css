@@ -185,7 +185,8 @@ button svg,a svg{flex-shrink:0}
 .era-notes strong{font:500 15px/1.8 var(--ui-font);color:#3e625c}.era-notes p{font:13px/1.85 var(--ui-font);color:#5c726e}
 .event-snapshots p,.event-snapshots>div>span:not(.eyebrow){font-size:12px;color:#5e737b}
 .data-details,.method-details{border-color:#d2dddf;font-size:13px}
-.data-details>summary,.method-details>summary,.exploration-panel>summary{font:500 14px/1.8 var(--ui-font);padding:16px 2px;color:#35596c;min-height:50px}
+.data-details>summary,.method-details>summary,.exploration-panel>summary,.data-details>.exploration-heading{font:500 14px/1.8 var(--ui-font);padding:16px 2px;color:#35596c;min-height:50px}
+.exploration-heading{margin:0}
 .exploration-panel{margin:24px 0;background:#f6f8f5a8;border-radius:8px;padding-inline:15px;border:1px solid #dce4e2}
 .exploration-panel>summary:before{display:none}
 .exploration-panel>summary span{font-size:12px;color:#61757d}
@@ -202,6 +203,7 @@ button svg,a svg{flex-shrink:0}
 .country-pills button small{font-size:11px;color:#62757f}
 .country-pills select{font-size:13px;min-height:40px;min-width:145px;border-radius:8px}
 .profile-header{border-radius:12px;padding:20px 24px}
+.profile-header + .chart-grid{margin-block-start:20px}
 .profile-numbers span,.country-title h3 small{font-size:12px;color:#586d78}
 .profile-numbers strong{font-size:32px}
 .athlete-index button{padding:12px 15px;text-align:left;border-radius:9px}
@@ -395,7 +397,7 @@ button svg,a svg{flex-shrink:0}
  .chapter .insight-feature,.chapter .insight-feature.coral,.editorial-aside{padding:20px;border-radius:10px;gap:12px}
  .insight-feature h3,.editorial-aside>h3,.lab-explainer h3{font-size:23px;line-height:1.7}.lab-banner{padding:21px;gap:14px}.lab-banner h3{font-size:25px;line-height:1.8}.lab-banner>p{font-size:14px}
  .lab-banner em{font-size:1.2em}.insight-feature p,.reading-note p{font-size:14px}
- .data-details>summary,.method-details>summary{font-size:13px;line-height:1.8}.exploration-panel{padding-inline:12px}.exploration-panel>summary span{margin:0;width:100%;font-size:12px}
+ .data-details>summary,.method-details>summary,.data-details>.exploration-heading{font-size:13px;line-height:1.8}.exploration-panel{padding-inline:12px}.exploration-panel>summary span{margin:0;width:100%;font-size:12px}
  .era-notes{gap:12px}.era-notes>div{padding:16px}.era-notes p{font-size:13px}.era-notes strong{font-size:14px}
  .profile-header{padding:18px;gap:15px}.profile-numbers{gap:20px}.profile-numbers span{font-size:12px}.profile-numbers strong{font-size:27px}
  .athlete-workbench{gap:16px}.athlete-index{display:grid;grid-template-columns:1fr 1fr;gap:8px}.athlete-index button{padding:10px 12px;min-width:0}.athlete-index button>span{font-size:13px}.athlete-index button>small{font-size:12px}

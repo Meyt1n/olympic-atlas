@@ -24,7 +24,7 @@ watch([query,code],async()=>{await nextTick();register.value?.scrollToStart()})
 
 <template>
  <section id="gender-event-audit" class="research-addition gender-event-audit" aria-labelledby="gender-event-audit-title">
-  <div class="atlas-module-heading"><div><p class="eyebrow">C / THE EVENT REGISTER</p><h3 id="gender-event-audit-title">同一个小项，为什么会有不同分类？</h3></div><p>对照巴黎329个小项的赛果分类、赛程栏位与参赛资格。</p></div>
+  <div class="atlas-module-heading"><div><p class="eyebrow">C / THE EVENT REGISTER</p><h3 id="gender-event-audit-title">同一个小项，为什么会有不同分类？</h3></div></div>
   <p v-if="error" role="alert" class="api-error">{{error}} <button @click="load">重试</button></p><p v-else-if="!data" role="status" class="small-note">正在读取逐项核验…</p>
   <template v-else>
    <div class="audit-comparison"><div><small>政府结果表 · 逐项去重</small><p><template v-for="(label,key) in labels" :key="key"><b>{{data.resultCounts[key]}}</b>{{label}} </template></p></div><span aria-hidden="true">↔</span><div><small>IOC逐项赛程方案 · 栏位对照</small><p><b>{{data.programmeCounts.M}}</b>男子 <b>{{data.programmeCounts.W}}</b>女子 <b>{{data.programmeCounts.MX}}</b>混合／开放</p></div></div>

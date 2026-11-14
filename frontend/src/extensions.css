@@ -70,22 +70,6 @@
 .efficiency-lens .crowded-podiums button strong{font:400 19px/1.4 var(--numerals),Georgia,serif;color:var(--ink)}
 .efficiency-lens .crowded-podiums button span{font-size:10.5px;color:var(--muted)}
 
-/* ---------- 姓名陷阱 ---------- */
-.name-traps .trap-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:16px 0 12px}
-.name-traps .trap-card{background:var(--paper);border:1px solid var(--line);border-radius:12px 30px 12px 12px;padding:15px 19px}
-.name-traps .trap-card.merged{border-color:#d9a084;background:#fdf4ee}
-.name-traps .trap-card.plausible{border-color:#9cc6c2;background:#f0f7f5}
-.name-traps .trap-card header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.name-traps .trap-card h4{margin:0;font:500 16px/1.5 var(--numerals),var(--serif);color:var(--ink)}
-.name-traps .trap-card h4 small{font-weight:400;color:var(--muted);margin-left:4px;font-size:11px}
-.name-traps .trap-verdict{font-size:10.5px;padding:2px 11px;border-radius:999px;background:#c96b4c;color:#fff;white-space:nowrap}
-.name-traps .trap-card.plausible .trap-verdict{background:#2a8a82}
-.name-traps .trap-stats{display:flex;gap:24px;margin:11px 0 9px}
-.name-traps .trap-stats b{display:block;font:400 18px/1.4 var(--numerals),Georgia,serif;color:var(--ink)}
-.name-traps .trap-stats span{font-size:10.5px;color:var(--muted)}
-.name-traps .trap-note{font-size:13px;color:var(--ink);margin:0 0 6px;line-height:1.8}
-.name-traps .merged-tag{color:var(--coral);font-size:12px}
-
 /* ---------- 地缘断层 ---------- */
 .geopolitics-lens .boycott-lists{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0 18px}
 .geopolitics-lens .boycott-lists>div{background:var(--chapter-soft);border-radius:14px 34px 14px 14px;padding:15px 19px}

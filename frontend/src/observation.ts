@@ -82,7 +82,7 @@ export function readObservation(url:URL):Observation {
  let anchor=''
  try{anchor=decodeURIComponent(url.hash.slice(1))}catch{/* 非法编码忽略，仍能打开页面。 */}
  if(/^[a-z][a-z0-9-]{0,70}$/.test(anchor))state.anchor=anchor
- state.explorations=(url.searchParams.get('explore')??'').split(',').filter(s=>['landscape','countries','women','sports','lab','quality','body-context','journey-index','journey-waiting','profiles','lab-counts','host-more','quality-identity'].includes(s))
+ state.explorations=(url.searchParams.get('explore')??'').split(',').filter(s=>['landscape','countries','lab','journey-index','journey-waiting','lab-counts'].includes(s))
  Object.assign(state,readLocation(url,/^[a-z][a-z0-9-]{0,70}$/.test(anchor)?anchor:''))
  return state
 }

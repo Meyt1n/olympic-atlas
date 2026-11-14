@@ -52,7 +52,6 @@ const cname=(noc:string)=>nameOf(props.d,noc)
   <section id="forecast-lens" class="atlas-module forecast-lens" aria-labelledby="forecast-title">
     <div class="atlas-module-heading">
       <div><p class="eyebrow">探索性附录 / HISTORICAL BASELINE</p><h3 id="forecast-title">历史外推，能超过最简单的基线吗？</h3></div>
-      <p>先与“沿用上次参赛成绩”比较，再展开2028估计。每队最多三次既往参赛按1:2:3加权，所有回测仅使用目标届之前的数据。</p>
     </div>
     <div v-if="!forecast" class="empty-state">当前快照未包含预测结果。</div>
     <template v-else>
@@ -70,13 +69,13 @@ const cname=(noc:string)=>nameOf(props.d,noc)
         <div><strong>×{{forecast.hostBoost.factor}}</strong><span>东道主乘数（{{forecast.hostBoost.windows}}窗口中位）</span></div>
       </div>
       <p class="small-note forecast-range-note">80%中央经验范围的命中率仅在 {{num(backtest.intervalPairs)}} 个可构造范围的队次上评估；范围越宽也越容易覆盖实际值。结合上方点误差与朴素基线判断，避免把范围命中率当成具体赛果的准确率。</p>
-      <details class="data-details forecast-outlook"><summary>展开2028基线、经验范围与方法限制</summary>
+      <section class="data-details forecast-outlook" aria-labelledby="forecast-outlook-title">
+      <h4 id="forecast-outlook-title" class="exploration-heading">2028基线、经验范围与方法限制</h4>
       <div class="analysis-split">
         <div>
-          <p class="eyebrow">怎么读这张图</p>
           <h3>先看过去的误差，再看2028。</h3>
           <p v-if="usa">美国最近参赛的加权基线为 {{usa.baseline}} 枚，乘以东道主乘数得到 {{usa.prediction}} 枚，80%中央经验范围为 {{usa.lo10}}–{{usa.hi90}} 枚。这是历史外推，尚未吸收2028赛程与参赛名单变化。</p>
-          <p class="small-note">10%至90%分位覆盖中央80%的校准误差；滚动命中率是在 {{num(backtest.intervalPairs)}} 个可构造范围的队次上实测，二者含义不同。范围不保证未来有80%概率落入。</p>
+          <p class="small-note">10%至90%分位覆盖中央80%的校准误差；滚动命中率是在 {{num(backtest.intervalPairs)}} 个可构造范围的队次上实测，二者含义不同。</p>
           <details class="method-details"><summary>方法、假设与验证</summary>
             <p>{{forecast.definition}}</p>
             <p>{{forecast.method}}</p>
@@ -85,18 +84,19 @@ const cname=(noc:string)=>nameOf(props.d,noc)
             <div class="forecast-validation"><span v-for="r in backtest.validation" :key="r.year" :title="`校准资料最晚${r.trainingLastYear??'无'}年；${r.intervalPairs}个范围`">{{r.year}} <b>{{r.coverage80===null?'热身':(r.coverage80*100).toFixed(0)+'%'}}</b></span></div>
           </details>
         </div>
-        <Chart reading="横条是2028基线预测，美国橙色条含东道主乘数；两侧细竖线是10%至90%分位对应的80%中央经验范围。所有队共用历史误差分位，范围宽度随预测量成比例变化，不是各队单独估计的风险。" interaction="触碰查看 2024 实际、基线与范围" :option="chart" label="2028 洛杉矶奖牌基线预测 · 前十二" :height="360" :min-width="560" source="历史奖牌表与巴黎政府结果 · 仅过去届次滚动验证 · 不含赛程变化"/>
+        <Chart :interaction="false" :option="chart" label="2028 洛杉矶奖牌基线预测 · 前十二" :height="360" :min-width="560" source="历史奖牌表与巴黎政府结果 · 仅过去届次滚动验证 · 不含赛程变化"/>
       </div>
-      <details class="data-details"><summary>查看前八名预测明细</summary>
-        <AtlasTable title="历史外推 · 基线与经验区间" kicker="OUTLOOK / EXPLORATORY" meta="枚 · 前8队" :min-width="800" note="2028是探索性估计；与2024实际结果分列，不是已发生的赛果。"><table role="table" class="table-fixed">
+      <section class="data-details" aria-labelledby="forecast-table-title">
+        <h4 id="forecast-table-title" class="exploration-heading">前八名预测明细</h4>
+        <AtlasTable title="历史外推 · 基线与经验区间" kicker="OUTLOOK / EXPLORATORY" meta="枚 · 前8队" :min-width="800"><table role="table" class="table-fixed">
           <thead><tr><th>代表团</th><th data-numeric>2024实际 / 枚</th><th data-numeric>基线 / 枚</th><th data-numeric>2028预测 / 枚</th><th data-numeric>80%中央经验范围 / 枚</th><th>备注</th></tr></thead>
           <tbody><tr v-for="r in rowsTop" :key="r.noc">
             <td class="table-key">{{cname(r.noc)}} <small>{{r.noc}}</small></td><td data-numeric>{{r.total2024}}</td><td data-numeric>{{r.baseline}}</td><td data-numeric class="table-key">{{r.prediction}}</td><td data-numeric class="table-interval">{{r.lo10}} – {{r.hi90}}</td>
             <td><span class="table-status table-status--note">{{r.hostBoost?'东道主乘数':'—'}}</span></td>
           </tr></tbody>
         </table></AtlasTable>
-      </details>
-      </details>
+      </section>
+      </section>
     </template>
   </section>
 </template>

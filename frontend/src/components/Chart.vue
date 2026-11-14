@@ -5,8 +5,8 @@ import {Download,Maximize2,X,RotateCcw} from 'lucide-vue-next'
 import {CHART_FONT_FAMILY,NUMERIC_FAMILY,embedSvgNumerals} from '../typography'
 import {fitChart} from '../chartPresentation'
 import {liquidChart,liquidChartIdentity} from '../liquidCharts'
-const props=withDefaults(defineProps<{option:any;label:string;height?:number;source?:string;reading?:string;interaction?:string;minWidth?:number;compact?:boolean}>(),{height:350,source:'赛题 CSV · 排除1906 · 记录口径',minWidth:0,compact:false})
-const emit=defineEmits<{select:[params:any]}>()
+const props=withDefaults(defineProps<{option:any;label:string;height?:number;source?:string;reading?:string;interaction?:string|false;minWidth?:number;compact?:boolean}>(),{height:350,source:'赛题 CSV · 排除1906 · 记录口径',interaction:undefined,minWidth:0,compact:false})
+const emit=defineEmits<{select:[params:any];ready:[instance:echarts.ECharts]}>()
 const el=ref<HTMLElement>();let chart:echarts.ECharts|undefined;let observer:ResizeObserver|undefined
 const dialog=ref<HTMLDialogElement>(),expandedEl=ref<HTMLElement>();let expandedChart:echarts.ECharts|undefined
 const scroll=ref<HTMLElement>(),scrollable=ref(false)
@@ -42,6 +42,7 @@ function initialize(){
  chart=echarts.init(el.value!,undefined,{renderer:'svg'})
  update()
  chart.on('click',p=>emit('select',p))
+ emit('ready',chart)
  visibility?.disconnect()
 }
 onMounted(()=>{
@@ -54,7 +55,7 @@ onMounted(()=>{
 })
 watch(()=>props.option,()=>nextTick(update),{deep:true})
 onBeforeUnmount(()=>{visibility?.disconnect();observer?.disconnect();chart?.dispose();expandedChart?.dispose()})
-async function expand(){dialog.value?.showModal();await nextTick();expandedChart=echarts.init(expandedEl.value!,undefined,{renderer:'svg'});expandedChart.setOption(options(expandedChart,true));expandedChart.on('click',p=>emit('select',p));observer?.observe(expandedEl.value!)}
+async function expand(){dialog.value?.showModal();await nextTick();expandedChart=echarts.init(expandedEl.value!,undefined,{renderer:'svg'});expandedChart.setOption(options(expandedChart,true));expandedChart.on('click',p=>emit('select',p));emit('ready',expandedChart);observer?.observe(expandedEl.value!)}
 function close(){if(expandedEl.value)observer?.unobserve(expandedEl.value);expandedChart?.dispose();expandedChart=undefined;dialog.value?.close()}
 function restore(){chart?.dispatchAction({type:'restore'})}
 async function download(){
@@ -74,13 +75,14 @@ async function download(){
  const svg=doc.documentElement,w=chart.getWidth(),h=chart.getHeight();
  const context=document.createElement('canvas').getContext('2d')!
  function wrap(value:string,size:number){context.font=`${size}px ${CHART_FONT_FAMILY}`;const lines:string[]=[];let line='';for(const char of Array.from(value)){if(char==='\n'||(line&&context.measureText(line+char).width>w-24)){lines.push(line);line=char==='\n'?'':char}else line+=char}if(line)lines.push(line);return lines}
- const titles=wrap(props.label,15),sources=wrap(props.source+(version.value?' · 数据版本 '+version.value:''),12),top=20+titles.length*22,total=top+h+22+sources.length*18
+ const sourceWithVersion=[props.source,version.value&&'数据版本 '+version.value].filter(Boolean).join(' · ')
+ const titles=wrap(props.label,15),sources=wrap(sourceWithVersion,12),top=20+titles.length*22,total=top+h+22+sources.length*18
  const group=doc.createElementNS('http://www.w3.org/2000/svg','g');group.setAttribute('transform',`translate(0 ${top})`);
  while(svg.firstChild)group.appendChild(svg.firstChild);svg.appendChild(group);
  svg.setAttribute('width',String(w));svg.setAttribute('height',String(total));svg.setAttribute('viewBox',`0 0 ${w} ${total}`);
  const background=doc.createElementNS('http://www.w3.org/2000/svg','rect');background.setAttribute('width',String(w));background.setAttribute('height',String(total));background.setAttribute('fill','#faf8f2');svg.prepend(background)
  for(const [lines,y,size,step] of [[titles,25,15,22],[sources,top+h+20,12,18]] as const)lines.forEach((text,index)=>{const t=doc.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x','12');t.setAttribute('y',String(y+index*step));t.setAttribute('fill','#253e32');t.setAttribute('font-family',CHART_FONT_FAMILY);t.setAttribute('font-size',String(size));t.textContent=text;svg.appendChild(t)})
- for(const [tag,value] of [['title',props.label],['desc',(props.reading??'')+'；'+props.source],['metadata',JSON.stringify({url:location.href,version:version.value})]]){const node=doc.createElementNS('http://www.w3.org/2000/svg',tag!);node.textContent=value!;svg.prepend(node)}
+ for(const [tag,value] of [['title',props.label],['desc',[props.reading,props.source].filter(Boolean).join('；')],['metadata',JSON.stringify({url:location.href,version:version.value})]]){const node=doc.createElementNS('http://www.w3.org/2000/svg',tag!);node.textContent=value!;svg.prepend(node)}
  await embedSvgNumerals(svg);
  const serialized=new XMLSerializer().serializeToString(svg)
  if(new DOMParser().parseFromString(serialized,'image/svg+xml').querySelector('parsererror'))throw Error('导出文件未通过格式检查')
@@ -106,13 +108,13 @@ defineExpose({getInstance:()=>chart})
    <i :style="{background:'linear-gradient(90deg,'+colourScale.inRange.color.join(',')+')'}"></i>
    <span>{{colourScale.text?.[0]??colourScale.max}}</span>
   </div>
-  <p class="chart-action"><span v-if="scrollable">← 横向滑动可看全图 → · </span>{{interaction||'触碰图形查看数值 · 右上角可放大'}}</p>
-  <p class="chart-source">{{source}}</p>
+  <p v-if="interaction!==false" class="chart-action"><span v-if="scrollable">← 横向滑动可看全图 → · </span>{{interaction||'触碰图形查看数值 · 右上角可放大'}}</p>
+  <p v-if="source" class="chart-source">{{source}}</p>
   <p v-if="exportError" class="api-error" role="alert">{{exportError}}</p>
   <dialog ref="dialog" class="chart-dialog" @cancel="close" @click="($event.target===dialog)&&close()">
    <div class="modal-heading"><h2>{{label}}</h2><button class="icon-button" @click="close" aria-label="关闭放大图表"><X :size="22"/></button></div>
    <p v-if="reading" class="chart-reading">{{reading}}</p>
-   <div ref="expandedEl" class="expanded-chart" role="img" :aria-label="label+'放大视图'"></div><p class="chart-source">{{source}}</p>
+   <div ref="expandedEl" class="expanded-chart" role="img" :aria-label="label+'放大视图'"></div><p v-if="source" class="chart-source">{{source}}</p>
   </dialog>
  </figure>
 </template>

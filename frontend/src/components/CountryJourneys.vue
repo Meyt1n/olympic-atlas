@@ -57,23 +57,29 @@ const pageCount = computed(() => Math.max(1, Math.ceil(results.value.length / pa
 function thumbnail(row: Journey, sharedMax?: number) {
   const totals = row.points.map(value => value ? medalTotal(value) : null)
   const max = sharedMax ?? Math.max(1, ...totals.map(value => value ?? 0))
+  const location = (index: number) => ({x: 4 + index * 144 / Math.max(1, totals.length - 1), y: 37 - (totals[index] ?? 0) / max * 32})
   let drawing = false
   const path = totals.map((value, index) => {
     if (value === null) {
       drawing = false
       return ''
     }
-    const xy = `${(4 + index * 144 / (totals.length - 1)).toFixed(1)},${(37 - value / max * 32).toFixed(1)}`
+    const {x, y} = location(index)
+    const xy = `${x.toFixed(1)},${y.toFixed(1)}`
     const segment = (drawing ? 'L' : 'M') + xy
     drawing = true
     return segment
   }).join('')
   const firstIndex = row.points.findIndex(value => value !== null)
   const winIndex = totals.findIndex(value => (value ?? 0) > 0)
-  const location = (index: number) => ({x: 4 + index * 144 / (totals.length - 1), y: 37 - (totals[index] ?? 0) / max * 32})
-  return {row, path, start: location(firstIndex), win: winIndex >= 0 ? location(winIndex) : null}
+  return {row, path, max, start: location(firstIndex), win: winIndex >= 0 ? location(winIndex) : null}
 }
 const thumbnails = computed(() => results.value.slice((page.value - 1) * pageSize, page.value * pageSize).map(row => thumbnail(row)))
+const middleEdition = computed(() => {
+  const years = data.value?.years ?? []
+  const index = Math.floor((years.length - 1) / 2)
+  return years.length > 2 ? {year: years[index], fraction: index / (years.length - 1)} : null
+})
 const profiles = computed<ProfileCase[]>(() => {
   const teams = selectedProfiles.flatMap(profile => {
     const row = data.value?.teams.find(team => team.noc === profile.noc)
@@ -241,7 +247,7 @@ function inspect() {
             <small>{{ team.firstMedalEdition ? `第 ${team.firstMedalEdition} 次参赛获奖` : '统计至巴黎 2024' }}</small>
           </article>
         </div>
-        <Chart reading="横轴为届次，纵轴为所选类别的奖牌枚数。圆点标示首秀，菱形标示首奖；断点表示未见参赛证据。" interaction="点击年份查看当届金银铜明细 · 拖动滑块缩放历史区间" :option="chart" :label="team.name+' · 历届夏奥奖牌走势'" :height="320"
+        <Chart interaction="点击年份查看当届金银铜明细 · 拖动滑块缩放历史区间" :option="chart" :label="team.name+' · 历届夏奥奖牌走势'" :height="320"
           source="奖牌 / 枚 · 历史奖牌表与巴黎政府结果 · 圆点为首秀、菱形为首奖 · 断点表示未见参赛证据"
           @select="pickPoint"/>
         <div class="journey-stations" role="group" aria-label="查看各届参赛和奖牌状态">
@@ -263,7 +269,7 @@ function inspect() {
         <details class="method-details journey-method">
           <summary>查看逐届明细与统计口径</summary>
           <p>参赛状态综合赛题CSV与历史奖牌表核定，奖牌数统一用「枚」（团体按小项结果计一枚）。1956年合并墨尔本与斯德哥尔摩，东京沿用届次年份2020。</p>
-          <p>缺少参赛证据时留空，有参赛证据且未获奖时记0。早期混合代表队单列；黎巴嫩LIB/LBN与难民代表团ROT/EOR的同队代码已对齐，其余历史代表团保留原代码。</p>
+          <p>缺少参赛证据时留空，有参赛证据且未获奖时记0。</p>
           <p class="story-links"><a :href="data.sources.historical" target="_blank" rel="noreferrer">历史奖牌表 <ArrowUpRight :size="12"/></a><a :href="data.sources.paris" target="_blank" rel="noreferrer">巴黎政府结果 <ArrowUpRight :size="12"/></a></p>
           <AtlasTable :title="team.name+' · 逐届奖牌账本'" kicker="JOURNEY / EDITION INDEX" meta="奖牌 / 枚 · 实际举办届次" :active-row="year" :min-width="570" note="圆点标首秀、菱形标首奖；「—」为未见参赛证据，0为参赛无奖。">
             <table role="table">
@@ -290,7 +296,6 @@ function inspect() {
                 <article v-else class="followup-stop pending"><small>之后第 {{index+1}} 次实际参赛</small><strong>待观察</strong><span>截至2024无后续观测</span></article>
               </template>
             </div>
-            <p class="scope-note" aria-live="polite">已观察 {{team.followup.observed}} / 2 次后续参赛。{{team.followup.complete ? (team.followup.awardedAgain ? '至少一次再次获奖；可继续沿时间轴看项目是否延续。' : '两次参赛均未获奖；这描述结果，不解释原因。') : '观察不足，暂不判定是否持续。历史代表团保留原代码，不接入继承队伍。'}}<template v-if="team.followup.absentYears.length">检索中跳过 {{team.followup.absentYears.join('、')}} 年：未见参赛证据，不作0枚处理。</template></p>
           </template>
         </section>
         <AthleteRoute v-if="athlete && team.noc === athlete.noc" :story="athlete"/>
@@ -307,7 +312,7 @@ function inspect() {
       <div class="journey-index">
         <div class="atlas-module-heading">
           <div><p class="eyebrow">代表团图集 / {{ data.teams.length }} 条轨迹</p><h4>232 支代表团的百年轨迹</h4></div>
-          <p>微型折线图按各队历史峰值独立缩放，点击任一卡片可展开该队逐届奖牌明细。</p>
+          <p>横轴为夏奥届次，纵轴为奖牌总数（枚），各队独立缩放。点击卡片查看逐届明细。</p>
         </div>
         <div class="journey-controls">
           <label class="control-group">查找代表团<input v-model="query" type="search" placeholder="输入名称或代码" aria-label="搜索代表团"/></label>
@@ -318,14 +323,25 @@ function inspect() {
         </div>
         <div v-if="thumbnails.length" class="journey-grid">
           <button v-for="item in thumbnails" :key="item.row.noc" class="journey-thumbnail" :aria-pressed="team.noc === item.row.noc"
-            :aria-label="`查看${item.row.name}的奥运时间轴`" @click="openJourney(item.row.noc)">
+            :aria-label="`查看${item.row.name}的奥运时间轴`"
+            :aria-description="`${data.years[0]} 至 ${data.years.at(-1)} 年，纵轴范围为 0 至 ${item.max} 枚`" @click="openJourney(item.row.noc)">
             <span><strong>{{ item.row.name }}</strong><small>{{ item.row.noc }}</small></span>
-            <svg viewBox="0 0 152 42" preserveAspectRatio="none" aria-hidden="true">
-              <path class="spark-baseline" d="M4 37H148"/>
-              <path class="spark-line" :d="item.path"/>
-              <circle :cx="item.start.x" :cy="item.start.y" r="2.8" class="spark-debut"/>
-              <circle v-if="item.win" :cx="item.win.x" :cy="item.win.y" r="3.1" class="spark-medal"/>
-            </svg>
+            <span class="journey-thumbnail-chart" aria-hidden="true">
+              <span class="spark-values"><span>{{ item.max }}</span><span>0</span></span>
+              <svg viewBox="4 5 144 32" preserveAspectRatio="none">
+                <path class="spark-guide" d="M4 5H148"/>
+                <path class="spark-axis" d="M4 5V37H148M148 37v2"/>
+                <path v-if="middleEdition" class="spark-axis spark-middle-tick" :d="`M${4 + middleEdition.fraction * 144} 37v2`"/>
+                <path class="spark-line" :d="item.path"/>
+                <circle :cx="item.start.x" :cy="item.start.y" r="2.8" class="spark-debut"/>
+                <circle v-if="item.win" :cx="item.win.x" :cy="item.win.y" r="3.1" class="spark-medal"/>
+              </svg>
+              <span class="spark-years">
+                <span>{{ data.years[0] }}</span>
+                <span v-if="middleEdition" class="spark-middle-year" :style="{left: `${middleEdition.fraction * 100}%`}">{{ middleEdition.year }}</span>
+                <span>{{ data.years.at(-1) }}</span>
+              </span>
+            </span>
             <span class="journey-thumbnail-notes">首秀 {{ item.row.debut }} <i></i>{{ item.row.firstMedal ? '首奖 '+item.row.firstMedal : '尚未获奖' }}</span>
           </button>
         </div>

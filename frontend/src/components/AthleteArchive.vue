@@ -66,6 +66,5 @@ function follow(row:Athlete,id:string){
         <p class="story-links"><a :href="athlete.source.url" target="_blank" rel="noreferrer">{{athlete.source.label}} ↗</a></p>
       </article>
     </div>
-    <p class="chart-source">仅展示逐人核验的小样本。原始姓名与player_id用于定位赛题CSV明细，跨届赛历依据所列协会与赛果资料核定。</p>
   </section>
 </template>

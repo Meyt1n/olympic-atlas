@@ -14,8 +14,7 @@ const cases=[
  {id:'mapping',url:'/countries?explore=body-context',selector:'.body-mapping .atlas-table',open:'.body-mapping>summary'},
  {id:'journeys',url:'/countries?tab=journey&noc=FIJ',selector:'.journey-method .atlas-table',open:'.journey-method>summary'},
  {id:'efficiency',url:'/insights#efficiency-lens',selector:'#efficiency-lens .atlas-table'},
- {id:'forecast',url:'/insights?tab=forecast',selector:'#forecast-lens .atlas-table',open:['#forecast-lens>.forecast-outlook>summary','#forecast-lens .forecast-outlook .data-details>summary']},
- {id:'names',url:'/methods#name-traps',selector:'#name-traps .atlas-table',open:'#name-traps .data-details>summary'},
+ {id:'forecast',url:'/insights?tab=forecast',selector:'#forecast-lens .atlas-table'},
 ];
 (async()=>{
  const browser=await chromium.launch({headless:true,...(process.platform==='win32'?{channel:'msedge'}:{})});

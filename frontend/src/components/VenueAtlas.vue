@@ -15,7 +15,6 @@ const story = computed(() => props.cases.find(item => item.year === selected.val
   <section id="venue-atlas" class="atlas-module venue-atlas" aria-labelledby="venue-title">
     <div class="atlas-module-heading">
       <div><p class="eyebrow">主办地与赛场 / WHERE THE GAMES HAPPENED</p><h3 id="venue-title">同一届奥运，另一座赛场。</h3></div>
-      <p>对照主办城市、比赛地点和课程数据的 City 字段。点选一个案例，再打开对应原始记录。</p>
     </div>
     <div class="route-picks" role="group" aria-label="选择跨城赛场案例">
       <button v-for="item in cases" :key="item.year" :aria-pressed="selected === item.year"

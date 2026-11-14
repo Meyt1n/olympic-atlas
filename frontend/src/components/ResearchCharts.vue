@@ -51,26 +51,35 @@ const taxonomyChart=computed(()=>({color:[colors[1],colors[0]],tooltip:{trigger:
   </template>
   <template v-if="section==='countries'">
    <div class="subsection-title"><h3>核心代表团的优势项目矩阵</h3><div class="segmented"><button :class="{selected:heatMode==='share'}" @click="heatMode='share'">队内份额</button><button :class="{selected:heatMode==='count'}" @click="heatMode='count'">数量</button></div></div>
-   <Chart reading="行代表团、列代表项目，色深对应队内份额或获奖数量。" interaction="点击单元格联动代表团与项目 · 底部色尺标示数值区间" :min-width="760" :option="countryHeat" :label="year+' 年八国项目结构热力图'" :height="360" :source="(official?'政府奖牌':'CSV获奖记录')+' · 深浅按所选指标 · 未参赛整行留白 · 点击格子联动代表团与项目'" @select="pick"/>
+   <Chart :interaction="false" :min-width="760" :option="countryHeat" :label="year+' 年八国项目结构热力图'" :height="360" :source="(official?'政府奖牌':'CSV获奖记录')+' · 深浅按所选指标 · 未参赛整行留白 · 点击格子联动代表团与项目'" @select="pick"/>
    <div class="subsection-title"><h3>{{cname(country)}}的历届双队对照</h3><div class="comparison-controls"><label>对照代表团<select v-model="comparison" aria-label="对照代表团"><option v-for="noc in data.meta.focus" :value="noc">{{cname(noc)}}</option></select></label><div class="segmented"><button :class="{selected:measure==='share'}" @click="measure='share'">当届份额</button><button :class="{selected:measure==='count'}" @click="measure='count'">获奖记录</button></div></div></div>
-   <Chart reading="双线对比所选代表团与对照代表团的历届获奖记录份额或绝对条数。" interaction="拖动滑块缩放时期 · 点击年份切换全局届次" :option="compareTrend" :label="cname(country)+'与'+cname(comparison)+'的逐届走势对照'" :height="300" source="赛题 CSV 获奖记录 · 默认展示1984年以来 · 点击图例可显隐曲线" @select="pickTime"/>
+   <Chart interaction="拖动滑块缩放时期 · 点击年份切换全局届次" :option="compareTrend" :label="cname(country)+'与'+cname(comparison)+'的逐届走势对照'" :height="300" source="赛题 CSV 获奖记录 · 默认展示1984年以来 · 点击图例可显隐曲线" @select="pickTime"/>
   </template>
   <template v-if="section==='women'">
    <p v-if="apiError" class="api-error" role="alert">{{apiError}}</p>
-   <div class="chart-grid"><Chart reading="行代表团、列代表项目，色深表示该单元格内女性参赛记录所占比例（空白为无参赛记录）。" interaction="点击单元格联动代表团与项目 · 色尺范围 0—100%" :min-width="700" :option="womenProjects" :label="year+' 年代表团×项目的女性参赛记录占比'" :height="360" source="核心八国 × 当届参赛记录最多的14个研究项目组 · 空白为无参赛记录，灰色为女性占比0%" @select="pick"/><Chart reading="展示四个代表性届次中明确带有 Women's 标签的小项种类数（2020与2024年因标签泛化未纳入）。" :option="womenEvents" label="含明确女性标签的小项数量变化（1900–2016代表届次）" :height="360" source="原始Event文本统计，截至2016年 · 近两届标签泛化未接入 · 不反推混合或开放项目"/></div>
+   <div class="chart-grid">
+    <Chart interaction="点击单元格联动代表团与项目 · 色尺范围 0—100%" :min-width="700" :option="womenProjects" :label="year+' 年代表团×项目的女性参赛记录占比'" :height="360" source="核心八国 × 当届参赛记录最多的14个研究项目组 · 空白为无参赛记录，灰色为女性占比0%" @select="pick"/>
+    <Chart :option="womenEvents" label="含明确女性标签的小项数量变化（1900–2016代表届次）" :height="360" source="原始Event文本统计，截至2016年 · 近两届标签泛化未接入" :interaction="false"/>
+   </div>
   </template>
   <template v-if="section==='sports'">
    <div class="subsection-title"><h3>奥运项目的存续与新陈代谢</h3><div class="segmented"><button :class="{selected:sportMode==='recent'}" @click="sportMode='recent'">2024在场项目</button><button :class="{selected:sportMode==='historic'}" @click="sportMode='historic'">2024未见记录项目</button></div></div>
    <Chart reading="行代表项目、列代表届次，着色表示该届有参赛记录。可切换2024有记录与仅历史见记录的项目组。" interaction="点击单元格联动届次与项目" :min-width="820" :option="sportPresence" label="百年奥运项目存续矩阵" :height="460" source="按CSV参赛记录绘制 · 记录出现不等于正式加入或退出赛程 · 点击单元格联动届次与项目" @select="pick"/>
-   <Chart reading="每条为所选项目的获奖代表团，条长表示当届奖牌枚数或成员获奖记录条数，单位见横轴。" interaction="点击横条选择代表团" :option="sportWinners" :label="year+' 年'+sname(sport)+'获奖代表团分布'" :height="315" :source="(official?'政府奖牌 / 枚':'CSV获奖记录 / 条')+' · 点击条形选择代表团；无获奖记录时为空'" @select="pick"/>
+   <Chart interaction="点击横条选择代表团" :option="sportWinners" :label="year+' 年'+sname(sport)+'获奖代表团分布'" :height="315" :source="(official?'政府奖牌 / 枚':'CSV获奖记录 / 条')+' · 点击条形选择代表团；无获奖记录时为空'" @select="pick"/>
   </template>
   <template v-if="section==='lab'">
    <div class="subsection-title"><h3>同一个总量，换一个分母。</h3><div class="segmented"><button :class="{selected:economicMeasure==='total'}" @click="economicMeasure='total'">奖牌总数</button><button :class="{selected:economicMeasure==='perMillion'}" @click="economicMeasure='perMillion'">每百万人奖牌</button></div></div>
-   <div class="chart-grid"><Chart reading="固定巴黎 2024。横轴是成员获奖记录条数除以奖牌枚数，只比较至少获得 10 枚奖牌的队伍。" :option="multipliers" label="哪些代表团的记录／奖牌比值更高？" :height="355" source="2024 · 政府结果≥10枚的代表团前十二比值 · 比值还受源数据缺口影响，不等于团队人数" @select="pick"/><Chart reading="固定巴黎 2024。横轴是人均 GDP，纵轴由上方选择奖牌总数或每百万人奖牌。对数横轴相邻大刻度相差十倍。" interaction="点击散点选择代表团 · 滑块可放大密集区" :option="gdpChart" label="经济背景的另一面 · 人均GDP与奖牌" :height="355" source="2024世界银行 · GDP为2015不变价美元 · 人均GDP对数轴 · 保留零奖牌样本" @select="pick"/></div>
+   <div class="chart-grid">
+    <Chart :option="multipliers" label="哪些代表团的记录／奖牌比值更高？" :height="355" source="2024 · 政府结果≥10枚的代表团前十二比值 · 比值还受源数据缺口影响，不等于团队人数" @select="pick"/>
+    <Chart interaction="点击散点选择代表团 · 滑块可放大密集区" :option="gdpChart" label="经济背景的另一面 · 人均GDP与奖牌" :height="355" source="2024世界银行 · GDP为2015不变价美元 · 人均GDP对数轴 · 保留零奖牌样本" @select="pick"/>
+   </div>
   </template>
   <template v-if="section==='quality'">
    <p v-if="apiError" class="api-error" role="alert">{{apiError}}</p>
-   <div class="chart-grid"><Chart reading="每条是一类问题，横轴是问题记录占对应检查范围的比例。各类问题可能重叠，不能直接相加。" :option="qualityRates" label="问题记录的覆盖率 · 分母分别标注" :height="300" source="标签不互斥 · 泛化分母为2020/2024，拼接为2024，其余为全原始数据"/><Chart reading="横轴是届次，两条线分别数原始 Sport 名称和统一研究项目。名称变化可能来自分项写法改变。" :option="taxonomyChart" label="名称变多，不等于项目同幅扩张" :height="300" source="每届原始Sport取值数与研究项目组数 · 保留映射规则，非官方项目数量" @select="pickTime"/></div>
+   <div class="chart-grid">
+    <Chart :interaction="false" :option="qualityRates" label="问题记录的覆盖率 · 分母分别标注" :height="300" source="标签不互斥 · 泛化分母为2020/2024，拼接为2024，其余为全原始数据"/>
+    <Chart :interaction="false" :option="taxonomyChart" label="名称变多，不等于项目同幅扩张" :height="300" source="每届原始Sport取值数与研究项目组数 · 保留映射规则，非官方项目数量" @select="pickTime"/>
+   </div>
   </template>
  </div>
 </template>

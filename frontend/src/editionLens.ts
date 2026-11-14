@@ -1,11 +1,11 @@
 import type {BodyMetric} from './body'
-import type {ProfileCase,VenueStory} from './olympicStories'
+import type {VenueStory} from './olympicStories'
 
 export type ResearchChapter='landscape'|'countries'|'women'|'sports'|'lab'|'quality'
 export interface ResearchContext {
   year:number;country:string;sport:string;years:number[]
   names:Record<string,string>;sports:Record<string,string>
-  profiles:ProfileCase[];venues?:VenueStory[]
+  venues?:VenueStory[]
 }
 export type MedalMetric='gold'|'total'
 export type MedalBasis='records'|'medals'

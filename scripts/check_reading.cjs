@@ -54,7 +54,8 @@ fs.mkdirSync(out,{recursive:true});
  }
  await page.locator('.body-comparison-summary').waitFor();await page.getByRole('button',{name:'完成导读',exact:true}).click();
  checks.push('六站导览覆盖数据、A–D与人体图谱');
- await go('/insights?tab=forecast','#benchmark-title');assert.match(await page.locator('.forecast-benchmark').innerText(),/2\.495/);assert.equal(await page.locator('.forecast-outlook').getAttribute('open'),null);checks.push('基线对照与预测渐进展开');
+ await go('/insights?tab=forecast','#benchmark-title');assert.match(await page.locator('.forecast-benchmark').innerText(),/2\.495/);
+ const outlook=page.locator('.forecast-outlook');assert.ok(await outlook.locator('.chart-figure').isVisible());assert.equal(await outlook.locator('.atlas-table tbody tr:visible').count(),8);checks.push('预测图与前八名明细常驻显示');
 
  for(const width of [390,320]){
   await page.setViewportSize({width,height:844});await go('/');

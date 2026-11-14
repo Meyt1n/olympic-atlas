@@ -28,7 +28,7 @@
 #app :is(.supplement-stats>article,.journey-milestones>article,.forecast-stats>div,.forecast-stats>article,.era-notes>div,.growth-endpoints>div,.lq-values>article).liquid-glass{padding:18px 20px;--glass-radius:17px}
 #app :is(.body-leaders,.body-reading,.bridge-readout,.sprint-readout,.journey-readout,.quality-mobile-picker,.evidence-boundary).liquid-glass{padding:22px}
 #app :is(.exploration-panel,.research-panel,.reading-guide).liquid-glass{padding:16px 22px;--glass-radius:18px}
-#app .liquid-glass:is(.curated-card,.trap-card,.award-event,.body-culture-card){padding:23px}
+#app .liquid-glass:is(.award-event,.body-culture-card){padding:23px}
 #app .liquid-glass:is(.map-lens-edition,.followup-stop){padding:15px;--glass-radius:16px}
 #app .liquid-glass:is(.growth-summary,.audit-comparison){padding:22px}
 #app .liquid-glass:is(.athlete-index>button,.map-team-list>button){--glass-radius:14px}
@@ -174,7 +174,7 @@
 }
 @media(max-width:380px){
   #app .chart-heading{flex-wrap:wrap}.chart-title{flex-basis:100%}#app .chart-figure .chart-tools{margin-left:auto;margin-top:-2px}
-  #app .liquid-glass:is(.curated-card,.trap-card,.award-event,.body-culture-card){padding:18px}
+  #app .liquid-glass:is(.award-event,.body-culture-card){padding:18px}
   #app .cover-start--closing{padding:19px}
 }
 @media(prefers-reduced-motion:reduce){

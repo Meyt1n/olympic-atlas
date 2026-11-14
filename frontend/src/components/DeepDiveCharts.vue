@@ -31,15 +31,14 @@ const hostChart=computed(()=>({tooltip:{trigger:'axis',valueFormatter:(v:number)
   </template>
   <template v-if="section==='countries'">
    <p v-if="!deep.focus.includes(country)" class="small-note">当前代表团不在13支核心比较样本内，下图默认展示中国数据；其他画像仍保留当前选择。</p>
-   <div class="editorial-aside violet"><span>视角转换 / 02</span><h3>哪些代表团的夺牌结构最为接近？</h3><p>在选定的13支代表团中，英国与荷兰的2024年项目奖牌份额重叠约59.9%。这描述项目份额的相似程度，不表示实力、文化或训练制度相同。</p></div>
-   <div class="chart-grid"><Chart reading="固定巴黎 2024。矩阵色深表示两队各项目奖牌份额的重叠比例（对角线自身对照为100%）。" interaction="点击非对角线单元格切换对照组合" :min-width="470" :option="similarityChart" label="2024核心代表团夺牌结构重叠矩阵" :height="355" source="政府奖牌口径 · 重叠度＝Σ各项目组份额较小值 · 点击非对角单元格切换对照" @select="selectPair"/><div><div class="comparison-controls deep-controls"><span>{{cname(chosen)}} 对照</span><select v-model="neighbor" aria-label="项目构成对照国家"><option v-for="n in deep.focus.filter((n:string)=>n!==chosen)" :value="n">{{cname(n)}}</option></select></div><Chart reading="两条分别表示两队巴黎2024奖牌构成，总长各为100%。按两队合计奖牌数选前八项目组分色，其余归入灰色。" :option="pairChart" label="两队项目奖牌份额对比" :height="305" source="政府奖牌口径 · 展示两队合计前八大项目组＋其他"/></div></div>
+   <div class="editorial-aside violet"><span>视角转换</span><h3>哪些代表团的夺牌结构最为接近？</h3></div>
+   <div class="chart-grid"><Chart :interaction="false" :min-width="470" :option="similarityChart" label="2024核心代表团夺牌结构重叠矩阵" :height="355" source="政府奖牌口径 · 重叠度＝Σ各项目组份额较小值 · 点击非对角单元格切换对照" @select="selectPair"/><div><div class="comparison-controls deep-controls"><span>{{cname(chosen)}} 对照</span><select v-model="neighbor" aria-label="项目构成对照国家"><option v-for="n in deep.focus.filter((n:string)=>n!==chosen)" :value="n">{{cname(n)}}</option></select></div><Chart :interaction="false" :option="pairChart" label="两队项目奖牌份额对比" :height="305" source="政府奖牌口径 · 展示两队合计前八大项目组＋其他"/></div></div>
    <div class="subsection-title"><h3>跨届夺牌结构的自我延续度</h3><div class="comparison-controls"><label>比较届次<select v-model="interval" aria-label="项目延续比较届次"><option value="2016-2024">2016 → 2024</option><option value="2012-2016">2012 → 2016</option></select></label><label>两届最少记录<select v-model.number="minSample" aria-label="项目延续最小样本"><option :value="20">至少20条记录</option><option :value="1">包含小样本</option></select></label></div></div>
-   <Chart reading="条长表示同一代表团在两个届次间各项目获奖份额的重叠比例（100%代表结构完全一致）。" interaction="上方切换届次区间与样本门槛 · 点击横条选择代表团" :option="retentionChart" label="代表团跨届夺牌结构重叠度" :height="340" source="CSV获奖记录 · 重叠度＝Σ两届项目份额较小值 · 分组、团体计数与小样本均会影响结果" @select="selectCountry"/>
-   <p class="small-note">小样本的重叠度易受少量记录变化影响：印度2016年仅2条获奖记录，2016→2024重叠约4.5%，不能据此判断全面战略转向。默认过滤任一届少于20条记录的样本。</p>
+   <Chart interaction="上方切换届次区间与样本门槛 · 点击横条选择代表团" :option="retentionChart" label="代表团跨届夺牌结构重叠度" :height="340" source="CSV获奖记录 · 重叠度＝Σ两届项目份额较小值 · 分组、团体计数与小样本均会影响结果" @select="selectCountry"/>
   </template>
   <template v-if="section==='lab'">
-   <div class="editorial-aside gold"><span>换个视角 / 03</span><h3>主场之后，增长能留下吗？</h3><p>九个完整三届窗口中，七个在主办届达到记录份额峰值；英国和巴西是反例。先展示例外，再讨论可能机制。</p></div>
-   <Chart reading="每条线是一届东道主案例，比较相邻三届的获奖记录份额。纵轴分母为各届全球获奖记录总量。" interaction="点击图例可隐藏系列 · 点击图例可单看某条线" :option="hostChart" label="东道主的三届窗口 · 上一届—主办届—下一届" :height="355" source="1988—2020九个完整窗口；获奖记录份额；不含缺少后届的2024；描述观察，不作因果识别" @select="selectCountry"/>
+   <div class="editorial-aside gold"><span>换个视角</span><h3>主场之后，增长能留下吗？</h3><p>九个完整三届窗口中，七个在主办届达到记录份额峰值；英国和巴西是反例。先展示例外，再讨论可能机制。</p></div>
+   <Chart :interaction="false" :option="hostChart" label="东道主的三届窗口 · 上一届—主办届—下一届" :height="355" source="1988—2020九个完整窗口；获奖记录份额；不含缺少后届的2024" @select="selectCountry"/>
   </template>
  </div>
 </template>
