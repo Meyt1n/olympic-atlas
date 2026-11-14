@@ -3,13 +3,13 @@ export interface Topic {id:string;label:string;description:string}
 export interface AtlasPage {id:PageId;path:string;anchor:string;label:string;question:string;art:string;topics:Topic[]}
 export const pages:AtlasPage[]=[
  {id:'home',path:'/',anchor:'intro',label:'首页',question:'从一个问题出发，重读百年奥运。',art:'cover-sports',topics:[]},
- {id:'landscape',path:'/medals',anchor:'landscape',label:'奖牌版图',question:'谁在领奖台上，榜单如何更替？',art:'chapter-medals',topics:[
+ {id:'landscape',path:'/medals',anchor:'landscape',label:'奖牌格局',question:'谁在领奖台上，榜单如何更替？',art:'chapter-medals',topics:[
   {id:'overview',label:'榜单与累计',description:'选择届次与统计口径，对照当届排名与历史累计。'},
   {id:'compare',label:'名次为何换位',description:'对照成员记录与奖牌枚数，按项目拆解名次差异。'},
   {id:'supply',label:'奖牌供给与增长',description:'从全球奖池到本队份额，分解颁发总量与国家奖牌变化。'},
   {id:'history',label:'百年追逐',description:'逐届播放百年榜单，按需展开历史排名与参赛覆盖。'},
   {id:'map',label:'奖牌地图',description:'按区域定位代表团，进入其奥运时间轴。'}]},
- {id:'countries',path:'/countries',anchor:'countries',label:'国家指纹',question:'每支代表团，各有怎样的竞技画像？',art:'chapter-countries',topics:[
+ {id:'countries',path:'/countries',anchor:'countries',label:'国家兴衰',question:'每支代表团，各有怎样的竞技画像？',art:'chapter-countries',topics:[
   {id:'body',label:'人体图谱',description:'对照代表团与届次，点击色块下钻项目明细，再查文化背景证据。'},
   {id:'journey',label:'首秀与首奖',description:'追踪首次亮相与首夺奖牌，再观察突破后的两次实际参赛。'},
   {id:'structure',label:'项目结构',description:'比较获奖来源、覆盖广度与分布均衡度。'},
@@ -18,7 +18,7 @@ export const pages:AtlasPage[]=[
   {id:'opportunities',label:'参与与机会',description:'区分女性人数、记录与小项机会，逐项核验巴黎329项分类。'},
   {id:'structure',label:'国家与项目',description:'对比代表团与项目的女性参与，拆解共同项目内的结构变化。'},
   {id:'age',label:'年龄画像',description:'对照历史获奖记录的年龄分布，观察项目之间的年龄结构。'}]},
- {id:'sports',path:'/sports',anchor:'sports',label:'项目之河',question:'赛场的边界，如何被一代代改写？',art:'chapter-sports',topics:[
+ {id:'sports',path:'/sports',anchor:'sports',label:'项目演化',question:'赛场的边界，如何被一代代改写？',art:'chapter-sports',topics:[
   {id:'river',label:'项目之河',description:'观察参赛记录的河流带宽，按需展开项目覆盖与获奖分布。'},
   {id:'programme',label:'小项变迁',description:'下钻举重级别调整与板球回归，区分已举办结果和未来赛程。'},
   {id:'dynasty',label:'连冠与传承',description:'追踪单一小项的连续夺金，保留历史代表团代码与数据覆盖边界。'},

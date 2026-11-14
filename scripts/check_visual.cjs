@@ -33,8 +33,8 @@ const routes=['/','/medals','/medals?tab=compare','/medals?tab=supply','/medals?
   const cta=await bounds('.cover-start .primary-button');assert.ok(cta.y+cta.height<844,'导览入口应在手机首屏');
   await page.getByLabel('展开页面导航',{exact:true}).click();assert.equal(await page.locator('.mobile-nav a').count(),7);assert.equal(await page.locator('.mobile-nav [aria-current=page]').innerText().then(t=>t.split('\n')[0]),'首页');
   assert.equal(await page.locator('main').getAttribute('inert'),'');await page.keyboard.press('Escape');assert.equal(await page.locator('.mobile-nav').count(),0);assert.ok(await page.getByLabel('展开页面导航',{exact:true}).evaluate(el=>document.activeElement===el));
-  await page.getByLabel('展开页面导航',{exact:true}).click();await page.locator('.mobile-nav a').filter({hasText:'奖牌版图'}).click();await page.locator('#landscape').waitFor();assert.equal(await page.locator('.mobile-nav').count(),0);
-  const topicNav=page.getByRole('navigation',{name:'奖牌版图内容分类'});await page.getByLabel('向后查看栏目',{exact:true}).click();assert.ok(await topicNav.evaluate(el=>el.scrollLeft>0));await topicNav.getByRole('link',{name:'奖牌地图',exact:true}).click();await page.locator('.medal-world-map').waitFor();
+  await page.getByLabel('展开页面导航',{exact:true}).click();await page.locator('.mobile-nav a').filter({hasText:'奖牌格局'}).click();await page.locator('#landscape').waitFor();assert.equal(await page.locator('.mobile-nav').count(),0);
+  const topicNav=page.getByRole('navigation',{name:'奖牌格局内容分类'});await page.getByLabel('向后查看栏目',{exact:true}).click();assert.ok(await topicNav.evaluate(el=>el.scrollLeft>0));await topicNav.getByRole('link',{name:'奖牌地图',exact:true}).click();await page.locator('.medal-world-map').waitFor();
   const active=await topicNav.locator('[aria-current=page]').boundingBox(),nav=await topicNav.boundingBox();assert.ok(active.x>=nav.x-1&&active.x+active.width<=nav.x+nav.width+1,'所选栏目应完整露出');
 
   await go('/methods');assert.ok(await page.getByLabel('选择数据体检项目',{exact:true}).isVisible());assert.equal(await page.locator('.quality-list').isVisible(),false);

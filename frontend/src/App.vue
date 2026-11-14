@@ -9,6 +9,7 @@ import DeepDiveCharts from './components/DeepDiveCharts.vue'
 import CountryBodyAtlas from './components/CountryBodyAtlas.vue'
 import CountryJourneys from './components/CountryJourneys.vue'
 import CountryTrajectories from './components/CountryTrajectories.vue'
+import ChapterOverview from './components/ChapterOverview.vue'
 import ResearchContent from './components/ResearchContent.vue'
 import TopicNav from './components/TopicNav.vue'
 import MotionCard from './components/MotionCard.vue'
@@ -29,6 +30,7 @@ import GeopoliticsLens from './components/GeopoliticsLens.vue'
 import {defaults,readObservation,observationURL,observationKey,useLensState,type Observation} from './observation'
 import type {ProfileCase,OlympicStories} from './olympicStories'
 import type {MedalMetric,RecordsScope,ResearchChapter,ResearchContext,Selection} from './editionLens'
+import {readJson,type MedalLedgerData} from './editionLens'
 import {colors,nameOf,sportName,pct,num,baseGrid,lineOption,rankOption,fingerprintOption,riverOption} from './charts'
 
 const ReaderTools=defineAsyncComponent(()=>import('./components/ReaderTools.vue'))
@@ -108,7 +110,16 @@ async function openPage(id:PageId,tab=firstTopic(id)){
  menuOpen.value=false;active.value=observation.anchor;shareMessage.value=''
  await nextTick();window.scrollTo({top:0,behavior:'instant'})
 }
-function openTopic(tab:string){if(topicValid(page.value,tab))void openPage(page.value,tab)}
+const overviewPages:PageId[]=['landscape','countries','women','sports']
+async function openTopic(tab:string){
+ if(!topicValid(page.value,tab))return
+ const selectedPage=page.value
+ await openPage(selectedPage,tab)
+ if(overviewPages.includes(selectedPage)){
+  const navigation=document.querySelector<HTMLElement>('.chapter .topic-navigation')
+  if(navigation)scrollToSection(navigation,true)
+ }
+}
 const topicHref=(tab:string)=>pageHref(page.value,tab)
 
 const chapters=[{id:'landscape',no:'01',name:'奖牌版图'},{id:'countries',no:'02',name:'国家指纹'},{id:'women',no:'03',name:'她的奥运'},{id:'sports',no:'04',name:'项目之河'},{id:'lab',no:'05',name:'口径实验'},{id:'quality',no:'06',name:'数据体检'}] as const
@@ -164,7 +175,42 @@ const composition=computed(()=>{if(!d.value)return [];return isOfficial.value?d.
 const structure=computed(()=>{if(!d.value)return null;return isOfficial.value?d.value.officialStructures.find((r:any)=>r.noc===country.value):d.value.structures.find((r:any)=>r.year===year.value&&r.noc===country.value)})
 const countryOfficial=computed(()=>d.value?.official.find((r:any)=>r.noc===country.value))
 const parisEvidence=computed(()=>['FRA','CHN'].map(noc=>({noc,records:d.value?.countryYears.find((r:any)=>r.year===2024&&r.noc===noc)?.medalRecords,medals:d.value?.official.find((r:any)=>r.noc===noc)?.total})))
-const rankings=computed(()=>{if(!d.value)return [];const official=rankBasis.value==='official'&&year.value===2024;const rows=official?d.value.official.map((r:any)=>({...r,value:rankMetric.value==='gold'?r.gold:r.total})):d.value.countryYears.filter((r:any)=>r.year===year.value).map((r:any)=>({...r,value:rankMetric.value==='gold'?r.gold:r.medalRecords}));return rows.sort((a:any,b:any)=>b.value-a.value||a.noc.localeCompare(b.noc))})
+const rankUsesMedals=computed(()=>rankBasis.value==='official')
+const rankOfficial=computed(()=>rankUsesMedals.value&&year.value===2024)
+const historicalRankYear=computed(()=>d.value&&page.value==='landscape'&&year.value!==2024?year.value:undefined)
+const historicalRanking=ref<MedalLedgerData>()
+const rankFailure=ref(false),rankRetry=ref(0)
+watch([historicalRankYear,rankRetry],async ([edition],_,onCleanup)=>{
+ rankFailure.value=false
+ if(edition===undefined||historicalRanking.value?.year===edition)return
+ const controller=new AbortController()
+ onCleanup(()=>controller.abort())
+ try{
+  const result=await readJson<MedalLedgerData>(`/api/medal-ledger?year=${edition}&scope=edition&basis=medals&metric=total`,controller.signal)
+  if(!controller.signal.aborted)historicalRanking.value=result
+ }catch{
+  if(!controller.signal.aborted)rankFailure.value=true
+ }
+})
+const rankReady=computed(()=>!rankUsesMedals.value||rankOfficial.value||historicalRanking.value?.year===year.value)
+const overviewRankReady=computed(()=>year.value===2024||historicalRanking.value?.year===year.value)
+const overviewRankings=computed(()=>{
+ if(!d.value||!overviewRankReady.value)return []
+ const rows=year.value===2024?d.value.official:historicalRanking.value?.data??[]
+ return rows.map((row:{noc:string;total:number})=>({noc:row.noc,value:row.total}))
+  .sort((a:{noc:string;value:number},b:{noc:string;value:number})=>b.value-a.value||a.noc.localeCompare(b.noc)).slice(0,8)
+})
+const rankSource=computed(()=>rankUsesMedals.value
+ ?rankOfficial.value?'法国体育主管部门 · 巴黎 2024 小项结果':'olympicAthletes 历史奖牌表 · 1896—2020'
+ :'赛题 CSV · 排除1906 · 按所选记录数排序')
+const rankings=computed(()=>{
+ if(!d.value||!rankReady.value)return []
+ const rows=rankUsesMedals.value
+  ?rankOfficial.value?d.value.official:historicalRanking.value?.data??[]
+  :d.value.countryYears.filter((r:any)=>r.year===year.value)
+ return rows.map((r:any)=>({...r,value:rankMetric.value==='gold'?r.gold:rankUsesMedals.value?r.total:r.medalRecords}))
+  .sort((a:any,b:any)=>b.value-a.value||a.noc.localeCompare(b.noc))
+})
 const qdetail=computed(()=>d.value?.quality.find((q:any)=>q.id===qualityOpen.value))
 const sportRows=computed(()=>d.value?.flow.filter((r:any)=>r.sport===selectedSport.value)||[])
 const visibleCountries=computed(()=>d.value?.meta.focus||[])
@@ -173,10 +219,9 @@ const sensitivity=computed(()=>d.value?.sensitivity.find((r:any)=>r.noc===countr
 const opportunity=computed(()=>d.value?.opportunity.filter((r:any)=>r.year===2024)||[])
 const experiment=computed(()=>{if(!d.value)return [];return ['USA','CHN','NED','GBR','IND'].map(noc=>{const r=d.value.countryYears.find((r:any)=>r.year===2024&&r.noc===noc);const o=d.value.official.find((r:any)=>r.noc===noc);return {noc,record:experimentMetric.value==='gold'?r.gold:r.medalRecords,official:experimentMetric.value==='gold'?o.gold:o.total}})})
 const economyCoverage=computed(()=>d.value?.meta.economyCoverage)
-const rankOfficial=computed(()=>rankBasis.value==='official'&&year.value===2024)
 watch(year,()=>{if(year.value!==2024){
- if(basis.value==='official'||rankBasis.value==='official')basisMessage.value='当前届次已统一切换为成员获奖记录；巴黎专题仍固定2024。'
- basis.value='records';rankBasis.value='records'
+ if(basis.value==='official')basisMessage.value='国家项目构成已切换为成员获奖记录；巴黎专题仍固定2024。'
+ basis.value='records'
 }else basisMessage.value=''})
 watch(()=>researchOpen.value.landscape,open=>{if(!open)stopPlayback('ledger')})
 watch(country,value=>{if(!restoring)observation.journeyCountry=value})
@@ -205,10 +250,8 @@ async function jump(id:string,instant=false){
   pendingJump=undefined
   menuOpen.value=false
   const chapter=researchChapter(id)
-  if(chapter){
-    researchOpen.value[chapter]=true
-    await nextTick()
-  }
+  if(chapter)researchOpen.value[chapter]=true
+  await nextTick()
   if(revision!==jumpRevision)return
   const target=document.getElementById(id)
   if(target)scrollToSection(target,instant)
@@ -218,6 +261,11 @@ async function jump(id:string,instant=false){
     if(panel)scrollToSection(panel,instant)
   }
 }
+watch(stories,()=>{
+  if(observation.anchor!=='sport-programme')return
+  const programme=document.getElementById('sport-programme')
+  if(programme)scrollToSection(programme)
+},{flush:'post'})
 function finishResearchJump(chapter:ResearchChapter){
   if(pendingJump?.chapter!==chapter)return
   const target=document.getElementById(pendingJump.id)
@@ -277,6 +325,10 @@ function applyResearch(value:Selection){
   if(value.year&&value.year!==year.value){stopPlayback();year.value=value.year}
 }
 function selectEdition(p:any){const y=Number(p.name);if(d.value.meta.years.includes(y))applyResearch({year:y})}
+function openProgramme(sport:string){
+ applyResearch({sport})
+ void jump('sport-programme')
+}
 function resetSelection(scope:'all'|'page'='all'){
  const selectedPage=page.value,selectedTopic=topic.value;stopPlayback();guideStep.value=-1
  if(scope==='all'){
@@ -302,7 +354,7 @@ function normalizeObservation(){
  if(!meta.sports[selectedSport.value])selectedSport.value='Swimming'
  const growth=observation.lenses.growth
  if(growth&&(!meta.years.includes(growth.start??2000)||!meta.years.includes(growth.end??2024)||Number(growth.start??2000)>=Number(growth.end??2024)))delete observation.lenses.growth
- if(year.value!==2024){basis.value='records';rankBasis.value='records'}
+ if(year.value!==2024)basis.value='records'
 }
 function updateAddress(replace=false){
  if(restoring||!data.value)return
@@ -406,7 +458,31 @@ function inspectJourney(selection:Selection){
 const landscapeLine=computed(()=>{if(!d.value)return {};return lineOption(d.value,'top5Share','前五代表团份额')})
 const dilutionChart=computed(()=>{if(!d.value)return {};return {tooltip:{trigger:'axis',formatter:(p:any)=>{const r=p[0];const row=d.value.dilution[r.dataIndex];return `${row.year} 届<br/>${p[0].marker}获奖记录占比 ${pct(row.medalShare)}<br/>参赛/获奖记录比 ${row.rowsPerAward.toFixed(1)}`}},legend:{top:0,data:['获奖记录占比','参赛/获奖记录比'],itemWidth:12,itemHeight:8,textStyle:{fontSize:11}},grid:{...baseGrid,top:48,left:52,right:58},xAxis:{type:'category',boundaryGap:false,data:d.value.dilution.map((r:any)=>r.year),axisLabel:{interval:4,showMinLabel:true,showMaxLabel:true,fontSize:11},axisLine:{lineStyle:{color:'#c6c7c0'}}},yAxis:[{type:'value',name:'获奖记录占比',min:0,max:.4,axisLabel:{formatter:(v:number)=>(v*100).toFixed(0)+'%'},splitLine:{lineStyle:{color:'#e3e5dc'}}},{type:'value',name:'参赛/获奖比',min:0,max:10,splitLine:{show:false},axisLabel:{formatter:(v:number)=>v.toFixed(0)}}],series:[{name:'获奖记录占比',type:'line',data:d.value.dilution.map((r:any)=>r.medalShare),symbol:'circle',symbolSize:5,lineStyle:{width:2.5,color:colors[0]},itemStyle:{color:colors[0]},areaStyle:{color:colors[0],opacity:.06}},{name:'参赛/获奖记录比',type:'line',yAxisIndex:1,data:d.value.dilution.map((r:any)=>r.rowsPerAward),symbol:'none',lineStyle:{width:1.8,type:'dashed',color:colors[1]}}]}})
 const heroChart=computed(()=>{if(!d.value)return {};return {grid:{top:15,right:10,left:5,bottom:27,containLabel:true},tooltip:{trigger:'axis',formatter:(p:any)=>`${p[0].axisValue} 届<br/>${num(p[0].value)} 条参赛记录`},xAxis:{type:'category',boundaryGap:false,data:d.value.timeline.map((r:any)=>r.year),axisLabel:{color:'#d0d9bf',interval:9,fontSize:10},axisLine:{show:false},axisTick:{show:false}},yAxis:{show:false,type:'value'},series:[{type:'line',data:d.value.timeline.map((r:any)=>r.records),smooth:false,showSymbol:false,lineStyle:{color:'#c5d6a3',width:2},areaStyle:{color:'#c5d6a3',opacity:.12}}]}})
-const coverChart=computed(()=>({color:['#7e9fd4','#e87665'],tooltip:{trigger:'axis'},legend:{top:0,left:2,data:['男性参赛记录','女性参赛记录'],itemWidth:15,itemHeight:7,textStyle:{fontSize:11}},grid:{left:45,right:20,top:45,bottom:32},xAxis:{type:'category',boundaryGap:false,data:d.value.timeline.map((r:any)=>r.year),axisLabel:{interval:4,fontSize:11,showMinLabel:true,showMaxLabel:true},axisTick:{show:false},axisLine:{lineStyle:{color:'#c6c7c0'}}},yAxis:{type:'value',name:'记录 / 条',splitLine:{lineStyle:{color:'#e5e5de'}},axisLabel:{formatter:(v:number)=>v>=1000?(v/1000)+'k':String(v)}},series:[{name:'女性参赛记录',type:'line',stack:'records',areaStyle:{opacity:.9},lineStyle:{width:1,color:'#e87665'},itemStyle:{color:'#e87665'},data:d.value.timeline.map((r:any)=>r.femaleRecords),showSymbol:false},{name:'男性参赛记录',type:'line',stack:'records',areaStyle:{opacity:.8},lineStyle:{width:1,color:'#7e9fd4'},itemStyle:{color:'#7e9fd4'},data:d.value.timeline.map((r:any)=>r.records-r.femaleRecords),showSymbol:false}]}))
+const coverChart = computed(() => ({
+  color: ['#7e9fd4', '#e87665'],
+  tooltip: { trigger: 'axis' },
+  legend: { top: 0, left: 2, data: ['男性参赛记录', '女性参赛记录'], itemWidth: 15, itemHeight: 7, textStyle: { fontSize: 11 } },
+  grid: { left: 45, right: 20, top: 45, bottom: 32 },
+  xAxis: {
+    type: 'category',
+    name: '夏奥届次',
+    boundaryGap: false,
+    data: d.value.timeline.map((r: any) => r.year),
+    axisLabel: { interval: 4, fontSize: 11, showMinLabel: true, showMaxLabel: true },
+    axisTick: { show: false },
+    axisLine: { lineStyle: { color: '#c6c7c0' } },
+  },
+  yAxis: {
+    type: 'value',
+    name: '参赛记录数（条）',
+    splitLine: { lineStyle: { color: '#e5e5de' } },
+    axisLabel: { formatter: (v: number) => v >= 1000 ? (v / 1000) + 'k' : String(v) },
+  },
+  series: [
+    { name: '女性参赛记录', type: 'line', stack: 'records', areaStyle: { opacity: .9 }, lineStyle: { width: 1, color: '#e87665' }, itemStyle: { color: '#e87665' }, data: d.value.timeline.map((r: any) => r.femaleRecords), showSymbol: false },
+    { name: '男性参赛记录', type: 'line', stack: 'records', areaStyle: { opacity: .8 }, lineStyle: { width: 1, color: '#7e9fd4' }, itemStyle: { color: '#7e9fd4' }, data: d.value.timeline.map((r: any) => r.records - r.femaleRecords), showSymbol: false },
+  ],
+}))
 const fingerprint=computed(()=>fingerprintOption(composition.value,d.value,isOfficial.value))
 const scatter=computed(()=>{if(!d.value)return {};const rows=isOfficial.value?d.value.officialStructures:d.value.structures.filter((r:any)=>r.year===year.value);return {tooltip:{formatter:(p:any)=>`${cname(p.data.noc)}<br/>获奖项目组 ${p.value[0]}<br/>有效项目数 ${p.value[1].toFixed(2)}`},grid:baseGrid,xAxis:{type:'value',name:'获奖项目组数',nameLocation:'middle',nameGap:30,min:0,splitLine:{lineStyle:{color:'#e4e5de'}}},yAxis:{type:'value',name:'有效项目数',min:0,splitLine:{lineStyle:{color:'#e4e5de'}}},dataZoom:[{type:'slider',height:13,bottom:5,filterMode:'filter',showDataShadow:false,showDetail:false}],series:[{type:'scatter',data:rows.map((r:any)=>({name:cname(r.noc),noc:r.noc,value:[r.breadth,r.effective],symbolSize:r.noc===country.value?17:9,label:{show:[country.value,'USA','CHN','KEN','JAM'].includes(r.noc),position:r.noc==='KEN'?'top':'right',formatter:cname(r.noc),fontSize:11},itemStyle:{color:r.noc===country.value?colors[1]:colors[0],opacity:r.noc===country.value?1:.45}}))}]}})
 const smallMultiples=computed(()=>{if(!d.value)return {};const years=d.value.meta.years;const max=Math.max(...d.value.countryYears.filter((r:any)=>d.value.meta.core.includes(r.noc)).map((r:any)=>r.share));const grids:any[]=[],xAxes:any[]=[],yAxes:any[]=[],series:any[]=[],titles:any[]=[];d.value.meta.core.forEach((noc:string,i:number)=>{const col=i%4,row=Math.floor(i/4);grids.push({left:(col*25+4)+'%',top:(row*49+12)+'%',width:'18%',height:'28%'});titles.push({text:cname(noc),left:(col*25+4)+'%',top:(row*49+1)+'%',textStyle:{fontSize:12,fontWeight:500,color:'#334d3e'}});xAxes.push({gridIndex:i,type:'category',data:years,axisLabel:{interval:28,fontSize:10},axisTick:{show:false},axisLine:{lineStyle:{color:'#bec7bb'}}});yAxes.push({gridIndex:i,type:'value',min:0,max:Math.ceil(max*100)/100,axisLabel:{show:col===0,formatter:(v:number)=>(v*100).toFixed(0)+'%',fontSize:10},splitNumber:2,splitLine:{lineStyle:{color:'#e8e8e0'}}});series.push({type:'line',xAxisIndex:i,yAxisIndex:i,data:years.map((y:number)=>d.value.countryYears.find((r:any)=>r.year===y&&r.noc===noc)?.share??null),connectNulls:false,showSymbol:false,lineStyle:{width:2,color:noc===country.value?colors[1]:colors[0]},areaStyle:{color:colors[0],opacity:.04}})});return {title:titles,tooltip:{trigger:'axis',valueFormatter:(v:number)=>pct(v)},grid:grids,xAxis:xAxes,yAxis:yAxes,series}})
@@ -469,9 +545,12 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
     <template #title><span class="motion-card__phrase">夺得首枚奖牌后，</span><wbr/><span class="motion-card__phrase">突破如何延续？</span></template>
   </MotionCard>
 </div>
-<div class="story-case-links"><span>沿着证据继续比较</span><button @click="observation.lenses.host={selected:1996,measure:'share'};jump('host-lens')">美国主办年，奖牌一定更多吗？ <ArrowUpRight :size="14"/></button><button @click="applyResearch({country:'FRA'});observation.lenses.growth={start:2020,end:2024};jump('medal-growth')">法国增牌，来自奖池还是份额？ <ArrowUpRight :size="14"/></button></div>
+<div class="story-case-links">
+  <button @click="observation.lenses.host={selected:1996,measure:'share'};jump('host-lens')">美国主办年，奖牌一定更多吗？ <ArrowUpRight :size="14"/></button>
+  <button @click="applyResearch({country:'FRA'});observation.lenses.growth={start:2020,end:2024};jump('medal-growth')">法国增牌，来自奖池还是份额？ <ArrowUpRight :size="14"/></button>
+</div>
 <section class="page-directory" aria-labelledby="directory-title">
-  <div><p class="eyebrow">CHOOSE A LENS</p><h2 id="directory-title">你想先看哪一面？</h2><p>每次选一个主题，沿着问题继续读。</p></div>
+  <div><p class="eyebrow">CHOOSE A LENS</p><h2 id="directory-title">你想先看哪一面？</h2></div>
   <nav class="page-cards" aria-label="主题页面">
     <MotionCard v-for="(item,i) in topicPages" :key="item.id" :href="pageHref(item.id)" :tone="item.id" :eyebrow="'0'+(i+1)" :title="item.label" :description="item.question" :image="'/media/'+item.art+'.webp'" @activate="openPage(item.id)"/>
   </nav>
@@ -501,19 +580,41 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
           <p class="small-note">顶部导航可切换主题；筛选状态随页面链接实时保存。</p>
 
         </details>
-<div class="cover-visual"><Chart reading="横轴为夏奥届次，面积表示男女参赛记录条数（一人兼项记多条记录）。" interaction="点击年份切换全局届次 · 点击图例筛选性别" :option="coverChart" label="参赛规模扩张与女性参与增长" :height="270" source="口径：参赛记录数，非独立运动员人数 · 排除1906届间运动会 · 点击时间点切换届次" @select="selectEdition"/><aside class="cover-observation"><span class="eyebrow">本期观察 / {{year}}</span><strong>{{num(current.records)}}</strong><span>条参赛记录</span><dl><div><dt>参赛代表团</dt><dd>{{current.nocs}}</dd></div><div><dt>女性记录占比</dt><dd>{{pct(current.femaleShare)}}</dd></div><div><dt>获奖代表团</dt><dd>{{current.winnerNocs}}</dd></div></dl><button class="text-button" @click="jump('landscape')">从图表开始<ArrowDown :size="15"/></button></aside></div>
-<div class="cover-start cover-start--closing"><div><span class="eyebrow">ONE EDITION, TWO PERSPECTIVES</span><strong>同一届巴黎，荷兰从第3变为第6。</strong><p>67条金牌成员记录，对应15枚小项金牌。先辨清单位，再读百年变化。</p><small>按金牌数量排名，同值共享名次；不等同于官方金银铜逐级排名。</small></div><button class="primary-button" @click="startCompetitionGuide">开始5分钟导览 <ArrowRight :size="16"/></button></div>
+<div class="cover-visual"><Chart interaction="点击年份切换全局届次 · 点击图例筛选性别" :option="coverChart" label="参赛规模扩张与女性参与增长" :height="270" source="口径：参赛记录数，非独立运动员人数 · 排除1906届间运动会 · 点击时间点切换届次" @select="selectEdition"/><aside class="cover-observation"><span class="eyebrow">本期观察 / {{year}}</span><strong>{{num(current.records)}}</strong><span>条参赛记录</span><dl><div><dt>参赛代表团</dt><dd>{{current.nocs}}</dd></div><div><dt>女性记录占比</dt><dd>{{pct(current.femaleShare)}}</dd></div><div><dt>获奖代表团</dt><dd>{{current.winnerNocs}}</dd></div></dl><button class="text-button" @click="jump('landscape')">从图表开始<ArrowDown :size="15"/></button></aside></div>
+<div class="cover-start cover-start--closing"><div><strong>同一届巴黎，荷兰从第3变为第6。</strong><p>67条金牌成员记录，对应15枚小项金牌。</p><small>按金牌数量排名，同值共享名次；不等同于官方金银铜逐级排名。</small></div><button class="primary-button" @click="startCompetitionGuide">开始5分钟导览 <ArrowRight :size="16"/></button></div>
 </section>
 <section v-if="page==='landscape'" id="landscape" class="chapter section-wrap">
-<div class="section-heading"><span class="chapter-numeral" aria-hidden="true">01</span><div><p class="eyebrow">01 / THE MEDAL LANDSCAPE</p><h2>奖牌版图<span>规模之外，看份额。</span></h2></div><p>赛程规模会影响奖牌总量。比较跨届表现时，还要看各代表团占当届总量的份额。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-medals.webp" alt="奖牌与领奖台主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>
+<div class="section-heading"><span class="chapter-numeral" aria-hidden="true">01</span><div><p class="eyebrow">01 / THE MEDAL LANDSCAPE</p><h2>{{currentPage.label}}<span>规模之外，看份额。</span></h2></div><p>赛程规模会影响奖牌总量。比较跨届表现时，还要看各代表团占当届总量的份额。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-medals.webp" alt="奖牌与领奖台主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>
+<ChapterOverview mode="medals" :year="year" @year="applyResearch({year:$event})">
+ <Chart v-if="overviewRankReady" :option="rankOption(overviewRankings,'value',d,true)" :label="year+' 年奖牌总数前八'"
+   :height="280" compact :source="year===2024?'法国体育主管部门 · 巴黎小项奖牌 / 枚':'olympicAthletes 历史奖牌表 / 枚'"
+   reading="代表团按金银铜牌总数排序。"/>
+ <div v-else class="chart-figure chapter-overview-status">
+  <p v-if="rankFailure" role="alert">{{year}} 年奖牌榜暂未读取。</p>
+  <p v-else role="status">正在读取 {{year}} 年奖牌榜…</p>
+  <button v-if="rankFailure" class="outline-button" @click="rankRetry++">重新读取奖牌榜</button>
+ </div>
+</ChapterOverview>
 <TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
 <template v-if="topic==='overview'">
-<div class="section-controls"><div class="control-group"><label for="rank-basis">统计口径</label><select id="rank-basis" v-model="rankBasis"><option value="records">运动员获奖记录</option><option value="official" :disabled="year!==2024">独立政府结果表 · 仅2024</option></select></div><div class="segmented" role="group" aria-label="排名指标"><button :class="{selected:rankMetric==='total'}" @click="rankMetric='total'">全部获奖</button><button :class="{selected:rankMetric==='gold'}" @click="rankMetric='gold'">金牌</button></div><span class="control-note">{{year}} 届 · {{rankOfficial?'单位：枚':'单位：条，团体成员分别计数'}}</span></div>
-<div class="chart-grid"><Chart reading="展示当届前十二名代表团，条长对应所选指标。政府口径统计奖牌枚数，成员口径统计获奖记录条数，单位见横轴。" :option="rankOption(rankings,'value',d,rankOfficial)" :label="year+' 年代表团前十二位'" :height="390" :source="rankOfficial?'法国体育主管部门 · 小项获奖实体/队伍':'赛题 CSV · 排除1906 · 按所选记录数排序'"/><Chart reading="横轴为届次，纵轴为当届前五名代表团占全球获奖记录总量的合计比例。" :option="landscapeLine" label="前五代表团占当届获奖记录的份额" :height="390"/></div>
+<div class="section-controls">
+  <div class="control-group"><label for="rank-basis">当届榜单口径</label><select id="rank-basis" v-model="rankBasis"><option value="records">运动员获奖记录 / 条</option><option value="official">奖牌结果表 / 枚</option></select></div>
+  <div class="segmented" role="group" aria-label="排名指标"><button :class="{selected:rankMetric==='total'}" @click="rankMetric='total'">全部获奖</button><button :class="{selected:rankMetric==='gold'}" @click="rankMetric='gold'">金牌</button></div>
+  <span class="control-note">{{year}} 届 · {{rankUsesMedals?'单位：枚':'单位：条，团体成员分别计数'}}</span>
+</div>
+<div class="chart-grid">
+  <Chart v-if="rankReady" reading="展示当届前十二名代表团。奖牌结果表按枚计，运动员获奖记录按条计。" :option="rankOption(rankings,'value',d,rankUsesMedals)" :label="year+' 年代表团前十二位'" :height="390" :source="rankSource"/>
+  <div v-else class="chart-figure">
+    <p v-if="rankFailure" role="alert" class="api-error">{{year}} 年奖牌榜暂未读取。</p>
+    <button v-if="rankFailure" class="outline-button" @click="rankRetry++">重新读取奖牌榜</button>
+    <p v-else role="status" class="small-note">正在读取 {{year}} 年奖牌榜…</p>
+  </div>
+  <Chart reading="按历届全部获奖记录计算：每届前五名代表团的记录数之和除以该届全球记录总量。此图固定使用记录口径。" :option="landscapeLine" label="前五代表团占当届获奖记录的份额" :height="390"/>
+</div>
 <div class="reading-note"><span>核心观察</span><p>绝对总量与相对份额回答不同的问题。赛场规模扩大时，获奖记录增加未必带来份额提升；跨届比较还需考虑项目结构、缺席与历史代表团变迁。</p></div>
 <div class="evidence-boundary"><p><b>课程CSV直接观察 · 固定巴黎2024：</b>法国有 {{parisEvidence[0]?.records}} 条获奖成员记录，中国有 {{parisEvidence[1]?.records}} 条，法国在这一单位下更多。</p><p><b>外部结果核验：</b>小项奖牌为中国 {{parisEvidence[1]?.medals}} 枚、法国 {{parisEvidence[0]?.medals}} 枚。团体成员与获奖队伍分别计数，两种排名回答不同的问题。</p><button class="text-button" @click="openRecords({year:2024,noc:'FRA',medal:'awarded',label:'法国2024获奖成员记录'})">查看法国获奖记录，复核课程数据 <ArrowUpRight :size="14"/></button></div>
 <ResearchContent chapter="landscape" :slices="['medal-ledger']" :context="researchContext" v-model:metric="bridgeMetric" :playing="playing==='ledger'" @ready="finishResearchJump('landscape')" @pick="applyResearch" @records="openRecords" @jump="followResearch" @play="playEditions('ledger')" @guide="startGuide" @pool="comparePools"/>
-<details class="data-details edition-records"><summary>查看 {{year}} 年统计表 <span>{{rankings.length}} 个代表团</span></summary><AtlasTable :title="year+'年代表团明细'" kicker="EDITION / DELEGATIONS" :meta="(rankOfficial?'奖牌 / 枚':'成员获奖 / 条')+' · '+rankings.length+'队'" :min-width="700" note="点击代表团进入国家画像；条长为排序数量，合计时按金银铜分色。" art><table role="table" class="table-fixed"><thead><tr><th class="table-ordinal">展示序号</th><th>代表团</th><th data-numeric data-medal="gold">金{{rankOfficial?'牌':'牌记录'}}</th><th data-numeric data-medal="silver">银{{rankOfficial?'牌':'牌记录'}}</th><th data-numeric data-medal="bronze">铜{{rankOfficial?'牌':'牌记录'}}</th><th data-numeric>{{rankOfficial?'总奖牌 / 枚':'总获奖记录 / 条'}}</th></tr></thead><tbody><tr v-for="(r,i) in rankings" :key="r.noc" :data-noc="r.noc" :class="{'table-current':country===r.noc}"><td class="table-muted">{{Number(i)+1}}</td><td><button class="table-country" @click="chooseCountry(r.noc);jump('countries')">{{cname(r.noc)}} <small>{{r.noc}}</small></button><span class="table-composition" aria-hidden="true"><span :style="{width:100*r.value/(rankings[0]?.value||1)+'%'}"><i :style="{width:(rankMetric==='gold'?100:100*r.gold/(r.value||1))+'%'}"></i><i v-if="rankMetric!=='gold'" :style="{width:100*r.silver/(r.value||1)+'%'}"></i><i v-if="rankMetric!=='gold'" :style="{width:100*r.bronze/(r.value||1)+'%'}"></i></span></span></td><td data-numeric data-medal="gold">{{num(r.gold)}}</td><td data-numeric data-medal="silver">{{num(r.silver)}}</td><td data-numeric data-medal="bronze">{{num(r.bronze)}}</td><td data-numeric class="table-key">{{num(rankOfficial?r.total:r.medalRecords)}}</td></tr></tbody></table></AtlasTable><p class="chart-source">按所选数量降序排列，同值按代表团代码排序；展示顺序不等同于官方金银铜字典序榜位。</p></details>
+<details v-show="rankReady" class="data-details edition-records"><summary>查看 {{year}} 年统计表 <span>{{rankings.length}} 个代表团</span></summary><AtlasTable :title="year+'年代表团明细'" kicker="EDITION / DELEGATIONS" :meta="(rankUsesMedals?'奖牌 / 枚':'成员获奖 / 条')+' · '+rankings.length+'队'" :min-width="700" note="点击代表团进入国家画像；条长为排序数量，合计时按金银铜分色。" art><table role="table" class="table-fixed"><thead><tr><th class="table-ordinal">展示序号</th><th>代表团</th><th data-numeric data-medal="gold">金{{rankUsesMedals?'牌':'牌记录'}}</th><th data-numeric data-medal="silver">银{{rankUsesMedals?'牌':'牌记录'}}</th><th data-numeric data-medal="bronze">铜{{rankUsesMedals?'牌':'牌记录'}}</th><th data-numeric>{{rankUsesMedals?'总奖牌 / 枚':'总获奖记录 / 条'}}</th></tr></thead><tbody><tr v-for="(r,i) in rankings" :key="r.noc" :data-noc="r.noc" :class="{'table-current':country===r.noc}"><td class="table-muted">{{Number(i)+1}}</td><td><button class="table-country" @click="chooseCountry(r.noc);jump('countries')">{{cname(r.noc)}} <small>{{r.noc}}</small></button><span class="table-composition" aria-hidden="true"><span :style="{width:100*r.value/(rankings[0]?.value||1)+'%'}"><i :style="{width:(rankMetric==='gold'?100:100*r.gold/(r.value||1))+'%'}"></i><i v-if="rankMetric!=='gold'" :style="{width:100*r.silver/(r.value||1)+'%'}"></i><i v-if="rankMetric!=='gold'" :style="{width:100*r.bronze/(r.value||1)+'%'}"></i></span></span></td><td data-numeric data-medal="gold">{{num(r.gold)}}</td><td data-numeric data-medal="silver">{{num(r.silver)}}</td><td data-numeric data-medal="bronze">{{num(r.bronze)}}</td><td data-numeric class="table-key">{{num(rankUsesMedals?r.total:r.medalRecords)}}</td></tr></tbody></table></AtlasTable><p class="chart-source">按所选数量降序排列，同值按代表团代码排序；展示顺序不等同于官方金银铜字典序榜位。</p></details>
 </template>
 <template v-if="topic==='compare'">
 <ResearchContent chapter="landscape" :slices="['rank-bridge']" :context="researchContext" v-model:metric="bridgeMetric" :playing="playing==='ledger'" @ready="finishResearchJump('landscape')" @pick="applyResearch" @records="openRecords" @jump="followResearch" @play="playEditions('ledger')" @guide="startGuide" @pool="comparePools"/>
@@ -536,7 +637,8 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 </template>
 </div></section>
 <section v-if="page==='countries'" id="countries" class="chapter section-wrap alt-section">
-<div class="section-heading"><span class="chapter-numeral" aria-hidden="true">02</span><div><p class="eyebrow">02 / NATIONAL FINGERPRINTS</p><h2>国家指纹<span>不同代表团，不同的获奖路径。</span></h2></div><p>将获奖表现拆回具体项目：广度表示覆盖多少项目组，均衡度描述获奖分布是否依赖少数项目。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-countries.webp" alt="不同运动项目主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>
+<div class="section-heading"><span class="chapter-numeral" aria-hidden="true">02</span><div><p class="eyebrow">02 / NATIONAL FINGERPRINTS</p><h2>{{currentPage.label}}<span>不同代表团，不同的获奖路径。</span></h2></div><p>将获奖表现拆回具体项目：广度表示覆盖多少项目组，均衡度描述获奖分布是否依赖少数项目。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-countries.webp" alt="不同运动项目主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>
+<CountryTrajectories overview :data="d" :country="country" @pick="applyResearch"/>
 <TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
 <template v-if="topic==='body'">
 <CountryBodyAtlas ref="bodyAtlas" :research="true" :playing="playing==='body'" :data="d" :year="year" :country="country" :sport="selectedSport" @pick="applyResearch" @jump="followResearch" @play="playEditions('body')" @stop="stopPlayback('body')"/>
@@ -571,7 +673,8 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 </template>
 </div></section>
 <section v-if="page==='women'" id="women" class="chapter section-wrap">
-<div class="section-heading"><span class="chapter-numeral" aria-hidden="true">03</span><div><p class="eyebrow">03 / HER GAMES</p><h2>她的奥运<span>总体接近半数，内部结构各异。</span></h2></div><p>全球女性参赛记录占比已逼近 50%，但各代表团与各项目间的演进并不均衡。辨析统计分母，是读懂性别结构的前提。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-women.webp" alt="女性运动员主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>
+<div class="section-heading"><span class="chapter-numeral" aria-hidden="true">03</span><div><p class="eyebrow">03 / HER GAMES</p><h2>{{currentPage.label}}<span>总体接近半数，内部结构各异。</span></h2></div><p>全球女性参赛记录占比已逼近 50%，但各代表团与各项目间的演进并不均衡。辨析统计分母，是读懂性别结构的前提。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-women.webp" alt="女性运动员主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>
+<ChapterOverview mode="women" :year="year" @year="applyResearch({year:$event})"/>
 <TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
 <template v-if="topic==='opportunities'">
 <ResearchContent chapter="women" :context="researchContext" v-model:metric="bridgeMetric" :playing="playing==='ledger'" @ready="finishResearchJump('women')" @pick="applyResearch" @records="openRecords" @jump="followResearch" @play="playEditions('ledger')" @guide="startGuide" @pool="comparePools"/>
@@ -594,7 +697,8 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 </template>
 </div></section>
 <section v-if="page==='sports'" id="sports" class="chapter section-wrap river-section">
-<div class="section-heading"><span class="chapter-numeral" aria-hidden="true">04</span><div><p class="eyebrow">04 / A RIVER OF SPORTS</p><h2>项目之河<span>赛场的边界，在百年间不断重塑。</span></h2></div><p>从早期的拔河、艺术竞赛，到当代的滑板、攀岩与霹雳舞。河流带宽呈现各项目的参赛记录结构，项目的加入与退出另作赛程核验。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-sports.webp" alt="历史与新增运动项目主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>
+<div class="section-heading"><span class="chapter-numeral" aria-hidden="true">04</span><div><p class="eyebrow">04 / A RIVER OF SPORTS</p><h2>{{currentPage.label}}<span>赛场的边界，在百年间不断重塑。</span></h2></div><p>从早期的拔河、艺术竞赛，到当代的滑板、攀岩与霹雳舞。河流带宽呈现各项目的参赛记录结构，项目的加入与退出另作赛程核验。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-sports.webp" alt="历史与新增运动项目主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>
+<ChapterOverview mode="sports" :year="year" @year="applyResearch({year:$event})" @programme="openProgramme"/>
 <TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
 <template v-if="topic==='river'">
 <div class="section-controls"><div class="segmented" role="group" aria-label="河流图指标"><button :class="{selected:riverMode==='share'}" @click="riverMode='share'">当届记录占比</button><button :class="{selected:riverMode==='count'}" @click="riverMode='count'">参赛记录数</button></div><label class="control-group">选择项目<select v-model="selectedSport"><option v-for="(name,sport) in d.meta.sports" :value="sport">{{name}}</option></select></label></div>
