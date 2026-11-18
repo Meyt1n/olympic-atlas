@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import {computed,nextTick,onBeforeUnmount,onMounted,ref,watch} from 'vue'
+import {nextTick,onBeforeUnmount,onMounted,ref,watch} from 'vue'
 import {ChevronLeft,ChevronRight} from 'lucide-vue-next'
 import type {AtlasPage} from '../navigation'
 const props=defineProps<{page:AtlasPage;topic:string;href:(topic:string)=>string}>()
 const emit=defineEmits<{pick:[topic:string]}>()
-const description=computed(()=>props.page.topics.find(item=>item.id===props.topic)?.description)
 const track=ref<HTMLElement>(),overflow=ref(false),atStart=ref(true),atEnd=ref(true)
 let observer:ResizeObserver|undefined
 function update(){const el=track.value;if(!el)return;overflow.value=el.scrollWidth>el.clientWidth+2;atStart.value=el.scrollLeft<2;atEnd.value=el.scrollLeft+el.clientWidth>=el.scrollWidth-2}
@@ -26,6 +25,5 @@ onBeforeUnmount(()=>observer?.disconnect())
    <nav ref="track" :aria-label="page.label+'内容分类'" @scroll.passive="update"><a v-for="item in page.topics" :key="item.id" :href="href(item.id)" :aria-current="topic===item.id?'page':undefined" @click.prevent="emit('pick',item.id)">{{item.label}}</a></nav>
    <button v-if="overflow" class="topic-scroll-button" :disabled="atEnd" aria-label="向后查看栏目" @click="move(1)"><ChevronRight :size="16"/></button>
   </div>
-  <p v-if="description">{{description}}</p>
  </div>
 </template>

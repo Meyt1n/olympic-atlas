@@ -69,7 +69,7 @@ function select(point:{name?:string}){
       <template v-if="data && selected">
         <Chart v-if="mode==='medals'" :option="medals" :label="year+' 年全球共颁发 '+num(selected.medals)+' 枚奖牌'"
           :height="280" compact source="历史奖牌表（1896—2020）与巴黎政府结果（2024） · 枚"
-          interaction="点击曲线上的点，切换左侧榜单的届次。" @select="select"/>
+          :interaction="false" @select="select"/>
         <template v-else-if="mode==='women'">
           <Chart :option="participation" :label="year+' 年女性参赛记录占比 '+pct(womenShare(selected)??0)"
             :height="250" compact :source="'赛题 CSV · '+num(selected.femaleRecords)+' / '+num(selected.records)+' 条参赛记录'"

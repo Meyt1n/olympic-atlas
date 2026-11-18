@@ -63,11 +63,10 @@ function select(point:{name?:string}){
 <template>
   <section :id="heading.id" class="atlas-module" :aria-labelledby="heading.id+'-title'">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">{{heading.kicker}}</p><h3 :id="heading.id+'-title'">{{heading.title}}</h3></div><p v-if="heading.intro">{{heading.intro}}</p>
+      <div><p class="eyebrow">{{heading.kicker}}</p><h3 :id="heading.id+'-title'">{{heading.title}}</h3></div>
     </div>
     <div class="section-controls supplement-controls">
       <label class="control-group">观察届次<select :value="year" :aria-label="heading.title+'届次'" @change="emit('pick',{year:Number(($event.target as HTMLSelectElement).value)})"><option v-for="row in data.editions" :key="row.year" :value="row.year">{{row.year}}</option></select></label>
-      <span v-if="mode==='supply'" class="small-note">点击折线或柱形可切换全站届次</span>
     </div>
     <template v-if="mode==='supply'">
       <div class="journey-milestones supplement-stats" aria-live="polite">
@@ -77,7 +76,6 @@ function select(point:{name?:string}){
         <Chart v-for="item in supply" :key="item.name" reading="横轴为实际举办的夏奥届次，纵轴指标见图名。虚线标示当前所选届次。" interaction="点击年份切换全局届次" :option="plot([item],item.unit,item.unit==='%')" :label="item.name+' · 逐届'" :height="158"
           :source="item.unit==='项'?'IOC 赛程附表 / 项':'历史奖牌表与巴黎政府结果 / '+(item.unit==='%'?'份额':item.unit)" @select="select"/>
       </div>
-      <div class="reading-note"><span>读图</span><p>从2000年悉尼到2024年巴黎，正式小项由300项增至329项，颁发奖牌由927枚增至1,044枚，获奖代表团由80支增至92支。两届各自前五名的合计奖牌份额均约38.2%。这是一对端点的比较，中间各届的波动需沿曲线查看。前五按当届奖牌总数选取，分母为当届全部已颁发奖牌。</p></div>
       <p class="story-links"><a :href="data.sources.programme.url" target="_blank" rel="noreferrer">IOC 历届赛程，第 4 页 ↗</a><a :href="data.sources.historical" target="_blank" rel="noreferrer">历史奖牌表 ↗</a><a :href="data.sources.paris" target="_blank" rel="noreferrer">巴黎奖牌结果 ↗</a></p>
       <AwardSupply :names="names??{}" @pick="emit('pick',$event)" @jump="emit('jump',$event)"/>
       <MedalGrowth :years="data.editions.map(e=>e.year)" :names="names??{}" :noc="noc" @pick="emit('pick',$event)"/>
@@ -93,7 +91,6 @@ function select(point:{name?:string}){
         <Chart :option="womenShare" label="女性参与度 · 实际人数占比与参赛记录占比" :height="230" source="" :interaction="false" @select="select"/>
         <Chart :option="womenEvents" label="女子与混合小项 · 历届赛程演进" :height="230" source="" :interaction="false" @select="select"/>
       </div>
-      <div class="reading-note"><span>读图</span><p>巴黎2024，女性参赛记录占49.1%，IOC统计的女性参赛人数占约49.0%。按IOC历史附表，东京至巴黎女子小项由156项变为151项，混合小项由18项增至22项。</p></div>
       <p class="story-links"><a :href="data.sources.women.url" target="_blank" rel="noreferrer">IOC 女性参与资料，第 3、6 页 ↗</a><a :href="data.sources.programme.url" target="_blank" rel="noreferrer">IOC 参赛人数，第 4 页 ↗</a></p>
       <GenderEventAudit/>
     </template>

@@ -59,7 +59,6 @@ function pickPoint(point:{data?:{result?:SprintResult}}){
     <div class="route-picks athlete-stations" role="group" aria-label="选择女子百米决赛">
       <button v-for="row in visible" :key="row.year" :class="{selected:current.year===row.year}" :aria-pressed="current.year===row.year" @click="pick(row)"><strong>{{row.year}}</strong><span>{{row.time.toFixed(2)}} 秒</span></button>
     </div>
-    <div class="reading-note"><span>读图</span><p>1988年汉城奥运会上，格里菲斯-乔伊纳跑出10.54秒夺冠，但当场顺风达 +3.0 m/s，超出世界田联 +2.0 m/s 的纪录认证上限。2020年东京奥运会上，汤普森-赫拉在 −0.6 m/s 逆风下跑出10.61秒，正式刷新奥运会纪录（1968年墨西哥城采用11.08秒电子计时）。</p></div>
     <p class="story-links"><a :href="data.rules" target="_blank" rel="noreferrer">世界田联百米与风速规则 ↗</a></p>
   </section>
 </template>

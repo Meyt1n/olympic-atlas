@@ -114,7 +114,6 @@ onBeforeUnmount(()=>{observer?.disconnect();cancelAnimationFrame(frame);window.r
   <section id="medal-map" ref="root" class="atlas-module" aria-labelledby="medal-map-title">
     <div class="atlas-module-heading">
       <div><p class="eyebrow">PARIS / WHERE THE MEDALS WENT</p><h3 id="medal-map-title">奖牌的地理分布</h3></div>
-      <p>固定巴黎 2024。圆点面积对应代表团奖牌枚数。点选圆点，在旁边展开历届走势、项目构成与小项赛果；也可从下拉框或名单选择。</p>
     </div>
     <div class="section-controls supplement-controls">
       <label class="control-group">巴黎代表团<select :value="active?.noc??''" aria-label="奖牌地图代表团" @change="select(($event.target as HTMLSelectElement).value,$event)">

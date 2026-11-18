@@ -73,9 +73,9 @@ function selectTeam(noc:string){
   <section id="medal-ledger" class="atlas-module medal-ledger" aria-labelledby="medal-ledger-title">
     <div class="atlas-module-heading">
       <div><p class="eyebrow">A / MEDAL LEDGER</p><h3 id="medal-ledger-title">百年奖牌簿</h3></div>
-      <p>任一届次既可独立成榜，亦可作为历史累计榜的截止节点。播放状态下，两种视图沿时间线同步推进。</p>
     </div>
     <div class="section-controls supplement-controls">
+      <div class="ledger-filter-controls">
       <div class="segmented" role="group" aria-label="奖牌榜时间范围">
         <button :class="{selected:scope==='edition'}" :aria-pressed="scope==='edition'" @click="scope='edition'">当届</button>
         <button :class="{selected:scope==='cumulative'}" :aria-pressed="scope==='cumulative'" @click="scope='cumulative'">历史累计</button>
@@ -86,6 +86,7 @@ function selectTeam(noc:string){
       <label class="control-group">口径<select v-model="basis" aria-label="奖牌簿口径"><option value="medals">结果表 / 枚</option><option value="records">成员获奖 / 条</option></select></label>
       <label class="control-group">排序<select v-model="metric" aria-label="奖牌簿排序"><option value="total">总牌</option><option value="gold">金牌</option></select></label>
       <button class="outline-button" @click="emit('play')"><Pause v-if="playing" :size="14"/><Play v-else :size="14"/>{{playing?'暂停播放':'逐届播放'}}</button>
+      </div>
       <label class="control-group lens-search">找代表团<input v-model="query" type="search" placeholder="名称或 NOC" aria-label="搜索奖牌簿代表团"/></label>
     </div>
     <p v-if="failure" role="alert" class="api-error">{{failure}}</p>

@@ -77,7 +77,6 @@ onBeforeUnmount(()=>{stop();request?.abort();observer?.disconnect();cancelAnimat
  <section id="medal-race" class="atlas-module medal-race" aria-labelledby="race-title" :data-race-year="currentYear" :data-race-mode="mode">
   <div class="atlas-module-heading">
    <div><p class="eyebrow">CENTURY IN MOTION / 百年追逐</p><h3 id="race-title">三十届奖牌榜，百年追逐。</h3></div>
-   <p>从1896年雅典到2024年巴黎，追踪领奖台格局的更替。每支代表团保持自己的颜色；名次不变时，名称与旗帜留在原位。历史代表团代码独立统计。</p>
   </div>
   <p v-if="busy" class="small-note" role="status">正在读取百年奖牌序列…</p>
   <div v-else-if="failure" class="empty-state" role="alert">暂时无法读取奖牌序列。<button class="outline-button" @click="load">重试</button></div>
@@ -108,7 +107,6 @@ onBeforeUnmount(()=>{stop();request?.abort();observer?.disconnect();cancelAnimat
     </svg>
    </div>
    <p class="chart-source">奖牌 / 枚 · 独立历史奖牌表与巴黎政府结果 · 团体计一枚 · {{mode==='cumulative'?'累计到当前届次':'仅当前届次'}} · 前十 · 数量相同时延续上一届先后，首届按NOC排序</p>
-   <details class="race-reading"><summary>旗帜与动画怎样读？</summary><p>这里按总牌数量排序；同数时沿用上一届次序，仅为显示顺序。颜色跟随代表团，不随名次变化。名称、旗帜与条形绑定为同一行，只有实际排名改变才上下移动。旗帜是按代表团代码选择的识别图标，不逐届复原历史旗制；苏联、东德、独联体联队和俄奥委会分别显示。澳新联合队并列澳／新旗，混合队使用中性组合标识。前十名不足十支时保留空位，不将未获奖队补入。</p><p>缺少参赛证据的届次不虚构奖牌，累计量沿用已有结果；切换到「当届排名」可看各届数量。<a href="/media/flags/manifest.json" target="_blank" rel="noreferrer">旗帜来源与许可 ↗</a></p></details>
   </template>
  </section>
 </template>

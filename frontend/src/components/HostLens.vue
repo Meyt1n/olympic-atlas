@@ -60,7 +60,6 @@ function pick(point:{dataIndex:number}){
     <div class="journey-milestones supplement-stats supplement-stats-three" aria-live="polite">
       <article v-for="(point,i) in window.points" :key="i"><span>{{axes[i]}} · {{point?.year??'待观测'}}</span><strong>{{format(point,fields[0])}}</strong><small>{{format(point,fields[1])}}</small></article>
     </div>
-    <div class="reading-note"><span>读图</span><p>以美国 1996 年为例，成员获奖记录是 224 → 259 → 242 条，主办届居高。实际发放给美国的奖牌是 108 → 101 → 93 枚，主办届低于前一届。同一组比较随统计单位变化。这个窗口反映相邻三届表现，也同时受赛程、代表团结构与比赛结果影响。法国巴黎之后的届次在本数据中留空。</p></div>
     <p class="story-links"><a :href="data.sources.historical" target="_blank" rel="noreferrer">历史奖牌表 ↗</a><a :href="data.sources.paris" target="_blank" rel="noreferrer">巴黎奖牌结果 ↗</a></p>
   </section>
 </template>

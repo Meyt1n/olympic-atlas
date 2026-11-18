@@ -142,3 +142,8 @@
  .ledger-pagination>span{font-size:12px}
  .ledger-pagination>.outline-button{font-size:12px;min-height:40px}
 }
+
+.medal-ledger .supplement-controls{align-items:center}
+.medal-ledger .ledger-filter-controls{display:flex;flex:1 1 620px;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px}
+.medal-ledger .supplement-controls>.lens-search{margin-left:auto}
+@media(max-width:640px){.medal-ledger .ledger-filter-controls{flex:1 1 100%;justify-content:flex-start}.medal-ledger .supplement-controls>.lens-search{margin-left:0}}

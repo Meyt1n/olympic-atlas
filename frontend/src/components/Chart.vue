@@ -98,22 +98,19 @@ defineExpose({getInstance:()=>chart})
    <button class="icon-button" @click="expand" :aria-label="'放大'+label" title="放大查看"><Maximize2 :size="14"/></button>
    <button class="icon-button" @click="download" :disabled="exporting" :aria-label="'导出'+label+'的SVG'" title="导出 SVG"><Download :size="14"/></button>
   </div></div>
-  <p v-if="reading" :id="readingId" class="chart-reading"><span>看什么</span>{{reading}}</p>
   <p v-if="empty" class="chart-empty" role="status">当前范围没有可绘制的记录，可切换届次、代表团或项目。</p>
   <div ref="scroll" class="chart-scroll" :tabindex="scrollable?0:undefined" :aria-label="scrollable?label+'，可横向滚动':undefined">
-   <div ref="el" class="chart-canvas" :style="{height:height+'px',minWidth:minWidth?minWidth+'px':undefined}" role="img" :aria-label="label" :aria-describedby="reading?readingId:undefined"></div>
+   <div ref="el" class="chart-canvas" :style="{height:height+'px',minWidth:minWidth?minWidth+'px':undefined}" role="img" :aria-label="label"></div>
   </div>
   <div v-if="colourScale" class="chart-colour-key">
    <span>{{colourScale.text?.[1]??colourScale.min}}</span>
    <i :style="{background:'linear-gradient(90deg,'+colourScale.inRange.color.join(',')+')'}"></i>
    <span>{{colourScale.text?.[0]??colourScale.max}}</span>
   </div>
-  <p v-if="interaction!==false" class="chart-action"><span v-if="scrollable">← 横向滑动可看全图 → · </span>{{interaction||'触碰图形查看数值 · 右上角可放大'}}</p>
   <p v-if="source" class="chart-source">{{source}}</p>
   <p v-if="exportError" class="api-error" role="alert">{{exportError}}</p>
   <dialog ref="dialog" class="chart-dialog" @cancel="close" @click="($event.target===dialog)&&close()">
    <div class="modal-heading"><h2>{{label}}</h2><button class="icon-button" @click="close" aria-label="关闭放大图表"><X :size="22"/></button></div>
-   <p v-if="reading" class="chart-reading">{{reading}}</p>
    <div ref="expandedEl" class="expanded-chart" role="img" :aria-label="label+'放大视图'"></div><p v-if="source" class="chart-source">{{source}}</p>
   </dialog>
  </figure>

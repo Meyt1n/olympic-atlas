@@ -142,6 +142,7 @@ button svg,a svg{flex-shrink:0}
 .atlas-module-heading>p{font:14px/1.9 var(--ui-font);color:#576d78}
 .eyebrow{font-size:11px;line-height:1.6;color:var(--chapter,#42677d);letter-spacing:1.4px}
 .section-controls{gap:12px 16px;margin-bottom:22px;align-items:center}
+.rank-bridge .supplement-controls,#medal-map .supplement-controls{align-items:flex-end}
 .control-group,.section-controls label,.subsection-title>label,.comparison-controls>label{font-size:12px;line-height:1.75;color:#526b76}
 .section-controls :is(select,input),.control-group select,.comparison-controls select,.subsection-title select{font-size:13px;min-height:42px;background:#fffefb;border:1px solid #cbd8dc;border-radius:8px;padding:8px 28px 8px 12px;color:#2f4e60;max-width:100%}
 .control-note,.scope-note{font-size:12px;color:#5e707a;line-height:1.9}
@@ -272,7 +273,6 @@ button svg,a svg{flex-shrink:0}
 .dynasty-board .dynasty-scroll>svg{min-width:1072px}
 .medal-race .race-controls .race-edition-picker{font-size:12px}.race-edition-picker select{font-size:13px;min-height:40px;border-radius:8px}
 .medal-race .race-play{border-radius:8px;min-height:42px;font-size:13px}
-.medal-race .race-reading>summary,.medal-race .race-reading p{font-size:12px;line-height:1.9;color:#5c737b}
 .audit-comparison small,.audit-event-label,.lq-values strong small{font-size:12px}
 .body-swap{font-size:12px;min-height:42px}
 

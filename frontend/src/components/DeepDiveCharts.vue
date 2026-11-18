@@ -26,7 +26,7 @@ const hostChart=computed(()=>({tooltip:{trigger:'axis',valueFormatter:(v:number)
 <template>
  <div class="deep-dive" :data-deep="section">
   <template v-if="section==='landscape'">
-   <div class="editorial-aside"><span>视角转换 / 01</span><h3>未登领奖台的代表团，同样构成奥运版图。</h3><p>巴黎2024，206支参赛代表团中114支未获奖。尼日利亚有103条参赛记录，芬兰有62条；记录规模与奖牌结果分别描述参与和获奖，不能互换。</p></div>
+   <div class="editorial-aside"><span>视角转换 / 01</span><h3>未登领奖台的代表团，同样构成奥运版图。</h3></div>
    <div class="chart-grid"><Chart reading="固定巴黎 2024。横轴为参赛记录条数（对数坐标），纵轴为奖牌枚数，底部橙点为零奖牌代表团。" interaction="点击散点选择代表团 · 拖动滑块放大密集区" :option="accessChart" label="从参赛到领奖台 · 2024全部代表团" :height="330" source="参赛数据取自赛题 CSV（条），奖牌数据取自政府结果表（枚） · 完整保留零奖牌样本" @select="selectCountry"/><Chart reading="固定巴黎 2024。列出未获奖代表团中参赛记录最多的前十位。" interaction="点击横条查看代表团" :option="excludedChart" label="零奖牌代表团中的参赛规模前十位" :height="330" source="2024政府结果表未获一牌的代表团 · 按赛题 CSV 参赛记录条数排序" @select="selectCountry"/></div>
   </template>
   <template v-if="section==='countries'">
