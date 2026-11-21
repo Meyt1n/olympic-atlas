@@ -6,7 +6,7 @@ import Chart from './Chart.vue'
 import AtlasTable from './AtlasTable.vue'
 import BodySilhouette from './BodySilhouette.vue'
 import AthleticsDetails from './AthleticsDetails.vue'
-import {bodyColor,bodyValue,bodyStatus,bodyMetricNames,bodyScaleNames,type BodyScale,type BodyProfile,type BodyMeta,type BodyMetric} from '../body'
+import {bodyColor,bodyScaleGradient,bodyValue,bodyStatus,bodyMetricNames,bodyScaleNames,type BodyScale,type BodyProfile,type BodyMeta,type BodyMetric} from '../body'
 import {cultureStories} from '../cultureStories'
 import {nameOf,pct,colors} from '../charts'
 import {CHART_FONT_FAMILY,embedSvgNumerals} from '../typography'
@@ -77,21 +77,35 @@ const history=computed(()=>{
  return {color:[colors[0],colors[1]],tooltip:{trigger:'axis',valueFormatter:(v:number)=>v+' 条'},legend:{top:0,itemWidth:12,itemHeight:6,textStyle:{fontSize:10}},grid:{left:35,right:15,top:35,bottom:35,containLabel:true},xAxis:{type:'category',data:years,axisLabel:{interval:5,showMaxLabel:true,fontSize:10}},yAxis:{type:'value',name:'获奖记录 / 条',nameTextStyle:{fontSize:10},axisLabel:{fontSize:10},splitLine:{lineStyle:{color:'#e6e9e9'}}},series:nocs.map(noc=>({name:cname(noc),type:'line',showSymbol:true,symbolSize:4,connectNulls:false,data:years.map((year:number)=>props.data.countryYears.some((r:any)=>r.noc===noc&&r.year===year)&&props.data.flow.some((r:any)=>r.year===year&&r.sport===props.sport)?(props.data.compositions.find((r:any)=>r.noc===noc&&r.year===year&&r.sport===props.sport)?.count||0):null),lineStyle:{width:2},emphasis:{focus:'series'}}))}
 })
 function historyPick(p:any){const year=Number(p.name);if(props.data.meta.years.includes(year)){stop();emit('pick',{year});basis.value='records'}}
+async function artworkDataUri(href:string){
+ try{
+  const res=await fetch(href)
+  if(!res.ok)return href
+  const blob=await res.blob()
+  return await new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=reject;reader.readAsDataURL(blob)})
+ }catch{return href}
+}
 async function download(){
  if(!a.value||!b.value)return
- const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('xmlns',ns);svg.setAttribute('viewBox','0 0 900 780');svg.setAttribute('width','900');svg.setAttribute('height','780')
- const bg=document.createElementNS(ns,'rect');bg.setAttribute('width','900');bg.setAttribute('height','780');bg.setAttribute('fill','#fffdf8');svg.appendChild(bg)
- const text=(content:string,x:number,y:number,size=12)=>{const el=document.createElementNS(ns,'text');el.setAttribute('x',String(x));el.setAttribute('y',String(y));el.setAttribute('font-family',CHART_FONT_FAMILY);el.setAttribute('font-size',String(size));el.setAttribute('fill','#33465b');el.textContent=content;svg.appendChild(el)}
- text('国家运动身体图谱 · '+bodyMetricNames[metric.value],28,35,23)
- text(`${cname(a.value.noc)} ${a.value.year} / ${cname(b.value.noc)} ${b.value.year} · ${queryBasis.value==='official'?'政府奖牌枚数':'CSV获奖记录'} · ${scaleName.value}`,28,61)
- const style=document.createElementNS(ns,'style');style.textContent=`.body-callout{color:#879fae;font:10px ${CHART_FONT_FAMILY}}.body-callout.current{color:#ca7547}.body-callout .body-callout-value{font:18px ${CHART_FONT_FAMILY}}.body-patch.chosen{stroke:#dc8453;stroke-width:2.4}`;svg.appendChild(style)
- document.querySelectorAll('.country-body-atlas .body-workbench .body-svg').forEach((node,index)=>{const clone=node.cloneNode(true) as SVGElement;clone.setAttribute('x',String(index*430+38));clone.setAttribute('y','90');clone.setAttribute('width','360');clone.setAttribute('height','555');svg.appendChild(clone)})
- const gradient=document.createElementNS(ns,'linearGradient');gradient.id='export-body-scale';for(let i=0;i<=4;i++){const stop=document.createElementNS(ns,'stop');stop.setAttribute('offset',String(i/4));stop.setAttribute('stop-color',bodyColor((i||.01)/4,1));gradient.appendChild(stop)}const defs=document.createElementNS(ns,'defs');defs.appendChild(gradient);svg.prepend(defs)
- const bar=document.createElementNS(ns,'rect');bar.setAttribute('x','300');bar.setAttribute('y','659');bar.setAttribute('width','280');bar.setAttribute('height','11');bar.setAttribute('fill','url(#export-body-scale)');svg.appendChild(bar)
- text('共用线性色阶：0',150,670);text(valueText(maximum.value),596,670)
- text('53个研究项目固定一块；部位、左右和面积为设计隐喻，不表示真实发力或民族身体特性。',28,706)
- text('斜线：当届资料未见该项目；圆点：该队未见参赛记录；浅底：参赛但当前指标为0。',28,728)
- text('来源：课程CSV / 巴黎政府结果；'+props.data.meta.version+'；映射 body-map-v1；面积不编码数量。',28,750)
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('xmlns',ns);svg.setAttribute('viewBox','0 0 1160 760');svg.setAttribute('width','1160');svg.setAttribute('height','760')
+ const bg=document.createElementNS(ns,'rect');bg.setAttribute('width','1160');bg.setAttribute('height','760');bg.setAttribute('fill','#fbf8f0');svg.appendChild(bg)
+ const text=(content:string,x:number,y:number,size=12)=>{const el=document.createElementNS(ns,'text');el.setAttribute('x',String(x));el.setAttribute('y',String(y));el.setAttribute('font-family',CHART_FONT_FAMILY);el.setAttribute('font-size',String(size));el.setAttribute('fill','#3a342a');el.textContent=content;svg.appendChild(el)}
+ text('国家运动身体图谱 · '+bodyMetricNames[metric.value],34,36,22)
+ text(`${cname(a.value.noc)} ${a.value.year} / ${cname(b.value.noc)} ${b.value.year} · ${queryBasis.value==='official'?'政府奖牌枚数':'CSV获奖记录'} · ${scaleName.value}`,34,60)
+ const style=document.createElementNS(ns,'style');style.textContent=`.body-engraving{mix-blend-mode:multiply}.body-archive-caption{font:21px ${CHART_FONT_FAMILY};letter-spacing:4.5px;fill:#8f7e65}.body-callout{color:#4d6473;font-family:${CHART_FONT_FAMILY}}.body-callout.current{color:#b9672f}.body-callout-label{font-size:30px}.body-callout-value{font-size:48px;font-weight:600}.body-callout-unit{font-size:21px;font-weight:400}`;svg.appendChild(style)
+ const artHref=meta.value?.artwork?.href?await artworkDataUri(meta.value.artwork.href):''
+ document.querySelectorAll('.country-body-atlas .body-workbench .body-svg').forEach((node,index)=>{
+  const clone=node.cloneNode(true) as SVGElement
+  clone.setAttribute('x',String(index*556+34));clone.setAttribute('y','82');clone.setAttribute('width','524');clone.setAttribute('height','542')
+  if(artHref)clone.querySelectorAll('image.body-engraving').forEach(img=>img.setAttribute('href',artHref))
+  svg.appendChild(clone)
+ })
+ const gradient=document.createElementNS(ns,'linearGradient');gradient.id='export-body-scale';for(let i=0;i<=4;i++){const stop=document.createElementNS(ns,'stop');stop.setAttribute('offset',String(i/4));stop.setAttribute('stop-color',bodyColor((i||.01)/4,1,metric.value));gradient.appendChild(stop)}const defs=document.createElementNS(ns,'defs');defs.appendChild(gradient);svg.prepend(defs)
+ const bar=document.createElementNS(ns,'rect');bar.setAttribute('x','400');bar.setAttribute('y','646');bar.setAttribute('width','320');bar.setAttribute('height','11');bar.setAttribute('rx','5');bar.setAttribute('fill','url(#export-body-scale)');svg.appendChild(bar)
+ text('共用线性色阶：0',256,657);text(valueText(maximum.value),734,657)
+ text('38个现代研究项目映射于维特鲁威人体肌群，15个早期停办历史项目收纳于底部外环；部位、左右和面积为视觉隐喻，不表示实际肌电或民族体质。',34,692)
+ text('轻细斜纹：当届资料未见该项目；细点蚀刻：该队未见参赛记录；暖象牙底：参赛但当前指标为0。',34,714)
+ text('来源：课程CSV / 巴黎政府结果；'+props.data.meta.version+'；映射 '+(meta.value?.version||'body-map-v2')+'；面积不编码数量。',34,736)
  const metadata=document.createElementNS(ns,'metadata');metadata.textContent=JSON.stringify({url:location.href,version:props.data.meta.version});svg.prepend(metadata)
  await embedSvgNumerals(svg);
  const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download=`身体图谱_${a.value.noc}${a.value.year}_${b.value.noc}${b.value.year}.svg`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
@@ -118,7 +132,7 @@ async function download(){
    <p class="body-mobile-hint">{{mobileView==='overview'?'两图共用色阶。点击色块，或在下方选择项目查看数值。':'左右滑动查看另一侧；点击色块，继续读取下方项目明细。'}}</p>
    <div class="body-workbench"><div class="body-pair" :class="{'is-mobile-overview':mobileView==='overview'}"><BodySilhouette :meta="meta" :profile="a" :selected="sport" :active="hovered" :metric="metric" :scale="activeScale" :maximum="maximum" :name="cname(a.noc)" uid="body-a" @pick="chooseSport" @hover="hovered=$event"/><BodySilhouette :meta="meta" :profile="b" :selected="sport" :active="hovered" :metric="metric" :scale="activeScale" :maximum="maximum" :name="cname(b.noc)" uid="body-b" @pick="chooseSport" @hover="hovered=$event"/></div>
     <aside class="body-reading"><div class="body-selection"><p class="eyebrow">色块明细 / READ A PATCH</p><label class="body-project-label">选择研究项目<select :value="sport" aria-label="身体图谱选择项目" @change="chooseSport(($event.target as HTMLSelectElement).value)"><option v-for="t in meta.tiles" :key="t.sport" :value="t.sport">{{t.label}} · {{t.part}}</option></select></label><h4>{{tile?.label}}<span>{{tile?.part}}</span></h4><p>{{tile?.reason}}</p><div v-if="rowA&&rowB" class="body-patch-values" aria-live="polite"><div v-for="(profile,i) in [a,b]" :key="i"><span>{{cname(profile.noc)}} {{profile.year}}</span><strong>{{(i?rowB:rowA)[metric]}}<small>{{profile.unit}}</small></strong><p>{{bodyStatus(i?rowB:rowA,metric,profile.unit)}}</p><em class="body-pool-share" v-if="activeScale==='pool'">{{(i?rowB:rowA)[metric]}} / {{(i?rowB:rowA).pool?.[metric]??0}} 枚 · {{(i?rowB:rowA).pool?.[metric]?pct(bodyValue(i?rowB:rowA,profile,metric,'pool')):'该颜色无奖池'}}</em><em v-else-if="profile.totals[metric]">占该队{{bodyMetricNames[metric]}} {{pct((i?rowB:rowA)[metric]/profile.totals[metric])}}</em></div></div></div>
-     <div class="body-scale"><p>双图共用线性色阶 <b>{{activeScale==='pool'?scaleName:share?'队内份额':bodyMetricNames[metric]+'数量'}}</b></p><div class="body-scale-gradient"></div><div class="body-scale-ticks"><span>0</span><span>{{valueText(maximum)}}{{share?'':a.unit}}</span></div><p v-if="!hasValues">两侧当前指标均为0，不把相同浅色解释为结构相同。</p><p v-else-if="activeScale==='pool'">以该项目全球同类奖牌总数为分母，色阶固定在0—100%；分母为0时另行标明。游泳组含马拉松游泳。</p><div class="body-status-key"><span><i class="zero"></i>参赛，当前指标为0</span><span><i class="absent"></i>该队未见参赛记录</span><span><i class="unavailable"></i>当届资料未见项目</span></div></div>
+     <div class="body-scale"><p>双图共用线性色阶 <b>{{activeScale==='pool'?scaleName:share?'队内份额':bodyMetricNames[metric]+'数量'}}</b></p><div class="body-scale-gradient" :style="{background:bodyScaleGradient(metric)}"></div><div class="body-scale-ticks"><span>0</span><span>{{valueText(maximum)}}{{share?'':a.unit}}</span></div><p v-if="!hasValues">两侧当前指标均为0，不把相同浅色解释为结构相同。</p><p v-else-if="activeScale==='pool'">以该项目全球同类奖牌总数为分母，色阶固定在0—100%；分母为0时另行标明。游泳组含马拉松游泳。</p><div class="body-status-key"><span><i class="zero"></i>参赛，当前指标为0</span><span><i class="absent"></i>该队未见参赛记录</span><span><i class="unavailable"></i>当届资料未见项目</span></div></div>
     </aside>
    </div>
    <section class="body-comparison-summary" aria-label="两侧获奖结构摘要">
@@ -147,10 +161,10 @@ async function download(){
     </article>
     <article v-if="!cultures.length" class="body-culture-card body-culture-empty"><h5>继续发现运动文化</h5><p>从上方案例选择一个代表团，阅读它的项目历史与文化故事。</p></article>
    </div>
-   <details class="body-mapping"><summary>人体部位映射规则 <span>{{meta.tiles.length}}个研究项目组，固定对应</span></summary><p>{{meta.definition}}田径涵盖跑、跳、投与全能，综合项目不拆分，每条记录只计入一个研究项目组。资料未见项目或参赛记录均描述数据覆盖，不直接证明官方退出或真实缺席。</p><AtlasTable title="将项目放回身体轮廓" kicker="BODY / MAPPING INDEX" :meta="meta.tiles.length+'个固定研究组'" :min-width="650" layout="stack" note="部位是视觉隐喻；映射理由不解释国家文化或运动能力。"><table role="table"><thead><tr><th>研究项目</th><th>人体位置</th><th>映射理由与边界</th></tr></thead><tbody><tr v-for="t in meta.tiles" :key="t.sport"><td data-label="研究项目" class="table-key">{{t.label}}</td><td data-label="人体位置">{{t.part}}</td><td data-label="映射理由与边界" class="table-text table-text--wide table-span">{{t.reason}}</td></tr></tbody></table></AtlasTable></details>
+   <details class="body-mapping"><summary>人体部位映射规则 <span>38项肌群 + 15项外环历史弧（共{{meta.tiles.length}}组）</span></summary><p>{{meta.definition}}田径涵盖跑、跳、投与全能，综合项目不拆分，每条记录只计入一个研究项目组。资料未见项目或参赛记录均描述数据覆盖，不直接证明官方退出或真实缺席。</p><AtlasTable title="将项目放回维特鲁威人体与外环" kicker="BODY / MAPPING INDEX" :meta="meta.tiles.length+'个固定研究组'" :min-width="650" layout="stack" note="部位是解剖与视觉联想约定；映射理由不解释国家文化或运动能力。"><table role="table"><thead><tr><th>研究项目</th><th>解剖部位 / 外环刻度</th><th>映射理由与边界</th></tr></thead><tbody><tr v-for="t in meta.tiles" :key="t.sport"><td data-label="研究项目" class="table-key">{{t.label}}</td><td data-label="解剖部位 / 外环刻度">{{t.part}}</td><td data-label="映射理由与边界" class="table-text table-text--wide table-span">{{t.reason}}</td></tr></tbody></table></AtlasTable></details>
    </div>
    </section>
-   <dialog v-if="expanded" ref="bodyDialog" class="body-dialog" aria-labelledby="body-dialog-title" @cancel.prevent="close"><div class="body-dialog-heading"><div><p class="eyebrow">BODIES OF SPORT</p><h3 id="body-dialog-title">{{cname(a.noc)}} {{a.year}} × {{cname(b.noc)}} {{b.year}}</h3></div><button class="icon-button" aria-label="关闭身体图谱放大视图" @click="close"><X :size="23"/></button></div><p class="body-dialog-method">{{queryBasis==='official'?'政府奖牌 / 枚':'CSV获奖记录 / 条'}} · {{bodyMetricNames[metric]}} · {{scaleName}}共用色阶 0—{{valueText(maximum)}} · 选择：{{labelOf(activeSport)}} · 部位与面积为设计隐喻</p><div class="body-pair"><BodySilhouette :meta="meta" :profile="a" :selected="sport" :active="hovered" :metric="metric" :scale="activeScale" :maximum="maximum" :name="cname(a.noc)" uid="body-zoom-a" @pick="chooseSport" @hover="hovered=$event"/><BodySilhouette :meta="meta" :profile="b" :selected="sport" :active="hovered" :metric="metric" :scale="activeScale" :maximum="maximum" :name="cname(b.noc)" uid="body-zoom-b" @pick="chooseSport" @hover="hovered=$event"/></div><p class="body-dialog-method">斜线：当届资料未见项目；圆点：未见该队参赛记录；浅底：已参赛且当前指标为0。点击色块同步项目，按ESC关闭。</p></dialog>
+   <dialog v-if="expanded" ref="bodyDialog" class="body-dialog" aria-labelledby="body-dialog-title" @cancel.prevent="close"><div class="body-dialog-heading"><div><p class="eyebrow">BODIES OF SPORT · VITRUVIAN PLATE</p><h3 id="body-dialog-title">{{cname(a.noc)}} {{a.year}} × {{cname(b.noc)}} {{b.year}}</h3></div><button class="icon-button" aria-label="关闭身体图谱放大视图" @click="close"><X :size="23"/></button></div><p class="body-dialog-method">{{queryBasis==='official'?'政府奖牌 / 枚':'CSV获奖记录 / 条'}} · {{bodyMetricNames[metric]}} · {{scaleName}}共用色阶 0—{{valueText(maximum)}} · 选择：{{labelOf(activeSport)}} · 38项现代肌群 + 15项外环历史弧</p><div class="body-pair"><BodySilhouette :meta="meta" :profile="a" :selected="sport" :active="hovered" :metric="metric" :scale="activeScale" :maximum="maximum" :name="cname(a.noc)" uid="body-zoom-a" @pick="chooseSport" @hover="hovered=$event"/><BodySilhouette :meta="meta" :profile="b" :selected="sport" :active="hovered" :metric="metric" :scale="activeScale" :maximum="maximum" :name="cname(b.noc)" uid="body-zoom-b" @pick="chooseSport" @hover="hovered=$event"/></div><p class="body-dialog-method">轻斜纹：当届资料未见项目；细点纹：未见该队参赛记录；暖象牙底：已参赛且当前指标为0。点击肌群或外环同步项目，按ESC关闭。</p></dialog>
   </template>
  </section>
 </template>

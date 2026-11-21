@@ -118,9 +118,9 @@
 #app .medal-world-map{--glass-tint:83 151 183;--glass-radius:25px}
 #app .race-canvas{--glass-tint:190 155 84;padding:12px;--glass-radius:23px}
 .race-country-bar{stroke:#ffffffa1;stroke-width:.75;filter:drop-shadow(0 3px 2px #37557b26)}
-#app .body-figure{--glass-tint:139 132 205;overflow:hidden}
-#app .body-figure:nth-child(2){--glass-tint:82 165 175}
-.body-svg{filter:drop-shadow(1px 5px 3px #445b7b13)}
+#app .body-figure{--glass-tint:166 146 114;overflow:hidden}
+#app .body-figure:nth-child(2){--glass-tint:105 144 166}
+.body-svg{filter:drop-shadow(0 6px 14px #3c342814)}
 #app .body-comparison-summary{--glass-tint:125 152 204}
 #app .map-country-lens{--glass-tint:103 148 188;background-color:#f6faffd9;backdrop-filter:blur(28px) saturate(150%)}
 #app .atlas-table{background-color:#ffffffa6;overflow:hidden;--glass-radius:21px}
