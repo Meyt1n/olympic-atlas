@@ -321,7 +321,9 @@ def build():
         assert result==expected,'预聚合结果与明细不一致'
         timings[label]={'firstMs':round(samples[0],3),'medianMs':round(statistics.median(samples[1:]),3),'repeats':len(samples),'rows':int(con.execute(f'SELECT count(*) FROM {table}').fetchone()[0])}
     con.close()
-    data['performance']={'runs':timings,'equivalent':True,'environment':'本机 DuckDB，首次计时不保证操作系统冷缓存；其余为同连接重复查询中位数','query':'2024 / USA / 各项目组获奖记录','rawBytes':rawpath.stat().st_size}
+    performance={'runs':timings,'equivalent':True,'environment':'本机 DuckDB，首次计时不保证操作系统冷缓存；其余为同连接重复查询中位数','query':'2024 / USA / 各项目组获奖记录','rawBytes':rawpath.stat().st_size}
+    # 耗时随机器和负载变化，单独保存；答卷锁定的统计快照只包含分析结果。
+    (OUT/'query_performance.json').write_text(json.dumps(performance,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
     save=OUT/'atlas.json'
     save.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'),allow_nan=False),encoding='utf-8')
     (OUT/'quality.json').write_text(json.dumps(quality,ensure_ascii=False,indent=2),encoding='utf-8')
@@ -331,7 +333,7 @@ def build():
     print(json.dumps({'rows':len(clean),'years':len(years),'officialMedals':len(official),'economyRows':len(economy),
       'dynasties':len(dynasties),'watchlist':len(watchlist),'nameTraps':name_traps['impossibleCount'],
       'demographics':None if demographics is None else {'rows':demographics['rows'],'editions':len(demographics['editions'])},
-      'snapshotBytes':save.stat().st_size,'sensitivity':sensitivity,'decomposition':decompositions,'performance':data['performance']},ensure_ascii=False))
+      'snapshotBytes':save.stat().st_size,'sensitivity':sensitivity,'decomposition':decompositions,'performance':performance},ensure_ascii=False))
 
 if __name__=='__main__':
     build()

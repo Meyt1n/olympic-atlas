@@ -13,10 +13,14 @@ fs.mkdirSync(out,{recursive:true});
  async function reset(scope){await page.getByLabel('页面工具',{exact:true}).click();await page.getByRole('button',{name:scope,exact:true}).click();await page.keyboard.press('Escape');await settle()}
  await go('/');
  assert.equal(await page.locator('#intro').evaluate(el=>el.lastElementChild.classList.contains('cover-start--closing')),true);
- await page.getByRole('button',{name:'开始5分钟导览',exact:true}).scrollIntoViewIfNeeded();
- const cta=await page.getByRole('button',{name:'开始5分钟导览',exact:true}).boundingBox();
+ const guideButton=page.locator('.cover-heading').getByRole('button',{name:'开始5分钟导览',exact:true});
+ const cta=await guideButton.boundingBox();
+ assert.equal(await page.evaluate(()=>window.scrollY),0);
  assert.ok(cta&&cta.y>70&&cta.y+cta.height<768,JSON.stringify(cta));
- await page.screenshot({path:path.join(out,'home-desktop.png')});checks.push('页尾导览入口');
+ await page.screenshot({path:path.join(out,'home-desktop.png')});
+ await page.locator('.cover-start--closing').getByRole('button',{name:'开始5分钟导览',exact:true}).click();
+ await page.locator('.reader-guide-step').filter({hasText:'1 / 6'}).waitFor();
+ checks.push('桌面首屏入口、页尾启动同一六站导览');
 
  for(const [url,label] of [['/medals','medals'],['/women','women'],['/sports','sports'],['/insights?tab=host','host']]){
   await go(url,'.chart-figure');
@@ -45,7 +49,7 @@ fs.mkdirSync(out,{recursive:true});
  await page.getByLabel('增量分解起始届次',{exact:true}).selectOption('1992');await settle();await page.reload({waitUntil:'networkidle'});await page.locator('#medal-growth .growth-summary').waitFor();assert.equal(await page.getByLabel('增量分解起始届次',{exact:true}).inputValue(),'1992');
  checks.push('主办与增长筛选的分享、刷新、后退及两级重置');
 
- await go('/');await page.getByRole('button',{name:'开始5分钟导览',exact:true}).click();
+ await go('/');await guideButton.click();
  const stops=['#quality','#rank-bridge','#country-record-trajectories','#women-opportunities','#programme-lens','#body-atlas'];
  for(const [i,selector] of stops.entries()){
   await page.locator(selector).waitFor();assert.equal((await page.locator('.reader-guide-step').innerText()).trim(),`${i+1} / 6`);assert.ok(await page.locator('.reader-guide-context').isVisible());
@@ -60,8 +64,7 @@ fs.mkdirSync(out,{recursive:true});
  for(const width of [390,320]){
   await page.setViewportSize({width,height:844});await go('/');
   assert.equal(await page.locator('#intro').evaluate(el=>el.lastElementChild.classList.contains('cover-start--closing')),true);
-  await page.getByRole('button',{name:'开始5分钟导览',exact:true}).scrollIntoViewIfNeeded();
-  const box=await page.getByRole('button',{name:'开始5分钟导览',exact:true}).boundingBox();assert.ok(box&&box.y+box.height<844,JSON.stringify(box));await page.screenshot({path:path.join(out,'home-'+width+'.png')});
+  const box=await guideButton.boundingBox();assert.equal(await page.evaluate(()=>window.scrollY),0);assert.ok(box&&box.y>=0&&box.y+box.height<844,JSON.stringify(box));await page.screenshot({path:path.join(out,'home-'+width+'.png')});
   await go('/countries','.body-comparison-summary');assert.equal(await page.locator('.body-leaders article').count(),2);
   assert.ok(await page.locator('.body-method').evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=12));
   assert.equal(await page.locator('.body-advanced').getAttribute('open'),null);await page.locator('.body-advanced>summary').click();await page.getByLabel('身体图谱奖牌范围',{exact:true}).selectOption('gold');await settle();

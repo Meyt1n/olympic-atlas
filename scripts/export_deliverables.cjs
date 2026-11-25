@@ -4,6 +4,8 @@ const {chromium}=require('playwright');
 const ROOT=path.join(__dirname,'..'),OUT=path.join(ROOT,'artifacts'),CHARTS=path.join(OUT,'charts');fs.mkdirSync(CHARTS,{recursive:true});
 const TEAM=JSON.parse(fs.readFileSync(path.join(ROOT,'config/team.json'),'utf8'));
 const D=JSON.parse(fs.readFileSync(path.join(ROOT,'data/processed/atlas.json'),'utf8'));
+const benchmarkFile=path.join(ROOT,'data/processed/query_performance.json');
+if(fs.existsSync(benchmarkFile)) D.performance=JSON.parse(fs.readFileSync(benchmarkFile,'utf8'));
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const p=s=>`<p>${s}</p>`;const h=s=>`<h2>${s}</h2>`;const chart=(id,caption)=>`<figure><img src="charts/${id}.svg"><figcaption>${caption}</figcaption></figure>`;
 const table=(heads,rows)=>`<table><thead><tr>${heads.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+r.map(x=>`<td>${x}</td>`).join('')+'</tr>').join('')}</tbody></table>`;

@@ -515,7 +515,14 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 <section v-if="page==='home'" id="intro" class="cover chapter">
 <div class="cover-meta"><span>数据专题 / DATA JOURNAL</span><span>1896—2024 · 夏季奥运会</span><span>VOL. 01</span></div>
 <EditorialOrnament variant="motion" class="cover-motion"/>
-<div class="cover-heading"><div><p class="eyebrow">THE CHANGING GAMES</p><h1>百年奥运，<em>机会与版图。</em></h1></div><div class="cover-editorial"><span class="issue-script" aria-hidden="true">A century in motion</span><p>一场延续128年的比赛，胜负之外，还有怎样的变化？从项目结构、国家路径和女性参与，观察奥运机会的分配。</p><p class="cover-byline">30 届夏奥 · 232 条代表团轨迹 · 53 个项目色块</p></div></div>
+<div class="cover-heading">
+  <div>
+    <p class="eyebrow">THE CHANGING GAMES</p>
+    <h1>百年奥运，<em>机会与版图。</em></h1>
+    <button type="button" class="primary-button cover-guide-button" @click="startCompetitionGuide">开始5分钟导览 <ArrowRight :size="16"/></button>
+  </div>
+  <div class="cover-editorial"><span class="issue-script" aria-hidden="true">A century in motion</span><p>一场延续128年的比赛，胜负之外，还有怎样的变化？从项目结构、国家路径和女性参与，观察奥运机会的分配。</p><p class="cover-byline">30 届夏奥 · 232 条代表团轨迹 · 53 个项目色块</p></div>
+</div>
 <figure class="cover-story-art"><img src="/media/cover-sports.webp" alt="从古典运动场景延伸至现代田径、游泳、自行车等项目的彩色主题插画" width="1800" height="600" fetchpriority="high"/></figure>
 <div class="story-entry-picks" aria-label="从三个核心发现切入">
   <MotionCard variant="story" tone="counts" eyebrow="01 / 名次与口径" title="荷兰的67条金牌记录，为何对应15枚金牌？" image="/media/navigation/story-counts.webp" @activate="startGuide">

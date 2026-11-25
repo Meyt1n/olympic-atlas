@@ -1,4 +1,4 @@
-"""在现有答卷中同步课程轨迹、阅读路径和预测诊断；不改参赛者信息。"""
+"""迁移旧版答卷的课程轨迹、阅读路径和预测诊断。"""
 from pathlib import Path
 import argparse
 import json
@@ -23,9 +23,11 @@ def refresh(body_image=None):
     deep=json.loads((ROOT/'data/processed/deep.json').read_text('utf-8'))
     output=ROOT/'.local/tmp/repair-20261111';output.mkdir(parents=True,exist_ok=True)
     original=ROOT/'deliverables/数说奥运_答卷_百年奥运.docx'
+    document=Document(original)
+    if any(p.text.startswith('图4B') for p in document.paragraphs):
+        raise SystemExit('此脚本用于旧版迁移。修订答卷的图4B可用 scripts/plot_medal_trajectories.py 复绘。')
     backup=output/'answer-before.docx'
     if not backup.exists():shutil.copy2(original,backup)
-    document=Document(original)
     font=Path('C:/Windows/Fonts/msyh.ttc')
     if font.exists():font_manager.fontManager.addfont(str(font));plt.rcParams['font.family']=font_manager.FontProperties(fname=str(font)).get_name()
     plt.rcParams['axes.unicode_minus']=False

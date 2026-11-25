@@ -49,7 +49,16 @@ fs.mkdirSync(out,{recursive:true});
   if(width===390)await shot('mobile-390');
  }
  // A real animated transition: unchanged ranks must stay still at every sampled frame.
- const animated=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'no-preference'});observe(animated);await open(animated);await seek(1988,animated);await animated.waitForTimeout(720);
+ const animated=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'no-preference'});observe(animated);await open(animated);await seek(1988,animated);
+ // 读到真实的1988行位后，再测量1988→1992；浏览器可能晚于计时器开始绘制上一段动画。
+ await animated.waitForFunction(()=>{
+  const visible=[...document.querySelectorAll('.race-country-row')].filter(row=>Number(row.dataset.raceRank)<10&&Number(row.dataset.raceValue)>0);
+  return visible.length===10&&visible.every(row=>{
+   const drawn=new DOMMatrixReadOnly(getComputedStyle(row).transform).f;
+   const target=new DOMMatrixReadOnly(row.style.transform).f;
+   return Math.abs(drawn-target)<.001;
+  });
+ });
  const before=await read(animated);await seek(1992,animated);const after=await read(animated);
  const unchanged=before.filter(old=>old.rank<10&&after.some(next=>next.noc===old.noc&&next.rank===old.rank));assert.ok(unchanged.length>=3);
  const still=await animated.evaluate(async baseline=>{

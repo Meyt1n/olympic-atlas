@@ -59,6 +59,7 @@ button svg,a svg{flex-shrink:0}
 .cover-heading{grid-template-columns:minmax(0,1.35fr) minmax(280px,.8fr);margin:25px 0 24px;padding:10px 0 12px;gap:7%}
 .cover-heading h1{font-size:clamp(40px,4.5vw,64px);white-space:normal;line-height:1.4;letter-spacing:-1px;margin-top:12px;color:#243d4b}
 .cover-heading h1 em{color:#b45d42}
+.cover-heading .cover-guide-button{margin-top:16px;min-height:44px}
 .cover-heading .eyebrow{font-size:15px;color:#557486;letter-spacing:2.3px}
 .cover-editorial .issue-script{font-size:30px;color:#846da2;margin-bottom:12px}
 .cover-editorial>p{font-size:14px;line-height:1.95;color:#536975}

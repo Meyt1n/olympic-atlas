@@ -87,28 +87,32 @@ async function artworkDataUri(href:string){
 }
 async function download(){
  if(!a.value||!b.value)return
+ const filename=`身体图谱_${a.value.noc}${a.value.year}_${b.value.noc}${b.value.year}.svg`
+ const artwork=meta.value?.artwork?.href
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('xmlns',ns);svg.setAttribute('viewBox','0 0 1160 760');svg.setAttribute('width','1160');svg.setAttribute('height','760')
  const bg=document.createElementNS(ns,'rect');bg.setAttribute('width','1160');bg.setAttribute('height','760');bg.setAttribute('fill','#fbf8f0');svg.appendChild(bg)
  const text=(content:string,x:number,y:number,size=12)=>{const el=document.createElementNS(ns,'text');el.setAttribute('x',String(x));el.setAttribute('y',String(y));el.setAttribute('font-family',CHART_FONT_FAMILY);el.setAttribute('font-size',String(size));el.setAttribute('fill','#3a342a');el.textContent=content;svg.appendChild(el)}
  text('国家运动身体图谱 · '+bodyMetricNames[metric.value],34,36,22)
  text(`${cname(a.value.noc)} ${a.value.year} / ${cname(b.value.noc)} ${b.value.year} · ${queryBasis.value==='official'?'政府奖牌枚数':'CSV获奖记录'} · ${scaleName.value}`,34,60)
  const style=document.createElementNS(ns,'style');style.textContent=`.body-engraving{mix-blend-mode:multiply}.body-archive-caption{font:21px ${CHART_FONT_FAMILY};letter-spacing:4.5px;fill:#8f7e65}.body-callout{color:#4d6473;font-family:${CHART_FONT_FAMILY}}.body-callout.current{color:#b9672f}.body-callout-label{font-size:30px}.body-callout-value{font-size:48px;font-weight:600}.body-callout-unit{font-size:21px;font-weight:400}`;svg.appendChild(style)
- const artHref=meta.value?.artwork?.href?await artworkDataUri(meta.value.artwork.href):''
  document.querySelectorAll('.country-body-atlas .body-workbench .body-svg').forEach((node,index)=>{
   const clone=node.cloneNode(true) as SVGElement
   clone.setAttribute('x',String(index*556+34));clone.setAttribute('y','82');clone.setAttribute('width','524');clone.setAttribute('height','542')
-  if(artHref)clone.querySelectorAll('image.body-engraving').forEach(img=>img.setAttribute('href',artHref))
   svg.appendChild(clone)
  })
  const gradient=document.createElementNS(ns,'linearGradient');gradient.id='export-body-scale';for(let i=0;i<=4;i++){const stop=document.createElementNS(ns,'stop');stop.setAttribute('offset',String(i/4));stop.setAttribute('stop-color',bodyColor((i||.01)/4,1,metric.value));gradient.appendChild(stop)}const defs=document.createElementNS(ns,'defs');defs.appendChild(gradient);svg.prepend(defs)
  const bar=document.createElementNS(ns,'rect');bar.setAttribute('x','400');bar.setAttribute('y','646');bar.setAttribute('width','320');bar.setAttribute('height','11');bar.setAttribute('rx','5');bar.setAttribute('fill','url(#export-body-scale)');svg.appendChild(bar)
- text('共用线性色阶：0',256,657);text(valueText(maximum.value),734,657)
+ text('共用线性色阶：0',256,657);text(valueText(maximum.value)+(share.value?'':a.value.unit),734,657)
  text('38个现代研究项目映射于维特鲁威人体肌群，15个早期停办历史项目收纳于底部外环；部位、左右和面积为视觉隐喻，不表示实际肌电或民族体质。',34,692)
  text('轻细斜纹：当届资料未见该项目；细点蚀刻：该队未见参赛记录；暖象牙底：参赛但当前指标为0。',34,714)
  text('来源：课程CSV / 巴黎政府结果；'+props.data.meta.version+'；映射 '+(meta.value?.version||'body-map-v2')+'；面积不编码数量。',34,736)
  const metadata=document.createElementNS(ns,'metadata');metadata.textContent=JSON.stringify({url:location.href,version:props.data.meta.version});svg.prepend(metadata)
+ if(artwork){
+  const artHref=await artworkDataUri(artwork)
+  svg.querySelectorAll('image.body-engraving').forEach(img=>img.setAttribute('href',artHref))
+ }
  await embedSvgNumerals(svg);
- const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download=`身体图谱_${a.value.noc}${a.value.year}_${b.value.noc}${b.value.year}.svg`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+ const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download=filename;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
 </script>
 <template>

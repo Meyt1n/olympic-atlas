@@ -1,14 +1,23 @@
 <script setup lang="ts">
 import {computed} from 'vue'
-import {bodyColor,bodyValue,bodyStatus,type BodyMeta,type BodyProfile,type BodyMetric,type BodyScale,type BodyTile} from '../body'
+import {bodyColor,bodyValue,bodyStatus,type BodyMeta,type BodyProfile,type BodyMetric,type BodyRow,type BodyScale,type BodyTile} from '../body'
 import {pct} from '../charts'
 
 const props=defineProps<{meta:BodyMeta;profile:BodyProfile;selected:string;active:string;metric:BodyMetric;scale:BodyScale;maximum:number;name:string;uid:string}>()
 const emit=defineEmits<{pick:[sport:string];hover:[sport:string]}>()
 
 const rows=computed(()=>Object.fromEntries(props.profile.sports.map(r=>[r.sport,r])))
-const value=(row:BodyProfile['sports'][number])=>bodyValue(row,props.profile,props.metric,props.scale)
-const calloutValue=(row:BodyProfile['sports'][number])=>props.scale==='pool'?value(row):row[props.metric]
+const value=(row:BodyRow)=>bodyValue(row,props.profile,props.metric,props.scale)
+const teamTotal=computed(()=>props.profile.totals[props.metric])
+const denominator=(row:BodyRow)=>props.scale==='pool'?row.pool?.[props.metric]:teamTotal.value
+
+function tileDescription(tile:BodyTile){
+ const row=rows.value[tile.sport]
+ const status=`${tile.label}，${tile.part}，${bodyStatus(row,props.metric,props.profile.unit)}`
+ if(props.scale==='count'||!denominator(row)||row.status==='unavailable'||row.status==='absent')return status
+ const scope=props.scale==='pool'?'项目奖池':'本队'
+ return `${status}，占${scope}${pct(value(row))}`
+}
 
 const silhouettePath=computed(()=>props.meta.silhouette||props.meta.regions.find(r=>r.id==='body')?.path||'')
 const bodyTiles=computed(()=>props.meta.tiles.filter(t=>(t.group||t.region)!=='archive'))
@@ -32,7 +41,7 @@ const SLOTS:SpandrelSlot[]=[
 ]
 
 const callouts=computed(()=>{
- const top=[...props.profile.sports].filter(r=>calloutValue(r)>0).sort((a,b)=>calloutValue(b)-calloutValue(a)).slice(0,2).map(r=>r.sport)
+ const top=props.profile.sports.filter(row=>value(row)>0).sort((a,b)=>value(b)-value(a)).slice(0,2).map(row=>row.sport)
  const focus=focusedSport.value
  const ordered=[...new Set([focus,...top])].filter(Boolean).slice(0,3)
  const used=new Set<string>()
@@ -55,12 +64,19 @@ const callouts=computed(()=>{
   used.add(best.id)
   const slotY=best.tier==='mid'&&ay>650?610:best.y
   const elbowX=best.tier==='mid'&&ay>650?(best.side==='left'?296:728):best.elbowX
+  const row=rows.value[sport]
+  const count=row[props.metric]
+  const number=props.scale==='count'?String(count):pct(denominator(row)?value(row):null)
+  let unit=''
+  if(props.scale==='count')unit=' '+props.profile.unit
+  if(props.scale==='share'&&teamTotal.value)unit=`（${count}/${teamTotal.value} ${props.profile.unit}）`
   return {
    ...t,
    slot:best,
    slotY,
    elbowX,
-   value:calloutValue(rows.value[sport]),
+   number,
+   unit,
    current:sport===focus
   }
  }).filter((x):x is NonNullable<typeof x>=>Boolean(x))
@@ -120,7 +136,7 @@ const callouts=computed(()=>{
       :data-sport="tile.sport"
       :data-count="rows[tile.sport][metric]"
       :data-status="rows[tile.sport].status"
-      :aria-label="tile.label+'，'+tile.part+'，'+bodyStatus(rows[tile.sport],metric,profile.unit)"
+      :aria-label="tileDescription(tile)"
       role="button"
       tabindex="0"
       :aria-pressed="selected===tile.sport"
@@ -136,7 +152,7 @@ const callouts=computed(()=>{
       @keydown.enter.prevent="emit('pick',tile.sport)"
       @keydown.space.prevent="emit('pick',tile.sport)"
      >
-      <title>{{tile.label}} · {{tile.part}} · {{bodyStatus(rows[tile.sport],metric,profile.unit)}}</title>
+      <title>{{tileDescription(tile)}}</title>
      </path>
      <text class="body-archive-caption" x="511.5" y="1034" text-anchor="middle" pointer-events="none">早期历史停办项目 · XV ARCHIVE</text>
     </g>
@@ -152,7 +168,7 @@ const callouts=computed(()=>{
       :data-sport="tile.sport"
       :data-count="rows[tile.sport][metric]"
       :data-status="rows[tile.sport].status"
-      :aria-label="tile.label+'，'+tile.part+'，'+bodyStatus(rows[tile.sport],metric,profile.unit)"
+      :aria-label="tileDescription(tile)"
       role="button"
       tabindex="0"
       :aria-pressed="selected===tile.sport"
@@ -169,7 +185,7 @@ const callouts=computed(()=>{
       @keydown.enter.prevent="emit('pick',tile.sport)"
       @keydown.space.prevent="emit('pick',tile.sport)"
      >
-      <title>{{tile.label}} · {{tile.part}} · {{bodyStatus(rows[tile.sport],metric,profile.unit)}}</title>
+      <title>{{tileDescription(tile)}}</title>
      </path>
     </g>
    </g>
@@ -199,7 +215,7 @@ const callouts=computed(()=>{
     <circle :cx="label.anchor[0]" :cy="label.anchor[1]" :r="label.current?8.5:7" fill="#fffdf8" fill-opacity=".85"/>
     <circle :cx="label.anchor[0]" :cy="label.anchor[1]" :r="label.current?5.4:4.4" fill="currentColor"/>
     <text class="body-callout-label" :x="label.slot.x" :y="label.slotY-14" :text-anchor="label.slot.align">{{label.label}}</text>
-    <text class="body-callout-value" :x="label.slot.x" :y="label.slotY+48" :text-anchor="label.slot.align">{{scale==='pool'?pct(label.value):label.value}}<tspan v-if="scale!=='pool'" class="body-callout-unit"> {{profile.unit}}</tspan></text>
+    <text class="body-callout-value" :x="label.slot.x" :y="label.slotY+48" :text-anchor="label.slot.align">{{label.number}}<tspan v-if="label.unit" class="body-callout-unit">{{label.unit}}</tspan></text>
    </g>
   </svg>
   <p class="body-card-caption">{{profile.basis==='official'?'2024政府奖牌 · 团体计一项':'CSV获奖记录 · 团体成员分别计数'}}</p>

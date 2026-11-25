@@ -1,23 +1,42 @@
 {
   "version": "2026-11-11-v1",
-  "snapshotSha256": "b2504783c21333fd6f544c185d09a5f579c6105c1ccac187c2a28002559cba32",
-  "pdfPages": 19,
+  "snapshotSha256": "13371fd59f0b1e8b24e2f2d45557542b2ddbd3d4ba4055dd2b9c570c4e84c9b4",
+  "pdfPages": 20,
   "renderVerified": true,
-  "figures": 13,
-  "sources": 22,
+  "figures": 14,
+  "sources": 23,
   "files": {
     "deliverables/数说奥运_答卷_百年奥运.docx": {
-      "bytes": 1729464,
-      "sha256": "aaa8c66aa3872cf75b4ffecb1b9174d132c21cf8ec0df2d3fbf661ed9fcceb04"
+      "bytes": 3440373,
+      "sha256": "f287cbae04c1c9036fb62a7ff8792188824819d98e2f95b07b3ad275f9ed7a08"
     },
     "deliverables/数说奥运_答卷_百年奥运.pdf": {
-      "bytes": 1502121,
-      "sha256": "ecde721ebbb6cb71809beb589d0317c4fed994ab06202c0639028e4b894d4c0f"
+      "bytes": 1576085,
+      "sha256": "908e0fda46cfb19c62eaface154e85f6442961256aced6d5d0b4dc63da1a1e64"
     }
   },
+  "poster": {
+    "pageSizeMm": [
+      594,
+      841
+    ],
+    "pdfPages": 1,
+    "renderVerified": true,
+    "files": {
+      "deliverables/poster/百年奥运_海报_A1.pptx": {
+        "bytes": 16316721,
+        "sha256": "b194762fc2c22393e3352b3281849f2e85bda9c351ee6a94077081fe3949777a"
+      },
+      "deliverables/poster/百年奥运_海报_A1.pdf": {
+        "bytes": 1979868,
+        "sha256": "e06e1b1011e3c019a09e77668113bafef7036d933c0fc150a4717a7db8b0b65b"
+      }
+    },
+    "revision": "2026-11-25"
+  },
   "deferred": [
-    "海报",
     "视频"
   ],
-  "renderMethod": "Microsoft Word只读导出；复用render_docx.py以110dpi渲染19页并逐页检查。"
+  "renderMethod": "答卷由 Microsoft Word 导出，逐页渲染核验。海报由 PowerPoint 导出，核对修改位置和 A1 尺寸。",
+  "reportRevision": "2026-11-25"
 }

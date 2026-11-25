@@ -1,11 +1,12 @@
-const {chromium}=require('playwright');const fs=require('node:fs');const path=require('node:path');
+const {chromium}=require('playwright');const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');
 const OUT=path.join(__dirname,'../artifacts/qa');fs.mkdirSync(OUT,{recursive:true});
 (async()=>{
  const browser=await chromium.launch({headless:true,...(process.platform==='win32'?{channel:'msedge'}:{})});
  const page=await browser.newPage({viewport:{width:1440,height:1100},reducedMotion:'reduce'}),errors=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
  page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
- await page.goto('http://127.0.0.1:8000/?view=body#countries',{waitUntil:'networkidle'});
+ const origin=process.env.ATLAS_URL||'http://127.0.0.1:8000';
+ await page.goto(origin+'/?view=body#countries',{waitUntil:'networkidle'});
  const body=page.locator('.country-body-atlas');await body.locator('.body-svg').first().waitFor();
  const context=body.getByRole('region',{name:'项目历史走势与文化脉络'});
  await context.locator('.body-history .chart-figure').waitFor();
@@ -48,11 +49,45 @@ const OUT=path.join(__dirname,'../artifacts/qa');fs.mkdirSync(OUT,{recursive:tru
  await page.locator('select[aria-label="身体图谱观察国家"]').selectOption('NGR');
  await page.waitForFunction(()=>document.querySelector('[data-body-figure="body-a"] figcaption')?.textContent.includes('NGR'));
  if(await first.locator('[data-status="zero"]').count()<1||await first.locator('[data-status="absent"]').count()<1||await first.locator('[data-status="unavailable"]').count()<1)throw Error('未区分三类非获奖状态');
+ await body.getByRole('button',{name:'队内份额',exact:true}).click();
+ assert.equal(await first.locator('.body-callout.current .body-callout-value').textContent(),'—');
  await page.locator('select[aria-label="身体图谱观察国家"]').selectOption('CHN');
  await page.locator('select[aria-label="身体图谱对照国家"]').selectOption('JPN');
  await page.waitForFunction(()=>document.querySelector('[data-body-figure="body-a"] figcaption')?.textContent.includes('CHN')&&document.querySelector('[data-body-figure="body-b"] figcaption')?.textContent.includes('JPN'));
- const downloadWait=page.waitForEvent('download');await body.getByRole('button',{name:'导出双人图',exact:true}).click();const download=await downloadWait;await download.saveAs(path.join(OUT,'body-export.svg'));
- const svg=fs.readFileSync(path.join(OUT,'body-export.svg'),'utf8');if(!svg.includes('body-a-hatch')||!svg.includes('body-b-hatch')||!svg.includes('研究项目'))throw Error('SVG缺少完整图谱和说明');
+ await body.getByLabel('身体图谱选择项目',{exact:true}).selectOption('Swimming');
+ const callout=first.locator('.body-callout.current .body-callout-value');
+ assert.equal(await callout.textContent(),'13.2%（12/91 枚）');
+ assert.equal(await second.locator('.body-callout.current .body-callout-value').textContent(),'2.2%（1/45 枚）');
+ assert.match(await first.locator('[data-sport="Swimming"]').getAttribute('aria-label'),/占本队13\.2%/);
+ assert.match(await body.locator('.body-scale').innerText(),/队内份额[\s\S]*24\.4%/);
+ const artwork='**/media/vitruvian-body.webp';
+ let finishArtwork;
+ const artworkHold=new Promise(resolve=>{finishArtwork=resolve});
+ await page.route(artwork,async route=>{await artworkHold;await route.continue()});
+ const artworkRequest=page.waitForRequest(request=>request.url().endsWith('/media/vitruvian-body.webp'));
+ const downloadWait=page.waitForEvent('download');
+ try {
+  await body.getByRole('button',{name:'导出双人图',exact:true}).click();
+  await artworkRequest;
+  await body.getByRole('button',{name:'数量',exact:true}).click();
+ } finally {
+  finishArtwork();
+ }
+ const download=await downloadWait;
+ await page.unroute(artwork);
+ await download.saveAs(path.join(OUT,'body-export.svg'));
+ const svg=fs.readFileSync(path.join(OUT,'body-export.svg'),'utf8');
+ const exported=await page.evaluate(source=>{
+  const document=new DOMParser().parseFromString(source,'image/svg+xml');
+  return {
+   valid:!document.querySelector('parsererror'),
+   patches:document.querySelectorAll('.body-patch').length,
+   art:[...document.querySelectorAll('image.body-engraving')].map(node=>node.getAttribute('href')?.startsWith('data:')),
+   labels:[...document.querySelectorAll('.body-callout.current .body-callout-value')].map(node=>node.textContent)
+  };
+ },svg);
+ assert.deepEqual(exported,{valid:true,patches:106,art:[true,true],labels:['13.2%（12/91 枚）','2.2%（1/45 枚）']});
+ assert.equal((await callout.textContent()).replace(/\s/g,''),'12枚');
  await page.locator('select[aria-label="身体图谱观察届次"]').selectOption('2016');await page.waitForFunction(()=>document.querySelector('[data-body-figure="body-a"] figcaption')?.textContent.includes('2016'));
  await page.getByRole('button',{name:'播放身体图谱届次变化',exact:true}).click();
  await page.waitForFunction(()=>document.querySelector('select[aria-label="身体图谱观察届次"]').value==='2020');await page.getByRole('button',{name:'暂停身体图谱届次播放',exact:true}).click();

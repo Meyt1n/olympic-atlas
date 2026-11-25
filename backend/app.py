@@ -30,7 +30,13 @@ app.add_middleware(GZipMiddleware,minimum_size=1000)
 
 @lru_cache(maxsize=1)
 def atlas():
-    return json.loads((DATA/'atlas.json').read_text(encoding='utf-8'))
+    data=json.loads((DATA/'atlas.json').read_text(encoding='utf-8'))
+    # API 延续原有字段。旧快照自带计时；新快照的独立测量为可选数据。
+    try:
+        data['performance']=json.loads((DATA/'query_performance.json').read_text(encoding='utf-8'))
+    except (FileNotFoundError, UnicodeDecodeError, json.JSONDecodeError):
+        pass
+    return data
 
 @app.get('/api/health')
 def health():

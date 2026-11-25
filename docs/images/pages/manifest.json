@@ -8,8 +8,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 1167207,
-      "sha256": "9e42ea4c88221bb5b49538312bee4421d6502089ba56634889bdcd4f476f23c1"
+      "bytes": 1902377,
+      "sha256": "57bc7fc5fcb0e6fc9e26771ef33ee94492fd185ab970597a727cea99f6da2808"
     },
     {
       "file": "docs/images/pages/medals.png",
@@ -30,6 +30,16 @@
       },
       "bytes": 329185,
       "sha256": "d9a187529e87819774194396633e6e8baf84d72f0e81970ca4dfc8dcea4b6faf"
+    },
+    {
+      "file": "docs/images/pages/body-atlas.png",
+      "url": "/countries?scale=share",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "bytes": 1944406,
+      "sha256": "d1d3684c3e522c71cda3c12cbd7a7a0f691675635777492f70333b9fa7ff40bd"
     },
     {
       "file": "docs/images/pages/journeys.png",
@@ -188,8 +198,8 @@
         "width": 390,
         "height": 950
       },
-      "bytes": 30796,
-      "sha256": "5db9d4aa5dd3df242b6706e10db38389a976a87e76729aad888196802df282b0"
+      "bytes": 85579,
+      "sha256": "077db1a2a0fb29b00599c9fb318b1d406cd49fcc206f3e9c53c5dcfdfe088c21"
     },
     {
       "file": "docs/images/pages/mobile-audit.png",

@@ -30,7 +30,7 @@ const routes=['/','/medals','/medals?tab=compare','/medals?tab=supply','/medals?
 
  for(const width of [390,320]){
   await page.setViewportSize({width,height:844});await go('/');
-  const cta=await bounds('.cover-start .primary-button');assert.ok(cta.y+cta.height<844,'导览入口应在手机首屏');
+  const cta=await bounds('.cover-heading .cover-guide-button');assert.ok(cta.y>=0&&cta.y+cta.height<844,'导览入口应在手机首屏');
   await page.getByLabel('展开页面导航',{exact:true}).click();assert.equal(await page.locator('.mobile-nav a').count(),7);assert.equal(await page.locator('.mobile-nav [aria-current=page]').innerText().then(t=>t.split('\n')[0]),'首页');
   assert.equal(await page.locator('main').getAttribute('inert'),'');await page.keyboard.press('Escape');assert.equal(await page.locator('.mobile-nav').count(),0);assert.ok(await page.getByLabel('展开页面导航',{exact:true}).evaluate(el=>document.activeElement===el));
   await page.getByLabel('展开页面导航',{exact:true}).click();await page.locator('.mobile-nav a').filter({hasText:'奖牌格局'}).click();await page.locator('#landscape').waitFor();assert.equal(await page.locator('.mobile-nav').count(),0);
@@ -52,7 +52,7 @@ const routes=['/','/medals','/medals?tab=compare','/medals?tab=supply','/medals?
   await go('/methods?tab=sources');assert.equal(await page.locator('.source-fingerprint[open]').count(),0);await page.locator('.source-fingerprint summary').first().click();assert.match(await page.locator('.source-fingerprint[open] code').innerText(),/SHA-256 [a-f0-9]{64}/);
   await page.evaluate(()=>scrollTo(0,1200));await page.getByRole('button',{name:'回到页首',exact:true}).click();assert.ok(await page.evaluate(()=>scrollY<2));
 
-  await go('/');await page.getByRole('button',{name:'开始5分钟导览',exact:true}).click();
+  await go('/');await page.locator('.cover-heading').getByRole('button',{name:'开始5分钟导览',exact:true}).click();
   for(let i=0;i<6;i++){
    const dock=await bounds('.reader-guide-dock');assert.ok(dock.x>=0&&dock.x+dock.width<=width+1,'导览不能偏出屏幕');await pageFits('第'+(i+1)+'站导览');
    if(i<5)await page.getByRole('button',{name:'下一站',exact:true}).click();

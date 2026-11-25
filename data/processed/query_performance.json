@@ -1,0 +1,20 @@
+{
+  "runs": {
+    "scan": {
+      "firstMs": 14.446,
+      "medianMs": 2.327,
+      "repeats": 30,
+      "rows": 250832
+    },
+    "aggregate": {
+      "firstMs": 14.434,
+      "medianMs": 1.503,
+      "repeats": 30,
+      "rows": 6580
+    }
+  },
+  "equivalent": true,
+  "environment": "本机 DuckDB，首次计时不保证操作系统冷缓存；其余为同连接重复查询中位数",
+  "query": "2024 / USA / 各项目组获奖记录",
+  "rawBytes": 26988833
+}

@@ -3,12 +3,12 @@
   "version": "2026-11-11-v1",
   "rawSha256": "3d3c716f8e2c082c0f8c36c45b64997d3c8edba4ef3df222acfcf44fb5e298a9",
   "rows": 250832,
-  "snapshotBytes": 1244372,
-  "snapshotSha256": "b2504783c21333fd6f544c185d09a5f579c6105c1ccac187c2a28002559cba32",
+  "snapshotBytes": 1244001,
+  "snapshotSha256": "13371fd59f0b1e8b24e2f2d45557542b2ddbd3d4ba4055dd2b9c570c4e84c9b4",
   "files": {
     "data/processed/atlas.json": {
-      "bytes": 1244372,
-      "sha256": "b2504783c21333fd6f544c185d09a5f579c6105c1ccac187c2a28002559cba32"
+      "bytes": 1244001,
+      "sha256": "13371fd59f0b1e8b24e2f2d45557542b2ddbd3d4ba4055dd2b9c570c4e84c9b4"
     },
     "data/processed/deep.json": {
       "bytes": 39201,
