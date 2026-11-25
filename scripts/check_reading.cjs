@@ -19,8 +19,9 @@ fs.mkdirSync(out,{recursive:true});
  assert.ok(cta&&cta.y>70&&cta.y+cta.height<768,JSON.stringify(cta));
  await page.screenshot({path:path.join(out,'home-desktop.png')});
  await page.locator('.cover-start--closing').getByRole('button',{name:'开始5分钟导览',exact:true}).click();
- await page.locator('.reader-guide-step').filter({hasText:'1 / 6'}).waitFor();
- checks.push('桌面首屏入口、页尾启动同一六站导览');
+ await page.locator('.reader-guide-step').filter({hasText:'1 / 23'}).waitFor();
+ await page.locator('#rank-bridge .bridge-numbers').waitFor();
+ checks.push('桌面首屏入口、页尾启动同一五分钟导览');
 
  for(const [url,label] of [['/medals','medals'],['/women','women'],['/sports','sports'],['/insights?tab=host','host']]){
   await go(url,'.chart-figure');
@@ -50,14 +51,69 @@ fs.mkdirSync(out,{recursive:true});
  checks.push('主办与增长筛选的分享、刷新、后退及两级重置');
 
  await go('/');await guideButton.click();
- const stops=['#quality','#rank-bridge','#country-record-trajectories','#women-opportunities','#programme-lens','#body-atlas'];
- for(const [i,selector] of stops.entries()){
-  await page.locator(selector).waitFor();assert.equal((await page.locator('.reader-guide-step').innerText()).trim(),`${i+1} / 6`);assert.ok(await page.locator('.reader-guide-context').isVisible());
-  if(i===2){const chart=page.locator('#country-record-trajectories .chart-canvas svg');await chart.waitFor();assert.match(await chart.textContent(),/苏联 URS/);assert.match(await chart.textContent(),/东德 GDR/);assert.match(await chart.textContent(),/西德 FRG/)}
-  if(i<stops.length-1)await page.getByRole('button',{name:'下一站',exact:true}).click();
+ const stops=[
+  ['landscape','compare','rank-bridge','.bridge-numbers'],
+  ['landscape','overview','medal-ledger','tbody tr'],
+  ['landscape','supply','award-supply','.supplement-stats'],
+  ['landscape','history','medal-race','.race-canvas svg'],
+  ['landscape','map','medal-map','.medal-world-map'],
+  ['countries','structure','country-record-trajectories','.chart-canvas svg'],
+  ['countries','body','body-atlas','.body-patch-values'],
+  ['countries','journey','country-journeys','.journey-detail'],
+  ['countries','people','athlete-archive','.athlete-profile'],
+  ['women','opportunities','women-opportunities','.supplement-stats'],
+  ['women','structure','women-country-projects','.chart-canvas svg'],
+  ['sports','river','sport-river'],
+  ['sports','programme','programme-lens','.chart-canvas svg'],
+  ['sports','dynasty','dynasty-board','svg'],
+  ['sports','sprints','sprint-lens','.chart-canvas svg'],
+  ['lab','counting','paris-counting','h3'],
+  ['lab','host','host-lens','.chart-canvas svg'],
+  ['lab','economy','population-medals','.chart-canvas svg'],
+  ['lab','history','geopolitics-lens','.chart-canvas svg'],
+  ['lab','forecast','forecast-lens','.forecast-benchmark'],
+  ['quality','audit','quality-checks','.quality-detail'],
+  ['quality','evidence','evidence-trail','.evidence-steps'],
+  ['quality','sources','method-sources'],
+ ];
+ const stepIndicator=page.locator('.reader-guide-step');
+ const nextStation=page.getByRole('button',{name:/^下一站/});
+ for(const [i,[chapter,topic,anchor,ready]] of stops.entries()){
+  await page.waitForURL(url=>url.hash==='#'+anchor&&url.searchParams.get('read')==='1');
+  await page.locator('#'+anchor+(ready?' '+ready:'')).first().waitFor();
+  assert.equal(await page.locator('main').getAttribute('data-page'),chapter);
+  assert.equal(await page.locator('main').getAttribute('data-topic'),topic);
+  assert.equal((await stepIndicator.innerText()).trim(),`${i+1} / ${stops.length}`);
+  assert.ok(await page.locator('.reader-guide-context').isVisible());
+  if(anchor==='country-record-trajectories'){
+   const chart=await page.locator('#country-record-trajectories .chart-canvas svg').textContent();
+   for(const name of ['苏联 URS','东德 GDR','西德 FRG'])assert.ok(chart.includes(name));
+  }
+  if(anchor==='sport-river'){
+   await page.reload({waitUntil:'networkidle'});
+   await page.locator('#sport-river').waitFor();
+   assert.equal((await stepIndicator.innerText()).trim(),'12 / 23');
+   await page.goBack();
+   await page.locator('#women-country-projects').waitFor();
+   assert.equal((await stepIndicator.innerText()).trim(),'11 / 23');
+   await page.goForward();
+   await page.locator('#sport-river').waitFor();
+   assert.equal((await stepIndicator.innerText()).trim(),'12 / 23');
+  }
+  if(i<stops.length-1)await nextStation.click();
  }
- await page.locator('.body-comparison-summary').waitFor();await page.getByRole('button',{name:'完成导读',exact:true}).click();
- checks.push('六站导览覆盖数据、A–D与人体图谱');
+ await page.locator('.reader-guide-context summary').click();
+ assert.match(await page.locator('.reader-guide-context details p').innerText(),/校验值/);
+ await page.getByRole('button',{name:'上一站',exact:true}).click();
+ await page.locator('#evidence-trail').getByRole('button',{name:'打开原始行'}).click();
+ await page.getByRole('heading',{name:'原始记录查询',exact:true}).waitFor();
+ await page.getByLabel('关闭记录查询',{exact:true}).click();
+ await nextStation.click();
+ await page.locator('#method-sources').waitFor();
+ await page.getByRole('button',{name:'完成导读',exact:true}).click();
+ await page.waitForURL(url=>!url.searchParams.has('read'));
+ assert.equal(await page.locator('.reader-guide-dock').count(),0);
+ checks.push('五分钟导览覆盖六页23个栏目、刷新和前进后退、原始行核验与完成退出');
  await go('/insights?tab=forecast','#benchmark-title');assert.match(await page.locator('.forecast-benchmark').innerText(),/2\.495/);
  const outlook=page.locator('.forecast-outlook');assert.ok(await outlook.locator('.chart-figure').isVisible());assert.equal(await outlook.locator('.atlas-table tbody tr:visible').count(),8);checks.push('预测图与前八名明细常驻显示');
 

@@ -53,12 +53,13 @@ const routes=['/','/medals','/medals?tab=compare','/medals?tab=supply','/medals?
   await page.evaluate(()=>scrollTo(0,1200));await page.getByRole('button',{name:'回到页首',exact:true}).click();assert.ok(await page.evaluate(()=>scrollY<2));
 
   await go('/');await page.locator('.cover-heading').getByRole('button',{name:'开始5分钟导览',exact:true}).click();
-  for(let i=0;i<6;i++){
+  const guideLength=Number(await page.locator('.reader-guide-progress').getAttribute('max'));
+  for(let i=0;i<guideLength;i++){
    const dock=await bounds('.reader-guide-dock');assert.ok(dock.x>=0&&dock.x+dock.width<=width+1,'导览不能偏出屏幕');await pageFits('第'+(i+1)+'站导览');
-   if(i<5)await page.getByRole('button',{name:'下一站',exact:true}).click();
+   if(i<guideLength-1)await page.getByRole('button',{name:/^下一站/}).click();
   }
   await page.getByRole('button',{name:'完成导读',exact:true}).click();assert.equal(await page.locator('.reader-guide-dock').count(),0);
  }
- checks.push('手机首屏入口、菜单关闭与焦点、栏目横滑和当前栏目可见','手机体检就近反馈、人体双图与细看、弹窗关闭','连冠横滑、项目之河年份、来源校验值、回到页首','320/390宽度下完整六站导览位置与完成操作');
+ checks.push('手机首屏入口、菜单关闭与焦点、栏目横滑和当前栏目可见','手机体检就近反馈、人体双图与细看、弹窗关闭','连冠横滑、项目之河年份、来源校验值、回到页首','320/390宽度下导览位置与完成操作');
  assert.deepEqual(errors,[]);await browser.close();const report={status:'passed',scenes:scenes.length,checks,errors};fs.writeFileSync(path.join(out,'result.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report));
 })().catch(error=>{console.error(error);process.exit(1)});

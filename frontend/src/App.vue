@@ -15,6 +15,7 @@ import TopicNav from './components/TopicNav.vue'
 import MotionCard from './components/MotionCard.vue'
 import PageBackdrop from './components/PageBackdrop.vue'
 import {pages,getPage,firstTopic,topicValid,anchorDestination,type PageId} from './navigation'
+import {readingRoute} from './readingRoute'
 import SportProgramme from './components/SportProgramme.vue'
 import VenueAtlas from './components/VenueAtlas.vue'
 import ExplorationPanel from './components/ExplorationPanel.vue'
@@ -87,13 +88,14 @@ watch([page,topic],()=>{
  if(page.value==='quality'&&topic.value==='sources')sourceOpen.value=true
  if(data.value)ensureOptional()
 },{immediate:true})
-function pageHref(id:PageId,tab=firstTopic(id)){
+function pageHref(id:PageId,tab=firstTopic(id),reading=false){
  const target=getPage(id)
- const url=observationURL({...observation,page:id,topic:tab,anchor:target.anchor},[])
+ const url=observationURL({...observation,page:id,topic:tab,anchor:target.anchor,reading},[])
  return url.pathname+url.search+url.hash
 }
-async function openPage(id:PageId,tab=firstTopic(id)){
- stopPlayback();guideStep.value=-1;page.value=id;topic.value=tab;observation.anchor=getPage(id).anchor
+async function openPage(id:PageId,tab=firstTopic(id),reading=false){
+ stopPlayback();storyStep.value=-1;pendingJump=undefined;jumpRevision++
+ observation.reading=reading&&id!=='home';page.value=id;topic.value=tab;observation.anchor=getPage(id).anchor
  menuOpen.value=false;active.value=observation.anchor;shareMessage.value=''
  await nextTick();window.scrollTo({top:0,behavior:'instant'})
 }
@@ -101,13 +103,13 @@ const overviewPages:PageId[]=['landscape','countries','women','sports']
 async function openTopic(tab:string){
  if(!topicValid(page.value,tab))return
  const selectedPage=page.value
- await openPage(selectedPage,tab)
+ await openPage(selectedPage,tab,observation.reading)
  if(overviewPages.includes(selectedPage)){
   const navigation=document.querySelector<HTMLElement>('.chapter .topic-navigation')
   if(navigation)scrollToSection(navigation,true)
  }
 }
-const topicHref=(tab:string)=>pageHref(page.value,tab)
+const topicHref=(tab:string)=>pageHref(page.value,tab,observation.reading)
 
 const chapters=[{id:'landscape',no:'01',name:'奖牌版图'},{id:'countries',no:'02',name:'国家指纹'},{id:'women',no:'03',name:'她的奥运'},{id:'sports',no:'04',name:'项目之河'},{id:'lab',no:'05',name:'口径实验'},{id:'quality',no:'06',name:'数据体检'}] as const
 const researchOpen=ref<Record<ResearchChapter,boolean>>({landscape:false,countries:false,women:false,sports:false,lab:false,quality:false})
@@ -125,17 +127,20 @@ const storyGuide:GuideStop[]=[
   {id:'body-atlas',title:'代表团强在哪里'},
   {id:'country-journeys',title:'第一枚奖牌怎么来'},
 ]
-const competitionGuide:GuideStop[]=[
- {id:'quality',title:'先看数据问题',note:'姓名、项目名称与奖牌单位，都需要先校正。',evidence:'课程CSV的11项检查保留原字段、检查结果与处理决定；主分析排除1906。'},
- {id:'rank-bridge',title:'同一届，两种名次',note:'荷兰67条金牌成员记录，对应15枚小项金牌。',evidence:'课程CSV按获奖成员计行；巴黎政府结果按获奖实体或队伍计枚。金牌数同值共享名次。'},
- {id:'country-record-trajectories',title:'八支代表团的轨迹',note:'总量增长之外，还要比较当届份额与参赛断点。',evidence:'八条曲线只用课程CSV计算：本队获奖记录／当届全部获奖记录。历史NOC分别保留，缺席不补零。'},
- {id:'women-opportunities',title:'她的奥运',note:'49.1%是女性参赛记录占比，人数需另读分母。',evidence:'课程CSV为7,312／14,892条；IOC实际人数为5,300／10,813人。两种统计量分列展示。'},
- {id:'programme-lens',title:'项目机会怎样变化',note:'Event文本种类与正式小项数量，需要分别统计。',evidence:'课程CSV保留项目改名与泛化标签；正式赛程另接IOC资料，展示记录结构与赛程机会的差别。'},
- {id:'body-atlas',title:'从结构进入人体图谱',note:'中国游泳12枚、跳水11枚；奖池份额却由跳水领先。',evidence:'巴黎政府结果：游泳研究组12／111，跳水11／24。人体面积不编码数量，部位仅作项目索引。'},
-]
-const guideMode=ref<'story'|'competition'>('story')
-const guide=computed(()=>guideMode.value==='competition'?competitionGuide:storyGuide)
-const guideStep=ref(-1),currentStop=computed(()=>guide.value[guideStep.value])
+const storyStep=ref(-1)
+const mainGuide=computed(()=>readingRoute.filter(stop=>stop.id!=='age-lens'||data.value?.demographics))
+const guide=computed<GuideStop[]>(()=>observation.reading?mainGuide.value:storyGuide)
+const currentTopicLabel=computed(()=>currentPage.value.topics.find(item=>item.id===topic.value)?.label)
+const guideStep=computed(()=>observation.reading?mainGuide.value.findIndex(stop=>{
+ const destination=anchorDestination(stop.id)
+ return destination?.page===page.value&&destination.topic===topic.value
+}):storyStep.value)
+const currentStop=computed(()=>guide.value[guideStep.value])
+const nextStop=computed(()=>guide.value[guideStep.value+1])
+const nextTopicLabel=computed(()=>{
+ const destination=nextStop.value&&anchorDestination(nextStop.value.id)
+ return destination&&getPage(destination.page).topics.find(item=>item.id===destination.topic)?.label
+})
 const guideDock=ref<HTMLElement>()
 let guideSize:ResizeObserver|undefined
 function updateGuideHeight(){document.getElementById('app')?.style.setProperty('--guide-dock-height',guideDock.value?Math.ceil(guideDock.value.getBoundingClientRect().height)+'px':'0px')}
@@ -163,7 +168,7 @@ const countryOfficial=computed(()=>d.value?.official.find((r:any)=>r.noc===count
 const parisEvidence=computed(()=>['FRA','CHN'].map(noc=>({noc,records:d.value?.countryYears.find((r:any)=>r.year===2024&&r.noc===noc)?.medalRecords,medals:d.value?.official.find((r:any)=>r.noc===noc)?.total})))
 const rankUsesMedals=computed(()=>rankBasis.value==='official')
 const rankOfficial=computed(()=>rankUsesMedals.value&&year.value===2024)
-const historicalRankYear=computed(()=>d.value&&page.value==='landscape'&&year.value!==2024?year.value:undefined)
+const historicalRankYear=computed(()=>d.value&&page.value==='landscape'&&(!observation.reading||topic.value==='overview')&&year.value!==2024?year.value:undefined)
 const historicalRanking=ref<MedalLedgerData>()
 const rankFailure=ref(false),rankRetry=ref(0)
 watch([historicalRankYear,rankRetry],async ([edition],_,onCleanup)=>{
@@ -227,6 +232,7 @@ async function jump(id:string,instant=false){
     const keepTopic=destination.page===page.value&&id===getPage(destination.page).anchor
     if(page.value!==destination.page||(!keepTopic&&topic.value!==destination.topic))stopPlayback()
     page.value=destination.page;if(!keepTopic)topic.value=destination.topic
+    if(page.value==='home'){observation.reading=false;storyStep.value=-1}
     active.value=getPage(destination.page).anchor
   }
   observation.anchor=id
@@ -239,6 +245,7 @@ async function jump(id:string,instant=false){
   if(chapter)researchOpen.value[chapter]=true
   await nextTick()
   if(revision!==jumpRevision)return
+  if(observation.reading)updateGuideHeight()
   const target=document.getElementById(id)
   if(target)scrollToSection(target,instant)
   else if(chapter){
@@ -262,24 +269,38 @@ async function followResearch(id:string){
   await jump(id)
 }
 async function goGuide(step:number){
-  guideStep.value=step
-  if(guideMode.value==='competition'){
-   if(step===1){applyResearch({country:'NED',year:2024,sport:'Hockey'});bridgeMetric.value='gold'}
-   if(step===2){applyResearch({country:'CHN',year:2024});basis.value='records'}
-   if(step===3)applyResearch({year:2024})
-   if(step===4)applyResearch({sport:'Weightlifting',year:2024})
-   if(step===5){applyResearch({country:'CHN',year:2024,sport:'Diving'});observation.compareMode='country';observation.compareCountry='JPN';observation.bodyBasis='official';observation.bodyMetric='total';observation.bodyScale='pool'}
+  const stop=guide.value[step]
+  if(!stop)return
+  if(observation.reading){
+    stopPlayback()
+    const {lenses,...preset}=mainGuide.value[step].preset??{}
+    Object.assign(observation,preset)
+    if(lenses)observation.lenses={...observation.lenses,...lenses}
+    await jump(stop.id,true)
+    if(!observation.reading||observation.anchor!==stop.id)return
+    clearTimeout(historyTimer)
+    updateAddress()
+    const dock=guideDock.value
+    if(dock&&!dock.contains(document.activeElement))dock.querySelector('nav')?.focus({preventScroll:true})
+    return
   }
+  storyStep.value=step
   await nextTick();updateGuideHeight()
-  if(currentStop.value)await followResearch(currentStop.value.id)
+  await followResearch(stop.id)
 }
-function startCompetitionGuide(){stopPlayback();guideMode.value='competition';void goGuide(0)}
+function startCompetitionGuide(){storyStep.value=-1;observation.reading=true;void goGuide(0)}
 function startGuide(){
   stopPlayback()
-  guideMode.value='story'
+  observation.reading=false
   applyResearch({year:2024,country:'NED',sport:'Hockey'})
   bridgeMetric.value='gold'
   void goGuide(0)
+}
+async function exitGuide(){
+  storyStep.value=-1
+  observation.reading=false
+  await nextTick()
+  document.getElementById('atlas-main')?.focus({preventScroll:true})
 }
 
 function stopPlayback(source?:PlaybackSource){
@@ -313,7 +334,7 @@ function openProgramme(sport:string){
  void jump('sport-programme')
 }
 function resetSelection(scope:'all'|'page'='all'){
- const selectedPage=page.value,selectedTopic=topic.value;stopPlayback();guideStep.value=-1
+ const selectedPage=page.value,selectedTopic=topic.value;stopPlayback();storyStep.value=-1;observation.reading=false
  if(scope==='all'){
   Object.assign(observation,{...defaults,page:selectedPage,topic:selectedTopic,anchor:getPage(selectedPage).anchor,explorations:[],lenses:{}})
   for(const chapter of chapters)researchOpen.value[chapter.id]=false
@@ -352,6 +373,7 @@ watch([observation,researchOpen],()=>{
 async function restoreAddress(){
  if(!data.value)return
  clearTimeout(historyTimer);restoring=true;stopPlayback();shareMessage.value=''
+ storyStep.value=-1;pendingJump=undefined;jumpRevision++
  Object.assign(observation,readObservation(new URL(location.href)))
  normalizeObservation()
  const panels=(new URL(location.href).searchParams.get('panels')??'').split(',')
@@ -495,15 +517,27 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
     <div v-if="menuOpen" class="mobile-nav-shade" aria-hidden="true" @click="closeMobileMenu()"></div>
     <nav v-if="menuOpen" id="mobile-page-navigation" class="mobile-nav" aria-label="移动页面导航"><a v-for="c in pages" :key="c.id" :href="pageHref(c.id)" :aria-current="page===c.id?'page':undefined" @click.prevent="openPage(c.id)"><span>{{c.label}}</span><small>{{c.question}}</small></a></nav>
 
-    <div v-if="currentStop" ref="guideDock" class="reader-guide-dock">
-      <nav class="reader-guide" aria-label="专题导读">
-        <span class="reader-guide-step">{{guideStep+1}} / {{guide.length}}</span><span class="reader-guide-title" :title="currentStop.title">{{currentStop.title}}</span>
+    <div v-if="currentStop" ref="guideDock" class="reader-guide-dock" :class="{'is-main-guide':observation.reading}">
+      <nav class="reader-guide" :aria-label="observation.reading?'五分钟主线导览':'专题导读'" tabindex="-1">
+        <span class="reader-guide-step">{{guideStep+1}} / {{guide.length}}</span>
+        <span class="reader-guide-title" :title="currentStop.title" aria-live="polite">
+          {{observation.reading?currentPage.label+' · '+currentTopicLabel:currentStop.title}}
+        </span>
         <button v-if="guideStep>0" type="button" class="reader-guide-back" @click="goGuide(guideStep-1)">上一站</button>
-        <button v-if="guideStep<guide.length-1" type="button" class="reader-guide-next" @click="goGuide(guideStep+1)">下一站 <ArrowRight :size="12"/></button>
-        <button v-else type="button" class="reader-guide-next" @click="guideStep=-1">完成导读</button>
-        <button type="button" class="reader-guide-exit" aria-label="退出导读" @click="guideStep=-1"><X :size="14"/></button>
+        <button v-if="nextStop" type="button" class="reader-guide-next" :aria-label="nextTopicLabel&&observation.reading?'下一站 · '+nextTopicLabel:'下一站'" :title="nextStop.title" @click="goGuide(guideStep+1)">
+          下一站<span v-if="observation.reading&&nextTopicLabel" class="reader-guide-next-topic"> · {{nextTopicLabel}}</span><ArrowRight :size="12" aria-hidden="true"/>
+        </button>
+        <button v-else type="button" class="reader-guide-next" @click="exitGuide">完成导读</button>
+        <button type="button" class="reader-guide-exit" aria-label="退出导读" @click="exitGuide"><X :size="14" aria-hidden="true"/></button>
       </nav>
-      <div v-if="currentStop.note" class="reader-guide-context"><p>{{currentStop.note}}</p><details :key="guideStep"><summary>依据与口径</summary><p>{{currentStop.evidence}}</p></details></div>
+      <progress v-if="observation.reading" class="reader-guide-progress" :max="guide.length" :value="guideStep+1" aria-label="导览进度"/>
+      <div v-if="currentStop.note" class="reader-guide-context">
+        <div class="reader-guide-reading">
+          <h2>{{currentStop.title}}</h2>
+          <p>{{currentStop.note}}</p>
+        </div>
+        <details :key="guideStep"><summary>依据与口径</summary><p>{{currentStop.evidence}}</p></details>
+      </div>
     </div>
     <main id="atlas-main" tabindex="-1" :inert="menuOpen" :class="{'has-reader-guide':currentStop}" :data-page="page" :data-topic="topic" @change.capture="markObservationSection" @click.capture="markObservationSection">
       <aside v-if="needsDeep&&(optional.deep.busy||optional.deep.error)" class="optional-notice" :role="optional.deep.error?'alert':'status'">
@@ -550,7 +584,7 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 </section>
 <section v-if="page==='landscape'" id="landscape" class="chapter section-wrap">
 <div class="section-heading"><span class="chapter-numeral" aria-hidden="true">01</span><div><p class="eyebrow">01 / THE MEDAL LANDSCAPE</p><h2>{{currentPage.label}}<span>规模之外，看份额。</span></h2></div><p>赛程规模会影响奖牌总量。比较跨届表现时，还要看各代表团占当届总量的份额。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-medals.webp" alt="奖牌与领奖台主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>
-<ChapterOverview mode="medals" :year="year" @year="applyResearch({year:$event})">
+<ChapterOverview v-if="!observation.reading" mode="medals" :year="year" @year="applyResearch({year:$event})">
  <Chart v-if="overviewRankReady" :option="rankOption(overviewRankings,'value',d,true)" :label="year+' 年奖牌总数前八'"
    :height="280" compact :source="year===2024?'法国体育主管部门 · 巴黎小项奖牌 / 枚':'olympicAthletes 历史奖牌表 / 枚'"
    :interaction="false"/>
@@ -603,7 +637,7 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 </div></section>
 <section v-if="page==='countries'" id="countries" class="chapter section-wrap alt-section">
 <div class="section-heading"><span class="chapter-numeral" aria-hidden="true">02</span><div><p class="eyebrow">02 / NATIONAL FINGERPRINTS</p><h2>{{currentPage.label}}<span>不同代表团，不同的获奖路径。</span></h2></div><p>将获奖表现拆回具体项目：广度表示覆盖多少项目组，均衡度描述获奖分布是否依赖少数项目。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-countries.webp" alt="不同运动项目主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>
-<CountryTrajectories overview :data="d" :country="country" @pick="applyResearch"/>
+<CountryTrajectories v-if="!observation.reading" overview :data="d" :country="country" @pick="applyResearch"/>
 <TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
 <template v-if="topic==='body'">
 <CountryBodyAtlas :research="true" :playing="playing==='body'" :data="d" :year="year" :country="country" :sport="selectedSport" @pick="applyResearch" @play="playEditions('body')" @stop="stopPlayback('body')"/>
@@ -636,13 +670,13 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 </div></section>
 <section v-if="page==='women'" id="women" class="chapter section-wrap">
 <div class="section-heading"><span class="chapter-numeral" aria-hidden="true">03</span><div><p class="eyebrow">03 / HER GAMES</p><h2>{{currentPage.label}}<span>总体接近半数，内部结构各异。</span></h2></div><p>全球女性参赛记录占比已逼近 50%，但各代表团与各项目间的演进并不均衡。辨析统计分母，是读懂性别结构的前提。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-women.webp" alt="女性运动员主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>
-<ChapterOverview mode="women" :year="year" @year="applyResearch({year:$event})"/>
+<ChapterOverview v-if="!observation.reading" mode="women" :year="year" @year="applyResearch({year:$event})"/>
 <TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
 <template v-if="topic==='opportunities'">
 <ResearchContent chapter="women" :context="researchContext" v-model:metric="bridgeMetric" :playing="playing==='ledger'" @ready="finishResearchJump('women')" @pick="applyResearch" @records="openRecords" @jump="followResearch" @play="playEditions('ledger')" @guide="startGuide"/>
 </template>
 <template v-if="topic==='structure'">
-<div class="chart-grid">
+<div id="women-country-projects" class="chart-grid">
   <Chart :option="femaleLine" label="女性参赛记录占比 · 百年演进" :height="330" source="女性参赛记录 / 全部参赛记录 · 兼项及团体成员分别计数 · 非独立人数占比" :interaction="false"/>
   <Chart :option="femaleCompare" :label="year+' 年女性参赛与获奖记录占比'" :height="330" source="参赛占比分母为本队全部参赛记录，获奖占比分母为本队全部获奖记录" :interaction="false"/>
 </div>
@@ -663,10 +697,10 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 </div></section>
 <section v-if="page==='sports'" id="sports" class="chapter section-wrap river-section">
 <div class="section-heading"><span class="chapter-numeral" aria-hidden="true">04</span><div><p class="eyebrow">04 / A RIVER OF SPORTS</p><h2>{{currentPage.label}}<span>赛场的边界，在百年间不断重塑。</span></h2></div><p>从早期的拔河、艺术竞赛，到当代的滑板、攀岩与霹雳舞。河流带宽呈现各项目的参赛记录结构，项目的加入与退出另作赛程核验。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-sports.webp" alt="历史与新增运动项目主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>
-<ChapterOverview mode="sports" :year="year" @year="applyResearch({year:$event})" @programme="openProgramme"/>
+<ChapterOverview v-if="!observation.reading" mode="sports" :year="year" @year="applyResearch({year:$event})" @programme="openProgramme"/>
 <TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
 <template v-if="topic==='river'">
-<div class="section-controls"><div class="segmented" role="group" aria-label="河流图指标"><button :class="{selected:riverMode==='share'}" @click="riverMode='share'">当届记录占比</button><button :class="{selected:riverMode==='count'}" @click="riverMode='count'">参赛记录数</button></div><label class="control-group">选择项目<select v-model="selectedSport"><option v-for="(name,sport) in d.meta.sports" :value="sport">{{name}}</option></select></label></div>
+<div id="sport-river" class="section-controls"><div class="segmented" role="group" aria-label="河流图指标"><button :class="{selected:riverMode==='share'}" @click="riverMode='share'">当届记录占比</button><button :class="{selected:riverMode==='count'}" @click="riverMode='count'">参赛记录数</button></div><label class="control-group">选择项目<select v-model="selectedSport"><option v-for="(name,sport) in d.meta.sports" :value="sport">{{name}}</option></select></label></div>
 <Chart interaction="点击色带或下拉菜单选择项目 · 点击图例显隐系列" :option="river" :label="'百年项目结构演进 · '+(riverMode==='share'?'带宽为当届参赛记录占比':'带宽为参赛记录条数')" :height="420" source="" @select="selectRiver"/>
 <div class="era-notes"><div><span>1900—1920</span><strong>拔河曾为正式项目</strong><p>拔河在1900至1920年的五届夏奥留下赛果，之后退出奥运赛程。历史项目不应仅因今天未设项而视为脏数据。</p></div><div><span>1912—1948</span><strong>缪斯走上领奖台</strong><p>建筑、文学、音乐、绘画与雕塑曾颁发奥运奖牌。同一艺术家可提交多件作品，相似记录需逐条核验。</p></div><div><span>2020</span><strong>分项拆细与跨期归一</strong><p>近两届体操、自行车、皮划艇等来源名称拆细，分析时按统一映射归组；改名不等于新项目加入。</p></div><div><span>2024</span><strong>新兴运动的不同首秀</strong><p>滑板、冲浪、运动攀岩继东京首秀后再度入围巴黎，霹雳舞则在巴黎完成奥运首秀。</p></div></div>
 <section class="data-details exploration-panel" aria-labelledby="sport-coverage-title">
@@ -693,7 +727,7 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 <div class="section-heading"><span class="chapter-numeral" aria-hidden="true">05</span><div><p class="eyebrow">05 / CHANGE THE UNIT</p><h2>专题研究<span>转换分母，重看赛场格局。</span></h2></div><p>一枚团体奖牌可衍生出数十条队员记录；一个国家的奖牌总量亦可放入人口与经济规模中重估。转换统计分母，往往能揭示被总量掩盖的结构特征。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-lab.webp" alt="奖牌与观察方法主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>
 <TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
 <template v-if="topic==='counting'">
-<div class="lab-banner"><div><span>2024 PARIS</span><h3>同为<em>40</em>枚金牌，<br/>成员记录却是<em>131</em>条与<em>71</em>条。</h3></div><p>巴黎2024，中美均获40枚金牌；赛题CSV中，美国有131条成员金牌记录，中国有71条。前者数获奖实体或队伍，后者数表中的成员获奖记录，不能互换为独立运动员人数。</p></div>
+<div id="paris-counting" class="lab-banner"><div><span>2024 PARIS</span><h3>同为<em>40</em>枚金牌，<br/>成员记录却是<em>131</em>条与<em>71</em>条。</h3></div><p>巴黎2024，中美均获40枚金牌；赛题CSV中，美国有131条成员金牌记录，中国有71条。前者数获奖实体或队伍，后者数表中的成员获奖记录，不能互换为独立运动员人数。</p></div>
 <div class="section-controls"><div class="segmented" role="group" aria-label="口径实验奖牌类型"><button :class="{selected:experimentMetric==='gold'}" @click="experimentMetric='gold'">金牌</button><button :class="{selected:experimentMetric==='total'}" @click="experimentMetric='total'">全部奖牌</button></div></div>
 <div class="chart-grid">
   <Chart :option="experimentChart" label="同一代表团在两种统计口径下的数量对照" :height="330" source="法国体育主管部门结果表（枚） vs 赛题 CSV 明细表（条）" :interaction="false"/>
@@ -737,7 +771,7 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 </section>
 </template>
 <template v-if="topic==='economy'">
-<div class="analysis-split economy-block">
+<div id="population-medals" class="analysis-split economy-block">
   <div>
     <p class="eyebrow">真实外部数据 · WORLD BANK</p>
     <h3>把国家放回它的规模里。</h3>
@@ -771,7 +805,7 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 <div class="section-heading"><span class="chapter-numeral" aria-hidden="true">06</span><div><p class="eyebrow">06 / TRUST THE PROCESS</p><h2>数据与方法<span>0 个空值，也可能算错。</span></h2></div><p>对记录负责，才能对结论负责。每项检查都保留统计方式、处理决定和可追溯样例。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-quality.webp" alt="数据体检主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>
 <TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
 <template v-if="topic==='audit'">
-<div class="quality-layout"><label class="quality-mobile-picker">选择检查项<select v-model="qualityOpen" aria-label="选择数据体检项目"><option v-for="q in d.quality" :key="q.id" :value="q.id">{{q.title}} · {{num(q.value)}}{{q.unit}}</option></select><span>{{d.quality.length}}项检查 · 切换后在下方查看处理决定和样例</span></label><div class="quality-list" role="group" aria-label="数据体检项目"><button v-for="q in d.quality" :key="q.id" :class="{selected:qualityOpen===q.id}" :aria-pressed="qualityOpen===q.id" @click="qualityOpen=q.id"><span>{{q.title}}</span><strong>{{num(q.value)}}<small>{{q.unit}}</small></strong><ChevronRight :size="15"/></button></div><div v-if="qdetail" class="quality-detail" aria-live="polite"><p class="eyebrow">检查结果</p><h3>{{qdetail.title}}</h3><p>{{qdetail.decision}}</p><details class="method-details"><summary>查看检查规则</summary><code>{{qdetail.code}}</code></details><AtlasTable v-if="qdetail.examples.length" :title="qdetail.title+' · 原始样例'" kicker="AUDIT / EVIDENCE" :meta="qdetail.examples.length+'条展示样例'" :min-width="520" layout="stack" compact note="保留原始姓名、项目与行号，便于回到CSV核验。"><table role="table"><thead><tr><th>原始行号</th><th>届次 / NOC</th><th>姓名</th><th>原始项目</th></tr></thead><tbody><tr v-for="r in qdetail.examples" :key="r.record_id"><td data-label="原始行号" class="table-key table-code">{{r.record_id}}</td><td data-label="届次 / NOC" class="table-code">{{r.Year}} / {{r.NOC}}</td><td data-label="姓名" class="table-text">{{r.Name}}</td><td data-label="原始项目与小项" class="table-text table-span">{{r.Sport}}<small class="event-text">{{r.Event}} · {{r.Medal}}</small></td></tr></tbody></table></AtlasTable><p v-else class="small-note">完整检查与规则可通过下方分析文件下载复核。</p></div></div>
+<div id="quality-checks" class="quality-layout"><label class="quality-mobile-picker">选择检查项<select v-model="qualityOpen" aria-label="选择数据体检项目"><option v-for="q in d.quality" :key="q.id" :value="q.id">{{q.title}} · {{num(q.value)}}{{q.unit}}</option></select><span>{{d.quality.length}}项检查 · 切换后在下方查看处理决定和样例</span></label><div class="quality-list" role="group" aria-label="数据体检项目"><button v-for="q in d.quality" :key="q.id" :class="{selected:qualityOpen===q.id}" :aria-pressed="qualityOpen===q.id" @click="qualityOpen=q.id"><span>{{q.title}}</span><strong>{{num(q.value)}}<small>{{q.unit}}</small></strong><ChevronRight :size="15"/></button></div><div v-if="qdetail" class="quality-detail" aria-live="polite"><p class="eyebrow">检查结果</p><h3>{{qdetail.title}}</h3><p>{{qdetail.decision}}</p><details class="method-details"><summary>查看检查规则</summary><code>{{qdetail.code}}</code></details><AtlasTable v-if="qdetail.examples.length" :title="qdetail.title+' · 原始样例'" kicker="AUDIT / EVIDENCE" :meta="qdetail.examples.length+'条展示样例'" :min-width="520" layout="stack" compact note="保留原始姓名、项目与行号，便于回到CSV核验。"><table role="table"><thead><tr><th>原始行号</th><th>届次 / NOC</th><th>姓名</th><th>原始项目</th></tr></thead><tbody><tr v-for="r in qdetail.examples" :key="r.record_id"><td data-label="原始行号" class="table-key table-code">{{r.record_id}}</td><td data-label="届次 / NOC" class="table-code">{{r.Year}} / {{r.NOC}}</td><td data-label="姓名" class="table-text">{{r.Name}}</td><td data-label="原始项目与小项" class="table-text table-span">{{r.Sport}}<small class="event-text">{{r.Event}} · {{r.Medal}}</small></td></tr></tbody></table></AtlasTable><p v-else class="small-note">完整检查与规则可通过下方分析文件下载复核。</p></div></div>
 <section class="data-details exploration-panel" aria-labelledby="quality-overview-title">
   <h3 id="quality-overview-title" class="exploration-heading">数据质量概览图</h3>
   <div class="exploration-content">
@@ -784,7 +818,7 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 <VenueAtlas v-if="stories" :cases="stories.venues" @records="openRecords"/>
 </template>
 <template v-if="topic==='sources'">
-<div class="method-grid"><article><Database :size="22"/><h3>原始记录保留</h3><p>{{num(d.meta.rawRows)}} 条原始记录；排除1906的 {{num(d.meta.excluded1906)}} 条后，分析 {{num(d.meta.rows)}} 条。疑似重复保留标签，Sport 原值与规范值并存。</p></article><article><Check :size="22"/><h3>结果可以复算</h3><p>图表来自同一分析版本 {{d.meta.version}}。代码、映射表、质量检查及外部数据哈希随项目保存。</p></article></div>
+<div id="method-sources" class="method-grid"><article><Database :size="22"/><h3>原始记录保留</h3><p>{{num(d.meta.rawRows)}} 条原始记录；排除1906的 {{num(d.meta.excluded1906)}} 条后，分析 {{num(d.meta.rows)}} 条。疑似重复保留标签，Sport 原值与规范值并存。</p></article><article><Check :size="22"/><h3>结果可以复算</h3><p>图表来自同一分析版本 {{d.meta.version}}。代码、映射表、质量检查及外部数据哈希随项目保存。</p></article></div>
 <div class="download-row"><a class="outline-button" href="/api/download/analysis" download><Download :size="15"/>分析数据</a><a class="outline-button" href="/api/download/mapping" download><Download :size="15"/>项目映射表</a><a class="outline-button" href="/api/download/country-year" download><Download :size="15"/>国家逐届统计</a><button class="outline-button" @click="openRecords()"><Search :size="15"/>查询原始记录</button><button class="text-button" @click="sourceOpen=!sourceOpen">{{sourceOpen?'收起':'查看'}}来源与引用<ArrowDown :size="15"/></button></div>
 <div v-if="sourceOpen" class="source-list"><article v-for="s in d.sources" :key="s.id"><a :href="s.url" target="_blank" rel="noreferrer">{{s.publisher}}<ExternalLink :size="13"/></a><p>{{s.license}} · 获取：{{s.retrieved}}</p><details class="source-fingerprint"><summary>查看文件校验值</summary><code>SHA-256 {{s.sha256}}</code></details></article></div>
 </template>

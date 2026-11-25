@@ -4,13 +4,13 @@ import type {LedgerScope,MedalBasis,MedalMetric} from './editionLens'
 import {getPage,firstTopic,readLocation,type PageId} from './navigation'
 
 export interface Observation {
- page:PageId;topic:string
+ page:PageId;topic:string;reading:boolean
  year:number;country:string;sport:string;basis:'records'|'official';rankBasis:'records'|'official';rankMetric:MedalMetric
  compareMode:'country'|'year';compareCountry:string;compareYear:number;bodyBasis:'records'|'official';bodyMetric:BodyMetric;bodyScale:BodyScale
  ledgerScope:LedgerScope;ledgerBasis:MedalBasis;ledgerMetric:MedalMetric;bridgeMetric:MedalMetric;journeyMetric:BodyMetric;journeyCountry:string
  anchor:string;explorations:string[];lenses:Record<string,Record<string,string|number|boolean>>
 }
-export const defaults:Observation={page:'home',topic:'',year:2024,country:'CHN',sport:'Swimming',basis:'official',rankBasis:'records',rankMetric:'total',compareMode:'country',compareCountry:'JPN',compareYear:2016,bodyBasis:'official',bodyMetric:'total',bodyScale:'count',ledgerScope:'cumulative',ledgerBasis:'medals',ledgerMetric:'total',bridgeMetric:'gold',journeyMetric:'total',journeyCountry:'',anchor:'intro',explorations:[],lenses:{}}
+export const defaults:Observation={page:'home',topic:'',reading:false,year:2024,country:'CHN',sport:'Swimming',basis:'official',rankBasis:'records',rankMetric:'total',compareMode:'country',compareCountry:'JPN',compareYear:2016,bodyBasis:'official',bodyMetric:'total',bodyScale:'count',ledgerScope:'cumulative',ledgerBasis:'medals',ledgerMetric:'total',bridgeMetric:'gold',journeyMetric:'total',journeyCountry:'',anchor:'intro',explorations:[],lenses:{}}
 export const lensDefaults={
  overview:{riverMode:'share',qualityOpen:'duplicates',experimentMetric:'gold'},
  host:{selected:1996,measure:'count'},growth:{start:2000,end:2024},
@@ -44,7 +44,7 @@ export function useLensState<T extends Record<string,string|number|boolean>>(id:
  }
  return fields
 }
-const parameters:Record<keyof Omit<Observation,'anchor'|'explorations'|'page'|'topic'|'lenses'>,string>={year:'year',country:'noc',sport:'sport',basis:'basis',rankBasis:'rankBasis',rankMetric:'rankMetric',compareMode:'bodyCompare',compareCountry:'compare',compareYear:'compareYear',bodyBasis:'bodyBasis',bodyMetric:'medal',bodyScale:'scale',ledgerScope:'ledgerScope',ledgerBasis:'ledgerBasis',ledgerMetric:'ledgerMetric',bridgeMetric:'bridgeMetric',journeyMetric:'journeyMetric',journeyCountry:'journey'}
+const parameters:Record<keyof Omit<Observation,'anchor'|'explorations'|'page'|'topic'|'lenses'|'reading'>,string>={year:'year',country:'noc',sport:'sport',basis:'basis',rankBasis:'rankBasis',rankMetric:'rankMetric',compareMode:'bodyCompare',compareCountry:'compare',compareYear:'compareYear',bodyBasis:'bodyBasis',bodyMetric:'medal',bodyScale:'scale',ledgerScope:'ledgerScope',ledgerBasis:'ledgerBasis',ledgerMetric:'ledgerMetric',bridgeMetric:'bridgeMetric',journeyMetric:'journeyMetric',journeyCountry:'journey'}
 const choices:Partial<Record<keyof Observation,string[]>>={basis:['records','official'],rankBasis:['records','official'],rankMetric:['gold','total'],compareMode:['country','year'],bodyBasis:['records','official'],bodyMetric:['gold','silver','bronze','total'],bodyScale:['count','share','pool'],ledgerScope:['edition','cumulative'],ledgerBasis:['records','medals'],ledgerMetric:['gold','total'],bridgeMetric:['gold','total'],journeyMetric:['gold','silver','bronze','total']}
 export function readObservation(url:URL):Observation {
  const state={...defaults,explorations:[],lenses:{}} as Observation
@@ -84,6 +84,7 @@ export function readObservation(url:URL):Observation {
  if(/^[a-z][a-z0-9-]{0,70}$/.test(anchor))state.anchor=anchor
  state.explorations=(url.searchParams.get('explore')??'').split(',').filter(s=>['landscape','countries','lab','journey-index','journey-waiting','lab-counts'].includes(s))
  Object.assign(state,readLocation(url,/^[a-z][a-z0-9-]{0,70}$/.test(anchor)?anchor:''))
+ state.reading=state.page!=='home'&&url.searchParams.get('read')==='1'
  return state
 }
 export function observationURL(state:Observation,panels:string[],base=location.href){
@@ -91,6 +92,7 @@ export function observationURL(state:Observation,panels:string[],base=location.h
  url.pathname=getPage(state.page).path
  url.searchParams.delete('view')
  url.searchParams.delete('growthStart');url.searchParams.delete('growthEnd')
+ if(state.reading&&state.page!=='home')url.searchParams.set('read','1');else url.searchParams.delete('read')
  if(state.topic&&state.topic!==firstTopic(state.page))url.searchParams.set('tab',state.topic);else url.searchParams.delete('tab')
  for(const [field,param] of Object.entries(parameters)){
   const value=state[field as keyof Observation]

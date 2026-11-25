@@ -42,10 +42,10 @@ const anchors:Record<string,[PageId,string]>={
  'medal-growth':['landscape','supply'],'gender-event-audit':['women','opportunities'],
  'rank-bridge':['landscape','compare'],'medal-ledger':['landscape','overview'],'award-supply':['landscape','supply'],'award-rules':['landscape','supply'],'medal-map':['landscape','map'],'medal-race':['landscape','history'],
  'body-atlas':['countries','body'],'country-journeys':['countries','journey'],'first-medal-followup':['countries','journey'],'watchmen-board':['countries','journey'],'athlete-archive':['countries','people'],
- 'women-opportunities':['women','opportunities'],'age-lens':['women','age'],
- 'sport-programme':['sports','programme'],'programme-lens':['sports','programme'],'dynasty-board':['sports','dynasty'],'sprint-lens':['sports','sprints'],
- 'host-lens':['lab','host'],'efficiency-lens':['lab','counting'],'dilution-lens':['lab','counting'],'geopolitics-lens':['lab','history'],'forecast-lens':['lab','forecast'],
- 'evidence-trail':['quality','evidence'],'venue-atlas':['quality','evidence'],
+ 'women-opportunities':['women','opportunities'],'women-country-projects':['women','structure'],'age-lens':['women','age'],
+ 'sport-river':['sports','river'],'sport-programme':['sports','programme'],'programme-lens':['sports','programme'],'dynasty-board':['sports','dynasty'],'sprint-lens':['sports','sprints'],
+ 'paris-counting':['lab','counting'],'host-lens':['lab','host'],'population-medals':['lab','economy'],'efficiency-lens':['lab','counting'],'dilution-lens':['lab','counting'],'geopolitics-lens':['lab','history'],'forecast-lens':['lab','forecast'],
+ 'quality-checks':['quality','audit'],'evidence-trail':['quality','evidence'],'venue-atlas':['quality','evidence'],'method-sources':['quality','sources'],
  'research-landscape':['landscape','compare'],'research-countries':['countries','people'],'research-women':['women','opportunities'],'research-sports':['sports','programme'],'research-lab':['lab','host'],'research-quality':['quality','evidence'],
 }
 export function anchorDestination(anchor:string):{page:PageId;topic:string}|undefined {
