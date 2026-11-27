@@ -1,0 +1,217 @@
+<title>奥运观察 美术方向</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!--@STYLE-->
+
+<div class="page" id="page">
+
+<header class="top gutter" id="top">
+  <a class="brand" href="#" data-go="hero" aria-label="奥运观察 Olympic Atlas"><b>奥运观察</b><i>OLYMPIC ATLAS</i></a>
+  <nav class="nav" aria-label="主导航">
+    <a href="#" data-go="hero" aria-current="page">首页</a>
+    <a href="#" data-go="bridge">奖牌格局</a>
+    <a href="#" data-go="none">国家兴衰</a>
+    <a href="#" data-go="chapter">她的奥运</a>
+    <a href="#" data-go="none">项目演化</a>
+    <a href="#" data-go="none">专题研究</a>
+    <a href="#" data-go="spec">数据与方法</a>
+  </nav>
+  <span class="menu" aria-hidden="true">菜单</span>
+</header>
+
+<main>
+
+<!-- ① 首屏：年轮 -->
+<section class="hero" id="hero" data-tone="0" aria-label="首屏">
+  <div class="hero-stage" id="hero-stage">
+    <canvas id="rings" role="img" aria-label="三十届夏季奥运的年轮图：每一圈是一届，每一个点是一个代表团，金色表示这一届带走了奖牌"></canvas>
+    <div class="hero-top gutter">
+      <p class="kicker rv" style="--i:0"><span data-bind="meta.first"></span> — <span data-bind="meta.last"></span> · <span data-bind="meta.editions"></span> 届夏季奥运 · <span data-bind="meta.rows"></span> 条参赛记录</p>
+    </div>
+    <div class="readout" id="readout" aria-live="polite">
+      <span class="yr num" id="ro-yr">2024</span>
+      <span class="ct" id="ro-ct">巴黎</span>
+      <span class="st"><span><b id="ro-n">206</b>个代表团到场</span><span class="w"><b id="ro-w">92</b>个带走奖牌</span></span>
+    </div>
+    <div class="hero-copy gutter">
+      <h1 class="display"><span class="mask"><span>百年奥运</span></span><span class="mask l2" style="--i:1"><span>机会与版图</span></span></h1>
+      <p class="lead rv" style="--i:4">每一圈是一届奥运，每一点是一个代表团，<br><em>金色</em>的，把奖牌带回了家。</p>
+    </div>
+    <div class="cue kicker rv" style="--i:6">向下滚动</div>
+  </div>
+</section>
+
+<!-- ② 问题 -->
+<section class="thesis gutter" id="thesis" data-tone="0" aria-label="问题">
+  <div class="wrap grid12">
+    <p class="idx kicker rv">01 / 问题</p>
+    <h2 class="stmt display rv" style="--i:1">同一届奥运，<br>换一种数法，<br class="m">名次就变了</h2>
+    <p class="lead rv" style="--i:2">这是一份把奥运数据摊开来读的地图：每一个名次都标明口径，每一个结论都能一路追到原始记录。</p>
+    <div class="stats">
+      <div class="stat rv" style="--i:3"><span class="num" data-count="30" data-bind-count="meta.editions">0</span><p class="small">届夏季奥运，1896 — 2024</p></div>
+      <div class="stat rv" style="--i:4"><span class="num" data-count="250832" data-bind-count="meta.rowsRaw">0</span><p class="small">条运动员参赛记录</p></div>
+      <div class="stat rv" style="--i:5"><span class="num" data-count="232" data-bind-count="meta.teams">0</span><p class="small">支代表团的完整轨迹</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ③ 夜场：同一个荷兰，两个名次 -->
+<section class="scene bridge" id="bridge" data-tone="1" style="--track:700vh" aria-label="荷兰的两个名次">
+  <div class="stage">
+    <div class="stage-grid gutter wrap">
+      <div class="txt">
+        <div class="blk" data-a="0.02,0.17">
+          <p class="kicker">02 / 计数口径</p>
+          <h2 class="display d2">同一个荷兰，<br>两个名次</h2>
+          <p class="lead">2024 年巴黎奥运，按金牌计。</p>
+        </div>
+        <div class="blk" data-a="0.17,0.35">
+          <p class="kicker">两种数法</p>
+          <p class="lead">左边：团体项目里，每位队员的每次夺金，各写作一条记录。右边：只数奖牌，一个团体项目，一枚。</p>
+          <p class="small">取任一口径前八名的代表团，共十支。</p>
+        </div>
+        <div class="blk" data-a="0.35,0.54">
+          <p class="kicker">荷兰</p>
+          <div class="pair">
+            <div class="row"><span class="num" id="n-rec">67</span><span class="u">条</span><span class="rk">按条数 第 3 名</span></div>
+            <div class="row"><span class="num acc" id="n-med">15</span><span class="u acc">枚</span><span class="rk">按枚数 第 6 名</span></div>
+          </div>
+          <p class="lead">同一个国家，同一届奥运，名次差了三位。</p>
+        </div>
+        <div class="blk" data-a="0.56,0.82">
+          <p class="kicker">拆开看</p>
+          <h2 class="display d2">差在团体项目</h2>
+          <div class="hk"><span class="num">35</span><span class="arr">→</span><span class="num acc">2</span></div>
+          <p class="lead">曲棍球：男队 <span data-bind="hockey.men"></span> 条、女队 <span data-bind="hockey.women"></span> 条记录，各对应一枚金牌。一枚金牌，在记录里平均被写了 17.5 次。</p>
+        </div>
+        <div class="blk" data-a="0.84,0.94">
+          <p class="kicker">所以</p>
+          <div class="big-eq num"><span>67</span><span class="ne">≠</span><span class="acc">15</span></div>
+          <p class="lead">按「条」数，荷兰第 3；按「枚」数，荷兰第 6。站点里每一处排名都标明口径，并能一路追到原始记录。</p>
+        </div>
+      </div>
+      <div class="viz"><svg id="bridge-svg" role="img" aria-label="2024 年金牌：十支代表团按记录条数与按奖牌枚数的两种名次，荷兰从第 3 名降到第 6 名；荷兰曲棍球 35 条记录对应 2 枚金牌"></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ④ 百年追逐 -->
+<section class="scene race" id="race" data-tone="0" style="--track:560vh" aria-label="百年追逐">
+  <div class="stage">
+    <div class="race-inner gutter">
+      <div class="race-head wrap">
+        <div>
+          <p class="kicker">03 / 百年追逐</p>
+          <h2 class="display d2">每一届，榜单重排一次</h2>
+          <p class="small">条长 = 当届奖牌总数。滚动，或点下方刻度，逐届播放</p>
+        </div>
+        <div class="race-cap"><p class="kicker" id="race-cap-k">当届</p><b id="race-city">洛杉矶</b><span class="small" id="race-nocs"></span></div>
+      </div>
+      <div class="rw wrap">
+        <div class="chart" id="race-chart"></div>
+        <div class="ryear" id="ryear" aria-hidden="true"></div>
+        <div class="rnote" id="rnote"><p class="kicker" id="rn-k"></p><b id="rn-b"></b><p class="small" id="rn-s"></p></div>
+        <div class="scrub" id="scrub" role="group" aria-label="选择届次"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑤ 章节页模板：她的奥运 -->
+<section class="chapter gutter" id="chapter" data-tone="0" aria-label="章节页模板">
+  <div class="wrap chap">
+    <nav class="rail" aria-label="站内导航">
+      <p class="kicker">数据专题</p>
+      <ol>
+        <li><a href="#" data-go="hero"><i>00</i>首页</a></li>
+        <li><a href="#" data-go="bridge"><i>01</i>奖牌格局</a></li>
+        <li><a href="#" data-go="none"><i>02</i>国家兴衰</a></li>
+        <li class="on"><a href="#" data-go="chapter" aria-current="page"><i>03</i>她的奥运</a>
+          <ul><li><a href="#" class="cur" data-go="chapter">参与与机会</a></li><li><a href="#" data-go="none">国家与项目</a></li><li><a href="#" data-go="none">年龄画像</a></li></ul>
+        </li>
+        <li><a href="#" data-go="none"><i>04</i>项目演化</a></li>
+        <li><a href="#" data-go="none"><i>05</i>专题研究</a></li>
+        <li><a href="#" data-go="spec"><i>06</i>数据与方法</a></li>
+      </ol>
+    </nav>
+    <div class="chap-main">
+      <p class="kicker rv">03 / 她的奥运 · 参与与机会</p>
+      <h2 class="display rv" style="--i:1">女性参赛记录占比，从 <span data-bind="w.first.year"></span> 年的 <span class="n" data-bind="w.first.pct"></span>，走到 <span data-bind="w.last.year"></span> 年的 <span class="n" data-bind="w.last.pct"></span></h2>
+      <p class="lead rv" style="--i:2">全球女性参与记录占比已逼近 50%，但各代表团与各项目间的演进并不均衡。辨析统计分母，是读懂性别结构的前提。</p>
+      <div class="wchart rv" id="wchart" style="--i:3"></div>
+      <div class="trio">
+        <div class="rv" data-yr="1900" style="--i:1"><span class="num"></span><p class="small"></p></div>
+        <div class="rv" data-yr="1996" style="--i:2"><span class="num"></span><p class="small"></p></div>
+        <div class="rv" data-yr="2024" data-acc="1" style="--i:3"><span class="num"></span><p class="small"></p></div>
+      </div>
+      <div class="disc" data-open="0"><button type="button" aria-expanded="false"><span>口径：占比是怎么算的</span><span class="pm" aria-hidden="true"></span></button><div class="body"><div><p>女性参赛记录 ÷ 全部参赛记录。它是「记录」的占比，不是独立运动员人数的占比：同一位运动员参加多个项目，会产生多条记录。</p></div></div></div>
+      <div class="disc"><button type="button" aria-expanded="false"><span>数据与版本</span><span class="pm" aria-hidden="true"></span></button><div class="body"><div><p>数据版本 <span data-bind="meta.version"></span>；主分析 <span data-bind="meta.editions"></span> 届（排除 1906 年），共 <span data-bind="meta.rows"></span> 条运动员参赛记录。</p></div></div></div>
+      <div class="disc"><button type="button" aria-expanded="false"><span>追到原始记录</span><span class="pm" aria-hidden="true"></span></button><div class="body"><div><p>每一个数字都可以点开，直接看到它背后的记录行，包括来源、届次与项目。这里是样稿，站点中的对应入口叫「打开原始行」。</p></div></div></div>
+      <nav class="pager" aria-label="上一章与下一章">
+        <a href="#" data-go="none"><span class="kicker">上一章</span><b>国家兴衰</b></a>
+        <a href="#" class="nx" data-go="none"><span class="kicker">下一章</span><b>项目演化</b></a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<!-- ⑥ 规格 -->
+<section class="spec gutter" id="spec" data-tone="0" aria-label="设计规格">
+  <div class="wrap">
+    <p class="kicker">04 / 附：设计规格</p>
+    <h2 class="display">三个方向，一套令牌</h2>
+
+    <div class="spec-sec">
+      <h3>三个方向（右下角 A / B / C 可切换，键盘 1 / 2 / 3 亦可）</h3>
+      <div class="dirs">
+        <div><div class="sw"><i style="background:#F3EFE6"></i><i style="background:#14171C"></i><i style="background:#B2831D"></i><i style="background:#0E1116"></i></div><b>A · 纸·墨·金（推荐）</b><p>克制的编辑部气质。暖白纸面与墨色，唯一强调色是奥运金，只给奖牌和关键数字；反转段落整页转为夜色，用节奏代替装饰。衬线大字。</p></div>
+        <div><div class="sw"><i style="background:#0A0E18"></i><i style="background:#ECEFF5"></i><i style="background:#F4C54E"></i><i style="background:#58D3E8"></i></div><b>B · 夜场</b><p>体育场夜晚的发光数据。深蓝黑底，金色是奖牌，冰蓝是记录，数据带光晕，动感更强。风险：长时间阅读更累，容易像科技大屏。</p></div>
+        <div><div class="sw"><i style="background:#F4F3EE"></i><i style="background:#0A0A0A"></i><i style="background:#D12712"></i><i style="background:#FFFFFF;border:1px solid #CFCEC6"></i></div><b>C · 网格·朱红</b><p>奥运海报传统的现代版。白底黑字加一个朱红，窄体粗字，粗规线；反转段整屏朱红。最有冲击力，也最不克制。</p></div>
+      </div>
+    </div>
+
+    <div class="spec-sec"><h3>字号阶梯（当前方向 · 当前视口）</h3><div class="scale" id="scale"></div></div>
+    <div class="spec-sec"><h3>色彩角色（日场 / 夜场 · 对比度按 WCAG 计算）</h3><div class="swatches" id="swatches"></div></div>
+    <div class="spec-sec"><h3>动效令牌（点「播放」）</h3><div class="motion" id="motion"></div></div>
+
+    <div class="spec-sec">
+      <h3>现在 → 重做（现站截图为 1440×900 实拍）</h3>
+      <div class="ba">
+        <figure><img alt="现站首页首屏" src="@@IMG:home@@" loading="lazy"><figcaption><b>现在 · 首页</b>插画占满首屏，信息靠 13–15px 的小字承载。</figcaption></figure>
+        <figure><img alt="现站名次为何换位" src="@@IMG:compare@@" loading="lazy"><figcaption><b>现在 · 名次为何换位</b>同一个反转，主图嵌在卡片里，两条纵轴之间只有约 330px。</figcaption></figure>
+        <figure><img alt="现站她的奥运" src="@@IMG:women@@" loading="lazy"><figcaption><b>现在 · 她的奥运</b>两张图并排挤在卡片里，说明与图例都是小字。</figcaption></figure>
+      </div>
+      <div class="targets">
+        <div><span class="from">41%</span><span class="num">0</span><p class="small">现站渲染文字里 ≤12px 的占比（按字数，9 个页面实测）；重做后最小字号即 12px，且只用于数据微标</p></div>
+        <div><span class="from">4.8%</span><span class="num">9</span><p class="small">≥21px 文字占比 → 字号只有 9 级，大字与小字形成对比</p></div>
+        <div><span class="from">257</span><span class="num">0</span><p class="small">圆角声明 → 方向 A / C 不用圆角</p></div>
+        <div><span class="from">75 + 44</span><span class="num">0</span><p class="small">阴影与毛玻璃声明 → 用留白和细线分层</p></div>
+        <div><span class="from">24</span><span class="num">4</span><p class="small">CSS 文件 → 令牌、基础、组件、页面四层</p></div>
+      </div>
+    </div>
+
+    <div class="spec-sec">
+      <h3>落地顺序</h3>
+      <div class="plan">
+        <div><span><b>定方向（现在）</b>你选 A / B / C，或指出想借鉴的站点；我据此收口令牌。</span></div>
+        <div><span><b>设计系统与外壳</b>令牌合并成一套样式，顶栏、章节页框架、过渡与动效参数统一。</span></div>
+        <div><span><b>叙事首页与章节页</b>首页做成滚动叙事，节拍就是这里的三个场景；六个章节页改成「一个结论、一张主图、渐进展开」。</span></div>
+        <div><span><b>收口</b>改检查脚本，重生成截图与答卷图，用 v8 流水线重录视频。</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot gutter"><div class="wrap kicker">数据版本 <span data-bind="meta.version"></span> · 样稿中所有数字均取自站点接口 · 字体已内嵌，离线可看</div></footer>
+
+</main>
+</div>
+
+<div class="dirsw" id="dirsw" role="group" aria-label="切换美术方向（评审控件）">
+  <span class="name" id="dir-name"></span>
+  <span class="btns">
+    <button type="button" data-dir="a" aria-pressed="true" title="方向 A：纸·墨·金（推荐）">A</button><button type="button" data-dir="b" aria-pressed="false" title="方向 B：夜场">B</button><button type="button" data-dir="c" aria-pressed="false" title="方向 C：网格·朱红">C</button>
+  </span>
+</div>
+
+<script id="atlas-data" type="application/json">@@DATA@@</script>
+<script>@@APP@@</script>
