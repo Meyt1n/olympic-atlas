@@ -1,14 +1,17 @@
 /* 奥运观察 · 美术方向样稿
-   令牌先行：颜色、字体、字号、间距、动效都从这里来。三个方向只是三组令牌 + 少量结构覆盖。
-   页面刻意不使用：卡片、阴影、毛玻璃、渐变、圆角。 */
+   令牌先行：颜色、字体、字号、间距、动效都从这里来。方向 = 一组令牌 + 少量结构覆盖。
+   页面刻意不使用：卡片、阴影、毛玻璃、圆角；插画与数据靠留白分开，不重叠。
+   默认方向是 A+（纸·墨·朱，加插画）；A 是上一稿；B、C 已搁置，地址加 ?dir=b / ?dir=c 可看。 */
 
 :root {
-  /* ── 方向 A「纸·墨·金」（默认）──────────────────────────
-     两端色板：p0 = 纸面（日场），p1 = 夜场（反转段）。JS 按滚动位置在两端间插值得到「活色」。 */
-  --p0-bg: #F3EFE6; --p0-fg: #14171C; --p0-mute: #5C626A; --p0-line: #D6D0C2; --p0-acc: #B2831D; --p0-accink: #8A6410; --p0-rec: #80868E;
-  --p1-bg: #0E1116; --p1-fg: #F1ECDF; --p1-mute: #98A0AA; --p1-line: #2B313B; --p1-acc: #E8BC4F; --p1-accink: #E8BC4F; --p1-rec: #737A86;
+  /* ── 方向 A+「纸·墨·朱」（默认）──────────────────────────
+     墨 #263D4B 与锈红 #AD5136 是现站令牌；纸色与晕染取自海报实测（纸 ≈ #F9F0E1）。
+     两端色板：p0 = 水彩纸（日场），p1 = 深石板蓝（夜场）。JS 按滚动位置在两端间插值得到「活色」。
+     分工：墨 = 文字；锈红 acc = 焦点；金 gold = 只给奖牌；石板蓝灰 rec = 「记录」类数据。 */
+  --p0-bg: #FAF2E3; --p0-fg: #263D4B; --p0-mute: #4D616E; --p0-line: #D9D1BD; --p0-acc: #AD5136; --p0-accink: #A04A30; --p0-rec: #7D93A3; --p0-gold: #B98A1F; --p0-goldink: #8A6410;
+  --p1-bg: #14232E; --p1-fg: #F6EAD2; --p1-mute: #A9B7BE; --p1-line: #2D4351; --p1-acc: #EE8F6A; --p1-accink: #F29C79; --p1-rec: #7F97A6; --p1-gold: #EBBE55; --p1-goldink: #EBBE55;
   --bg: var(--p0-bg); --fg: var(--p0-fg); --mute: var(--p0-mute); --line: var(--p0-line);
-  --acc: var(--p0-acc); --accink: var(--p0-accink); --rec: var(--p0-rec);
+  --acc: var(--p0-acc); --accink: var(--p0-accink); --rec: var(--p0-rec); --gold: var(--p0-gold); --goldink: var(--p0-goldink);
   --tone: 0;
 
   /* 字体：显示字 / 数字 / 界面 / 数据微标 */
@@ -16,14 +19,17 @@
   --f-num: "Newsreader", "Iowan Old Style", Palatino, Georgia, serif;
   --f-ui: "Inter", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
   --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --w-display: 500; --w-num: 300; --tr-display: -0.012em; --lh-display: 1.08; --tr-num: -0.035em;
+  --f-brush: "Ma Shan Zheng", "STKaiti", "Kaiti SC", "KaiTi", cursive; /* 现站的笔触标题字 */
+  --f-script: "Caveat", "Bradley Hand", cursive;                     /* 现站的手写点缀 */
+  --f-brand: "Cormorant Garamond", "Newsreader", Georgia, serif;     /* 品牌「O.」与 OLYMPIC ATLAS */
+  --w-display: 600; --w-num: 300; --tr-display: -0.012em; --lh-display: 1.08; --tr-num: -0.035em;
   --rule: 1px; --kicker-case: uppercase; --kicker-track: 0.16em;
 
   /* 字号阶梯：9 级，最小 12px（现站 57% 的字号声明 ≤ 12px） */
   --t-num-xl: clamp(120px, 24vw, 360px);
   --t-num-l: clamp(76px, 12vw, 200px);
   --t-num-m: clamp(52px, 7.4vw, 124px);
-  --t-d1: clamp(54px, 9vw, 160px);
+  --t-d1: clamp(54px, 8.6vw, 148px);
   --t-d2: clamp(34px, 5vw, 80px);
   --t-h1: clamp(28px, 3.5vw, 54px);
   --t-h2: clamp(21px, 2vw, 30px);
@@ -40,20 +46,27 @@
   --d1: 160ms; --d2: 320ms; --d3: 640ms; --d4: 1100ms;
 }
 
-/* ── 方向 B「夜场」：深蓝黑底，金 = 奖牌，冰蓝 = 记录，发光数据 ─────────────── */
+/* ── 方向 A「纸·墨·金」：上一稿，用来对照（没有插画与水彩背景）──────────────── */
+:root[data-dir="a"] {
+  --p0-bg: #F3EFE6; --p0-fg: #14171C; --p0-mute: #5C626A; --p0-line: #D6D0C2; --p0-acc: #B2831D; --p0-accink: #8A6410; --p0-rec: #80868E; --p0-gold: #B2831D; --p0-goldink: #8A6410;
+  --p1-bg: #0E1116; --p1-fg: #F1ECDF; --p1-mute: #98A0AA; --p1-line: #2B313B; --p1-acc: #E8BC4F; --p1-accink: #E8BC4F; --p1-rec: #737A86; --p1-gold: #E8BC4F; --p1-goldink: #E8BC4F;
+  --w-display: 500; --t-d1: clamp(54px, 9vw, 160px);
+}
+
+/* ── 方向 B「夜场」：深蓝黑底，金 = 奖牌，冰蓝 = 记录，发光数据（已搁置）─────── */
 :root[data-dir="b"] {
-  --p0-bg: #0A0E18; --p0-fg: #ECEFF5; --p0-mute: #8E98AA; --p0-line: #212A3A; --p0-acc: #F4C54E; --p0-accink: #F4C54E; --p0-rec: #58D3E8;
-  --p1-bg: #04060B; --p1-fg: #F5F7FA; --p1-mute: #8E98AA; --p1-line: #1A2230; --p1-acc: #F8CF62; --p1-accink: #F8CF62; --p1-rec: #58D3E8;
+  --p0-bg: #0A0E18; --p0-fg: #ECEFF5; --p0-mute: #8E98AA; --p0-line: #212A3A; --p0-acc: #F4C54E; --p0-accink: #F4C54E; --p0-rec: #58D3E8; --p0-gold: #F4C54E; --p0-goldink: #F4C54E;
+  --p1-bg: #04060B; --p1-fg: #F5F7FA; --p1-mute: #8E98AA; --p1-line: #1A2230; --p1-acc: #F8CF62; --p1-accink: #F8CF62; --p1-rec: #58D3E8; --p1-gold: #F8CF62; --p1-goldink: #F8CF62;
   --f-display: "Space Grotesk", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
   --f-num: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
   --w-display: 700; --w-num: 300; --tr-display: -0.045em; --lh-display: 1.04; --tr-num: -0.05em;
   --t-d1: clamp(54px, 8.2vw, 148px);
 }
 
-/* ── 方向 C「网格·朱红」：白底黑字，一个朱红，粗体窄体大数字，粗规线 ─────────── */
+/* ── 方向 C「网格·朱红」：白底黑字，一个朱红，粗体窄体大数字，粗规线（已搁置）─── */
 :root[data-dir="c"] {
-  --p0-bg: #F4F3EE; --p0-fg: #0A0A0A; --p0-mute: #55554F; --p0-line: #CFCEC6; --p0-acc: #D12712; --p0-accink: #C0230F; --p0-rec: #8F8E86;
-  --p1-bg: #D12712; --p1-fg: #FFFFFF; --p1-mute: #FFF1EE; --p1-line: #EE8A7B; --p1-acc: #FFFFFF; --p1-accink: #FFFFFF; --p1-rec: #FFB5A8;
+  --p0-bg: #F4F3EE; --p0-fg: #0A0A0A; --p0-mute: #55554F; --p0-line: #CFCEC6; --p0-acc: #D12712; --p0-accink: #C0230F; --p0-rec: #8F8E86; --p0-gold: #D12712; --p0-goldink: #C0230F;
+  --p1-bg: #D12712; --p1-fg: #FFFFFF; --p1-mute: #FFF1EE; --p1-line: #EE8A7B; --p1-acc: #FFFFFF; --p1-accink: #FFFFFF; --p1-rec: #FFB5A8; --p1-gold: #FFFFFF; --p1-goldink: #FFFFFF;
   --f-display: "Archivo", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
   --f-num: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --w-display: 900; --w-num: 800; --tr-display: -0.035em; --lh-display: 1; --tr-num: -0.045em;
@@ -154,7 +167,7 @@ h1, h2, h3, p { margin: 0; }
 .hero h1 .l2 { font-size: 0.56em; margin-top: 0.14em; }
 .hero h1 .l2 > span { color: var(--mute); font-weight: 400; letter-spacing: 0.01em; }
 .hero .lead { max-width: 23em; text-wrap: balance; }
-.hero .lead em { font-style: normal; color: var(--accink); }
+.hero .lead em { font-style: normal; color: var(--goldink); }
 .cue { position: absolute; right: max(var(--gutter), env(safe-area-inset-right, 0px)); bottom: clamp(28px, 7vh, 80px); display: flex; align-items: center; gap: var(--s3); background: var(--bg); padding: 6px 0 6px 10px; }
 .cue::after { content: ""; width: 1px; height: 56px; background: var(--mute); transform-origin: 0 0; animation: cue 2.4s var(--ease-io) infinite; }
 @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
@@ -205,7 +218,8 @@ h1, h2, h3, p { margin: 0; }
 .sl-focus-val { font: 500 13px/1 var(--f-mono); fill: var(--accink); }
 .lg-name { font: 500 14px/1 var(--f-ui); fill: var(--fg); }
 .lg-num { font: 500 12px/1 var(--f-mono); fill: var(--mute); }
-.lg-num-acc { font: 500 12px/1 var(--f-mono); fill: var(--accink); }
+.lg-num-acc { font: 500 12px/1 var(--f-mono); fill: var(--goldink); }
+.lg-gold { font: 600 14px/1 var(--f-ui); fill: var(--goldink); }
 
 /* ── 百年追逐 ─────────────────────────────────────────────── */
 .race .stage-grid { display: block; padding-top: 0; position: relative; }
@@ -325,6 +339,112 @@ h1, h2, h3, p { margin: 0; }
 .plan span { color: var(--mute); font-size: var(--t-small); }
 .foot { padding-block: var(--s8) var(--s9); border-top: var(--rule) solid var(--line); }
 
+/* ═════════ A+：水彩纸、插画与笔触（只在 data-dir="p" 生效）═════════ */
+:root:not([data-dir="p"]) .art, :root:not([data-dir="p"]) .mark { display: none !important; }
+.gold { color: var(--goldink); }
+
+/* 背景：水彩晕染（左上冷蓝灰、右下暖桃，取自海报）+ 纸纹；夜场换成深石板蓝 */
+.wash { position: fixed; inset: 0; z-index: -2; pointer-events: none; }
+.wash-day {
+  background:
+    radial-gradient(60% 70% at -4% 2%, rgba(176, 203, 222, 0.85), rgba(176, 203, 222, 0) 70%),
+    radial-gradient(55% 60% at 104% 100%, rgba(246, 196, 160, 0.9), rgba(246, 196, 160, 0) 70%),
+    radial-gradient(30% 32% at 102% 2%, rgba(248, 214, 186, 0.8), rgba(248, 214, 186, 0) 70%),
+    radial-gradient(28% 30% at 0% 100%, rgba(197, 214, 222, 0.8), rgba(197, 214, 222, 0) 70%),
+    radial-gradient(26% 34% at 22% 58%, rgba(243, 225, 181, 0.35), rgba(243, 225, 181, 0) 70%),
+    radial-gradient(22% 26% at 56% 2%, rgba(222, 211, 232, 0.35), rgba(222, 211, 232, 0) 70%),
+    #FAF2E3;
+}
+.wash-night {
+  background:
+    radial-gradient(60% 70% at -4% 2%, rgba(46, 86, 112, 0.8), rgba(46, 86, 112, 0) 70%),
+    radial-gradient(55% 60% at 104% 100%, rgba(30, 92, 96, 0.62), rgba(30, 92, 96, 0) 70%),
+    radial-gradient(30% 34% at 102% 0%, rgba(124, 66, 54, 0.38), rgba(124, 66, 54, 0) 70%),
+    radial-gradient(26% 30% at 8% 96%, rgba(60, 54, 98, 0.4), rgba(60, 54, 98, 0) 70%),
+    #14232E;
+  opacity: 0;
+}
+.grain { position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: var(--grain, none); background-size: 220px 220px; opacity: 0.7; }
+
+/* 顶栏：现站的品牌 lockup（O. 标 + 奥运观察 + OLYMPIC ATLAS）；首屏透明，滚动后才有底 */
+.bn { display: flex; align-items: baseline; gap: var(--s3); }
+:root[data-dir="p"] .top { background: transparent; }
+:root[data-dir="p"] .top.solid { background: color-mix(in srgb, var(--bg) 90%, transparent); border-bottom: var(--rule) solid var(--line); }
+:root[data-dir="p"] .brand { align-items: center; gap: 8px; }
+:root[data-dir="p"] .bn { display: grid; gap: 3px; }
+:root[data-dir="p"] .mark { display: block; font: 500 46px/1 var(--f-brand); color: #355E7A; letter-spacing: -0.02em; margin-top: -4px; }
+:root[data-dir="p"] .brand b { font: 600 20px/1.1 var(--f-display); letter-spacing: 0.02em; }
+:root[data-dir="p"] .brand i { font: 600 10px/1 var(--f-brand); letter-spacing: 0.26em; }
+
+/* 首屏：左上标题，右上插画板，插画板下是年轮，左下是三个数 */
+.plate {
+  position: absolute; right: max(var(--gutter), env(safe-area-inset-right, 0px)); top: var(--plate-top, 104px); width: var(--pw, 760px); pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+}
+.plate img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; }
+/* 揭开动画放在内层：外层不被裁剪，IntersectionObserver 才能看到它 */
+.js .plate .plate-in { clip-path: inset(0 100% 0 0); transition: clip-path 1.8s var(--ease-out) 0.3s; }
+.js .plate.in .plate-in { clip-path: inset(0 0 0 0); }
+:root[data-dir="p"] .cue { background: transparent; padding: 0; }
+.hero-tag { position: absolute; right: max(var(--gutter), env(safe-area-inset-right, 0px)); top: calc(var(--plate-top, 104px) - 26px); display: flex; gap: 18px; font: 500 var(--t-micro)/1 var(--f-ui); letter-spacing: 0.14em; color: var(--mute); }
+:root[data-dir="p"] .hero-top { top: calc(88px + env(safe-area-inset-top, 0px)); }
+:root[data-dir="p"] .hero-copy { top: calc(124px + env(safe-area-inset-top, 0px)); bottom: auto; padding-bottom: 0; }
+:root[data-dir="p"] .hero h1 { margin: 0; font-weight: 700; }
+:root[data-dir="p"] .hero h1 .l2 { font-size: 0.64em; margin-top: 0.02em; }
+:root[data-dir="p"] .hero h1 .l2 > span { font-family: var(--f-brush); font-weight: 400; color: var(--acc); letter-spacing: 0.02em; line-height: 1.2; }
+.swash { display: block; width: min(400px, 72%); height: auto; overflow: visible; margin-top: -4px; }
+.swash path { fill: none; stroke: var(--acc); stroke-width: 3; stroke-linecap: round; }
+.js .swash path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s var(--ease-out) 1s; }
+.js .flourish.in .swash path { stroke-dashoffset: 0; }
+.script { font: 500 30px/1 var(--f-script); color: var(--acc); transform: rotate(-3deg); transform-origin: 0 50%; margin-top: 8px; }
+:root[data-dir="p"] .hero .lead { margin-top: 24px; }
+.hero-stats { position: absolute; left: 0; right: 0; bottom: clamp(28px, 6vh, 56px); display: flex; gap: clamp(28px, 4vw, 64px); pointer-events: none; }
+.hero-stats .num { display: block; font-size: clamp(38px, 3.8vw, 58px); }
+.hero-stats .num.hot { color: var(--accink); }
+.hero-stats .small { margin-top: 6px; }
+
+/* 问题页：纸剪插画与标题并排 */
+:root[data-dir="p"] .stats { display: none; }
+:root[data-dir="p"] br.m { display: inline; }
+:root[data-dir="p"] .thesis .stmt { grid-column: 3 / 10; }
+:root[data-dir="p"] .thesis .lead { grid-column: 3 / 8; }
+.thesis .wrap { position: relative; }
+.thesis-art { position: absolute; right: 0; top: -20px; width: min(430px, 31vw); pointer-events: none; }
+.thesis-art img { display: block; width: 100%; height: auto; transform: rotate(-2.5deg); }
+
+/* 百年追逐：标题旁一座纸剪领奖台 */
+.race-head { position: relative; }
+.race-art { position: absolute; right: clamp(210px, 20vw, 300px); top: -10px; width: clamp(96px, 9vw, 132px); pointer-events: none; }
+.race-art img { display: block; width: 100%; height: auto; }
+
+/* 章节页：笔触章名 + 章节插画 + 章节丝带 */
+.chapter { position: relative; }
+/* 丝带素材左下角还有一小段，这里只露出右侧那一大束 */
+.chap-ribbon { position: absolute; right: 0; top: -40px; width: min(540px, 40vw); height: 660px; overflow: hidden; pointer-events: none; opacity: 0.92; z-index: 0; }
+.chap-ribbon img { position: absolute; right: 0; top: 0; height: 100%; width: auto; max-width: none; }
+.rail, .chap-main { position: relative; z-index: 1; }
+.chap-head { position: relative; }
+.brush-title { margin: 6px 0 0; }
+.brush-title .brush { font: 400 clamp(64px, 9vw, 136px)/1.1 var(--f-brush); color: var(--fg); letter-spacing: 0.02em; }
+.chap-sub { margin-top: 4px; color: var(--mute); font-size: var(--t-lead); }
+.chap-art { position: absolute; right: -2%; top: -56px; width: min(440px, 34vw); pointer-events: none; }
+.chap-art img { display: block; width: 100%; height: auto; }
+:root[data-dir="p"] .chap-main h2.display { margin-top: var(--s8); }
+
+/* 规格页：插画清单 */
+.dirs.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ill { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--s6) var(--s5); }
+.ill figure { margin: 0; }
+.ill figure:first-child { grid-column: span 2; }
+.ill-img { height: 190px; display: grid; place-items: center; border-bottom: var(--rule) solid var(--line); margin-bottom: var(--s3); }
+.ill-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.ill-img.sq img { width: 110px; height: 110px; }
+.ill figcaption { font-size: var(--t-small); color: var(--mute); }
+.ill figcaption b { display: block; color: var(--fg); font-weight: 600; margin-bottom: 2px; }
+
 /* ── 方向差异（结构覆盖，仅少量） ───────────────────────────── */
 :root[data-dir="b"] .hero h1 .l2 > span { color: var(--acc); }
 :root[data-dir="b"] .kicker { letter-spacing: 0.22em; }
@@ -383,7 +503,23 @@ br.m { display: none; }
   .brand i { display: none; }
   .dirsw .name { display: none; }
 }
+/* A+ 的窄屏覆盖：带方向前缀的规则优先级更高，需要在这里重新声明 */
+@media (max-width: 860px) {
+  :root[data-dir="p"] .hero-top { top: calc(82px + env(safe-area-inset-top, 0px)); }
+  :root[data-dir="p"] .hero-copy { top: calc(134px + env(safe-area-inset-top, 0px)); }
+  :root[data-dir="p"] .hero .lead { margin-top: 10px; font-size: 16px; }
+  :root[data-dir="p"] .hero-stats, :root[data-dir="p"] .hero-tag, :root[data-dir="p"] .script { display: none; }
+  :root[data-dir="p"] .thesis .stmt, :root[data-dir="p"] .thesis .lead { grid-column: 1 / 13; }
+  .thesis-art { position: static; grid-column: 1 / 13; justify-self: end; width: min(260px, 70%); margin-top: var(--s5); }
+  .race-art { display: none; }
+  .chap-art { position: static; width: min(300px, 80%); margin: var(--s3) 0 0 auto; }
+  .chap-ribbon { width: 62%; height: 420px; top: -20px; opacity: 0.6; }
+  .ill figure:first-child { grid-column: span 1; }
+  .dirs.two { grid-template-columns: minmax(0, 1fr); }
+}
 @media (prefers-reduced-motion: reduce) {
   .js .rv, .js .mask > span { transition: none; opacity: 1; transform: none; }
+  .js .plate.rvc { transition: none; clip-path: none; }
+  .js .swash path { transition: none; stroke-dashoffset: 0; }
   .cue::after { animation: none; }
 }

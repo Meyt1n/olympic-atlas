@@ -39,18 +39,20 @@
   };
 
   /* ───────── 状态 ───────── */
-  const S = { y: 0, lastY: 0, vw: innerWidth, vh: innerHeight, narrow: innerWidth < 860, dir: 'a', lastScroll: -1e9 };
+  const S = { y: 0, lastY: 0, vw: innerWidth, vh: innerHeight, narrow: innerWidth < 860, dir: 'p', lastScroll: -1e9 };
   let bands = [];
+  let ART = {}; // 插画素材库（data URI），由 loadArt() 从 <template id="art-bank"> 读出
 
-  /* ───────── 三个方向的绘制参数（颜色与字体在 CSS 令牌里） ───────── */
+  /* ───────── 方向的绘制参数（颜色与字体在 CSS 令牌里）；p = A+ 插画版（默认），a = 上一稿，b/c 已搁置 ───────── */
   const DIRS = {
-    a: { label: 'A · 纸·墨·金', sub: '推荐', hero: { cx: 0.7, cy: 0.54, rMax: 0.42, r0: 0.27, crop: false, shape: 'round', glow: false, dot: 1 }, lw: 1.25, lwf: 3, glow: false, bar: 0.3 },
+    p: { label: 'A+ · 纸·墨·朱', sub: '加插画（本稿）', hero: { plate: true, r0: 0.36, shape: 'round', glow: false, dot: 1.3 }, lw: 1.4, lwf: 3.2, glow: false, bar: 0.3 },
+    a: { label: 'A · 纸·墨·金', sub: '上一稿', hero: { cx: 0.7, cy: 0.54, rMax: 0.42, r0: 0.27, crop: false, shape: 'round', glow: false, dot: 1 }, lw: 1.25, lwf: 3, glow: false, bar: 0.3 },
     b: { label: 'B · 夜场', sub: '发光数据', hero: { cx: 0.7, cy: 0.56, rMax: 0.5, r0: 0.22, crop: true, shape: 'round', glow: true, dot: 1.05 }, lw: 1.25, lwf: 3.5, glow: true, bar: 0.34 },
     c: { label: 'C · 网格·朱红', sub: '海报式', hero: { cx: 0.78, cy: 0.55, rMax: 0.64, r0: 0.18, crop: true, shape: 'square', glow: false, dot: 1.2 }, lw: 2, lwf: 5, glow: false, bar: 0.64 },
   };
 
   /* ───────── 主题：日场 ↔ 夜场按滚动位置插值 ───────── */
-  const TOKS = ['bg', 'fg', 'mute', 'line', 'acc', 'accink', 'rec'];
+  const TOKS = ['bg', 'fg', 'mute', 'line', 'acc', 'accink', 'rec', 'gold', 'goldink'];
   const hexToRGB = (h) => { h = h.trim(); return [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); };
   const rgbToHex = (c) => '#' + c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('').toUpperCase();
   const relLum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
@@ -104,7 +106,7 @@
   /* ───────── 进场与数字滚动 ───────── */
   function initReveal() {
     const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
-    $$('.rv, .mask').forEach((n) => io.observe(n));
+    $$('.rv, .mask, .rvc, .flourish').forEach((n) => io.observe(n));
     const co = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { tween(e.target, +e.target.dataset.count, 1800); co.unobserve(e.target); } }, { threshold: 0.5 });
     $$('[data-count]').forEach((n) => co.observe(n));
   }
@@ -112,6 +114,7 @@
   /* ═════════ ① 首屏：年轮 ═════════ */
   const Hero = {
     cv: $('#rings'), stage: $('#hero-stage'), ro: $('#readout'), copy: $('.hero-copy'), topEl: $('.hero-top'), cue: $('.cue'),
+    plate: $('#plate'), tag: $('.hero-tag'), stats: $('.hero-stats'),
     ctx: null, W: 0, H: 0, dpr: 1, rings: [], cx: 0, cy: 0, r0: 0, r1: 0, dr: 0, dotR: 2, t0: 0,
     hover: -1, focus: -1, fw: [], tx: 0, ty: 0, px: 0, py: 0, end: 1,
     init() {
@@ -140,7 +143,21 @@
       this.W = r.width; this.H = r.height; this.dpr = Math.min(2, window.devicePixelRatio || 1);
       this.cv.width = Math.round(this.W * this.dpr); this.cv.height = Math.round(this.H * this.dpr);
       const c = DIRS[S.dir].hero, N = TL.length;
-      if (S.narrow) {
+      if (c.plate) {
+        // A+：插画板在右上，年轮用它下面剩下的空间；窄屏时标题 → 插画板 → 年轮自上而下排
+        const gut = Math.min(104, Math.max(20, S.vw * 0.054)), sty = this.stage.style;
+        if (S.narrow) {
+          const pw = this.W - 2 * gut, top = this.copy.offsetTop + this.copy.offsetHeight + 12, bottom = top + pw / 3;
+          sty.setProperty('--pw', pw + 'px'); sty.setProperty('--plate-top', top + 'px');
+          this.r1 = Math.max(60, Math.min(this.W * 0.34, (this.H - bottom - 14 - 76) / 2));
+          this.cx = this.W / 2; this.cy = bottom + 14 + this.r1; this.r0 = this.r1 * 0.3;
+        } else {
+          const pw = clamp(this.W * 0.52, 420, 760), top = 104, bottom = top + pw / 3;
+          sty.setProperty('--pw', pw + 'px'); sty.setProperty('--plate-top', top + 'px');
+          this.r1 = Math.min((this.H - bottom - 14 - 34) / 2, pw / 2);
+          this.cx = this.W - gut - pw / 2; this.cy = bottom + 14 + this.r1; this.r0 = this.r1 * c.r0;
+        }
+      } else if (S.narrow) {
         this.cx = this.W / 2; this.cy = this.H * 0.37; this.r1 = Math.min(this.W * 0.44, this.H * 0.3); this.r0 = this.r1 * 0.2;
       } else {
         this.cx = this.W * c.cx; this.cy = this.H * c.cy; this.r1 = c.rMax * this.H;
@@ -197,22 +214,25 @@
         ctx.fill();
         // 带走奖牌的代表团：金色
         if (cfg.glow) {
-          ctx.fillStyle = Theme.rgba('acc', 0.16 * e); ctx.beginPath();
+          ctx.fillStyle = Theme.rgba('gold', 0.16 * e); ctx.beginPath();
           for (const d of ring.gold) { const a = d.a + ang, rad = rr + d.j * 1.6, x = ox + rad * Math.cos(a), y = oy + rad * Math.sin(a); ctx.moveTo(x + s * 2.8, y); ctx.arc(x, y, s * 2.8, 0, 6.2832); }
           ctx.fill();
         }
-        ctx.fillStyle = Theme.rgba('acc', e); ctx.beginPath();
+        ctx.fillStyle = Theme.rgba('gold', e); ctx.beginPath();
         for (const d of ring.gold) { const a = d.a + ang, rad = rr + d.j * 1.6, x = ox + rad * Math.cos(a), y = oy + rad * Math.sin(a); if (sq) ctx.rect(x - s * 1.1, y - s * 1.1, s * 2.2, s * 2.2); else { ctx.moveTo(x + s * 1.1, y); ctx.arc(x, y, s * 1.1, 0, 6.2832); } }
         ctx.fill();
       }
       // 滚动离场：年轮放大淡出，文字上浮
       const k = eio(h);
-      this.cv.style.transform = `scale(${(1 + 1.4 * k).toFixed(3)})`;
+      this.cv.style.transform = `scale(${(1 + (cfg.plate ? 0.9 : 1.4) * k).toFixed(3)})`;
       this.cv.style.opacity = (1 - 0.94 * smooth(0.3, 1, h)).toFixed(3);
       const co = 1 - smooth(0.05, 0.55, h);
       this.copy.style.opacity = co.toFixed(3); this.copy.style.transform = `translate3d(0,${(-k * 80).toFixed(1)}px,0)`;
       this.topEl.style.opacity = co.toFixed(3); this.cue.style.opacity = (1 - smooth(0, 0.15, h)).toFixed(3);
       this.ro.style.opacity = (1 - smooth(0.02, 0.4, h)).toFixed(3);
+      if (this.plate) { this.plate.style.opacity = (1 - smooth(0, 0.5, h)).toFixed(3); this.plate.style.transform = `translate3d(0,${(-k * 60).toFixed(1)}px,0)`; }
+      if (this.tag) this.tag.style.opacity = co.toFixed(3);
+      if (this.stats) { this.stats.style.opacity = co.toFixed(3); this.stats.style.transform = `translate3d(0,${(-k * 40).toFixed(1)}px,0)`; }
     },
   };
 
@@ -281,7 +301,7 @@
       const dotR = pitch * 0.3, dotL = nameW + 6, dotRight = dotL + cols * pitch, discL = dotRight + flow;
       const gG = svgEl('g', {}, g), gD = svgEl('g', {}, g), gP = svgEl('g', {}, g);
       const hl = svgEl('text', { x: dotL, y: top - 36, class: 'sl-head' }, g); hl.textContent = `参赛记录 ${D.bridge.teams.find((t) => t.noc === 'NED').rec} 条`;
-      const hr = svgEl('text', { x: discL, y: top - 36, class: 'sl-head' }, g); const hrN = svgEl('tspan', { class: 'sl-focus' }, hr); hrN.textContent = '0'; const hrT = svgEl('tspan', {}, hr); hrT.textContent = ' 枚奖牌';
+      const hr = svgEl('text', { x: discL, y: top - 36, class: 'sl-head' }, g); const hrN = svgEl('tspan', { class: 'lg-gold' }, hr); hrN.textContent = '0'; const hrT = svgEl('tspan', {}, hr); hrT.textContent = ' 枚奖牌';
       const t0s = [0, 0.1, 0.18, 0.25, 0.31, 0.36, 0.4];
       let y = top; const rows = [];
       sp.forEach((s, si) => {
@@ -300,9 +320,14 @@
         for (let k = 0; k < s.medals; k++) {
           const cx = discL + k * (2 * discR + discGap) + discR;
           if (s.sport === 'Hockey' && !narrow) { const tg = svgEl('text', { x: cx, y: cy + discR + 17, 'text-anchor': 'middle', class: 'lg-num' }, g); tg.textContent = (k === 0 ? '男 ' + split.men : '女 ' + split.women); tg.style.opacity = '0'; tags.push(tg); }
-          const ring = svgEl('circle', { cx, cy, r: discR, fill: 'none', 'stroke-width': 1.5 }, gD); ring.style.stroke = 'var(--acc)'; ring.style.opacity = '0.5';
-          const fill = svgEl('circle', { cx, cy, r: 0 }, gD); fill.style.fill = 'var(--acc)';
-          discs.push({ cx, cy, ring, fill, n: 0, v: 0 });
+          const ring = svgEl('circle', { cx, cy, r: discR, fill: 'none', 'stroke-width': 1.5 }, gD); ring.style.stroke = 'var(--gold)'; ring.style.opacity = '0.5';
+          let fill = null, img = null;
+          if (ART.medal && S.dir === 'p') { // A+：奖牌就是插画里的那枚金牌（128px 圆形裁切，圆心 (59.5, 73.4)，半径 53.2）
+            const kz = discR / 53.2;
+            img = svgEl('image', { href: ART.medal, x: (cx - 59.5 * kz).toFixed(2), y: (cy - 73.4 * kz).toFixed(2), width: (128 * kz).toFixed(2), height: (128 * kz).toFixed(2) }, gD);
+            img.style.opacity = '0';
+          } else { fill = svgEl('circle', { cx, cy, r: 0 }, gD); fill.style.fill = 'var(--gold)'; }
+          discs.push({ cx, cy, ring, fill, img, n: 0, v: 0 });
         }
         for (let j = 0; j < s.records; j++) {
           const x0 = dotL + (j % cols) * pitch + pitch / 2, y0 = y + Math.floor(j / cols) * pitch + pitch / 2;
@@ -363,11 +388,17 @@
             const x = lerp(dd.x0, disc.cx, e), y = lerp(dd.y0, disc.cy, e) - Math.sin(Math.PI * e) * dd.bulge;
             dd.dot.setAttribute('cx', x.toFixed(1)); dd.dot.setAttribute('cy', y.toFixed(1));
             dd.dot.setAttribute('r', (lg.dotR * (1 - 0.55 * e)).toFixed(2));
-            dd.dot.style.fill = mixRGB(L.rec, L.acc, smooth(0.15, 0.85, e));
+            dd.dot.style.fill = mixRGB(L.rec, L.gold, smooth(0.15, 0.85, e));
             dd.dot.style.opacity = (1 - smooth(0.82, 1, e)).toFixed(3);
             disc.v += smooth(0.75, 1, e);
           });
-          for (const d of row.discs) { const f = d.n ? d.v / d.n : 0; medalsNow += f; d.fill.setAttribute('r', (Math.sqrt(f) * lg.discR).toFixed(2)); d.ring.style.opacity = (0.5 + 0.5 * f).toFixed(3); }
+          for (const d of row.discs) {
+            const f = d.n ? d.v / d.n : 0; medalsNow += f;
+            if (d.img) { // 插画奖牌：随汇入的记录数由小变大、由淡变实
+              d.img.setAttribute('transform', `translate(${d.cx} ${d.cy}) scale(${(0.4 + 0.6 * Math.sqrt(f)).toFixed(3)}) translate(${-d.cx} ${-d.cy})`);
+              d.img.style.opacity = smooth(0.02, 0.4, f).toFixed(3); d.ring.style.opacity = (0.5 * (1 - f)).toFixed(3);
+            } else { d.fill.setAttribute('r', (Math.sqrt(f) * lg.discR).toFixed(2)); d.ring.style.opacity = (0.5 + 0.5 * f).toFixed(3); }
+          }
           row.c2.style.opacity = smooth(0.9, 1, lastU).toFixed(3);
           for (const tg of row.tags) tg.style.opacity = smooth(0.85, 1, lastU).toFixed(3);
         }
@@ -494,7 +525,8 @@
       const defs = svgEl('defs', {}, svg), cp = svgEl('clipPath', { id: 'wc-clip' }, defs); this.clip = svgEl('rect', { x: 0, y: 0, width: 0, height: H }, cp);
       const gc = svgEl('g', { 'clip-path': 'url(#wc-clip)' }, svg);
       const pts = TL.map((t) => [X(t.year), Yv(t.female / t.records)]);
-      svgEl('path', { d: 'M' + pts.map((q) => q.join(' ')).join('L') + `L${X(2024)} ${Yv(0)}L${X(1896)} ${Yv(0)}Z`, fill: 'var(--line)', opacity: 0.5 }, gc);
+      const areaFill = S.dir === 'p' ? ['var(--acc)', 0.1] : ['var(--line)', 0.5]; // A+：面积用章节色（锈红）的淡彩，像水彩铺底
+      svgEl('path', { d: 'M' + pts.map((q) => q.join(' ')).join('L') + `L${X(2024)} ${Yv(0)}L${X(1896)} ${Yv(0)}Z`, fill: areaFill[0], opacity: areaFill[1] }, gc);
       const line = svgEl('path', { d: 'M' + pts.map((q) => q.join(' ')).join('L'), fill: 'none', 'stroke-width': DIRS[S.dir].lw * 2, 'stroke-linejoin': 'round' }, gc); line.style.stroke = 'var(--acc)';
       this.pts = pts;
       TL.forEach((t, i) => { const c = svgEl('circle', { cx: pts[i][0], cy: pts[i][1], r: narrow ? 2 : 3 }, gc); c.style.fill = 'var(--bg)'; c.style.stroke = 'var(--acc)'; c.setAttribute('stroke-width', 1.5); });
@@ -545,7 +577,7 @@
       scale.innerHTML = steps.map(([k, name, sample, cls]) => `<div><code data-k="${k}">${name}</code><div class="sp ${cls}" style="font-size:var(--t-${k});${cls === '' ? 'line-height:1.6;' : ''}">${sample}</div></div>`).join('');
       $$('code', scale).forEach((c) => { const sp = c.nextElementSibling; c.innerHTML = `${c.textContent}<br>--t-${c.dataset.k} · ${Math.round(parseFloat(getComputedStyle(sp).fontSize))}px`; });
       // 色彩
-      const sw = $('#swatches'), names = { bg: '底色', fg: '正文', mute: '次要文字', line: '细线', acc: '强调（标记）', accink: '强调（文字）', rec: '「记录」数据' };
+      const sw = $('#swatches'), names = { bg: '底色', fg: '正文（墨）', mute: '次要文字', line: '细线', acc: '焦点 / 强调（标记）', accink: '焦点 / 强调（文字）', rec: '「记录」数据', gold: '金 · 奖牌（标记）', goldink: '金 · 奖牌（文字）' };
       const bgOf = (tone) => Theme[tone ? 'p1' : 'p0'].bg;
       sw.innerHTML = [0, 1].flatMap((tone) => TOKS.map((k) => {
         const c = Theme[tone ? 'p1' : 'p0'][k], hex = rgbToHex(c), ratio = k === 'bg' ? '' : ` · ${contrast(c, bgOf(tone)).toFixed(1)}:1`;
@@ -583,19 +615,19 @@
   $$('.disc > button').forEach((b) => b.addEventListener('click', () => { const d = b.parentElement, open = !d.classList.contains('open'); d.classList.toggle('open', open); b.setAttribute('aria-expanded', open); }));
 
   function setDir(d, userAction) {
-    if (!DIRS[d]) d = 'a';
+    if (!DIRS[d]) d = 'p';
     S.dir = d; root.dataset.dir = d;
     $$('#dirsw button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.dir === d));
     $('#dir-name').textContent = `${DIRS[d].label} · ${DIRS[d].sub}`;
     $$('.hero .lead em').forEach((n) => { n.textContent = d === 'c' ? '朱红' : '金色'; });
     Theme.read(); Theme.set(S.ready ? toneAt() : 0);
-    try { localStorage.setItem('atlas-dir', d); } catch (e) { /* 无存储时忽略 */ }
+    try { localStorage.setItem('atlas-dir-v2', d); } catch (e) { /* 无存储时忽略 */ }
     if (userAction && location.hash !== '#dir-' + d) location.hash = 'dir-' + d;
     if (S.ready) { requestAnimationFrame(() => { measure(); document.fonts.ready.then(measure); }); setTimeout(measure, 350); }
   }
   $$('#dirsw button').forEach((b) => b.addEventListener('click', () => setDir(b.dataset.dir, true)));
-  window.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; const d = { 1: 'a', 2: 'b', 3: 'c' }[e.key]; if (d && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) setDir(d, true); });
-  window.addEventListener('hashchange', () => { const m = /^#dir-([abc])$/.exec(location.hash); if (m && m[1] !== S.dir) setDir(m[1], false); });
+  window.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; const d = { 1: 'p', 2: 'a' }[e.key]; if (d && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) setDir(d, true); });
+  window.addEventListener('hashchange', () => { const m = /^#dir-([abcp])$/.exec(location.hash); if (m && m[1] !== S.dir) setDir(m[1], false); });
   window.addEventListener('scroll', () => { S.lastScroll = performance.now(); }, { passive: true });
 
   /* ───────── 度量与帧循环 ───────── */
@@ -613,7 +645,26 @@
   }
   const PERF = { n: 0, sum: 0, max: 0 };
   const topEl = $('#top');
+  const washNight = $('.wash-night');
   let last = performance.now();
+
+  // 插画素材库：每张图只内嵌一次，这里按 data-art 复制到各处，并留一份给奖牌标记用
+  function loadArt() {
+    const bank = {};
+    $$('img', $('#art-bank').content).forEach((i) => { bank[i.dataset.key] = i.getAttribute('src'); });
+    $$('[data-art]').forEach((n) => { n.src = bank[n.dataset.art]; });
+    ART = bank;
+  }
+  // 纸纹：一块 160px 的细噪点（深浅各半，极低透明度），平铺在水彩晕染之上
+  function makeGrain() {
+    const c = document.createElement('canvas'); c.width = c.height = 160;
+    const x = c.getContext('2d'), im = x.createImageData(160, 160), d = im.data, r = rng(77);
+    for (let i = 0; i < d.length; i += 4) {
+      if (r() < 0.5) { d[i] = 70; d[i + 1] = 55; d[i + 2] = 40; d[i + 3] = Math.round(r() * 20); } else { d[i] = 255; d[i + 1] = 250; d[i + 2] = 240; d[i + 3] = Math.round(r() * 26); }
+    }
+    x.putImageData(im, 0, 0);
+    root.style.setProperty('--grain', `url(${c.toDataURL('image/png')})`);
+  }
   function frame(now) {
     const t0 = performance.now();
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
@@ -621,6 +672,7 @@
     if (Math.abs(S.y - S.lastY) > 3) { topEl.classList.toggle('hide', S.y > S.lastY && S.y > 220); S.lastY = S.y; }
     topEl.classList.toggle('solid', S.y > 90);
     Theme.set(toneAt());
+    if (washNight) washNight.style.opacity = Theme.tone.toFixed(3);
     Hero.frame(now, dt);
     if (S.y > Bridge.top - S.vh && S.y < Bridge.top + Bridge.range + S.vh) Bridge.frame(dt);
     if (S.y > Race.top - S.vh && S.y < Race.top + Race.range + S.vh) Race.frame(dt, now);
@@ -631,13 +683,14 @@
 
   /* ───────── 启动 ───────── */
   async function boot() {
+    loadArt(); makeGrain();
     bindData();
     Hero.init(); Bridge.init(); Race.init(); Women.init(); Spec.init();
-    const fromHash = /^#dir-([abc])$/.exec(location.hash);
+    const fromHash = /^#dir-([abcp])$/.exec(location.hash);
     let d = (fromHash && fromHash[1]) || Q.get('dir');
-    if (!d) { try { d = localStorage.getItem('atlas-dir'); } catch (e) { d = null; } }
-    setDir(d || 'a', false);
-    const faces = ['500 40px "Newsreader"', '500 40px "Noto Serif SC"', '400 16px "Noto Sans SC"', '400 16px "Inter"', '500 12px "IBM Plex Mono"', '600 40px "Space Grotesk"', '800 40px "Archivo"'];
+    if (!d) { try { d = localStorage.getItem('atlas-dir-v2'); } catch (e) { d = null; } }
+    setDir(DIRS[d] ? d : 'p', false);
+    const faces = ['500 40px "Newsreader"', '500 40px "Noto Serif SC"', '400 16px "Noto Sans SC"', '400 16px "Inter"', '500 12px "IBM Plex Mono"', '600 40px "Space Grotesk"', '800 40px "Archivo"', '400 40px "Ma Shan Zheng"', '500 30px "Caveat"', '500 40px "Cormorant Garamond"'];
     await Promise.race([Promise.all(faces.map((f) => document.fonts.load(f, '百年奥运机会与版图0123456789ABC').catch(() => null))), new Promise((r) => setTimeout(r, 2500))]);
     S.ready = true; measure(); setDir(S.dir, false);
     initReveal();

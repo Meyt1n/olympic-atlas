@@ -30,7 +30,23 @@ FAMILIES = [
     ('Space Grotesk', 'wght@300..700', 'latin'),
     ('Archivo', 'wdth,wght@62..125,100..900', 'latin'),
     ('IBM Plex Mono', 'wght@400;500', 'latin'),
+    # A+：现站自己的笔触字、手写体与品牌衬线；只取实际用到的几个字
+    ('Ma Shan Zheng', 'wght@400', 'brush'),
+    ('Caveat', 'wght@500', 'script'),
+    ('Cormorant Garamond', 'wght@500;600', 'brand'),
 ]
+SPECIAL_TEXT = {'brush': '机会与版图她的奥运', 'script': 'A century in motion', 'brand': 'O.OLYMPIC ATLAS'}
+
+# 样稿用到的插画：全部来自站点现有素材（medal.png 是从 story-counts 里裁出的金牌，见 README）
+MEDIA = ROOT.parent.parent / 'frontend' / 'public' / 'media'
+ART = {
+    'cover': (MEDIA / 'cover-sports.webp', 'image/webp'),
+    'counts': (MEDIA / 'navigation' / 'story-counts.webp', 'image/webp'),
+    'supply': (MEDIA / 'navigation' / 'story-supply.webp', 'image/webp'),
+    'women': (MEDIA / 'chapter-women.webp', 'image/webp'),
+    'ribbon': (MEDIA / 'backgrounds' / 'women.webp', 'image/webp'),
+    'medal': (ROOT / 'assets' / 'medal.png', 'image/png'),
+}
 
 
 def http(url, retries=5):
@@ -60,7 +76,7 @@ def font_css(used_chars):
     latin = ''.join(sorted(c for c in used_chars if 0x20 <= ord(c) < 0x2E80))
     blocks = []
     for family, axes, kind in FAMILIES:
-        text = cjk if kind == 'cjk' else latin
+        text = cjk if kind == 'cjk' else latin if kind == 'latin' else SPECIAL_TEXT[kind]
         for start in range(0, len(text), 520):  # URL 不能太长，分段取
             chunk = text[start:start + 520]
             url = 'https://fonts.googleapis.com/css2?' + urllib.parse.urlencode({'family': family + ':' + axes, 'text': chunk, 'display': 'swap'})
@@ -79,6 +95,11 @@ def image_uri(name):
     return 'data:image/jpeg;base64,' + base64.b64encode(src.read_bytes()).decode()
 
 
+def art_uri(name):
+    path, mime = ART[name]
+    return f'data:{mime};base64,' + base64.b64encode(path.read_bytes()).decode()
+
+
 def main():
     html = (SRC / 'index.html').read_text(encoding='utf-8')
     css = (SRC / 'style.css').read_text(encoding='utf-8')
@@ -92,6 +113,7 @@ def main():
     html = html.replace('<!--@STYLE-->', f'<style>\n{fonts}\n{css}\n</style>')
     html = html.replace('@@DATA@@', data_json).replace('@@APP@@', js)
     html = re.sub(r'@@IMG:(\w+)@@', lambda m: image_uri(m.group(1)), html)
+    html = re.sub(r'@@ART:(\w+)@@', lambda m: art_uri(m.group(1)), html)
     DIST.mkdir(exist_ok=True)
     out = DIST / 'prototype.html'
     out.write_text(html, encoding='utf-8')
