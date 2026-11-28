@@ -8,6 +8,7 @@ import HomeNarrative from './home/HomeNarrative.vue'
 import {buildEditions,type StoryId} from './home/data'
 import {editionsKey} from './home/ringGlyph'
 import {morph} from './transition'
+import {SmoothScroll,smoothAllowed} from './home/smoothScroll'
 import ResearchCharts from './components/ResearchCharts.vue'
 import DeepDiveCharts from './components/DeepDiveCharts.vue'
 import CountryBodyAtlas from './components/CountryBodyAtlas.vue'
@@ -433,13 +434,17 @@ async function load(){
   ensureOptional()
   void fetch('/api/team').then(async r=>{if(r.ok)teamInfo.value=await r.json()}).catch(()=>{})
 }
+// 全站惯性滚轮：章节页用这个实例（自己驱动）；首页有自己的、由场景帧循环驱动的实例，进出首页时互相让位
+let site:SmoothScroll|undefined
+watch(page,p=>{if(p==='home')site?.pause();else site?.resume()})
 onMounted(async()=>{
+  if(smoothAllowed()){site=new SmoothScroll();site.auto=true;if(page.value==='home')site.pause()}
   window.addEventListener('scroll',updateHeaderSurface,{passive:true})
   window.addEventListener('keydown',closeMenuOnEscape);window.addEventListener('resize',closeMenuOnWideScreen)
   window.addEventListener('popstate',restoreAddress);window.addEventListener('hashchange',restoreAddress)
   await load()
 })
-onBeforeUnmount(()=>{window.removeEventListener('keydown',closeMenuOnEscape);window.removeEventListener('resize',closeMenuOnWideScreen);clearTimeout(historyTimer);window.removeEventListener('scroll',updateHeaderSurface);window.removeEventListener('popstate',restoreAddress);window.removeEventListener('hashchange',restoreAddress);detailRequest?.abort();for(const request of optionalRequests.values())request.abort();stopPlayback()})
+onBeforeUnmount(()=>{site?.destroy();window.removeEventListener('keydown',closeMenuOnEscape);window.removeEventListener('resize',closeMenuOnWideScreen);clearTimeout(historyTimer);window.removeEventListener('scroll',updateHeaderSurface);window.removeEventListener('popstate',restoreAddress);window.removeEventListener('hashchange',restoreAddress);detailRequest?.abort();for(const request of optionalRequests.values())request.abort();stopPlayback()})
 watch(detailOpen,async open=>{
   if(open){await nextTick();detailClose.value?.focus({preventScroll:true})}
   else detailRequest?.abort()

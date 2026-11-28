@@ -5,9 +5,18 @@ import {clamp} from './util'
  *  （粘性舞台、IntersectionObserver、锚点跳转）看到的都是同一个值，不会各走各的。
  *  键盘、滚动条拖动、触屏、程序里的 scrollTo 一律保持原生（检测到页面被别人滚动，就把目标对齐过去）；
  *  嵌套的可滚动区域（下拉框、弹窗、表格）放行；有弹窗或菜单打开时不介入。
- *  是否启用（减少动效、?static、触屏）由调用方判断。 */
+ *  是否启用（减少动效、?static、触屏）由调用方判断（smoothAllowed）。
+ *  首页的实例由场景的帧循环调用 update（与粘性舞台同一帧读到同一个 scrollY）；章节页的全站实例 auto=true，自己用 rAF 推进，
+ *  两个实例不同时工作：进出首页时由 App 把另一个 pause / resume。 */
+export const smoothAllowed=()=>matchMedia('(pointer: fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/[?&]static\b/.test(location.search)
+
 export class SmoothScroll{
   private tgt=0;private cur=0;private busy=false;private expect=-1e9;private max=0
+  private raf=0;private last=0
+  /** 关掉时不接管滚轮。 */
+  enabled=true
+  /** 自己用 rAF 推进（章节页）；为 false 时由外面的帧循环调用 update。 */
+  auto=false
 
   constructor(private tau=0.085){
     this.cur=this.tgt=scrollY;this.measure()
@@ -16,7 +25,18 @@ export class SmoothScroll{
     addEventListener('resize',this.measure)
   }
 
+  pause(){this.enabled=false;this.busy=false;cancelAnimationFrame(this.raf);this.raf=0}
+  resume(){this.enabled=true;this.cur=this.tgt=scrollY;this.busy=false;this.measure()}
+
+  private tick=(now:number)=>{
+    this.raf=0
+    const dt=Math.min(0.05,(now-this.last)/1000);this.last=now
+    this.update(dt)
+    if(this.busy)this.raf=requestAnimationFrame(this.tick)
+  }
+
   destroy(){
+    cancelAnimationFrame(this.raf);this.raf=0
     removeEventListener('wheel',this.onWheel)
     removeEventListener('scroll',this.onScroll)
     removeEventListener('resize',this.measure)
@@ -31,7 +51,7 @@ export class SmoothScroll{
   }
 
   private onWheel=(e:WheelEvent)=>{
-    if(e.defaultPrevented||e.ctrlKey||e.metaKey)return
+    if(!this.enabled||e.defaultPrevented||e.ctrlKey||e.metaKey)return
     if(Math.abs(e.deltaX)>Math.abs(e.deltaY)*1.5)return
     if(document.querySelector('dialog[open],.mobile-nav,.modal-backdrop'))return
     if(nestedScroller(e.target,e.deltaY))return
@@ -41,6 +61,7 @@ export class SmoothScroll{
     if(!this.busy){this.cur=this.tgt=scrollY}
     this.measure()
     this.tgt=clamp(this.tgt+dy,0,this.max);this.busy=true
+    if(this.auto&&!this.raf){this.last=performance.now();this.raf=requestAnimationFrame(this.tick)}
   }
 
   /** 每帧推进一步（在读 scrollY 之前调用）。 */
