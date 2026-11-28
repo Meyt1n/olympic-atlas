@@ -6,7 +6,7 @@ import {ArrowRight,ArrowUpRight} from 'lucide-vue-next'
 import type {AtlasPage,PageId} from '../navigation'
 import {buildEditions,buildMeta,loadBridge,loadRace,type BridgeData,type StoryId} from './data'
 import {HomeScene} from './scene'
-import {fmt} from './util'
+import {fmt,heroVariant} from './util'
 
 const props=defineProps<{d:any;pages:AtlasPage[];pageHref:(id:PageId)=>string}>()
 const emit=defineEmits<{guide:[];story:[id:StoryId];openPage:[id:PageId]}>()
@@ -18,6 +18,11 @@ const root=ref<HTMLElement>()
 const bridge=ref<BridgeData|null>(null)
 const bridgeFailed=ref(false),raceFailed=ref(false)
 let scene:HomeScene|undefined,request:AbortController|undefined
+
+// 首屏的「地平线」主图：地球仪 + 跑道（海报水彩，透明底）；band 样例用原首屏画沿轮廓抠出的版本
+const heroArt=heroVariant==='band'
+  ?{src:'/media/hero-cover-cutout.webp',alt:'水彩拼贴插画：希腊石柱、跑者、泳者、骑行者、击剑与跳高运动员，由赛道的曲线串起'}
+  :{src:'/media/hero-globe.webp',alt:'水彩插画：一只古旧的地球仪，被一条红色的田径跑道环绕，两侧各有一枝橄榄叶'}
 
 const ned=computed(()=>bridge.value?.teams.find(t=>t.noc===bridge.value!.focus))
 const hockey=computed(()=>bridge.value?.hockey)
@@ -47,12 +52,11 @@ onBeforeUnmount(()=>{request?.abort();scene?.destroy();scene=undefined})
 <template>
 <div ref="root" class="home" aria-label="首页">
 
-<!-- ① 首屏：标题 + 插画板 + 年轮 -->
-<section id="intro" class="hm-hero" data-tone="0" aria-label="首屏">
+<!-- ① 首屏：标题 + 年轮 + 地平线上的插画 -->
+<section id="intro" class="hm-hero" :data-hero="heroVariant" data-tone="0" aria-label="首屏">
   <div class="hm-hero-stage" data-h="hero-stage">
     <canvas data-h="rings" role="img" aria-label="三十届夏季奥运的年轮图：每一圈是一届，每一个点是一个代表团，金色表示这一届带走了奖牌"></canvas>
-    <div class="hm-plate hm-rvc" data-h="plate"><div class="hm-plate-in"><img src="/media/cover-sports.webp" alt="水彩拼贴插画：希腊石柱、跑者、泳者、骑行者、击剑与跳高运动员，由赛道的曲线串起" width="1800" height="600" decoding="async" fetchpriority="high"/></div></div>
-    <div class="hm-hero-tag" data-h="hero-tag"><span class="hm-rv" style="--i:5">数说奥运</span><span class="hm-rv" style="--i:6">可视分析挑战赛</span></div>
+    <div class="hm-horizon hm-rvc" data-h="horizon"><img :src="heroArt.src" :alt="heroArt.alt" width="1800" height="600" decoding="async" fetchpriority="high"/></div>
     <div class="hm-hero-top hm-gutter" data-h="hero-top">
       <p class="kicker hm-rv" style="--i:0">{{meta.first}} — {{meta.last}} · {{meta.editions}} 届夏季奥运 · {{fmt(meta.rows)}} 条参赛记录</p>
     </div>
@@ -70,12 +74,6 @@ onBeforeUnmount(()=>{request?.abort();scene?.destroy();scene=undefined})
       <p class="lead hm-rv" style="--i:4">每一圈是一届奥运，每一点是一个代表团，<br/><em>金色</em>的，把奖牌带回了家。</p>
       <button type="button" class="primary-button hm-cta hm-rv" style="--i:5" @click="emit('guide')">开始5分钟导览 <ArrowRight :size="16"/></button>
     </div>
-    <div class="hm-hero-stats hm-gutter" data-h="hero-stats">
-      <div class="hm-stat hm-rv" style="--i:5"><span class="num" data-h="count-editions">0</span><p class="small">届夏季奥运 · {{meta.first}}—{{meta.last}}</p></div>
-      <div class="hm-stat hm-rv" style="--i:6"><span class="num hm-hot" data-h="count-rows">0</span><p class="small">条运动员参赛记录</p></div>
-      <div class="hm-stat hm-rv" style="--i:7"><span class="num" data-h="count-teams">0</span><p class="small">支代表团的完整轨迹</p></div>
-    </div>
-    <div class="hm-cue kicker hm-rv" style="--i:6" data-h="cue">向下滚动</div>
   </div>
 </section>
 
@@ -86,6 +84,11 @@ onBeforeUnmount(()=>{request?.abort();scene?.destroy();scene=undefined})
     <h2 class="display hm-stmt hm-rv" style="--i:1">同一届奥运，<br/>换一种数法，<br class="hm-m"/>名次就变了</h2>
     <p class="lead hm-rv" style="--i:2">这是一份把奥运数据摊开来读的地图：每一个名次都标明口径，每一个结论都能一路追到原始记录。</p>
     <div class="hm-thesis-art hm-rv" style="--i:3"><img src="/media/navigation/story-counts.webp" alt="纸剪插画：三张运动员记录卡，用红线系在同一枚金牌上" loading="lazy" decoding="async"/></div>
+    <div class="hm-stats">
+      <div class="hm-stat hm-rv" style="--i:3"><span class="num" data-h="count-editions">0</span><p class="small">届夏季奥运 · {{meta.first}}—{{meta.last}}</p></div>
+      <div class="hm-stat hm-rv" style="--i:4"><span class="num hm-hot" data-h="count-rows">0</span><p class="small">条运动员参赛记录</p></div>
+      <div class="hm-stat hm-rv" style="--i:5"><span class="num" data-h="count-teams">0</span><p class="small">支代表团的完整轨迹</p></div>
+    </div>
   </div>
 </section>
 

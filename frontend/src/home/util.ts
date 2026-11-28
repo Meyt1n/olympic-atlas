@@ -25,6 +25,11 @@ export function rng(seed:number){
 /** 减少动效：系统设置，或地址带 ?static（截图与录屏用）。开启后入场、阻尼、自转都直接到位。
  *  地址参数在模块加载时就读下来，免得稍后被应用改写地址栏。 */
 const staticFlag=/[?&]static\b/.test(location.search)
+
+/** 首屏样例开关（开发期对比用，定稿后删除）：?hero=horizon（默认，地球仪在地平线）| orbit（地球仪在年轮中心）| band（原首屏画抠图，通栏）。 */
+export type HeroVariant='horizon'|'orbit'|'band'
+const heroParam=new URLSearchParams(location.search).get('hero')
+export const heroVariant:HeroVariant=heroParam==='orbit'||heroParam==='band'?heroParam:'horizon'
 export const motion={still:false}
 export function readMotion(){motion.still=staticFlag||matchMedia('(prefers-reduced-motion: reduce)').matches}
 

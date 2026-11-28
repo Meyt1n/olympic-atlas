@@ -36,26 +36,13 @@
 .hm-hero .lead em { color: var(--goldink); }
 .hm-cta { margin-top: 28px; }
 
-/* 插画板：羽化边缘，首次进入时自左向右「铺开」。揭开动画放在内层，外层不被裁剪，IntersectionObserver 才看得到它。 */
-.hm-plate {
-  position: absolute; right: max(var(--gutter), env(safe-area-inset-right, 0px)); top: var(--plate-top, 104px); width: var(--pw, 760px); pointer-events: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%);
-  mask-composite: intersect;
-}
-.hm-plate img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; }
-.is-ready .hm-plate-in { clip-path: inset(0 100% 0 0); transition: clip-path 1.8s var(--ease-out) 0.3s; }
-.is-ready .hm-plate.in .hm-plate-in { clip-path: inset(0 0 0 0); }
-.hm-hero-tag { position: absolute; right: max(var(--gutter), env(safe-area-inset-right, 0px)); top: calc(var(--plate-top, 104px) - 26px); display: flex; gap: 18px; font: 500 var(--t-micro)/1 var(--f-ui); letter-spacing: 0.14em; color: var(--mute); }
-
-.hm-hero-stats { position: absolute; left: 0; right: 0; bottom: clamp(28px, 6vh, 56px); display: flex; gap: clamp(28px, 4vw, 64px); pointer-events: none; }
-.hm-hero-stats .num { display: block; font-size: clamp(38px, 3.8vw, 58px); }
-.hm-hero-stats .hm-hot { color: var(--accink); }
-.hm-hero-stats .small { margin-top: 6px; }
-.hm-cue { position: absolute; right: max(var(--gutter), env(safe-area-inset-right, 0px)); bottom: clamp(28px, 7vh, 80px); display: flex; align-items: center; gap: var(--s3); }
-.hm-cue::after { content: ""; width: 1px; height: 56px; background: var(--mute); transform-origin: 0 0; animation: hm-cue 2.4s var(--ease-io) infinite; }
-@keyframes hm-cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+/* 地平线：首屏底部的插画（透明底，没有矩形边），层级在年轮之上，上缘遮住年轮下缘一截；位置与大小由 hero.ts 写进 --hz-*。
+   它本身就是「向下滚动」的提示，所以不再有单独的提示。入场（升起并淡入）放在内层 img 上，外层留给滚动视差，
+   IntersectionObserver 观察外层。 */
+.hm-horizon { position: absolute; left: var(--hz-x, 0); width: var(--hz-w, 100%); top: var(--hz-t, auto); bottom: var(--hz-b, 0); pointer-events: none; will-change: transform, opacity; }
+.hm-horizon img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; }
+.is-ready .hm-horizon img { opacity: 0; transform: translateY(36px); transition: opacity 1.4s var(--ease-out) 0.5s, transform 1.6s var(--ease-out) 0.5s; }
+.is-ready .hm-horizon.in img { opacity: 1; transform: none; }
 
 /* 年轮中心的读数：悬停在哪一圈，就读哪一届 */
 .hm-readout { position: absolute; left: var(--rx, 68%); top: var(--ry, 50%); width: var(--rw, 200px); transform: translate(-50%, -50%); text-align: center; pointer-events: none; }
@@ -65,6 +52,7 @@
 .hm-st > span { white-space: nowrap; }
 .hm-st b { font-family: var(--f-num); font-weight: 500; font-size: 15px; color: var(--fg); letter-spacing: 0; margin-right: 4px; }
 .hm-st .hm-w b { color: var(--accink); }
+.hm-readout.is-tight .hm-ct, .hm-readout.is-tight .hm-st { display: none; }
 .hm-readout.is-below { transform: translate(-50%, 0); }
 .hm-readout.is-below .hm-yr, .hm-readout.is-below .hm-ct { display: inline; }
 .hm-readout.is-below .hm-ct::before { content: " · "; }
@@ -78,6 +66,11 @@
 .hm-thesis .lead { grid-column: 3 / 8; margin-top: var(--s7); }
 .hm-thesis-art { position: absolute; right: 0; top: -20px; width: min(430px, 31vw); pointer-events: none; }
 .hm-thesis-art img { display: block; width: 100%; height: auto; transform: rotate(-2.5deg); }
+/* 三个数：原先在首屏，现在放在「问题」里，随滚动进入视口时数字滚动 */
+.hm-stats { grid-column: 3 / 13; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr) minmax(0, 0.9fr); gap: var(--s6); margin-top: var(--s9); border-top: var(--rule) solid var(--line); padding-top: var(--s5); }
+.hm-stat .num { display: block; font-size: clamp(44px, 5.8vw, 96px); }
+.hm-stat .hm-hot { color: var(--accink); }
+.hm-stat .small { margin-top: var(--s3); }
 
 /* ── ③④ 固定舞台：滚动进度驱动（舞台 sticky，轨道高度 --track）─────────── */
 .hm-scene { position: relative; height: var(--track, 500vh); }
@@ -178,9 +171,6 @@
 [data-night] select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23F6EAD2' stroke-width='1.4'/%3E%3C/svg%3E"); }
 [data-night] select option { background: #14232E; color: #F6EAD2; }
 
-/* ── 中等高度：压缩首屏底部的三个数，避免与标题块相撞 ──────────────────── */
-@media (min-width: 861px) and (max-height: 780px) { .hm-hero-stats { display: none; } }
-
 /* ── 窄屏 ─────────────────────────────────────────────────────────── */
 @media (max-width: 860px) {
   .hm-h1 { font-size: clamp(54px, 17vw, 120px); }
@@ -188,9 +178,10 @@
   .hm-hero-copy { top: calc(var(--atlas-header-height) + 66px); }
   .hm-hero .lead { margin-top: 10px; font-size: 16px; }
   .hm-cta { margin-top: 16px; min-height: 44px; }
-  .hm-hero-stats, .hm-hero-tag, .hm-script, .hm-cue, .hm-race-art, .hm-rnote { display: none; }
+  .hm-script, .hm-race-art, .hm-rnote { display: none; }
   .hm-idx { grid-column: 1 / 13; padding: 0 0 var(--s4); }
-  .hm-stmt, .hm-thesis .lead { grid-column: 1 / 13; }
+  .hm-stmt, .hm-thesis .lead, .hm-stats { grid-column: 1 / 13; }
+  .hm-stats { grid-template-columns: minmax(0, 1fr); gap: var(--s5); margin-top: var(--s8); }
   .hm-thesis-art { position: static; grid-column: 1 / 13; justify-self: end; width: min(260px, 70%); margin-top: var(--s5); }
   .hm-stage-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: 36% 1fr; align-items: stretch; padding-top: var(--atlas-header-height); padding-bottom: 58px; row-gap: var(--s3); }
   .hm-txt, .hm-viz { grid-column: 1; height: 100%; }
@@ -217,18 +208,26 @@
   .hm-chapter-go { display: none; }
 }
 
+/* 矮手机（如 375×667）：标题与导语收紧一点，给年轮和地平线多留位置 */
+@media (max-width: 860px) and (max-height: 740px) {
+  .hm-h1 { font-size: clamp(46px, 14vw, 72px); }
+  .hm-hero .lead { font-size: 15px; }
+  .hm-hero-copy { top: calc(var(--atlas-header-height) + 56px); }
+  .hm-cta { margin-top: 12px; }
+}
+
 /* ── 矮屏（如手机横屏）：固定舞台装不下内容，改成顺着页面往下读的静态版本 ──────
-   首屏只留标题、导语与插画板；荷兰反转把五段文字依次排开；百年追逐这一幕不出现。
+   首屏只留标题、导语与插画；荷兰反转把五段文字依次排开；百年追逐这一幕不出现。
    阈值与 src/home/view.ts 的 COMPACT_QUERY 一致。 */
 @media (max-height: 520px) {
   .hm-hero { height: auto; }
   .hm-hero-stage { position: relative; height: auto; overflow: visible; display: flex; flex-direction: column; padding-top: calc(var(--atlas-header-height) + var(--s3)); padding-bottom: var(--s7); }
-  .hm-hero canvas, .hm-readout, .hm-hero-stats, .hm-hero-tag, .hm-cue, .hm-race { display: none; }
+  .hm-hero canvas, .hm-readout, .hm-race { display: none; }
   .hm-hero-top, .hm-hero-copy { position: static; }
   .hm-hero-top { order: 1; }
   .hm-hero-copy { order: 2; margin-top: var(--s3); }
   .hm-h1 { font-size: clamp(44px, 8vw, 84px); }
-  .hm-plate { order: 3; position: static; align-self: flex-end; width: min(560px, calc(100% - 2 * var(--gutter))); margin: var(--s5) var(--gutter) 0 0; }
+  .hm-horizon { order: 3; position: static; align-self: flex-end; width: min(560px, calc(100% - 2 * var(--gutter))); margin: var(--s5) var(--gutter) 0 0; }
   .hm-scene { height: auto; }
   .hm-stage { position: static; height: auto; overflow: visible; }
   .hm-bridge .hm-stage-grid { display: block; height: auto; padding-block: var(--s8); }
@@ -240,11 +239,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .is-ready .hm-rv, .is-ready .hm-mask > span { transition: none; opacity: 1; transform: none; }
-  .is-ready .hm-plate-in { transition: none; clip-path: none; }
+  .is-ready .hm-horizon img { transition: none; opacity: 1; transform: none; }
   .is-ready .hm-swash path { transition: none; stroke-dashoffset: 0; }
-  .hm-cue::after { animation: none; }
 }
 /* 地址带 ?static（截图与录屏）时，脚本给根节点加 is-still，效果与减少动效一致 */
 .is-still .hm-rv, .is-still .hm-mask > span { transition: none !important; }
-.is-still .hm-plate-in, .is-still .hm-swash path { transition: none !important; }
-.is-still .hm-cue::after { animation: none; }
+.is-still .hm-horizon img, .is-still .hm-swash path { transition: none !important; }

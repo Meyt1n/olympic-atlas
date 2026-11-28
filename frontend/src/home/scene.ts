@@ -30,8 +30,8 @@ export class HomeScene{
     const q=<T extends Element=HTMLElement>(name:string)=>root.querySelector(`[data-h="${name}"]`) as T
     this.theme.read()
     this.hero=new Hero({
-      stage:q('hero-stage'),cv:q<HTMLCanvasElement>('rings'),ro:q('readout'),copy:q('hero-copy'),top:q('hero-top'),cue:q('cue'),
-      plate:q('plate'),tag:q('hero-tag'),stats:q('hero-stats'),yr:q('ro-yr'),ct:q('ro-ct'),n:q('ro-n'),w:q('ro-w'),
+      stage:q('hero-stage'),cv:q<HTMLCanvasElement>('rings'),ro:q('readout'),copy:q('hero-copy'),top:q('hero-top'),horizon:q('horizon'),
+      yr:q('ro-yr'),ct:q('ro-ct'),n:q('ro-n'),w:q('ro-w'),
     },eds,this.theme)
     this.secs={bridge:q('bridge'),race:q('race')}
     this.bridge=new Bridge({sec:this.secs.bridge,svg:q<SVGSVGElement>('bridge-svg'),nRec:q('n-rec'),nMed:q('n-med')},this.theme)
