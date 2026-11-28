@@ -4,7 +4,7 @@ import * as echarts from '../chartEngine'
 import {Download,Maximize2,X,RotateCcw} from 'lucide-vue-next'
 import {CHART_FONT_FAMILY,NUMERIC_FAMILY,embedSvgNumerals} from '../typography'
 import {fitChart} from '../chartPresentation'
-import {liquidChart,liquidChartIdentity} from '../liquidCharts'
+import {chartIdentity,chartTheme,skinChart,skinVisualMap} from '../chartSkin'
 const props=withDefaults(defineProps<{option:any;label:string;height?:number;source?:string;reading?:string;interaction?:string|false;minWidth?:number;compact?:boolean}>(),{height:350,source:'赛题 CSV · 排除1906 · 记录口径',interaction:undefined,minWidth:0,compact:false})
 const emit=defineEmits<{select:[params:any];ready:[instance:echarts.ECharts]}>()
 const el=ref<HTMLElement>();let chart:echarts.ECharts|undefined;let observer:ResizeObserver|undefined
@@ -14,18 +14,19 @@ let visibility:IntersectionObserver|undefined
 const readingId=useId()
 const exporting=ref(false),exportError=ref('')
 const version=inject<Ref<string>>('atlas-version',ref(''))
-const colourScale=computed(()=>props.minWidth&&props.option.visualMap?.inRange?.color?props.option.visualMap:undefined)
+const colourScale=computed(()=>props.minWidth&&props.option.visualMap?.inRange?.color?skinVisualMap(props.option.visualMap):undefined)
 const empty=computed(()=>Array.isArray(props.option.series)&&props.option.series.length>0
  &&props.option.series.every((series:any)=>Array.isArray(series.data)&&!series.data.some((value:any)=>value!=null)))
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches
-const identity=computed(()=>liquidChartIdentity(props.option))
+const identity=computed(()=>chartIdentity(props.option))
 function options(instance:echarts.ECharts,large=false){
- const option=liquidChart(fitChart(props.option,instance.getWidth(),props.compact&&!large))
+ const option=skinChart(fitChart(props.option,instance.getWidth(),props.compact&&!large)),theme=chartTheme()
  if(colourScale.value&&!large)option.visualMap={...option.visualMap,show:false}
  return {
   backgroundColor:'transparent',animationDuration:760,animationDurationUpdate:460,animationEasing:'cubicOut',...option,animation:!reduced,
-  textStyle:{fontSize:large?13:12,color:'#5b685f',...option.textStyle,fontFamily:CHART_FONT_FAMILY},
-  tooltip:{backgroundColor:'#f9fcfff0',borderColor:'#ffffff',padding:[10,12],...option.tooltip,confine:true,extraCssText:'max-width:min(350px,calc(100vw - 58px));white-space:normal;overflow-wrap:anywhere;line-height:1.8;border-radius:14px;backdrop-filter:blur(18px) saturate(145%);box-shadow:inset 0 1px 1px #fff,0 8px 28px #253d4b24;',textStyle:{fontSize:13,color:'#355265',...option.tooltip?.textStyle,fontFamily:CHART_FONT_FAMILY}},
+  textStyle:{fontSize:large?13:12,color:theme.mute,...option.textStyle,fontFamily:CHART_FONT_FAMILY},
+  // 提示框：纸色底 + 1px 细线，没有模糊、圆角与阴影
+  tooltip:{backgroundColor:theme.paper,borderColor:theme.line,borderWidth:1,padding:[10,12],...option.tooltip,confine:true,extraCssText:'max-width:min(350px,calc(100vw - 58px));white-space:normal;overflow-wrap:anywhere;line-height:1.8;border-radius:0;box-shadow:none;backdrop-filter:none;',textStyle:{fontSize:13,color:theme.fg,...option.tooltip?.textStyle,fontFamily:CHART_FONT_FAMILY}},
  }
 }
 function update(){
@@ -80,8 +81,8 @@ async function download(){
  const group=doc.createElementNS('http://www.w3.org/2000/svg','g');group.setAttribute('transform',`translate(0 ${top})`);
  while(svg.firstChild)group.appendChild(svg.firstChild);svg.appendChild(group);
  svg.setAttribute('width',String(w));svg.setAttribute('height',String(total));svg.setAttribute('viewBox',`0 0 ${w} ${total}`);
- const background=doc.createElementNS('http://www.w3.org/2000/svg','rect');background.setAttribute('width',String(w));background.setAttribute('height',String(total));background.setAttribute('fill','#faf8f2');svg.prepend(background)
- for(const [lines,y,size,step] of [[titles,25,15,22],[sources,top+h+20,12,18]] as const)lines.forEach((text,index)=>{const t=doc.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x','12');t.setAttribute('y',String(y+index*step));t.setAttribute('fill','#253e32');t.setAttribute('font-family',CHART_FONT_FAMILY);t.setAttribute('font-size',String(size));t.textContent=text;svg.appendChild(t)})
+ const background=doc.createElementNS('http://www.w3.org/2000/svg','rect');background.setAttribute('width',String(w));background.setAttribute('height',String(total));background.setAttribute('fill',chartTheme().paper);svg.prepend(background)
+ for(const [lines,y,size,step] of [[titles,25,15,22],[sources,top+h+20,12,18]] as const)lines.forEach((text,index)=>{const t=doc.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x','12');t.setAttribute('y',String(y+index*step));t.setAttribute('fill',chartTheme().fg);t.setAttribute('font-family',CHART_FONT_FAMILY);t.setAttribute('font-size',String(size));t.textContent=text;svg.appendChild(t)})
  for(const [tag,value] of [['title',props.label],['desc',[props.reading,props.source].filter(Boolean).join('；')],['metadata',JSON.stringify({url:location.href,version:version.value})]]){const node=doc.createElementNS('http://www.w3.org/2000/svg',tag!);node.textContent=value!;svg.prepend(node)}
  await embedSvgNumerals(svg);
  const serialized=new XMLSerializer().serializeToString(svg)

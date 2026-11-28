@@ -1,5 +1,7 @@
-export const colors=['#315fc5','#e66b46','#13a0a7','#d5a133','#8b6cc8','#50a27f','#ca6ba3','#6e8dcc','#bd8e57','#72adbb','#b5b06b','#b5aca0']
-export function sportColor(s:string){const map:Record<string,string>={Athletics:'#315fc5',Swimming:'#13a0a7',Gymnastics:'#8b6cc8',Cycling:'#d5a133',Rowing:'#50a27f',Shooting:'#e48b60',Football:'#6e8dcc',Wrestling:'#ca6ba3',Canoeing:'#4cabab',Fencing:'#d16a64',Other:'#b5aca0'};return map[s]||colors[[...s].reduce((a,c)=>a+c.charCodeAt(0),0)%colors.length]}
+/** A+ 分类色板：与 styles/tokens.css 的 --c1…--c12 同值（ECharts 与 HTML 图例都需要具体色值，所以这里镜像一份）。
+ *  顺序沿用旧版的位置语义：[0] 基础系列（石板蓝）、[1] 焦点（锈红）、[2] 青；旧色到新色的对应见 chartSkin.ts。 */
+export const colors=['#355E7A','#AD5136','#4F8F8B','#B7A06A','#8C6A9F','#6F9A5E','#A8606E','#5E7FA8','#C98B5B','#7D93A3','#6C8C7B','#B5A99A']
+export function sportColor(s:string){const map:Record<string,string>={Athletics:'#355E7A',Swimming:'#4F8F8B',Gymnastics:'#8C6A9F',Cycling:'#B7A06A',Rowing:'#6F9A5E',Shooting:'#C98B5B',Football:'#5E7FA8',Wrestling:'#A8606E',Canoeing:'#6C8C7B',Fencing:'#AD5136',Other:'#B5A99A'};return map[s]||colors[[...s].reduce((a,c)=>a+c.charCodeAt(0),0)%colors.length]}
 export const nameOf=(d:any,noc:string)=>d.meta.names[noc]||noc
 export const sportName=(d:any,s:string)=>d.meta.sports[s]||s
 export const pct=(n:number|null,digits=1)=>n==null?'—':(n*100).toFixed(digits)+'%'
