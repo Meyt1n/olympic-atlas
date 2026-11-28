@@ -12,10 +12,11 @@ const rowHeight=40
 const viewHeight=computed(()=>chains.value.length*rowHeight+52)
 const x=(year:number)=>LEFT+(year-1896)/(2024-1896)*(RIGHT-LEFT)
 
+// 连冠时间线里各代表团的颜色：中国珊瑚、美国冰蓝，其余按国家代码在分类色板里取
 function nocColor(noc:string){
-  if(noc==='CHN')return '#e66b46'
-  if(noc==='USA')return '#315fc5'
-  return ['#13a0a7','#d5a133','#8b6cc8','#50a27f','#ca6ba3','#6e8dcc','#bd8e57','#72adbb'][noc.charCodeAt(0)%8]||'#b5aca0'
+  if(noc==='CHN')return 'var(--c2)'
+  if(noc==='USA')return 'var(--c1)'
+  return ['var(--c3)','var(--c8)','var(--c4)','var(--c5)','var(--c10)','var(--c9)','var(--c6)','var(--c11)'][noc.charCodeAt(0)%8]||'var(--c12)'
 }
 function eventName(chain:any){
   const sport=sportName(props.d,chain.sport)
@@ -34,7 +35,7 @@ onBeforeUnmount(()=>resize?.disconnect())
 <template>
   <section id="dynasty-board" class="atlas-module dynasty-board" aria-labelledby="dynasty-title">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">DYNASTIES / 王朝连冠</p><h3 id="dynasty-title">一个小项，跨多少届守住金牌？</h3></div>
+      <div><h3 id="dynasty-title">一个小项，跨多少届守住金牌？</h3></div>
     </div>
     <p v-if="!chains.length" class="empty-state">当前快照未包含连冠链数据。</p>
     <template v-else>
@@ -42,17 +43,17 @@ onBeforeUnmount(()=>resize?.disconnect())
       <div ref="timeline" class="dynasty-scroll" :tabindex="scrollable?0:undefined" :role="scrollable?'region':undefined" :aria-label="scrollable?'小项连冠链，可左右滚动':undefined" @scroll.passive="updateScroll">
         <svg :viewBox="`0 0 ${WIDTH} ${viewHeight}`" role="img" aria-label="小项连冠链时间条">
           <g v-for="tick in ticks" :key="tick">
-            <line :x1="x(tick)" :x2="x(tick)" y1="30" :y2="viewHeight-18" stroke="#dfe3d8" stroke-width="1"/>
-            <text :x="x(tick)" y="16" text-anchor="middle" font-size="12" fill="#68765f">{{tick}}</text>
+            <line :x1="x(tick)" :x2="x(tick)" y1="30" :y2="viewHeight-18" stroke="var(--line)" stroke-width="1"/>
+            <text :x="x(tick)" y="16" text-anchor="middle" font-size="12" fill="var(--mute)">{{tick}}</text>
           </g>
           <g v-for="(chain,i) in chains" :key="chain.event+chain.noc" :transform="`translate(0 ${i*rowHeight+44})`">
-            <text x="0" y="10" font-size="13" fill="#334d3e">{{nameOf(d,chain.noc)}} · {{eventName(chain).sport}}</text>
-            <text x="0" y="26" font-size="12" fill="#5c707a">{{eventName(chain).detail}}</text>
+            <text x="0" y="10" font-size="13" fill="var(--fg)">{{nameOf(d,chain.noc)}} · {{eventName(chain).sport}}</text>
+            <text x="0" y="26" font-size="12" fill="var(--mute)">{{eventName(chain).detail}}</text>
             <rect :x="x(chain.start)" :y="-6" :width="Math.max(x(chain.end)-x(chain.start),2)" height="16" rx="8"
               :fill="nocColor(chain.noc)" opacity="0.85"/>
-            <circle v-for="win in chain.wins" :key="win" :cx="x(win)" cy="2" :r="win>2016?4.4:3.4" :fill="win>2016?nocColor(chain.noc):'#fffdf7'" :stroke="win>2016?'#fffdf7':nocColor(chain.noc)" stroke-width="1.6"><title>{{nameOf(d,chain.noc)}} · {{eventName(chain).detail}} · {{win}}{{win>2016?' · 外部来源核验续接':''}}</title></circle>
-            <text :x="RIGHT+14" y="8" font-size="12" fill="#334d3e">{{chain.editions}}连冠</text>
-            <text :x="RIGHT+14" y="23" font-size="12" fill="#5c707a">{{chain.start}}–{{chain.end}}</text>
+            <circle v-for="win in chain.wins" :key="win" :cx="x(win)" cy="2" :r="win>2016?4.4:3.4" :fill="win>2016?nocColor(chain.noc):'var(--bg)'" :stroke="win>2016?'var(--bg)':nocColor(chain.noc)" stroke-width="1.6"><title>{{nameOf(d,chain.noc)}} · {{eventName(chain).detail}} · {{win}}{{win>2016?' · 外部来源核验续接':''}}</title></circle>
+            <text :x="RIGHT+14" y="8" font-size="12" fill="var(--fg)">{{chain.editions}}连冠</text>
+            <text :x="RIGHT+14" y="23" font-size="12" fill="var(--mute)">{{chain.start}}–{{chain.end}}</text>
           </g>
         </svg>
       </div>

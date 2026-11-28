@@ -3,6 +3,7 @@ import {useLensState} from '../observation'
 import {computed,defineAsyncComponent,nextTick,onBeforeUnmount,onMounted,ref,watch} from 'vue'
 import {ArrowUpRight} from 'lucide-vue-next'
 import type {MedalMapData,Selection} from '../editionLens'
+import MapLand from './MapLand.vue'
 
 const CountryMapLens=defineAsyncComponent(()=>import('./CountryMapLens.vue'))
 const props=defineProps<{data:MedalMapData;names:Record<string,string>;sports:Record<string,string>;country:string;source:string}>()
@@ -131,7 +132,7 @@ onBeforeUnmount(()=>{observer?.disconnect();cancelAnimationFrame(frame);window.r
     <div ref="stage" class="medal-map-stage" :class="{'has-country-lens':lensOpen}">
     <svg ref="mapSvg" class="olympic-route-map medal-world-map" :viewBox="bounds.join(' ')" preserveAspectRatio="xMidYMid meet" role="group" aria-label="巴黎奖牌世界分布地图" @click="mapBlank">
       <title>巴黎 2024 · 代表团奖牌地理分布</title>
-      <image href="/media/olympic-map-land.svg" width="720" height="360"/>
+      <MapLand/>
       <path d="M0 180H720 M360 0V360" class="map-graticule" aria-hidden="true"/>
       <circle v-if="pin&&contains(bounds,pin)" :cx="pin.x" :cy="pin.y" :r="radius(Math.max(6,pin.r+4))" class="map-halo" aria-hidden="true"/>
       <circle v-for="row in visible" :key="row.noc" :cx="row.x" :cy="row.y" :r="radius(row.r)" class="medal-map-point" vector-effect="non-scaling-stroke"

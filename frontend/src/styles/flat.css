@@ -60,3 +60,23 @@
 /* ⑥ 地图观察窗：浮在地图上的详情面板必须不透明。去皮肤时把原来的毛玻璃底误改成了透明底，
    大陆轮廓、气泡和十字虚线都透过卡片压在文字上（「40 44 42」被欧洲的气泡盖住）。桌面的浮层与手机的底部抽屉共用这条。 */
 #app main .map-country-lens { background: var(--bg); }
+
+/* ⑦ 夜色：SVG 文字没写 fill 时默认是黑色（纸色底上看不出来，夜色里就消失了）。人体图谱的标注跟着 color 走。 */
+#app main .body-callout, #app main .body-callout text, #app main .body-callout tspan { fill: currentColor; }
+#app main .body-callout .body-callout-value { fill: var(--fg); }
+#app main .body-callout.current .body-callout-value { fill: var(--accink); }
+
+/* ⑧ 地图陆地：形状来自蒙版，颜色来自令牌（MapLand.vue） */
+#app main .map-land { fill: var(--map-land); }
+
+/* ⑨ 打印：夜色页面印在白纸上会是白纸上的象牙白字。令牌回到纸色；图表的颜色是按夜色画进 SVG 的，打印时整体反相（保持色相，只翻明暗）。 */
+@media print {
+  html:root {
+    color-scheme: light;
+    --bg: var(--p0-bg); --fg: var(--p0-fg); --mute: var(--p0-mute); --line: var(--p0-line);
+    --acc: var(--p0-acc); --accink: var(--p0-accink); --rec: var(--p0-rec); --gold: var(--p0-gold); --goldink: var(--p0-goldink);
+    --brand: var(--p0-brand);
+  }
+  body { background: #fff; }
+  #app main .chart-canvas svg { filter: invert(1) hue-rotate(180deg); }
+}

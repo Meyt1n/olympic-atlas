@@ -189,9 +189,6 @@
 .hm-closing-in { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s6); flex-wrap: wrap; border-top: var(--rule) solid var(--fg); padding-top: var(--s7); }
 .hm-closing-in h2 { margin: 0; }
 
-/* 夜场里下拉框的箭头换成浅色 */
-[data-night] select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23F6EAD2' stroke-width='1.4'/%3E%3C/svg%3E"); }
-[data-night] select option { background: #14232E; color: #F6EAD2; }
 
 /* ── 窄屏 ─────────────────────────────────────────────────────────── */
 @media (max-width: 860px) {

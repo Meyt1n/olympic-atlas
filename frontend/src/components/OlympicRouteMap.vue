@@ -19,7 +19,7 @@ const paths = computed(() => locations.value.slice(1).map((end, index) => {
 <template>
   <svg class="olympic-route-map" :class="{regional: region}" :viewBox="bounds" role="img" :aria-label="label">
     <title>{{ label }}</title>
-    <image href="/media/olympic-map-land.svg" width="720" height="360"/>
+    <MapLand/>
     <path v-for="(path, index) in paths" :key="path" :d="path" class="route-arc"
       :class="{emphasis: active == null || active === index || active === index + 1}" vector-effect="non-scaling-stroke"/>
     <g v-for="(location, index) in locations" :key="location.label" class="route-station"

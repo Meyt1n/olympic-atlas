@@ -1,31 +1,31 @@
-/* 奥运观察 · 设计令牌（A+「纸·墨·朱」）
+/* 奥运观察 · 设计令牌（「夜里发光的金色粒子」）
    颜色、字体、字号、间距、动效都从这里来；组件只引用令牌，不写色值。
-   分工：墨 = 文字；锈红 = 焦点与当前项；金 = 只给奖牌；石板蓝灰 = 「记录」类数据。
-   页面刻意不使用：卡片、阴影、毛玻璃、圆角（圆点除外）。插画只出现在留白里，一屏至多一幅主插画。 */
+   全站默认夜场：深石板蓝底、象牙白字；珊瑚 = 焦点与当前项；金 = 只给奖牌与「带走奖牌」；石板蓝灰 = 「记录」类数据。
+   纸色（p0）留作备用主题 html[data-theme="paper"]：导出报告图、截图时用，页面里没有切换入口。
+   页面刻意不使用：卡片、阴影、毛玻璃、圆角（圆点除外）；用粒子、细线和发光表达层次，不放静态插画。 */
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  /* ── 两端色板：p0 = 水彩纸（日场），p1 = 深石板蓝（夜场）──────────────
-     首页「反转」一幕在视口里没有可读内容时，JS 在两端间插值写入下面的「活色」；
-     其余页面始终是日场。夜场色值已按纸面对比度测过。 */
+  /* ── 两端色板：p0 = 水彩纸（日），p1 = 深石板蓝（夜）──────────────────
+     全站默认用 p1。首页的 Theme 仍把 p1 的值写成「活色」（常量夜色），离开首页时清掉，回到这里的默认值。 */
   --p0-bg: #FAF2E3; --p0-fg: #263D4B; --p0-mute: #4D616E; --p0-line: #D9D1BD;
   --p0-acc: #AD5136; --p0-accink: #A04A30; --p0-rec: #7D93A3; --p0-gold: #B98A1F; --p0-goldink: #8A6410; --p0-brand: #355E7A;
   --p1-bg: #14232E; --p1-fg: #F6EAD2; --p1-mute: #A9B7BE; --p1-line: #2D4351;
   --p1-acc: #EE8F6A; --p1-accink: #F29C79; --p1-rec: #7F97A6; --p1-gold: #EBBE55; --p1-goldink: #EBBE55; --p1-brand: #8FB6CE;
 
-  --bg: var(--p0-bg); --fg: var(--p0-fg); --mute: var(--p0-mute); --line: var(--p0-line);
-  --acc: var(--p0-acc); --accink: var(--p0-accink); --rec: var(--p0-rec); --gold: var(--p0-gold); --goldink: var(--p0-goldink);
-  --brand: var(--p0-brand);
-  --tone: 0;
+  --bg: var(--p1-bg); --fg: var(--p1-fg); --mute: var(--p1-mute); --line: var(--p1-line);
+  --acc: var(--p1-acc); --accink: var(--p1-accink); --rec: var(--p1-rec); --gold: var(--p1-gold); --goldink: var(--p1-goldink);
+  --brand: var(--p1-brand);
+  --tone: 1;
 
   /* 奖牌三色：金只给奖牌；银、铜是数据里的第二、第三名，不参与装饰 */
-  --silver: #8798A4; --bronze: #A9683F;
-  --paper-tint: rgba(255, 253, 247, 0.62);   /* 需要压住背景才能读的小片区域（下拉层、提示框）才用 */
+  --silver: #B8C3CA; --bronze: #D79866;
+  --paper-tint: rgba(16, 29, 39, 0.82);   /* 需要压住背景才能读的小片区域（下拉层、提示框）才用 */
 
-  /* 分类色板：多系列图表与图例共用，取自水彩纸上能并排的低饱和色；第 1 是墨蓝，第 2 是锈红 */
-  --c1: #355E7A; --c2: #AD5136; --c3: #4F8F8B; --c4: #8C6A9F; --c5: #6F9A5E; --c6: #C98B5B;
-  --c7: #7D93A3; --c8: #B7A06A; --c9: #5E7FA8; --c10: #A8606E; --c11: #6C8C7B; --c12: #B5A99A;
+  /* 分类色板：多系列图表与图例共用，取自夜色上能并排、彼此分得开的亮而不艳的色；第 1 是冰蓝，第 2 是珊瑚 */
+  --c1: #8FB6CE; --c2: #EE8F6A; --c3: #6FC1B5; --c4: #B79BD6; --c5: #9CCB7F; --c6: #E6B27A;
+  --c7: #7F97A6; --c8: #D9C277; --c9: #7FA0D9; --c10: #D98A98; --c11: #8DB8A2; --c12: #B9AFA3;
 
   /* ── 字体：显示字 / 数字 / 界面 / 数据微标 ───────────────────────────── */
   --f-display: "Newsreader", "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", serif;
@@ -63,8 +63,23 @@
   /* ── 与旧版样式的兼容别名：功能样式文件仍引用这些名字，色值统一由上面决定 ── */
   --ink: var(--fg); --muted: var(--mute); --paper: var(--bg); --surface: transparent;
   --focus: var(--acc); --coral: var(--accink); --green: var(--rec);
-  --chapter: var(--acc); --chapter-soft: rgba(173, 81, 54, 0.07);
+  --map-land: color-mix(in srgb, var(--fg) 15%, var(--bg));   /* 地图陆地（MapLand.vue） */
+  --chapter: var(--acc); --chapter-soft: rgba(238, 143, 106, 0.1);
   --serif: var(--f-display); --latin: var(--f-brand); --display: var(--f-brush); --hand: var(--f-script); --note: var(--f-display);
   --ui-font: var(--f-ui); --numerals: "Atlas Numerals";
   --radius: 0; --card-radius: 0;
+}
+
+/* ── 备用主题：水彩纸。页面里没有切换入口，只在导出报告图、截图时由脚本设 <html data-theme="paper"> ── */
+html[data-theme="paper"] {
+  color-scheme: light;
+  --bg: var(--p0-bg); --fg: var(--p0-fg); --mute: var(--p0-mute); --line: var(--p0-line);
+  --acc: var(--p0-acc); --accink: var(--p0-accink); --rec: var(--p0-rec); --gold: var(--p0-gold); --goldink: var(--p0-goldink);
+  --brand: var(--p0-brand);
+  --tone: 0;
+  --silver: #8798A4; --bronze: #A9683F;
+  --paper-tint: rgba(255, 253, 247, 0.62);
+  --c1: #355E7A; --c2: #AD5136; --c3: #4F8F8B; --c4: #8C6A9F; --c5: #6F9A5E; --c6: #C98B5B;
+  --c7: #7D93A3; --c8: #B7A06A; --c9: #5E7FA8; --c10: #A8606E; --c11: #6C8C7B; --c12: #B5A99A;
+  --chapter-soft: rgba(173, 81, 54, 0.07);
 }

@@ -6,16 +6,14 @@ import {Bridge} from './bridge'
 import {Race} from './race'
 import {SmoothScroll} from './smoothScroll'
 import {GateReveal} from './gateReveal'
-import {glOff,lerp,motion,readMotion,smooth,tween} from './util'
+import {glOff,motion,readMotion,tween} from './util'
 import {COMPACT_QUERY,NARROW,resetView,view as S} from './view'
 import type {BridgeData,Edition,HomeMeta,RaceData} from './data'
 
 /* 首页叙事的总控：一个 requestAnimationFrame 循环——先推进惯性滚动，再读滚动位置，驱动年轮（粒子 / 隧道）、
-   荷兰反转、百年追逐，并在夜场与天亮之间插值底色。
+   荷兰反转、百年追逐。全站是夜场，底色恒定（theme.ts），没有日夜过渡。
    原则：DOM 只动 transform / opacity；每个场景只有一个主动作；所有阻尼都与帧率无关；
    惯性滚动只接管滚轮，键盘、滚动条、触屏、锚点保持原生。 */
-
-interface Band{tone:number;top:number;pinned:boolean}
 
 // 动画里用到的字体：等它们就绪后再量尺寸，免得用后备字体量出错位的布局
 const FACES=['500 40px "Newsreader"','500 40px "Noto Serif SC"','400 40px "Ma Shan Zheng"','500 30px "Caveat"','500 12px "IBM Plex Mono"']
@@ -27,7 +25,6 @@ export class HomeScene{
   private smooth?:SmoothScroll;private gate?:GateReveal
   private secs:{bridge:HTMLElement;race:HTMLElement}
   private teamsEl:HTMLElement
-  private bands:Band[]=[];private toneKeys:{tone:number;y:number}[]=[]
   private raf=0;private last=0;private dead=false;private rz=0;private heroShown=false
   private observers:IntersectionObserver[]=[];private ro?:ResizeObserver
   private targets=new Map<HTMLElement,number>();private seen=new Set<HTMLElement>();private counted=new Set<HTMLElement>()
@@ -69,7 +66,7 @@ export class HomeScene{
   }
 
   async start(){
-    this.theme.set(this.initialTone())
+    this.theme.set(1)
     // 入场效果先就位（内容从隐藏开始），再等字体：这样不会先闪出内容再消失
     this.root.classList.toggle('is-still',motion.still)
     this.root.classList.add('is-ready')
@@ -105,9 +102,6 @@ export class HomeScene{
     this.theme.reset()
   }
 
-  /** 进入页面时的底色：首屏、问题、荷兰是夜场，从页面中段刷新回来时由第一帧校正。矮屏一律日场。 */
-  private initialTone(){return matchMedia(COMPACT_QUERY).matches?0:scrollY<innerHeight*3?1:0}
-
   /** 入场（.hm-rv 等）与数字滚动：元素进入视口时才触发。首屏的元素不在这里：它们等年轮展开到三成再进场。 */
   private observe(){
     const reveal=new IntersectionObserver(es=>{
@@ -137,38 +131,17 @@ export class HomeScene{
   private onScroll=()=>{S.lastScroll=performance.now()}
   private onResize=()=>{clearTimeout(this.rz);this.rz=window.setTimeout(()=>{if(!this.dead)this.measure()},140)}
 
-  /** 量出各场景的位置、日夜过渡的触发点，并让年轮、SVG、榜单按当前尺寸重排。 */
+  /** 量出各场景的位置，并让年轮、SVG、榜单按当前尺寸重排。 */
   private measure(){
     S.vw=innerWidth;S.vh=innerHeight;S.narrow=S.vw<NARROW;S.compact=matchMedia(COMPACT_QUERY).matches
-    if(S.compact){ // 矮屏：不固定舞台、不插值，一律日场；顺着页面读
-      this.bands=[];this.toneKeys=[]
-      this.hero.reset();this.theme.set(0)
+    if(S.compact){ // 矮屏：不固定舞台，顺着页面读
+      this.hero.reset()
       return
     }
     for(const [s,sec] of [[this.bridge,this.secs.bridge],[this.race,this.secs.race]] as const){
       const r=sec.getBoundingClientRect();s.top=r.top+scrollY;s.range=Math.max(1,r.height-S.vh)
     }
-    // 被隐藏的区块（数据读取失败）高度为 0，不参与日夜过渡
-    this.bands=Array.from(this.root.querySelectorAll<HTMLElement>('[data-tone]')).filter(n=>n.offsetHeight>0).map(n=>{
-      const r=n.getBoundingClientRect()
-      return {tone:Number(n.dataset.tone),top:r.top+scrollY,pinned:n.classList.contains('hm-scene')}
-    })
-    this.toneKeys=[]
-    for(let i=1;i<this.bands.length;i++){
-      const b=this.bands[i],prev=this.bands[i-1]
-      if(b.tone===prev.tone)continue
-      this.toneKeys.push({tone:b.tone,y:prev.pinned?b.top-S.vh:b.pinned?b.top:b.top-S.vh*0.5})
-    }
     this.hero.resize();this.bridge.build();this.race.layout()
-  }
-
-  /** 过渡发生在「视口里没有可读内容」的时刻：进入固定舞台时，等舞台盖满屏幕；离开固定舞台时，等它已淡出。 */
-  private toneAt(){
-    if(!this.bands.length)return 0
-    const band=S.vh*0.22
-    let t=this.bands[0].tone
-    for(const k of this.toneKeys)t=lerp(t,k.tone,smooth(k.y-band,k.y+band,S.y))
-    return t
   }
 
   private frame=(now:number)=>{
@@ -180,7 +153,6 @@ export class HomeScene{
       if(!this.heroShown)this.showHero()
       this.raf=requestAnimationFrame(this.frame);return
     }
-    this.theme.set(this.toneAt())
     this.hero.frame(now,dt)
     if(!this.heroShown&&this.hero.introProgress>=0.32)this.showHero()
     if(S.y>this.bridge.top-S.vh&&S.y<this.bridge.top+this.bridge.range+S.vh)this.bridge.frame(dt)

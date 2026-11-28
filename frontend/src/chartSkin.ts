@@ -4,7 +4,8 @@
  *  集中处理最终的图表选项：各组件里写死的十六进制不用逐个改，统一在这里按角色重映射。
  *
  *  配色规则与首页一致：墨 = 文字；锈红 = 焦点；金 = 只给奖牌；石板灰 = 「记录」；多系列分类色取 --c1…--c12。
- *  颜色在运行时从 styles/tokens.css 读取（--p0-* 是日场色板，--c1…--c12 是分类色板），下面的常量只是读不到时的兜底。 */
+ *  颜色在运行时从 styles/tokens.css 读取当前生效的令牌（--bg / --fg / --mute / --line / --acc / --rec / --gold 与 --c1…--c12 分类色板），
+ *  所以全站默认的夜色、备用的纸色主题都能用；下面的常量只是读不到时的兜底（夜色）。令牌按 <html data-theme> 缓存，切换主题后新画的图自动用新色（已经画好的图要等下一次 setOption）。 */
 
 import {colors} from './charts'
 
@@ -29,21 +30,35 @@ export function chartIdentity(option:any){
 
 /* ───────────── 令牌 ───────────── */
 
-interface Tokens{bg:string;fg:string;mute:string;line:string;axis:string;acc:string;rec:string;gold:string;c:string[];keep:Set<string>}
-const FALLBACK_C=['#355E7A','#AD5136','#4F8F8B','#8C6A9F','#6F9A5E','#C98B5B','#7D93A3','#B7A06A','#5E7FA8','#A8606E','#6C8C7B','#B5A99A']
-let cache:Tokens|undefined
+interface Tokens{bg:string;fg:string;mute:string;line:string;axis:string;acc:string;rec:string;gold:string;silver:string;bronze:string;c:string[];keep:Set<string>;day:Record<string,string>}
+/** 纸色主题（日色）的分类色板：组件里按纸色写下的这些色值，要落到当前主题的同位次分类色。 */
+const DAY_C=['#355E7A','#AD5136','#4F8F8B','#8C6A9F','#6F9A5E','#C98B5B','#7D93A3','#B7A06A','#5E7FA8','#A8606E','#6C8C7B','#B5A99A']
+const FALLBACK_C=['#8FB6CE','#EE8F6A','#6FC1B5','#B79BD6','#9CCB7F','#E6B27A','#7F97A6','#D9C277','#7FA0D9','#D98A98','#8DB8A2','#B9AFA3']
+let cache:Tokens|undefined,cacheTheme=''
+/** 主题切换后丢掉缓存的令牌，下一次 skinChart 会重新读。 */
+export function resetChartTokens(){cache=undefined}   // 一般不用手动调：令牌按 <html data-theme> 缓存，换了主题下一次取色会自动重读
 
 function tokens():Tokens{
-  if(cache)return cache
+  const theme=document.documentElement.dataset.theme??''
+  if(cache&&cacheTheme===theme)return cache
+  cacheTheme=theme
   const cs=getComputedStyle(document.documentElement),get=(name:string,fallback:string)=>cs.getPropertyValue(name).trim()||fallback
-  const line=get('--p0-line','#D9D1BD'),mute=get('--p0-mute','#4D616E')
+  const line=get('--line','#2D4351'),mute=get('--mute','#A9B7BE')
   const t:Tokens={
-    bg:get('--p0-bg','#FAF2E3'),fg:get('--p0-fg','#263D4B'),mute,line,axis:mixHex(line,mute,0.3),
-    acc:get('--p0-acc','#AD5136'),rec:get('--p0-rec','#7D93A3'),gold:get('--p0-gold','#B98A1F'),
-    c:FALLBACK_C.map((fallback,i)=>get('--c'+(i+1),fallback)),keep:new Set(),
+    bg:get('--bg','#14232E'),fg:get('--fg','#F6EAD2'),mute,line,axis:mixHex(line,mute,0.3),
+    acc:get('--acc','#EE8F6A'),rec:get('--rec','#7F97A6'),gold:get('--gold','#EBBE55'),
+    silver:get('--silver','#B8C3CA'),bronze:get('--bronze','#D79866'),
+    c:FALLBACK_C.map((fallback,i)=>get('--c'+(i+1),fallback)),keep:new Set(),day:{},
   }
   // 已经是 A+ 角色色 / 分类色的颜色，重映射时原样放过（否则会被下面的「去饱和」规则当成旧色再洗一遍）
   for(const color of [t.bg,t.fg,t.mute,t.line,t.axis,t.acc,t.rec,t.gold,...t.c]){const p=parse(color);if(p)t.keep.add(hexKey(p))}
+  // 按纸色（日色）写下的令牌色值 → 当前主题的对应角色色：比如 #AD5136（纸上的锈红）在夜里要变成珊瑚，而不是被「去饱和」洗成一块闷色
+  const day:[string,string][]=[
+    ['#FAF2E3',t.bg],['#263D4B',t.fg],['#4D616E',t.mute],['#D9D1BD',t.line],['#AD5136',t.acc],['#A04A30',t.acc],
+    ['#7D93A3',t.rec],['#B98A1F',t.gold],['#8A6410',t.gold],['#8798A4',t.silver],['#A9683F',t.bronze],
+    ...DAY_C.map((c,i):[string,string]=>[c,t.c[i]]),
+  ]
+  for(const [d,live] of day){const p=parse(d);if(p)t.day[hexKey(p)]=live}
   return cache=t
 }
 
@@ -107,6 +122,8 @@ function recolor(value:string):string{
   if(!p)return value
   const t=tokens(),key=hexKey(p)
   if(t.keep.has(key))return value
+  const role=t.day[key]
+  if(role)return withAlpha(role,p.a)
   const known=legacyTable(t)[key]
   if(known)return withAlpha(known,p.a)
   const {h,s,l}=toHsl(p)
@@ -152,7 +169,13 @@ function walk(node:any,key=''):any{
 
 /* ───────────── 按系列与坐标轴补默认样式 ───────────── */
 
-function flatSeries(s:Obj,t:Tokens):Obj{
+function flatSeries(s0:Obj,t:Tokens):Obj{
+  // 标签没写颜色时，ECharts 默认用 #333（深灰），在夜色里看不见，还带白色描边：给系列级标签补上前景色
+  // （逐个数据点写的 label 会继承系列级的，所以散点图里「中国」这类点名标签也一并修好）；
+  // 散点的标签压在点上，描边改成底色；悬停 / 聚焦时的标签（emphasis.label）同理
+  const s:Obj={...s0}
+  s.label={color:t.fg,...(s0.type==='scatter'?{textBorderColor:t.bg,textBorderWidth:3}:{}),...s0.label}
+  if(s0.emphasis?.label)s.emphasis={...s0.emphasis,label:{color:t.fg,textBorderColor:t.bg,textBorderWidth:3,...s0.emphasis.label}}
   const item=s.itemStyle??{}
   switch(s.type){
     case 'bar':return {...s,itemStyle:{borderWidth:0,...item,borderRadius:0}}
@@ -181,7 +204,7 @@ function axisDefaults(a:Obj,t:Tokens):Obj{
 /** 缩放滑块：ECharts 默认是薰衣草蓝，改成石板灰的细条。 */
 function zoomDefaults(z:Obj,t:Tokens):Obj{
   if(z.type&&z.type!=='slider')return z
-  return {backgroundColor:'transparent',borderColor:t.line,fillerColor:withAlpha(t.rec,0.28),...z,
+  return {backgroundColor:'transparent',borderColor:t.line,fillerColor:withAlpha(t.rec,0.18),...z,
     handleStyle:{color:t.rec,borderColor:t.bg,borderWidth:1,...z.handleStyle},
     moveHandleStyle:{color:t.rec,...z.moveHandleStyle},
     dataBackground:{lineStyle:{color:t.axis},areaStyle:{color:t.line},...z.dataBackground},
@@ -206,6 +229,12 @@ export const skinVisualMap=(vm:Obj)=>rampOf(vm,tokens())
 /** 套上 A+ 皮肤。返回新对象，不改传入的选项。 */
 export function skinChart(option:any):any{
   const t=tokens(),out:Obj=walk(option)
+  out.textStyle={color:t.fg,...out.textStyle}   // 全局文字默认色（ECharts 自带的是深灰）
+  for(const k of ['legend','title']){
+    if(!out[k])continue
+    const add=(c:Obj):Obj=>({...c,textStyle:{color:t.fg,...c.textStyle},...(k==='title'?{subtextStyle:{color:t.mute,...c.subtextStyle}}:{})})
+    out[k]=Array.isArray(out[k])?out[k].map(add):add(out[k])
+  }
   if(!out.color)out.color=[...colors]          // 没写调色板的图，用 A+ 分类色，而不是 ECharts 自带的蓝紫色
   // 项目之河这类大面积色块：向纸色提亮一档，让纸纹透出来（像水彩铺色），不然深石板色会压得很沉
   if(list(out.series).some(s=>s.type==='themeRiver'))out.color=out.color.map((c:string)=>mixHex(c,t.bg,0.24))
