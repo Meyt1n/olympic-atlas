@@ -45,3 +45,18 @@
 ) { border-top-style: solid; border-top-color: var(--line); }
 #app main .body-selection { border-bottom-style: solid; border-bottom-color: var(--line); }
 #app main .event-snapshots > div { border-right-style: solid; }
+
+/* ⑤ 样式审计里留下的最后几处（记录见 docs/设计方向.md 第 10 节）──────────────────────────
+   选中态统一成「2px 锈红顶线」，不再用淡粉底 + 整圈描边；列表项与整行按钮只留顶线；「核心观察」不再是旋转的圆角胶囊。 */
+#app main :is(.evidence-steps > li, .journey-thumbnail, .watchman-row, .crowded-podiums button) {
+  border: 0; border-top: var(--rule) solid var(--line); border-radius: 0; background: transparent; padding-inline: 0; box-shadow: none;
+}
+#app main :is(.journey-thumbnail[aria-pressed="true"], .crowded-podiums button.selected, .quality-list button.selected) {
+  border-top: 2px solid var(--accink); background: transparent;
+}
+#app main .crowded-podiums { background: transparent; }
+#app main .reading-note > span { font: 500 var(--t-micro)/1.5 var(--f-mono); border-radius: 0; padding: 0; transform: none; background: none; }
+
+/* ⑥ 地图观察窗：浮在地图上的详情面板必须不透明。去皮肤时把原来的毛玻璃底误改成了透明底，
+   大陆轮廓、气泡和十字虚线都透过卡片压在文字上（「40 44 42」被欧洲的气泡盖住）。桌面的浮层与手机的底部抽屉共用这条。 */
+#app main .map-country-lens { background: var(--bg); }
