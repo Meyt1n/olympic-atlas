@@ -50,7 +50,6 @@ const routes=['/','/medals','/medals?tab=compare','/medals?tab=supply','/medals?
   await go('/sports?tab=dynasty');const timeline=page.locator('.dynasty-scroll');assert.ok(await page.locator('.timeline-scroll-tools').isVisible());await page.getByLabel('连冠时间线向右查看',{exact:true}).click();assert.ok(await timeline.evaluate(el=>el.scrollLeft>0));await pageFits('连冠时间线');
   await go('/sports');const river=page.locator('#sports .chart-canvas').first();await river.scrollIntoViewIfNeeded();await river.locator('svg').waitFor();const labels=await river.locator('svg').textContent();assert.match(labels,/1896/);assert.match(labels,/2024/);
   await go('/methods?tab=sources');assert.equal(await page.locator('.source-fingerprint[open]').count(),0);await page.locator('.source-fingerprint summary').first().click();assert.match(await page.locator('.source-fingerprint[open] code').innerText(),/SHA-256 [a-f0-9]{64}/);
-  await page.evaluate(()=>scrollTo(0,1200));await page.getByRole('button',{name:'回到页首',exact:true}).click();assert.ok(await page.evaluate(()=>scrollY<2));
 
   await go('/');await page.locator('.hm-hero-copy').getByRole('button',{name:'开始5分钟导览',exact:true}).click();
   const guideLength=Number(await page.locator('.reader-guide-progress').getAttribute('max'));
@@ -60,6 +59,6 @@ const routes=['/','/medals','/medals?tab=compare','/medals?tab=supply','/medals?
   }
   await page.getByRole('button',{name:'完成导读',exact:true}).click();assert.equal(await page.locator('.reader-guide-dock').count(),0);
  }
- checks.push('手机首屏入口、菜单关闭与焦点、栏目横滑和当前栏目可见','手机体检就近反馈、人体双图与细看、弹窗关闭','连冠横滑、项目之河年份、来源校验值、回到页首','320/390宽度下导览位置与完成操作');
+ checks.push('手机首屏入口、菜单关闭与焦点、栏目横滑和当前栏目可见','手机体检就近反馈、人体双图与细看、弹窗关闭','连冠横滑、项目之河年份、来源校验值','320/390宽度下导览位置与完成操作');
  assert.deepEqual(errors,[]);await browser.close();const report={status:'passed',scenes:scenes.length,checks,errors};fs.writeFileSync(path.join(out,'result.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report));
 })().catch(error=>{console.error(error);process.exit(1)});

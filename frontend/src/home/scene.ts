@@ -30,14 +30,14 @@ export class HomeScene{
     const q=<T extends Element=HTMLElement>(name:string)=>root.querySelector(`[data-h="${name}"]`) as T
     this.theme.read()
     this.hero=new Hero({
-      stage:q('hero-stage'),cv:q<HTMLCanvasElement>('rings'),ro:q('readout'),copy:q('hero-copy'),top:q('hero-top'),horizon:q('horizon'),
+      stage:q('hero-stage'),cv:q<HTMLCanvasElement>('rings'),ro:q('readout'),copy:q('hero-copy'),horizon:q('horizon'),
       yr:q('ro-yr'),ct:q('ro-ct'),n:q('ro-n'),w:q('ro-w'),
     },eds,this.theme)
     this.secs={bridge:q('bridge'),race:q('race')}
     this.bridge=new Bridge({sec:this.secs.bridge,svg:q<SVGSVGElement>('bridge-svg'),nRec:q('n-rec'),nMed:q('n-med')},this.theme)
     this.race=new Race({
       sec:this.secs.race,rw:q('race-rw'),chart:q('race-chart'),ryear:q('ryear'),scrub:q('scrub'),note:q('rnote'),
-      noteK:q('rn-k'),noteB:q('rn-b'),noteS:q('rn-s'),capK:q('race-cap-k'),capCity:q('race-city'),capNocs:q('race-nocs'),
+      noteB:q('rn-b'),noteS:q('rn-s'),capCity:q('race-city'),capNocs:q('race-nocs'),
     },eds,meta.boycotts,y=>window.scrollTo({top:y,behavior:motion.still?'auto':'smooth'}))
     this.teamsEl=q('count-teams')
     this.targets.set(q('count-editions'),meta.editions);this.targets.set(q('count-rows'),meta.rows)

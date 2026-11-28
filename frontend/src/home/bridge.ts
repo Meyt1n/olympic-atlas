@@ -70,12 +70,9 @@ export class Bridge{
     const axL=rkW+labelW+gap,axR=W-rkW-labelW-gap,top=narrow?70:88,bot=H-30
     const MR=Math.max(10,...T.map(t=>Math.max(t.recRank,t.medRank)))
     const Y=(r:number)=>top+((r-1)*(bot-top))/(MR-1)
-    const head=(x:number,anchor:string,t1:string,t2:string)=>{
-      svgEl('text',{x,y:top-50,'text-anchor':anchor,class:'hm-sl-head'},g).textContent=t1
-      svgEl('text',{x,y:top-30,'text-anchor':anchor,class:'hm-sl-sub'},g).textContent=t2
-    }
-    head(axL,'end','按记录条数',narrow?'团体项目逐人计':'团体项目，每位队员各算一条')
-    head(axR,'start','按奖牌枚数',narrow?'团体项目计一枚':'团体项目，只算一枚')
+    const head=(x:number,anchor:string,t:string)=>{svgEl('text',{x,y:top-30,'text-anchor':anchor,class:'hm-sl-head'},g).textContent=t}
+    head(axL,'end','按记录条数')
+    head(axR,'start','按奖牌枚数')
     ;[axL,axR].forEach(x=>svgEl('line',{x1:x,x2:x,y1:Y(1)-14,y2:Y(MR)+14,stroke:'var(--line)','stroke-width':1},g))
     new Set(T.map(t=>t.recRank)).forEach(r=>{svgEl('text',{x:0,y:Y(r)+4,class:'hm-sl-rk'},g).textContent=String(r)})
     new Set(T.map(t=>t.medRank)).forEach(r=>{svgEl('text',{x:W,y:Y(r)+4,'text-anchor':'end',class:'hm-sl-rk'},g).textContent=String(r)})

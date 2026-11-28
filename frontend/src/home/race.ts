@@ -12,7 +12,7 @@ interface Row{
 }
 export interface RaceEls{
   sec:HTMLElement;rw:HTMLElement;chart:HTMLElement;ryear:HTMLElement;scrub:HTMLElement;note:HTMLElement
-  noteK:HTMLElement;noteB:HTMLElement;noteS:HTMLElement;capK:HTMLElement;capCity:HTMLElement;capNocs:HTMLElement
+  noteB:HTMLElement;noteS:HTMLElement;capCity:HTMLElement;capNocs:HTMLElement
 }
 
 const BAR=0.3          // 条高占行高的比例
@@ -69,12 +69,12 @@ export class Race{
     this.layout()
   }
 
-  /** 当前届次的题注：年份、举办城市、代表团数（窄屏再补缺席数）。 */
+  /** 当前届次的题注：只留举办城市（年份已经是背后的大号读数）；窄屏不显示 1980 / 1984 的缺席标注，就在城市下面补一句缺席数。 */
   private caption(ni:number){
-    const year=this.data!.years[ni],e=this.byYear.get(year),{capK,capCity,capNocs}=this.el
-    capK.textContent='当届 · '+year;capCity.textContent=e?.city??'';capNocs.textContent=e?`${e.nocs} 个代表团参赛`:''
+    const year=this.data!.years[ni],e=this.byYear.get(year),{capCity,capNocs}=this.el
+    capCity.textContent=e?.city??'';capNocs.textContent=''
     const bo=this.boycotts[year]
-    if(bo&&S.narrow){const sp=document.createElement('span');sp.className='acc';sp.textContent=` · ${bo.absent} 个缺席`;capNocs.appendChild(sp)}
+    if(bo&&S.narrow){const sp=document.createElement('span');sp.className='acc';sp.textContent=`${bo.absent} 个代表团缺席`;capNocs.appendChild(sp)}
   }
 
   /** 量出行高与条长；尺寸或字体变化后调用。 */
@@ -135,8 +135,8 @@ export class Race{
       const k=1-smooth(0.2,0.5,Math.abs(this.idx-i))
       if(k>no){no=k;nk=`${y} · ${e.city}`;nb=`${b.absent} 个代表团缺席`;ns=`共 ${b.participating} 个参赛。缺席：前后两届都参赛，这一届没来`}
     }
-    const {note,noteK,noteB,noteS}=this.el
-    if(no>0.002&&this.noteKey!==nk){this.noteKey=nk;noteK.textContent=nk;noteB.textContent=nb;noteS.textContent=ns}
+    const {note,noteB,noteS}=this.el
+    if(no>0.002&&this.noteKey!==nk){this.noteKey=nk;noteB.textContent=nb;noteS.textContent=ns}
     note.style.opacity=no.toFixed(3);note.style.transform=`translate3d(0,${((1-no)*14).toFixed(1)}px,0)`
   }
 }

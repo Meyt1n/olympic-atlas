@@ -1,12 +1,13 @@
 <script setup lang="ts">
 // 首页叙事：首屏年轮 → 问题 → 夜场「同一个荷兰，两个名次」→ 百年追逐 → 五个发现 → 六个章节入口。
+// 版面做减法：每一屏只留大标题、关键数字和必要的一句话，不放小字标题（kicker）与操作说明。
 // 文字与数字取自站点接口；滚动驱动的画面由 scene.ts 控制（只动 transform / opacity）。
 import {computed,nextTick,onBeforeUnmount,onMounted,ref} from 'vue'
 import {ArrowRight,ArrowUpRight} from 'lucide-vue-next'
 import type {AtlasPage,PageId} from '../navigation'
 import {buildEditions,buildMeta,loadBridge,loadRace,type BridgeData,type StoryId} from './data'
 import {HomeScene} from './scene'
-import {fmt,heroVariant} from './util'
+import {heroVariant} from './util'
 
 const props=defineProps<{d:any;pages:AtlasPage[];pageHref:(id:PageId)=>string}>()
 const emit=defineEmits<{guide:[];story:[id:StoryId];openPage:[id:PageId]}>()
@@ -26,7 +27,6 @@ const heroArt=heroVariant==='band'
 
 const ned=computed(()=>bridge.value?.teams.find(t=>t.noc===bridge.value!.focus))
 const hockey=computed(()=>bridge.value?.hockey)
-const perMedal=computed(()=>{const h=hockey.value;if(!h||!h.medals)return '';const v=h.records/h.medals;return Number.isInteger(v)?String(v):v.toFixed(1)})
 const zhNum=(n:number)=>['零','一','二','三','四','五','六','七','八','九'][n]??String(n)
 const bridgeLabel=computed(()=>{
   const b=bridge.value,n=ned.value
@@ -57,9 +57,6 @@ onBeforeUnmount(()=>{request?.abort();scene?.destroy();scene=undefined})
   <div class="hm-hero-stage" data-h="hero-stage">
     <canvas data-h="rings" role="img" aria-label="三十届夏季奥运的年轮图：每一圈是一届，每一个点是一个代表团，金色表示这一届带走了奖牌"></canvas>
     <div class="hm-horizon hm-rvc" data-h="horizon"><img :src="heroArt.src" :alt="heroArt.alt" width="1800" height="600" decoding="async" fetchpriority="high"/></div>
-    <div class="hm-hero-top hm-gutter" data-h="hero-top">
-      <p class="kicker hm-rv" style="--i:0">{{meta.first}} — {{meta.last}} · {{meta.editions}} 届夏季奥运 · {{fmt(meta.rows)}} 条参赛记录</p>
-    </div>
     <div class="hm-readout" data-h="readout" aria-live="polite">
       <span class="hm-yr num" data-h="ro-yr">{{latest.year}}</span>
       <span class="hm-ct" data-h="ro-ct">{{latest.city}}</span>
@@ -69,7 +66,6 @@ onBeforeUnmount(()=>{request?.abort();scene?.destroy();scene=undefined})
       <h1 class="display hm-h1"><span class="hm-mask"><span>百年奥运</span></span><span class="hm-mask hm-l2" style="--i:1"><span class="brush">机会与版图</span></span></h1>
       <div class="hm-flourish">
         <svg class="hm-swash" viewBox="0 0 400 14" aria-hidden="true"><path d="M3 9 C90 2 210 12 396 4" pathLength="1"/></svg>
-        <p class="hm-script">A century in motion</p>
       </div>
       <p class="lead hm-rv" style="--i:4">每一圈是一届奥运，每一点是一个代表团，<br/><em>金色</em>的，把奖牌带回了家。</p>
       <button type="button" class="primary-button hm-cta hm-rv" style="--i:5" @click="emit('guide')">开始5分钟导览 <ArrowRight :size="16"/></button>
@@ -80,14 +76,13 @@ onBeforeUnmount(()=>{request?.abort();scene?.destroy();scene=undefined})
 <!-- ② 问题 -->
 <section class="hm-thesis hm-gutter" data-tone="0" aria-label="问题">
   <div class="hm-wrap hm-grid12">
-    <p class="kicker hm-idx hm-rv">01 / 问题</p>
     <h2 class="display hm-stmt hm-rv" style="--i:1">同一届奥运，<br/>换一种数法，<br class="hm-m"/>名次就变了</h2>
-    <p class="lead hm-rv" style="--i:2">这是一份把奥运数据摊开来读的地图：每一个名次都标明口径，每一个结论都能一路追到原始记录。</p>
+    <p class="lead hm-rv" style="--i:2">每一个名次都标明口径，每一个结论都能追到原始记录。</p>
     <div class="hm-thesis-art hm-rv" style="--i:3"><img src="/media/navigation/story-counts.webp" alt="纸剪插画：三张运动员记录卡，用红线系在同一枚金牌上" loading="lazy" decoding="async"/></div>
     <div class="hm-stats">
-      <div class="hm-stat hm-rv" style="--i:3"><span class="num" data-h="count-editions">0</span><p class="small">届夏季奥运 · {{meta.first}}—{{meta.last}}</p></div>
-      <div class="hm-stat hm-rv" style="--i:4"><span class="num hm-hot" data-h="count-rows">0</span><p class="small">条运动员参赛记录</p></div>
-      <div class="hm-stat hm-rv" style="--i:5"><span class="num" data-h="count-teams">0</span><p class="small">支代表团的完整轨迹</p></div>
+      <div class="hm-stat hm-rv" style="--i:3"><span class="num" data-h="count-editions">0</span><p class="small">届夏季奥运</p></div>
+      <div class="hm-stat hm-rv" style="--i:4"><span class="num hm-hot" data-h="count-rows">0</span><p class="small">条参赛记录</p></div>
+      <div class="hm-stat hm-rv" style="--i:5"><span class="num" data-h="count-teams">0</span><p class="small">支代表团</p></div>
     </div>
   </div>
 </section>
@@ -98,33 +93,27 @@ onBeforeUnmount(()=>{request?.abort();scene?.destroy();scene=undefined})
     <div class="hm-stage-grid hm-gutter hm-wrap">
       <div class="hm-txt">
         <div class="hm-blk" data-a="0.02,0.17">
-          <p class="kicker">02 / 计数口径</p>
           <h2 class="display hm-d2">同一个荷兰，<br/>两个名次</h2>
           <p class="lead">{{bridge?.year??2024}} 年巴黎奥运，按金牌计。</p>
         </div>
         <div class="hm-blk" data-a="0.17,0.35">
-          <p class="kicker">两种数法</p>
-          <p class="lead">左边：团体项目里，每位队员的每次夺金，各写作一条记录。右边：只数奖牌，一个团体项目，一枚。</p>
-          <p class="small">取任一口径前八名的代表团，共 {{bridge?.teams.length??10}} 支。</p>
+          <p class="lead">左边，团体项目里每位队员各算一条记录；右边，一个团体项目只算一枚奖牌。</p>
         </div>
         <div class="hm-blk" data-a="0.35,0.54">
-          <p class="kicker">荷兰</p>
           <div class="hm-pair">
-            <div class="hm-prow"><span class="num" data-h="n-rec">{{ned?.rec??0}}</span><span class="display hm-u">条</span><span class="hm-rk">按条数 第 {{ned?.recRank}} 名</span></div>
-            <div class="hm-prow"><span class="num gold" data-h="n-med">{{ned?.med??0}}</span><span class="display hm-u gold">枚</span><span class="hm-rk">按枚数 第 {{ned?.medRank}} 名</span></div>
+            <div class="hm-prow"><span class="num" data-h="n-rec">{{ned?.rec??0}}</span><span class="display hm-u">条</span><span class="hm-rk">第 {{ned?.recRank}} 名</span></div>
+            <div class="hm-prow"><span class="num gold" data-h="n-med">{{ned?.med??0}}</span><span class="display hm-u gold">枚</span><span class="hm-rk">第 {{ned?.medRank}} 名</span></div>
           </div>
           <p class="lead">同一个国家，同一届奥运，名次差了{{ned?zhNum(ned.medRank-ned.recRank):''}}位。</p>
         </div>
         <div class="hm-blk" data-a="0.56,0.82">
-          <p class="kicker">拆开看</p>
           <h2 class="display hm-d2">差在团体项目</h2>
           <div class="hm-hk"><span class="num">{{hockey?.records}}</span><span class="hm-arr">→</span><span class="num gold">{{hockey?.medals}}</span></div>
-          <p class="lead">曲棍球：男队 {{hockey?.men}} 条、女队 {{hockey?.women}} 条记录，各对应一枚金牌。一枚金牌，在记录里平均被写了 {{perMedal}} 次。</p>
+          <p class="lead">曲棍球：男队 {{hockey?.men}} 条、女队 {{hockey?.women}} 条记录，各对应一枚金牌。</p>
         </div>
         <div class="hm-blk" data-a="0.84,0.94">
-          <p class="kicker">所以</p>
           <div class="hm-eq num"><span>{{ned?.rec}}</span><span class="hm-ne">≠</span><span class="gold">{{ned?.med}}</span></div>
-          <p class="lead">按「条」数，荷兰第 {{ned?.recRank}}；按「枚」数，荷兰第 {{ned?.medRank}}。站点里每一处排名都标明口径，并能一路追到原始记录。</p>
+          <p class="lead">按「条」数，荷兰第 {{ned?.recRank}}；按「枚」数，荷兰第 {{ned?.medRank}}。</p>
         </div>
       </div>
       <div class="hm-viz"><svg data-h="bridge-svg" role="img" :aria-label="bridgeLabel"></svg></div>
@@ -137,18 +126,14 @@ onBeforeUnmount(()=>{request?.abort();scene?.destroy();scene=undefined})
   <div class="hm-stage">
     <div class="hm-race-inner hm-gutter">
       <div class="hm-race-head hm-wrap">
-        <div>
-          <p class="kicker">03 / 百年追逐</p>
-          <h2 class="display hm-d2">每一届，榜单重排一次</h2>
-          <p class="small">条长 = 当届奖牌总数。滚动，或点下方刻度，逐届播放</p>
-        </div>
+        <h2 class="display hm-d2">每一届，榜单重排一次</h2>
         <div class="hm-race-art"><img src="/media/navigation/story-supply.webp" alt="纸剪插画：金银铜三枚奖牌立在领奖台上，系着蓝与红的丝带" loading="lazy" decoding="async"/></div>
-        <div class="hm-race-cap"><p class="kicker" data-h="race-cap-k">当届</p><b class="display" data-h="race-city"></b><span class="small" data-h="race-nocs"></span></div>
+        <div class="hm-race-cap"><b class="display" data-h="race-city"></b><span class="small" data-h="race-nocs"></span></div>
       </div>
       <div class="hm-rw hm-wrap" data-h="race-rw">
         <div class="hm-chart" data-h="race-chart" role="img" aria-label="百年追逐：逐届展示当届奖牌总数前十的代表团，随滚动或点选刻度切换届次"></div>
         <div class="hm-ryear" data-h="ryear" aria-hidden="true"></div>
-        <div class="hm-rnote" data-h="rnote"><p class="kicker" data-h="rn-k"></p><b class="display" data-h="rn-b"></b><p class="small" data-h="rn-s"></p></div>
+        <div class="hm-rnote" data-h="rnote"><b class="display" data-h="rn-b"></b><p class="small" data-h="rn-s"></p></div>
         <div class="hm-scrub" data-h="scrub" role="group" aria-label="选择届次"></div>
       </div>
     </div>
@@ -158,14 +143,13 @@ onBeforeUnmount(()=>{request?.abort();scene?.destroy();scene=undefined})
 <!-- ⑤ 五个可以直接读的发现 -->
 <section class="hm-finds hm-gutter" data-tone="0" aria-labelledby="home-finds-title">
   <div class="hm-wrap">
-    <p class="kicker hm-rv">04 / 直接读</p>
-    <h2 id="home-finds-title" class="display hm-d2 hm-rv" style="--i:1">五个可以直接读的发现</h2>
+    <h2 id="home-finds-title" class="display hm-d2 hm-rv">五个可以直接读的发现</h2>
     <ol class="hm-find-list">
-      <li class="hm-rv"><button type="button" class="hm-find" @click="emit('story','counts')"><span class="kicker">01 / 名次与口径</span><span class="display hm-find-t">荷兰的67条金牌记录，为何对应15枚金牌？</span><span class="hm-find-go">沿线索探索 <ArrowUpRight :size="15"/></span></button></li>
-      <li class="hm-rv" style="--i:1"><button type="button" class="hm-find" @click="emit('story','supply')"><span class="kicker">02 / 奖牌供给</span><span class="display hm-find-t">329个小项，如何颁出1,044枚奖牌？</span><span class="hm-find-go">沿线索探索 <ArrowUpRight :size="15"/></span></button></li>
-      <li class="hm-rv" style="--i:2"><button type="button" class="hm-find" @click="emit('story','first')"><span class="kicker">03 / 首奖之后</span><span class="display hm-find-t">夺得首枚奖牌后，突破如何延续？</span><span class="hm-find-go">沿线索探索 <ArrowUpRight :size="15"/></span></button></li>
-      <li class="hm-rv" style="--i:3"><button type="button" class="hm-find" @click="emit('story','host')"><span class="kicker">04 / 主办窗口</span><span class="display hm-find-t">美国主办年，奖牌一定更多吗？</span><span class="hm-find-go">沿线索探索 <ArrowUpRight :size="15"/></span></button></li>
-      <li class="hm-rv" style="--i:4"><button type="button" class="hm-find" @click="emit('story','growth')"><span class="kicker">05 / 增牌分解</span><span class="display hm-find-t">法国增牌，来自奖池还是份额？</span><span class="hm-find-go">沿线索探索 <ArrowUpRight :size="15"/></span></button></li>
+      <li class="hm-rv"><button type="button" class="hm-find" @click="emit('story','counts')"><span class="display hm-find-t">荷兰的67条金牌记录，为何对应15枚金牌？</span><ArrowUpRight class="hm-find-go" :size="22" aria-hidden="true"/></button></li>
+      <li class="hm-rv" style="--i:1"><button type="button" class="hm-find" @click="emit('story','supply')"><span class="display hm-find-t">329个小项，如何颁出1,044枚奖牌？</span><ArrowUpRight class="hm-find-go" :size="22" aria-hidden="true"/></button></li>
+      <li class="hm-rv" style="--i:2"><button type="button" class="hm-find" @click="emit('story','first')"><span class="display hm-find-t">夺得首枚奖牌后，突破如何延续？</span><ArrowUpRight class="hm-find-go" :size="22" aria-hidden="true"/></button></li>
+      <li class="hm-rv" style="--i:3"><button type="button" class="hm-find" @click="emit('story','host')"><span class="display hm-find-t">美国主办年，奖牌一定更多吗？</span><ArrowUpRight class="hm-find-go" :size="22" aria-hidden="true"/></button></li>
+      <li class="hm-rv" style="--i:4"><button type="button" class="hm-find" @click="emit('story','growth')"><span class="display hm-find-t">法国增牌，来自奖池还是份额？</span><ArrowUpRight class="hm-find-go" :size="22" aria-hidden="true"/></button></li>
     </ol>
   </div>
 </section>
@@ -173,11 +157,9 @@ onBeforeUnmount(()=>{request?.abort();scene?.destroy();scene=undefined})
 <!-- ⑥ 六个章节入口 -->
 <section class="hm-gate hm-gutter" data-tone="0" aria-labelledby="directory-title">
   <div class="hm-wrap">
-    <p class="kicker hm-rv">05 / CHOOSE A LENS</p>
-    <h2 id="directory-title" class="display hm-d2 hm-rv" style="--i:1">你想先看哪一面？</h2>
+    <h2 id="directory-title" class="display hm-d2 hm-rv">你想先看哪一面？</h2>
     <nav class="hm-chapters" aria-label="主题页面">
       <a v-for="(item,i) in pages" :key="item.id" class="hm-chapter hm-rv" :style="{'--i':i%3}" :href="pageHref(item.id)" :data-chapter="item.id" @click.prevent="emit('openPage',item.id)">
-        <span class="hm-chapter-no kicker">0{{i+1}}</span>
         <span class="hm-chapter-name brush">{{item.label}}</span>
         <span class="hm-chapter-q">{{item.question}}</span>
         <img class="hm-chapter-art" :src="'/media/'+item.art+'.webp'" alt="" loading="lazy" decoding="async"/>
@@ -190,7 +172,7 @@ onBeforeUnmount(()=>{request?.abort();scene?.destroy();scene=undefined})
 <!-- ⑦ 收尾 -->
 <section class="hm-closing hm-gutter" data-tone="0" aria-label="五分钟导览">
   <div class="hm-wrap hm-closing-in">
-    <div><p class="kicker">NOT SURE WHERE TO START</p><h2 class="display hm-d2">从一条主线读起</h2><p class="small">五分钟导览，依次走过最重要的几处发现。</p></div>
+    <h2 class="display hm-d2">从一条主线读起</h2>
     <button type="button" class="primary-button" @click="emit('guide')">开始5分钟导览 <ArrowRight :size="16"/></button>
   </div>
 </section>

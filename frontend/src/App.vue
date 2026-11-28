@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {ref,reactive,toRefs,provide,computed,onMounted,onBeforeUnmount,watch,nextTick,defineAsyncComponent} from 'vue'
-import {ArrowUpRight,ArrowRight,ArrowDown,ArrowUp,Download,Database,Check,ChevronRight,Menu,X,Info,ExternalLink,Search,RefreshCw} from 'lucide-vue-next'
+import {ArrowUpRight,ArrowRight,ArrowDown,Download,Database,Check,ChevronRight,Menu,X,Info,ExternalLink,Search,RefreshCw} from 'lucide-vue-next'
 import Chart from './components/Chart.vue'
 import AtlasTable from './components/AtlasTable.vue'
 import ChapterHead from './components/ChapterHead.vue'
@@ -44,10 +44,9 @@ const {riverMode,qualityOpen,experimentMetric}=useLensState('overview',{riverMod
 provide('atlas-version',computed(()=>data.value?.meta.version??''))
 provide(editionsKey,computed(()=>data.value?.timeline?buildEditions(data.value):[]))   // 章节页眉里的小年轮读它
 const shareMessage=ref(''),basisMessage=ref('')
-const siteHeader=ref<HTMLElement>(),mobileMenuButton=ref<HTMLButtonElement>(),showReturn=ref(false)
-function updateHeaderSurface(){siteHeader.value?.toggleAttribute('data-scrolled',window.scrollY>16);showReturn.value=window.scrollY>720}
+const siteHeader=ref<HTMLElement>(),mobileMenuButton=ref<HTMLButtonElement>()
+function updateHeaderSurface(){siteHeader.value?.toggleAttribute('data-scrolled',window.scrollY>16)}
 function focusContent(){document.getElementById('atlas-main')?.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}
-function returnToTop(){document.getElementById('atlas-main')?.focus({preventScroll:true});window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
 function closeMobileMenu(restoreFocus=false){menuOpen.value=false;if(restoreFocus)mobileMenuButton.value?.focus({preventScroll:true})}
 function closeMenuOnEscape(event:KeyboardEvent){if(event.key==='Escape'&&menuOpen.value){event.preventDefault();closeMobileMenu(true)}}
 function closeMenuOnWideScreen(){if(window.innerWidth>1000)menuOpen.value=false}
@@ -508,7 +507,7 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
     <header ref="siteHeader" class="site-header" :class="{'is-menu-open':menuOpen}">
       <a :href="pageHref('home')" class="brand" @click.prevent="jump('intro')"><span class="brand-mark">O.</span><span>奥运观察<small>OLYMPIC ATLAS</small></span></a>
       <nav class="desktop-nav" aria-label="页面导航"><a v-for="c in pages" :key="c.id" :href="pageHref(c.id)" :class="{active:page===c.id}" :aria-current="page===c.id?'page':undefined" @click.prevent="openPage(c.id)">{{c.label}}</a></nav>
-      <div class="header-actions"><label class="edition-picker"><span>届次</span><select v-model.number="year" aria-label="选择奥运届次" @change="stopPlayback()"><option v-for="y in d.meta.years" :value="y">{{y}}</option></select></label><div class="reader-tools-slot"><ReaderTools :context="page+':'+topic" :message="shareMessage||basisMessage" @copy="copyObservation" @reset="resetSelection()" @reset-page="resetSelection('page')" @opened="menuOpen=false"/></div><button ref="mobileMenuButton" class="mobile-menu icon-button" @click="menuOpen=!menuOpen" aria-label="展开页面导航" :aria-expanded="menuOpen" aria-controls="mobile-page-navigation"><Menu v-if="!menuOpen" :size="20"/><X v-else :size="20"/></button></div>
+      <div class="header-actions"><label v-if="page!=='home'" class="edition-picker"><span>届次</span><select v-model.number="year" aria-label="选择奥运届次" @change="stopPlayback()"><option v-for="y in d.meta.years" :value="y">{{y}}</option></select></label><div class="reader-tools-slot"><ReaderTools :context="page+':'+topic" :message="shareMessage||basisMessage" @copy="copyObservation" @reset="resetSelection()" @reset-page="resetSelection('page')" @opened="menuOpen=false"/></div><button ref="mobileMenuButton" class="mobile-menu icon-button" @click="menuOpen=!menuOpen" aria-label="展开页面导航" :aria-expanded="menuOpen" aria-controls="mobile-page-navigation"><Menu v-if="!menuOpen" :size="20"/><X v-else :size="20"/></button></div>
     </header>
     <div v-if="menuOpen" class="mobile-nav-shade" aria-hidden="true" @click="closeMobileMenu()"></div>
     <nav v-if="menuOpen" id="mobile-page-navigation" class="mobile-nav" aria-label="移动页面导航"><a v-for="c in pages" :key="c.id" :href="pageHref(c.id)" :aria-current="page===c.id?'page':undefined" @click.prevent="openPage(c.id)"><span>{{c.label}}</span><small>{{c.question}}</small></a></nav>
@@ -787,8 +786,16 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 <nav v-if="page!=='home'" class="page-pagination" aria-label="继续阅读其他页面"><a v-if="previousPage" :href="pageHref(previousPage.id)" @click.prevent="openPage(previousPage.id)"><small>上一页</small>{{previousPage.label}}</a><a v-if="nextPage" :href="pageHref(nextPage.id)" @click.prevent="openPage(nextPage.id)"><small>下一页</small>{{nextPage.label}} <ArrowRight :size="15"/></a></nav>
 </main>
 
-    <button v-show="showReturn&&!menuOpen&&!detailOpen" class="reading-return" @click="returnToTop" aria-label="回到页首"><ArrowUp :size="16"/><span>回到页首</span></button>
-    <footer class="site-footer" :inert="menuOpen"><div><a class="brand" :href="pageHref('home')" @click.prevent="openPage('home')"><span class="brand-mark">O.</span><span>百年奥运<small>机会与版图 · 1896—2024</small></span></a><p>从定义出发，让每一个发现有据可循。</p></div><div><strong>关于作品</strong><p>以数据重读夏季奥运的机会与版图</p><div v-if="teamInfo.members.length" class="team-members"><p v-for="m in teamInfo.members" :key="m.studentId">{{m.name}} · {{m.studentId}} · {{m.contribution}}%<br>{{m.role}}</p></div><button @click="jump('quality')">数据与方法<ArrowUpRight :size="13"/></button><a :href="pageHref('lab')" @click.prevent="openPage('lab')">专题研究 <ArrowUpRight :size="13"/></a></div><div><strong>继续阅读</strong><a :href="pageHref('countries')" @click.prevent="openPage('countries')">在人体上读国家画像</a><a :href="pageHref('quality','sources')" @click.prevent="openPage('quality','sources')">数据来源与下载</a><p>设计与开源署名见项目README</p></div></footer>
+    <footer class="site-footer" :inert="menuOpen">
+      <a class="brand" :href="pageHref('home')" @click.prevent="openPage('home')"><span class="brand-mark">O.</span><span>百年奥运<small>机会与版图 · 1896—2024</small></span></a>
+      <nav class="site-footer-links" aria-label="更多入口">
+        <button @click="jump('quality')">数据与方法<ArrowUpRight :size="13"/></button>
+        <a :href="pageHref('lab')" @click.prevent="openPage('lab')">专题研究 <ArrowUpRight :size="13"/></a>
+        <a :href="pageHref('countries')" @click.prevent="openPage('countries')">在人体上读国家画像</a>
+        <a :href="pageHref('quality','sources')" @click.prevent="openPage('quality','sources')">数据来源与下载</a>
+      </nav>
+      <div v-if="teamInfo.members.length" class="team-members"><p v-for="m in teamInfo.members" :key="m.studentId">{{m.name}} · {{m.studentId}} · {{m.contribution}}%<br>{{m.role}}</p></div>
+    </footer>
 
     <div v-if="detailOpen" class="modal-backdrop" @click.self="detailOpen=false">
       <section class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="details-heading" @keydown.esc="detailOpen=false">

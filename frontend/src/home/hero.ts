@@ -11,7 +11,7 @@ import {buildRingDots,type RingDots} from './ringGlyph'
 /** 一圈 = 一届：点阵来自 ringGlyph.ts（与章节页眉的小年轮共用），w 是这一圈自转的角速度。 */
 interface Ring extends RingDots{w:number}
 export interface HeroEls{
-  stage:HTMLElement;cv:HTMLCanvasElement;ro:HTMLElement;copy:HTMLElement;top:HTMLElement;horizon:HTMLElement
+  stage:HTMLElement;cv:HTMLCanvasElement;ro:HTMLElement;copy:HTMLElement;horizon:HTMLElement
   yr:HTMLElement;ct:HTMLElement;n:HTMLElement;w:HTMLElement
 }
 
@@ -54,8 +54,8 @@ export class Hero{
 
   /** 进入矮屏的静态版本时，清掉滚动离场动画写在元素上的行内样式。 */
   reset(){
-    const {cv,copy,top,ro,horizon}=this.el
-    for(const e of [cv,copy,top,ro,horizon]){e.style.opacity='';e.style.transform=''}
+    const {cv,copy,ro,horizon}=this.el
+    for(const e of [cv,copy,ro,horizon]){e.style.opacity='';e.style.transform=''}
   }
 
   destroy(){
@@ -172,11 +172,10 @@ export class Hero{
       ctx.fill()
     }
     // 滚动离场：年轮放大淡出，文字上浮；地平线上的插画上移，盖住渐隐的年轮（orbit 则随年轮放大）
-    const {cv,copy,top,ro,horizon}=this.el,k=easeInOut(h),co=1-smooth(0.05,0.55,h)
+    const {cv,copy,ro,horizon}=this.el,k=easeInOut(h),co=1-smooth(0.05,0.55,h)
     cv.style.transform=`scale(${(1+0.9*k).toFixed(3)})`
     cv.style.opacity=(1-0.94*smooth(0.3,1,h)).toFixed(3)
     copy.style.opacity=co.toFixed(3);copy.style.transform=`translate3d(0,${(-k*80).toFixed(1)}px,0)`
-    top.style.opacity=co.toFixed(3)
     ro.style.opacity=(1-smooth(0.02,0.4,h)).toFixed(3)
     if(heroVariant==='orbit'){
       horizon.style.transform=`scale(${(1+0.9*k).toFixed(3)})`

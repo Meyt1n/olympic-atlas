@@ -21,7 +21,6 @@
 .hm-hero { position: relative; height: calc(100vh + 70vh); height: calc(100svh + 70vh); margin-top: calc(-1 * var(--atlas-header-height)); }
 .hm-hero-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .hm-hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
-.hm-hero-top { position: absolute; left: 0; right: 0; top: calc(var(--atlas-header-height) + 12px); }
 .hm-hero-copy { position: absolute; left: 0; right: 0; top: calc(var(--atlas-header-height) + 48px); pointer-events: none; }
 .hm-hero-copy > * { pointer-events: auto; }
 .hm-h1 { margin: 0; font-size: var(--t-d1); font-weight: 700; }
@@ -31,7 +30,6 @@
 .hm-swash path { fill: none; stroke: var(--acc); stroke-width: 3; stroke-linecap: round; }
 .is-ready .hm-swash path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s var(--ease-out) 1s; }
 .is-ready .hm-flourish.in .hm-swash path { stroke-dashoffset: 0; }
-.hm-script { font: 500 30px/1 var(--f-script); color: var(--acc); transform: rotate(-3deg); transform-origin: 0 50%; margin-top: 8px; }
 .hm-hero .lead { margin-top: 24px; max-width: 23em; text-wrap: balance; }
 .hm-hero .lead em { color: var(--goldink); }
 .hm-cta { margin-top: 28px; }
@@ -61,13 +59,12 @@
 /* ── ② 问题：纸剪插画与标题并排 ─────────────────────────────────────── */
 .hm-thesis { padding-block: var(--s10) calc(var(--s10) + 8vh); }
 .hm-grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s5); position: relative; }
-.hm-idx { grid-column: 1 / 3; padding-top: 1.1em; }
-.hm-stmt { grid-column: 3 / 10; font-size: var(--t-d2); }
-.hm-thesis .lead { grid-column: 3 / 8; margin-top: var(--s7); }
+.hm-stmt { grid-column: 1 / 9; font-size: var(--t-d2); }
+.hm-thesis .lead { grid-column: 1 / 7; margin-top: var(--s6); }
 .hm-thesis-art { position: absolute; right: 0; top: -20px; width: min(430px, 31vw); pointer-events: none; }
 .hm-thesis-art img { display: block; width: 100%; height: auto; transform: rotate(-2.5deg); }
 /* 三个数：原先在首屏，现在放在「问题」里，随滚动进入视口时数字滚动 */
-.hm-stats { grid-column: 3 / 13; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr) minmax(0, 0.9fr); gap: var(--s6); margin-top: var(--s9); border-top: var(--rule) solid var(--line); padding-top: var(--s5); }
+.hm-stats { grid-column: 1 / 13; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr) minmax(0, 0.9fr); gap: var(--s6); margin-top: var(--s9); border-top: var(--rule) solid var(--line); padding-top: var(--s5); }
 .hm-stat .num { display: block; font-size: clamp(44px, 5.8vw, 96px); }
 .hm-stat .hm-hot { color: var(--accink); }
 .hm-stat .small { margin-top: var(--s3); }
@@ -98,7 +95,6 @@
 .hm-sl-val { font: 400 12px/1 var(--f-mono); fill: var(--mute); }
 .hm-sl-rk { font: 400 12px/1 var(--f-mono); fill: var(--mute); }
 .hm-sl-head { font: 600 14px/1 var(--f-ui); fill: var(--fg); }
-.hm-sl-sub { font: 400 12px/1 var(--f-ui); fill: var(--mute); }
 .hm-sl-focus-val { font: 500 13px/1 var(--f-mono); fill: var(--accink); }
 .hm-lg-name { font: 500 14px/1 var(--f-ui); fill: var(--fg); }
 .hm-lg-num { font: 500 12px/1 var(--f-mono); fill: var(--mute); }
@@ -138,20 +134,20 @@
 
 /* ── ⑤ 五个可以直接读的发现：一行一条，不用卡片 ─────────────────────── */
 .hm-finds { padding-block: var(--s10) var(--s9); }
-.hm-finds h2, .hm-gate h2 { margin-top: var(--s4); }
+.hm-finds h2, .hm-gate h2 { margin-top: 0; }
 .hm-find-list { list-style: none; margin: var(--s7) 0 0; padding: 0; border-top: var(--rule) solid var(--fg); }
 .hm-find-list li { border-bottom: var(--rule) solid var(--line); }
-.hm-find { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr) auto; align-items: baseline; column-gap: var(--s6); padding: var(--s6) 0; }
+.hm-find { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--s6); padding: var(--s6) 0; }
 .hm-find:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 .hm-find-t { font: var(--w-display) var(--t-h1)/1.25 var(--f-display); letter-spacing: var(--tr-display); text-wrap: balance; transition: color var(--d2) linear; }
 .hm-find-go { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-small); color: var(--mute); transition: color var(--d2) linear; }
 .hm-find:hover .hm-find-t, .hm-find:hover .hm-find-go { color: var(--accink); }
 
 /* ── ⑥ 六个章节入口：笔触章名 + 一句问题 + 原有章节插画 ──────────────── */
-.hm-gate { padding-block: var(--s9) var(--s10); }
+.hm-gate { padding-block: var(--s9) var(--s8); }
 .hm-chapters { display: grid; margin-top: var(--s7); border-top: var(--rule) solid var(--fg); }
 .hm-chapter {
-  position: relative; display: grid; grid-template-columns: 48px minmax(220px, 0.9fr) minmax(0, 1.1fr) minmax(120px, 200px) 28px;
+  position: relative; display: grid; grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.1fr) minmax(120px, 200px) 28px;
   align-items: center; column-gap: var(--s5); min-height: 148px; padding: var(--s4) 0; border-bottom: var(--rule) solid var(--line);
 }
 .hm-chapter-name { justify-self: start; font: 400 clamp(40px, 4.6vw, 72px)/1.1 var(--f-brush); letter-spacing: 0.02em; color: var(--fg); transition: color var(--d2) linear; }   /* start：框贴紧字，章节过渡时才能和页眉里的章名等比缩放 */
@@ -163,9 +159,9 @@
 .hm-chapter:hover .hm-chapter-go { transform: translateX(6px); color: var(--accink); }
 
 /* ── ⑦ 收尾 ─────────────────────────────────────────────────────── */
-.hm-closing { padding-block: var(--s7) var(--s10); }
+.hm-closing { padding-block: var(--s6) var(--s9); }
 .hm-closing-in { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s6); flex-wrap: wrap; border-top: var(--rule) solid var(--fg); padding-top: var(--s7); }
-.hm-closing-in h2 { margin: var(--s4) 0 var(--s3); }
+.hm-closing-in h2 { margin: 0; }
 
 /* 夜场里下拉框的箭头换成浅色 */
 [data-night] select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23F6EAD2' stroke-width='1.4'/%3E%3C/svg%3E"); }
@@ -174,12 +170,10 @@
 /* ── 窄屏 ─────────────────────────────────────────────────────────── */
 @media (max-width: 860px) {
   .hm-h1 { font-size: clamp(54px, 17vw, 120px); }
-  .hm-hero-top { top: calc(var(--atlas-header-height) + 14px); }
   .hm-hero-copy { top: calc(var(--atlas-header-height) + 66px); }
   .hm-hero .lead { margin-top: 10px; font-size: 16px; }
   .hm-cta { margin-top: 16px; min-height: 44px; }
-  .hm-script, .hm-race-art, .hm-rnote { display: none; }
-  .hm-idx { grid-column: 1 / 13; padding: 0 0 var(--s4); }
+  .hm-race-art, .hm-rnote { display: none; }
   .hm-stmt, .hm-thesis .lead, .hm-stats { grid-column: 1 / 13; }
   .hm-stats { grid-template-columns: minmax(0, 1fr); gap: var(--s5); margin-top: var(--s8); }
   .hm-thesis-art { position: static; grid-column: 1 / 13; justify-self: end; width: min(260px, 70%); margin-top: var(--s5); }
@@ -197,11 +191,10 @@
   .hm-scrub { margin-right: 0; margin-bottom: 36px; }
   .hm-scrub button span { display: none; }
   .hm-scrub button:nth-child(6n+1) span, .hm-scrub button:last-child span { display: block; }
-  .hm-find { grid-template-columns: minmax(0, 1fr); row-gap: var(--s2); padding: var(--s5) 0; }
+  .hm-find { padding: var(--s5) 0; }
   .hm-chapter {
-    grid-template-columns: minmax(0, 1fr) 96px; grid-template-areas: "no art" "name art" "q art"; row-gap: 2px; min-height: 0; padding: var(--s5) 0;
+    grid-template-columns: minmax(0, 1fr) 96px; grid-template-areas: "name art" "q art"; row-gap: 2px; min-height: 0; padding: var(--s5) 0;
   }
-  .hm-chapter-no { grid-area: no; }
   .hm-chapter-name { grid-area: name; font-size: clamp(40px, 12vw, 56px); }
   .hm-chapter-q { grid-area: q; font-size: var(--t-body); }
   .hm-chapter-art { grid-area: art; height: 96px; align-self: center; }
@@ -223,9 +216,7 @@
   .hm-hero { height: auto; }
   .hm-hero-stage { position: relative; height: auto; overflow: visible; display: flex; flex-direction: column; padding-top: calc(var(--atlas-header-height) + var(--s3)); padding-bottom: var(--s7); }
   .hm-hero canvas, .hm-readout, .hm-race { display: none; }
-  .hm-hero-top, .hm-hero-copy { position: static; }
-  .hm-hero-top { order: 1; }
-  .hm-hero-copy { order: 2; margin-top: var(--s3); }
+  .hm-hero-copy { position: static; order: 2; margin-top: var(--s3); }
   .hm-h1 { font-size: clamp(44px, 8vw, 84px); }
   .hm-horizon { order: 3; position: static; align-self: flex-end; width: min(560px, calc(100% - 2 * var(--gutter))); margin: var(--s5) var(--gutter) 0 0; }
   .hm-scene { height: auto; }
