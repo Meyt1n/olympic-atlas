@@ -240,28 +240,6 @@
         1120,
         560
       ]
-    },
-    {
-      "key": "hero-globe",
-      "transparent_background": true,
-      "derived_from": "artifacts/illustrations/poster-watercolor/02-summer-panorama.png",
-      "processing": "海报水彩「地球仪 + 跑道」：首页首屏的地平线主图；仅缩放并编码为 WebP，保留原有透明度",
-      "png": "artifacts/illustrations/poster-watercolor/02-summer-panorama.png",
-      "webp": "frontend/public/media/hero-globe.webp",
-      "sha256_png": "ce8524009df8d1df64421df5ca1b9e00bec58d01956f7ab7644d82ba938508bc",
-      "sha256_webp": "497456665955b16933d66173bbc26618ac28da735a791332e990cf636d0b7dda",
-      "web_bytes": 278758
-    },
-    {
-      "key": "hero-cover-cutout",
-      "transparent_background": true,
-      "derived_from": "artifacts/illustrations/cover-sports.png",
-      "processing": "原首屏整幅画沿自身轮廓去掉纸底（从四边泛洪）；首页首屏的备选样例",
-      "png": "artifacts/illustrations/cover-sports.png",
-      "webp": "frontend/public/media/hero-cover-cutout.webp",
-      "sha256_png": "5ceda9cc483d26b07b4011d1a529550f2fe940a0541fb47ba948767c2b739bbf",
-      "sha256_webp": "d8b8de363228ad1564c7e86e1bcf36e6d5d9a8602d7adcea44d560bad81ed118",
-      "web_bytes": 374446
     }
   ],
   "updated": "2026-11-07"

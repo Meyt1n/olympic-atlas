@@ -5,10 +5,10 @@ import {view as S} from './view'
 
 /* 夜场：同一个荷兰，两个名次。
    滚动进度 p（0→1）驱动五个节拍：开场 → 两种数法 → 67 对 15 → 拆开看（点汇入奖牌）→ 小结。
-   左侧文字块按 data-a="起,止" 的区间淡入淡出；右侧 SVG 先是名次对照斜线，再是荷兰金牌的拆解。 */
+   左侧文字块按 data-a="起,止" 的区间淡入淡出；右侧 SVG 先是名次对照斜线（荷兰那条垫一层光迹），再是荷兰金牌的拆解：
+   记录点汇入发光的金色圆盘，汇满的一刻光晕涨一下再落回——与首屏的粒子年轮是同一种发光语言，页面里没有栅格插画。 */
 
 const NS='http://www.w3.org/2000/svg'
-const MEDAL='/media/navigation/medal-gold.png'   // 从 story-counts 插画里裁出的金牌（128px 圆形，圆心 (59.5, 73.4)，半径 53.2）
 const TAU=0.14                                    // 滚动驱动画面的阻尼时间常数（秒）
 const LW=1.4,LWF=3.2                              // 斜线粗细：普通 / 聚焦
 
@@ -20,10 +20,10 @@ function svgEl<K extends keyof SVGElementTagNameMap>(tag:K,attrs:Record<string,s
 }
 
 interface SlopeItem{
-  t:BridgeTeam;ned:boolean;path:SVGPathElement;cl:SVGCircleElement;cr:SVGCircleElement
+  t:BridgeTeam;ned:boolean;path:SVGPathElement;glow:SVGPathElement|null;cl:SVGCircleElement;cr:SVGCircleElement
   txtL:SVGTextElement;txtR:SVGTextElement;fl:SVGTextElement|null;fr:SVGTextElement|null;spans:SVGTSpanElement[]
 }
-interface Disc{cx:number;cy:number;ring:SVGCircleElement;img:SVGImageElement;n:number;v:number}
+interface Disc{cx:number;cy:number;ring:SVGCircleElement;halo:SVGCircleElement;medal:SVGGElement;n:number;v:number}
 interface DotItem{x0:number;y0:number;dot:SVGCircleElement;k:number;bulge:number}
 interface LedgerRow{n:number;t0:number;c2:SVGTSpanElement;discs:Disc[];dots:DotItem[];tags:SVGTextElement[]}
 export interface BridgeEls{sec:HTMLElement;svg:SVGSVGElement;nRec:HTMLElement;nMed:HTMLElement}
@@ -83,7 +83,11 @@ export class Bridge{
     const items:SlopeItem[]=order.map(t=>{
       const ned=t.noc===data.focus,yl=Y(t.recRank);let yr=Y(t.medRank)
       if(tie[t.medRank]>1)yr+=(seen[t.medRank]=(seen[t.medRank]||0)+1)===1?-9:9
-      const path=svgEl('path',{d:`M${axL} ${yl}L${axR} ${yr}`,pathLength:1,fill:'none','stroke-linecap':'round'},g)
+      const dd=`M${axL} ${yl}L${axR} ${yr}`
+      // 荷兰那条线下面垫一条更宽、更淡的同形线，当光晕
+      const glow=ned?svgEl('path',{d:dd,pathLength:1,fill:'none','stroke-linecap':'round','stroke-width':16},g):null
+      if(glow){glow.style.strokeDasharray='1';glow.style.strokeDashoffset='1';glow.style.opacity='0'}
+      const path=svgEl('path',{d:dd,pathLength:1,fill:'none','stroke-linecap':'round'},g)
       path.style.strokeDasharray='1';path.style.strokeDashoffset='1'
       const cl=svgEl('circle',{cx:axL,cy:yl,r:ned?5:3.2},g),cr=svgEl('circle',{cx:axR,cy:yr,r:ned?5:3.2},g)
       const txtL=svgEl('text',{x:axL-gap,y:yl+4.5,'text-anchor':'end'},g)
@@ -97,7 +101,7 @@ export class Bridge{
         fl=svgEl('text',{x:axL-gap,y:yl+20,'text-anchor':'end',class:'hm-sl-focus-val'},g);fl.textContent=`第 ${t.recRank} 名`
         fr=svgEl('text',{x:axR+gap,y:yr+20,class:'hm-sl-focus-val'},g);fr.textContent=`第 ${t.medRank} 名`
       }
-      return {t,ned,path,cl,cr,txtL,txtR,fl,fr,spans:[nL,vL,vR,nR]}
+      return {t,ned,path,glow,cl,cr,txtL,txtR,fl,fr,spans:[nL,vL,vR,nR]}
     })
     this.sl={items}
   }
@@ -110,6 +114,12 @@ export class Bridge{
     pitch=clamp(Math.min(pitch,Math.floor((H-top-30-(sp.length-1)*rowGap)/nRows)),11,34)
     const dotR=pitch*0.3,dotL=nameW+6,dotRight=dotL+cols*pitch,discL=dotRight+flow
     const gG=svgEl('g',{},g),gD=svgEl('g',{},g),gP=svgEl('g',{},g)
+    // 发光的金色圆盘：高光偏左上的径向渐变 + 一圈外晕
+    const defs=svgEl('defs',{},g)
+    const gold=svgEl('radialGradient',{id:'hm-gold',cx:'35%',cy:'30%',r:'80%'},defs)
+    for(const [o,c] of [['0','#FFF1C4'],['0.45','#EBBE55'],['1','#9C6F14']])svgEl('stop',{offset:o,'stop-color':c},gold)
+    const halo=svgEl('radialGradient',{id:'hm-halo'},defs)
+    for(const [o,a] of [['0','0.55'],['0.55','0.16'],['1','0']])svgEl('stop',{offset:o,'stop-color':'#EBBE55','stop-opacity':a},halo)
     svgEl('text',{x:dotL,y:top-36,class:'hm-sl-head'},g).textContent=`参赛记录 ${this.ned?.rec??0} 条`
     const hr=svgEl('text',{x:discL,y:top-36,class:'hm-sl-head'},g)
     const hrN=svgEl('tspan',{class:'hm-lg-gold'},hr);hrN.textContent='0'
@@ -137,11 +147,13 @@ export class Bridge{
           tg.textContent=k===0?'男 '+split.men:'女 '+split.women;tg.style.opacity='0';tags.push(tg)
         }
         const ring=svgEl('circle',{cx,cy,r:discR,fill:'none','stroke-width':1.5},gD);ring.style.stroke='var(--gold)';ring.style.opacity='0.5'
-        // 数据标记就是插画里的那枚金牌
-        const kz=discR/53.2
-        const img=svgEl('image',{href:MEDAL,x:(cx-59.5*kz).toFixed(2),y:(cy-73.4*kz).toFixed(2),width:(128*kz).toFixed(2),height:(128*kz).toFixed(2)},gD)
-        img.style.opacity='0'
-        discs.push({cx,cy,ring,img,n:0,v:0})
+        // 汇满之前只有一圈空位；汇进记录点时，圆盘由小变大、由淡变实，外晕跟着亮起
+        const haloC=svgEl('circle',{cx,cy,r:discR*2.4,fill:'url(#hm-halo)'},gD);haloC.style.opacity='0'
+        const medal=svgEl('g',{},gD);medal.style.opacity='0'
+        svgEl('circle',{cx,cy,r:discR,fill:'url(#hm-gold)'},medal)
+        svgEl('circle',{cx,cy,r:discR*0.74,fill:'none',stroke:'#FFF4D6','stroke-opacity':0.5,'stroke-width':1},medal)
+        svgEl('ellipse',{cx:cx-discR*0.28,cy:cy-discR*0.36,rx:discR*0.34,ry:discR*0.18,fill:'#FFFFFF','fill-opacity':0.34,transform:`rotate(-28 ${cx-discR*0.28} ${cy-discR*0.36})`},medal)
+        discs.push({cx,cy,ring,halo:haloC,medal,n:0,v:0})
       }
       for(let j=0;j<s.records;j++){
         const x0=dotL+(j%cols)*pitch+pitch/2,y0=y+Math.floor(j/cols)*pitch+pitch/2
@@ -179,6 +191,7 @@ export class Bridge{
         const d=easeInOut(clamp((p-(0.09+k*0.012))/0.08)),dim=it.ned?1:lerp(1,0.14,fo)
         const col=it.ned?mixRGB(L.rec,L.acc,fo):`rgb(${L.rec})`
         it.path.style.strokeDashoffset=(1-d).toFixed(4)
+        if(it.glow){it.glow.style.strokeDashoffset=(1-d).toFixed(4);it.glow.style.stroke=col;it.glow.style.opacity=((0.1+0.16*fo)*d).toFixed(3)}
         it.path.style.stroke=col;it.path.setAttribute('stroke-width',String(it.ned?lerp(LW,LWF,fo):LW))
         it.path.style.opacity=dim.toFixed(3)
         it.cl.style.fill=it.cr.style.fill=col
@@ -210,9 +223,12 @@ export class Bridge{
         })
         for(const d of row.discs){
           const f=d.n?d.v/d.n:0;medalsNow+=f
-          // 插画奖牌：随汇入的记录数由小变大、由淡变实
-          d.img.setAttribute('transform',`translate(${d.cx} ${d.cy}) scale(${(0.4+0.6*Math.sqrt(f)).toFixed(3)}) translate(${-d.cx} ${-d.cy})`)
-          d.img.style.opacity=smooth(0.02,0.4,f).toFixed(3);d.ring.style.opacity=(0.5*(1-f)).toFixed(3)
+          // 金色圆盘：随汇入的记录数由小变大、由淡变实；汇满的一刻外晕涨一下再落回
+          d.medal.setAttribute('transform',`translate(${d.cx} ${d.cy}) scale(${(0.4+0.6*Math.sqrt(f)).toFixed(3)}) translate(${-d.cx} ${-d.cy})`)
+          d.medal.style.opacity=smooth(0.02,0.4,f).toFixed(3);d.ring.style.opacity=(0.5*(1-f)).toFixed(3)
+          const pulse=1+0.45*Math.sin(Math.PI*clamp((lastU-0.82)/0.18))
+          d.halo.setAttribute('transform',`translate(${d.cx} ${d.cy}) scale(${(pulse*(0.6+0.4*f)).toFixed(3)}) translate(${-d.cx} ${-d.cy})`)
+          d.halo.style.opacity=(smooth(0.45,1,f)*0.95).toFixed(3)
         }
         row.c2.style.opacity=smooth(0.9,1,lastU).toFixed(3)
         for(const tg of row.tags)tg.style.opacity=smooth(0.85,1,lastU).toFixed(3)

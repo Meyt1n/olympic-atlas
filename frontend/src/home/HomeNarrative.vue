@@ -1,13 +1,13 @@
 <script setup lang="ts">
-// 首页叙事：首屏年轮 → 问题 → 夜场「同一个荷兰，两个名次」→ 百年追逐 → 五个发现 → 六个章节入口。
-// 版面做减法：每一屏只留大标题、关键数字和必要的一句话，不放小字标题（kicker）与操作说明。
-// 文字与数字取自站点接口；滚动驱动的画面由 scene.ts 控制（只动 transform / opacity）。
+// 首页叙事：夜场——首屏（粒子年轮 → 穿过时间隧道）→ 问题 → 「同一个荷兰，两个名次」；
+// 天亮——百年追逐 → 五个发现 → 六个章节入口 → 收尾。
+// 版面做减法：每一屏只留大标题、关键数字和必要的一句话，不放小字标题与静态插画（章节插画只在悬停时浮出）。
+// 文字与数字取自站点接口；滚动驱动的画面由 scene.ts 控制（DOM 只动 transform / opacity，粒子在 WebGL 里）。
 import {computed,nextTick,onBeforeUnmount,onMounted,ref} from 'vue'
 import {ArrowRight,ArrowUpRight} from 'lucide-vue-next'
 import type {AtlasPage,PageId} from '../navigation'
 import {buildEditions,buildMeta,loadBridge,loadRace,type BridgeData,type StoryId} from './data'
 import {HomeScene} from './scene'
-import {heroVariant} from './util'
 
 const props=defineProps<{d:any;pages:AtlasPage[];pageHref:(id:PageId)=>string}>()
 const emit=defineEmits<{guide:[];story:[id:StoryId];openPage:[id:PageId]}>()
@@ -19,11 +19,6 @@ const root=ref<HTMLElement>()
 const bridge=ref<BridgeData|null>(null)
 const bridgeFailed=ref(false),raceFailed=ref(false)
 let scene:HomeScene|undefined,request:AbortController|undefined
-
-// 首屏的「地平线」主图：地球仪 + 跑道（海报水彩，透明底）；band 样例用原首屏画沿轮廓抠出的版本
-const heroArt=heroVariant==='band'
-  ?{src:'/media/hero-cover-cutout.webp',alt:'水彩拼贴插画：希腊石柱、跑者、泳者、骑行者、击剑与跳高运动员，由赛道的曲线串起'}
-  :{src:'/media/hero-globe.webp',alt:'水彩插画：一只古旧的地球仪，被一条红色的田径跑道环绕，两侧各有一枝橄榄叶'}
 
 const ned=computed(()=>bridge.value?.teams.find(t=>t.noc===bridge.value!.focus))
 const hockey=computed(()=>bridge.value?.hockey)
@@ -52,15 +47,21 @@ onBeforeUnmount(()=>{request?.abort();scene?.destroy();scene=undefined})
 <template>
 <div ref="root" class="home" aria-label="首页">
 
-<!-- ① 首屏：标题 + 年轮 + 地平线上的插画 -->
-<section id="intro" class="hm-hero" :data-hero="heroVariant" data-tone="0" aria-label="首屏">
+<!-- ① 首屏（夜场）：粒子年轮 → 往下滚，年轮拉伸成隧道，镜头从 1896 穿到 2024 -->
+<section id="intro" class="hm-hero" data-tone="1" aria-label="首屏">
   <div class="hm-hero-stage" data-h="hero-stage">
-    <canvas data-h="rings" role="img" aria-label="三十届夏季奥运的年轮图：每一圈是一届，每一个点是一个代表团，金色表示这一届带走了奖牌"></canvas>
-    <div class="hm-horizon hm-rvc" data-h="horizon"><img :src="heroArt.src" :alt="heroArt.alt" width="1800" height="600" decoding="async" fetchpriority="high"/></div>
+    <canvas data-h="rings" role="img" aria-label="三十届夏季奥运的年轮图：每一圈是一届，每一个点是一个代表团，金色表示这一届带走了奖牌；向下滚动，镜头会从 1896 年一路穿过每一届，到 2024 年"></canvas>
+    <div class="hm-bloom" data-h="bloom" aria-hidden="true"></div>
+    <div class="hm-cue" data-h="cue" aria-hidden="true"><i></i></div>
     <div class="hm-readout" data-h="readout" aria-live="polite">
       <span class="hm-yr num" data-h="ro-yr">{{latest.year}}</span>
       <span class="hm-ct" data-h="ro-ct">{{latest.city}}</span>
       <span class="hm-st"><span><b data-h="ro-n">0</b>个代表团到场</span><span class="hm-w"><b data-h="ro-w">0</b>个带走奖牌</span></span>
+    </div>
+    <div class="hm-voyage" data-h="voyage" aria-hidden="true">
+      <div class="hm-vy" data-h="vy"></div>
+      <span class="hm-vc" data-h="vc"></span>
+      <div class="hm-vs"><span><b data-h="vn">0</b>个代表团</span><span class="hm-w"><b data-h="vw">0</b>个带走奖牌</span></div>
     </div>
     <div class="hm-hero-copy hm-gutter" data-h="hero-copy">
       <h1 class="display hm-h1"><span class="hm-mask"><span>百年奥运</span></span><span class="hm-mask hm-l2" style="--i:1"><span class="brush">机会与版图</span></span></h1>
@@ -73,13 +74,12 @@ onBeforeUnmount(()=>{request?.abort();scene?.destroy();scene=undefined})
   </div>
 </section>
 
-<!-- ② 问题 -->
-<section class="hm-thesis hm-gutter" data-tone="0" aria-label="问题">
+<!-- ② 问题（夜场） -->
+<section class="hm-thesis hm-gutter" data-tone="1" aria-label="问题">
   <div class="hm-wrap hm-grid12">
-    <h2 class="display hm-stmt hm-rv" style="--i:1">同一届奥运，<br/>换一种数法，<br class="hm-m"/>名次就变了</h2>
+    <h2 class="display hm-stmt"><span class="hm-mask"><span>同一届奥运，</span></span><span class="hm-mask" style="--i:1"><span>换一种数法，</span></span><span class="hm-mask" style="--i:2"><span>名次就变了</span></span></h2>
     <p class="lead hm-rv" style="--i:2">每一个名次都标明口径，每一个结论都能追到原始记录。</p>
-    <div class="hm-thesis-art hm-rv" style="--i:3"><img src="/media/navigation/story-counts.webp" alt="纸剪插画：三张运动员记录卡，用红线系在同一枚金牌上" loading="lazy" decoding="async"/></div>
-    <div class="hm-stats">
+    <div class="hm-stats hm-line">
       <div class="hm-stat hm-rv" style="--i:3"><span class="num" data-h="count-editions">0</span><p class="small">届夏季奥运</p></div>
       <div class="hm-stat hm-rv" style="--i:4"><span class="num hm-hot" data-h="count-rows">0</span><p class="small">条参赛记录</p></div>
       <div class="hm-stat hm-rv" style="--i:5"><span class="num" data-h="count-teams">0</span><p class="small">支代表团</p></div>
@@ -121,13 +121,12 @@ onBeforeUnmount(()=>{request?.abort();scene?.destroy();scene=undefined})
   </div>
 </section>
 
-<!-- ④ 百年追逐 -->
+<!-- ④ 百年追逐（天亮） -->
 <section id="home-race" class="hm-scene hm-race" data-h="race" data-tone="0" style="--track:560vh" aria-label="百年追逐" :hidden="raceFailed">
   <div class="hm-stage">
     <div class="hm-race-inner hm-gutter">
       <div class="hm-race-head hm-wrap">
         <h2 class="display hm-d2">每一届，榜单重排一次</h2>
-        <div class="hm-race-art"><img src="/media/navigation/story-supply.webp" alt="纸剪插画：金银铜三枚奖牌立在领奖台上，系着蓝与红的丝带" loading="lazy" decoding="async"/></div>
         <div class="hm-race-cap"><b class="display" data-h="race-city"></b><span class="small" data-h="race-nocs"></span></div>
       </div>
       <div class="hm-rw hm-wrap" data-h="race-rw">
@@ -154,11 +153,11 @@ onBeforeUnmount(()=>{request?.abort();scene?.destroy();scene=undefined})
   </div>
 </section>
 
-<!-- ⑥ 六个章节入口 -->
+<!-- ⑥ 六个章节入口：有鼠标时，悬停那一行，那一章的插画跟着光标浮出来 -->
 <section class="hm-gate hm-gutter" data-tone="0" aria-labelledby="directory-title">
   <div class="hm-wrap">
     <h2 id="directory-title" class="display hm-d2 hm-rv">你想先看哪一面？</h2>
-    <nav class="hm-chapters" aria-label="主题页面">
+    <nav class="hm-chapters" data-h="gate" aria-label="主题页面">
       <a v-for="(item,i) in pages" :key="item.id" class="hm-chapter hm-rv" :style="{'--i':i%3}" :href="pageHref(item.id)" :data-chapter="item.id" @click.prevent="emit('openPage',item.id)">
         <span class="hm-chapter-name brush">{{item.label}}</span>
         <span class="hm-chapter-q">{{item.question}}</span>
