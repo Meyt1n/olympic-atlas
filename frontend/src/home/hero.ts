@@ -1,14 +1,15 @@
-import {clamp,damp,easeInOut,easeOut,heroVariant,lerp,motion,rng,smooth,tween} from './util'
+import {clamp,damp,easeInOut,easeOut,heroVariant,lerp,motion,smooth,tween} from './util'
 import type {Theme} from './theme'
 import type {Edition} from './data'
 import {headerHeight,view as S} from './view'
+import {buildRingDots,type RingDots} from './ringGlyph'
 
 /* 首屏：三十圈年轮。每一圈是一届奥运，每一点是一个代表团，金色 = 这一届带走了奖牌。
    年轮在右上；插画（地球仪 + 跑道）在首屏底部当「地平线」，它的上缘遮住年轮下缘一截，形成前后层次。
    样例 orbit：地球仪放进年轮中心的孔里，读数挪到环的下方；样例 band：原首屏画抠出来、通栏当地平线。 */
 
-interface Dot{a:number;j:number}
-interface Ring{e:Edition;grey:Dot[];gold:Dot[];w:number}
+/** 一圈 = 一届：点阵来自 ringGlyph.ts（与章节页眉的小年轮共用），w 是这一圈自转的角速度。 */
+interface Ring extends RingDots{w:number}
 export interface HeroEls{
   stage:HTMLElement;cv:HTMLCanvasElement;ro:HTMLElement;copy:HTMLElement;top:HTMLElement;horizon:HTMLElement
   yr:HTMLElement;ct:HTMLElement;n:HTMLElement;w:HTMLElement
@@ -35,17 +36,7 @@ export class Hero{
   constructor(private el:HeroEls,private eds:Edition[],private theme:Theme){
     this.ctx=el.cv.getContext('2d')!
     const N=eds.length
-    this.rings=eds.map((e,i)=>{
-      const rnd=rng(9000+i*131),idx=Array.from({length:e.nocs},(_,k)=>k)
-      for(let k=idx.length-1;k>0;k--){const j=Math.floor(rnd()*(k+1));[idx[k],idx[j]]=[idx[j],idx[k]]}
-      const gold=new Uint8Array(e.nocs);for(let k=0;k<e.winners;k++)gold[idx[k]]=1
-      const a0=rnd()*TAU,grey:Dot[]=[],g:Dot[]=[]
-      for(let k=0;k<e.nocs;k++){
-        const d={a:a0+(k/e.nocs)*TAU+(rnd()-0.5)*0.3*(TAU/e.nocs),j:rnd()-0.5}
-        ;(gold[k]?g:grey).push(d)
-      }
-      return {e,grey,gold:g,w:(i%2?1:-1)*(0.03+0.07*(1-i/(N-1)))}
-    })
+    this.rings=buildRingDots(eds).map((r,i)=>({...r,w:(i%2?1:-1)*(0.03+0.07*(1-i/(N-1)))}))
     this.fw=new Array(N).fill(0)
   }
 

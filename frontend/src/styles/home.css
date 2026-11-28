@@ -154,7 +154,7 @@
   position: relative; display: grid; grid-template-columns: 48px minmax(220px, 0.9fr) minmax(0, 1.1fr) minmax(120px, 200px) 28px;
   align-items: center; column-gap: var(--s5); min-height: 148px; padding: var(--s4) 0; border-bottom: var(--rule) solid var(--line);
 }
-.hm-chapter-name { font: 400 clamp(40px, 4.6vw, 72px)/1.1 var(--f-brush); letter-spacing: 0.02em; color: var(--fg); transition: color var(--d2) linear; }
+.hm-chapter-name { justify-self: start; font: 400 clamp(40px, 4.6vw, 72px)/1.1 var(--f-brush); letter-spacing: 0.02em; color: var(--fg); transition: color var(--d2) linear; }   /* start：框贴紧字，章节过渡时才能和页眉里的章名等比缩放 */
 .hm-chapter-q { font-size: var(--t-lead); line-height: 1.6; color: var(--mute); text-wrap: balance; }
 .hm-chapter-art { justify-self: end; height: 120px; width: auto; max-width: 100%; object-fit: contain; transition: transform var(--d3) var(--ease-out); }
 .hm-chapter-go { justify-self: end; color: var(--mute); transition: transform var(--d3) var(--ease-out), color var(--d2) linear; }

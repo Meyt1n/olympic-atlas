@@ -19,7 +19,6 @@
 }
 .chapter-ribbon img { position: absolute; right: 0; top: 0; height: 100%; width: auto; max-width: none; }
 .chapter-head-text { position: relative; z-index: 1; min-width: 0; }
-.chapter-no { color: color-mix(in srgb, var(--accink) 82%, var(--fg)); }   /* 叠在左上角蓝灰晕染上，略加深以达 4.5:1（按实际像素测） */
 .chapter-title { margin: var(--s2) 0 0; font-weight: 400; }
 .chapter-title .brush { display: block; font: 400 clamp(64px, 9vw, 136px)/1.08 var(--f-brush); letter-spacing: 0.02em; color: var(--fg); }
 .chapter-sub { display: block; margin-top: var(--s2); font: 500 var(--t-lead)/1.5 var(--f-display); color: var(--mute); }
@@ -111,3 +110,24 @@
   .atlas-module { margin-bottom: var(--s7); }
   .topic-navigation nav { gap: var(--s5); }
 }
+
+/* ── 页眉里的小年轮标记与届次读数（EditionRing.vue）─────────────────────
+   灰点 = 到场、没带走奖牌的代表团，金点 = 带走奖牌的；锈红的圈 = 当前的全局届次。点阵与首屏的大年轮是同一份。 */
+.chapter-meta { display: flex; align-items: center; gap: var(--s3); margin-bottom: var(--s3); }
+.edition-ring { flex: none; width: 64px; height: 64px; overflow: visible; fill: none; stroke-linecap: round; }
+.er-grey { stroke: color-mix(in srgb, var(--rec) 62%, var(--fg)); stroke-width: 0.85; }   /* 落在左上角的冷灰晕染上，用纯 --rec 太淡 */
+.er-gold { stroke: var(--gold); stroke-width: 1.1; }
+.er-on { stroke: var(--accink); stroke-width: 1.2; transition: r var(--d3) var(--ease-out); }
+.chapter-edition { margin: 0; font-size: var(--t-body); line-height: 1.4; color: var(--mute); }
+.chapter-edition b { margin-right: 0.3em; font-size: var(--t-lead); font-weight: 500; color: var(--fg); }
+@media (max-width: 640px) { .edition-ring { width: 52px; height: 52px; } }
+@media (prefers-reduced-motion: reduce) { .er-on { transition: none; } }
+
+/* ── 章节过渡（transition.ts；App.vue 的 openPage 用 View Transitions 切页）──────────
+   点进章节时，首页那一行的章名与插画临时借用同样的名字，浏览器把它们平移放大成页眉里的章名与插画；
+   章节之间互相切换时，页眉的章名与插画也按同名交叠。页面其余部分只淡入淡出。 */
+.chapter-title .brush { width: fit-content; view-transition-name: chapter-name; }
+.chapter-art img { view-transition-name: chapter-art; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 260ms; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+::view-transition-group(chapter-name), ::view-transition-group(chapter-art) { animation-duration: 620ms; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+::view-transition-old(chapter-art), ::view-transition-new(chapter-art) { width: 100%; height: 100%; object-fit: contain; }

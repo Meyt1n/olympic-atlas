@@ -5,7 +5,9 @@ import Chart from './components/Chart.vue'
 import AtlasTable from './components/AtlasTable.vue'
 import ChapterHead from './components/ChapterHead.vue'
 import HomeNarrative from './home/HomeNarrative.vue'
-import type {StoryId} from './home/data'
+import {buildEditions,type StoryId} from './home/data'
+import {editionsKey} from './home/ringGlyph'
+import {morph} from './transition'
 import ResearchCharts from './components/ResearchCharts.vue'
 import DeepDiveCharts from './components/DeepDiveCharts.vue'
 import CountryBodyAtlas from './components/CountryBodyAtlas.vue'
@@ -40,6 +42,7 @@ const {year,country,basis,rankBasis,rankMetric,sport:selectedSport,bridgeMetric,
 const data=ref<any>(null),error=ref(''),loading=ref(true),active=ref('intro'),menuOpen=ref(false),sourceOpen=ref(false),detailOpen=ref(false),detailRows=ref<any[]>([]),detailTotal=ref(0),detailOffset=ref(0),detailError=ref(''),detailIssue=ref(''),detailBusy=ref(false)
 const {riverMode,qualityOpen,experimentMetric}=useLensState('overview',{riverMode:'share',qualityOpen:'duplicates',experimentMetric:'gold'},observation)
 provide('atlas-version',computed(()=>data.value?.meta.version??''))
+provide(editionsKey,computed(()=>data.value?.timeline?buildEditions(data.value):[]))   // 章节页眉里的小年轮读它
 const shareMessage=ref(''),basisMessage=ref('')
 const siteHeader=ref<HTMLElement>(),mobileMenuButton=ref<HTMLButtonElement>(),showReturn=ref(false)
 function updateHeaderSurface(){siteHeader.value?.toggleAttribute('data-scrolled',window.scrollY>16);showReturn.value=window.scrollY>720}
@@ -96,9 +99,14 @@ function pageHref(id:PageId,tab=firstTopic(id),reading=false){
 }
 async function openPage(id:PageId,tab=firstTopic(id),reading=false){
  stopPlayback();storyStep.value=-1;pendingJump=undefined;jumpRevision++
- observation.reading=reading&&id!=='home';page.value=id;topic.value=tab;observation.anchor=getPage(id).anchor
- menuOpen.value=false;active.value=observation.anchor;shareMessage.value=''
- await nextTick();window.scrollTo({top:0,behavior:'instant'})
+ const swap=async()=>{
+  observation.reading=reading&&id!=='home';page.value=id;topic.value=tab;observation.anchor=getPage(id).anchor
+  menuOpen.value=false;active.value=observation.anchor;shareMessage.value=''
+  await nextTick();window.scrollTo({top:0,behavior:'instant'})
+ }
+ // 换页走 View Transitions（transition.ts）：从首页点进某章时，章名与插画从那一行移到页眉；同一页里换栏目不做过渡
+ if(id===page.value)await swap()
+ else await morph(swap,page.value==='home'?document.querySelector(`.hm-chapter[data-chapter="${id}"]`):null)
 }
 const overviewPages:PageId[]=['landscape','countries','women','sports']
 async function openTopic(tab:string){
