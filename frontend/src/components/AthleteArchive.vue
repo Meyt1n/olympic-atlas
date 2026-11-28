@@ -38,7 +38,7 @@ function follow(row:Athlete,id:string){
 <template>
   <section id="athlete-archive" class="atlas-module" aria-labelledby="athlete-archive-title">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">S6 / ATHLETE FILES</p><h3 id="athlete-archive-title">奖牌背后的运动员档案</h3></div>
+      <div><h3 id="athlete-archive-title">奖牌背后的运动员档案</h3></div>
       <p>经单项协会与官方赛果交叉核验的运动员样本。从同名辨析到跨届赛历，由个体轨迹回溯代表团与项目格局。</p>
     </div>
     <p v-if="failure" class="api-error" role="alert">{{failure}}</p>

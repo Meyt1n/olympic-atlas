@@ -13,7 +13,7 @@
 .map-country-lens :is(button,select,[tabindex]):focus-visible{outline:2px solid var(--accink);outline-offset:3px}
 .map-lens-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 20px 6px;flex-shrink:0;position:relative}
 .map-lens-header:after{content:"";position:absolute;right:54px;top:15px;width:110px;height:44px;border-top:1px solid color-mix(in srgb, var(--gold) 28%, transparent);border-radius:50%;transform:rotate(-14deg);pointer-events:none}
-.map-lens-kicker{font:12px/1.5 var(--numerals),Arial,"Microsoft YaHei",sans-serif;letter-spacing:1.6px;color:var(--lens-muted);margin:0 0 5px}
+
 .map-lens-header h4{font:25px/1.3 var(--numerals),var(--serif);font-weight:400;margin:0;overflow-wrap:anywhere}
 .map-lens-header h4>span{font:12px/1 var(--numerals),Arial,sans-serif;letter-spacing:2px;color:var(--lens-muted);margin-left:12px;vertical-align:middle}
 .map-country-lens .map-lens-close{display:grid;place-items:center;width:34px;height:34px;flex-shrink:0;color:var(--lens-muted);border:1px solid var(--lens-line);border-radius:50%;z-index:1;transition:background .18s}

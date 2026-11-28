@@ -59,7 +59,7 @@ function jump(id:string){emit('jump',id,{country:props.noc,year:id==='country-jo
 
 <template>
  <section id="map-country-lens" class="map-country-lens" role="dialog" aria-modal="false" aria-labelledby="map-lens-title" :aria-busy="busy" :data-country="noc">
-  <header class="map-lens-header"><div><p class="map-lens-kicker">COUNTRY NOTES / 国家观察窗</p><h4 id="map-lens-title">{{name}}<span>{{noc}}</span></h4></div><button type="button" class="map-lens-close" aria-label="关闭国家观察窗" @click="emit('close')"><X :size="18"/></button></header>
+  <header class="map-lens-header"><div><h4 id="map-lens-title">{{name}}<span>{{noc}}</span></h4></div><button type="button" class="map-lens-close" aria-label="关闭国家观察窗" @click="emit('close')"><X :size="18"/></button></header>
   <div v-if="busy" class="map-lens-loading" role="status"><span></span>正在展开{{name}}的奥运档案…</div>
   <div v-else-if="failure" class="map-lens-empty" role="alert"><p>{{failure}}</p><button class="map-lens-link" @click="retry++"><RefreshCw :size="13"/>重新读取</button></div>
   <template v-else-if="data">

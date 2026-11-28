@@ -66,7 +66,7 @@ const option=computed(()=>{
 <template>
  <section :id="overview?'country-overview':'country-record-trajectories'" ref="root" class="country-record-trajectories" :class="overview?'chapter-overview':'atlas-module'">
   <div v-if="overview" class="chapter-overview-heading"><h3>八支代表团的逐届轨迹</h3></div>
-  <div v-else class="atlas-module-heading"><div><p class="eyebrow">B / 从课程数据看国家兴衰</p><h3>八条轨迹，先用同一个分母比较。</h3></div><p>每条曲线可直接从课程CSV复算。成员获奖记录占当届总量的比例，用来区分“记录增加”与“份额提高”。</p></div>
+  <div v-else class="atlas-module-heading"><div><h3>八条轨迹，先用同一个分母比较。</h3></div><p>每条曲线可直接从课程CSV复算。成员获奖记录占当届总量的比例，用来区分“记录增加”与“份额提高”。</p></div>
   <div class="section-controls"><div class="segmented" role="group" aria-label="八国轨迹时间范围"><button :class="{selected:since===1896}" :aria-pressed="since===1896" @click="since=1896">完整历史</button><button :class="{selected:since===1948}" :aria-pressed="since===1948" @click="since=1948">1948年以来</button></div></div>
   <Chart :compact="overview" :option="option" :height="height" :label="since+'—2024 八支代表团轨迹 · 课程获奖记录份额'" interaction="沿年份轴悬浮对比同届八支代表团；点击数据点联动代表团与届次；右上角可放大或导出" source="课程CSV直接聚合 · 排除1906 · 历史NOC独立，不合并两德或苏联继承队" @ready="enableYearAxisHover" @select="p=>{if(p.data?.noc)emit('pick',{country:p.data.noc,year:p.data.year})}"/>
  </section>

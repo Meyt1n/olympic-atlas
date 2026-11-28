@@ -12,7 +12,7 @@ const activePoint = computed(() => props.story.points[selected.value])
 <template>
   <article class="athlete-route" aria-labelledby="athlete-route-title">
     <div>
-      <p class="eyebrow">首奖之路 / ATHLETE ROUTE</p>
+      <p class="eyebrow">首奖之路</p>
       <h4 id="athlete-route-title">{{ story.name }} <small>{{ story.latin }}</small></h4>
       <p>{{ story.result }}</p>
       <div class="route-picks" role="group" aria-label="训练路线站点">

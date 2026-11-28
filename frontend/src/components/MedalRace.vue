@@ -75,7 +75,7 @@ onBeforeUnmount(()=>{stop();request?.abort();observer?.disconnect();cancelAnimat
 <template>
  <section id="medal-race" class="atlas-module medal-race" aria-labelledby="race-title" :data-race-year="currentYear" :data-race-mode="mode">
   <div class="atlas-module-heading">
-   <div><p class="eyebrow">CENTURY IN MOTION / 百年追逐</p><h3 id="race-title">三十届奖牌榜，百年追逐。</h3></div>
+   <div><h3 id="race-title">三十届奖牌榜，百年追逐。</h3></div>
   </div>
   <p v-if="busy" class="small-note" role="status">正在读取百年奖牌序列…</p>
   <div v-else-if="failure" class="empty-state" role="alert">暂时无法读取奖牌序列。<button class="outline-button" @click="load">重试</button></div>

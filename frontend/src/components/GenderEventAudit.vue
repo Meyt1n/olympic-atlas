@@ -24,7 +24,7 @@ watch([query,code],async()=>{await nextTick();register.value?.scrollToStart()})
 
 <template>
  <section id="gender-event-audit" class="research-addition gender-event-audit" aria-labelledby="gender-event-audit-title">
-  <div class="atlas-module-heading"><div><p class="eyebrow">C / THE EVENT REGISTER</p><h3 id="gender-event-audit-title">同一个小项，为什么会有不同分类？</h3></div></div>
+  <div class="atlas-module-heading"><div><h3 id="gender-event-audit-title">同一个小项，为什么会有不同分类？</h3></div></div>
   <p v-if="error" role="alert" class="api-error">{{error}} <button @click="load">重试</button></p><p v-else-if="!data" role="status" class="small-note">正在读取逐项核验…</p>
   <template v-else>
    <div class="audit-comparison"><div><small>政府结果表 · 逐项去重</small><p><template v-for="(label,key) in labels" :key="key"><b>{{data.resultCounts[key]}}</b>{{label}} </template></p></div><span aria-hidden="true">↔</span><div><small>IOC逐项赛程方案 · 栏位对照</small><p><b>{{data.programmeCounts.M}}</b>男子 <b>{{data.programmeCounts.W}}</b>女子 <b>{{data.programmeCounts.MX}}</b>混合／开放</p></div></div>
@@ -32,7 +32,7 @@ watch([query,code],async()=>{await nextTick();register.value?.scrollToStart()})
    <details class="method-details audit-details"><summary>查阅329个小项的分类与来源</summary>
     <div class="section-controls"><label class="control-group">结果表原分类<select v-model="code" aria-label="小项核验分类"><option value="all">全部小项 · 329</option><option v-for="(label,key) in labels" :key="key" :value="key">{{label}} · {{data.resultCounts[key]}}</option></select></label><label class="control-group">搜索项目或小项<input v-model="query" type="search" aria-label="搜索核验小项" placeholder="如 Equestrian / Team"/></label><a class="outline-button" href="/api/paris-programme-audit.csv" download>下载329项核验 CSV ↓</a></div>
     <div class="audit-category-strip" aria-label="巴黎小项结果分类总览"><button v-for="(label,key) in labels" :key="key" type="button" :data-code="key" :aria-pressed="code===key" @click="code=key"><span>{{key}}</span><strong>{{label}}</strong><b>{{data.resultCounts[key]}}</b><small>项</small></button></div>
-    <AtlasTable ref="register" class="programme-register" title="巴黎小项分类核验" kicker="PARIS 2024 / EVENT REGISTER" :meta="matching.length+' 个小项'" :min-width="980" art-src="/media/chart-emblems/programme.webp" hide-footer>
+    <AtlasTable ref="register" class="programme-register" title="巴黎小项分类核验" :meta="matching.length+' 个小项'" :min-width="980" art-src="/media/chart-emblems/programme.webp" hide-footer>
      <table><thead><tr><th>项目 / 小项</th><th>赛果分类</th><th>IOC赛程栏位</th><th>参赛资格</th><th>来源</th></tr></thead><tbody>
       <tr v-for="event in matching" :key="event.id" :data-code="event.resultCode">
        <td class="table-key"><span class="audit-discipline">{{disciplineNames[event.discipline]??event.discipline}}</span><strong class="audit-event-title">{{eventNames[event.event]??event.event}}</strong><small class="audit-event-label">{{event.discipline}} · {{event.event}}</small></td>

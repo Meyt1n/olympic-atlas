@@ -51,7 +51,7 @@ const cname=(noc:string)=>nameOf(props.d,noc)
 <template>
   <section id="forecast-lens" class="atlas-module forecast-lens" aria-labelledby="forecast-title">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">探索性附录 / HISTORICAL BASELINE</p><h3 id="forecast-title">历史外推，能超过最简单的基线吗？</h3></div>
+      <div><p class="eyebrow">探索性附录</p><h3 id="forecast-title">历史外推，能超过最简单的基线吗？</h3></div>
     </div>
     <div v-if="!forecast" class="empty-state">当前快照未包含预测结果。</div>
     <template v-else>
@@ -88,7 +88,7 @@ const cname=(noc:string)=>nameOf(props.d,noc)
       </div>
       <section class="data-details" aria-labelledby="forecast-table-title">
         <h4 id="forecast-table-title" class="exploration-heading">前八名预测明细</h4>
-        <AtlasTable title="历史外推 · 基线与经验区间" kicker="OUTLOOK / EXPLORATORY" meta="枚 · 前8队" :min-width="800"><table role="table" class="table-fixed">
+        <AtlasTable title="历史外推 · 基线与经验区间" meta="枚 · 前8队" :min-width="800"><table role="table" class="table-fixed">
           <thead><tr><th>代表团</th><th data-numeric>2024实际 / 枚</th><th data-numeric>基线 / 枚</th><th data-numeric>2028预测 / 枚</th><th data-numeric>80%中央经验范围 / 枚</th><th>备注</th></tr></thead>
           <tbody><tr v-for="r in rowsTop" :key="r.noc">
             <td class="table-key">{{cname(r.noc)}} <small>{{r.noc}}</small></td><td data-numeric>{{r.total2024}}</td><td data-numeric>{{r.baseline}}</td><td data-numeric class="table-key">{{r.prediction}}</td><td data-numeric class="table-interval">{{r.lo10}} – {{r.hi90}}</td>

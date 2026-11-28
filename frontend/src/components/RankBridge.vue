@@ -104,7 +104,7 @@ function inspect(){
 <template>
   <section id="rank-bridge" class="atlas-module rank-bridge" aria-labelledby="rank-bridge-title">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">S2 / CHANGE THE UNIT</p><h3 id="rank-bridge-title">荷兰的名次为何随口径改变？</h3></div>
+      <div><h3 id="rank-bridge-title">荷兰的名次为何随口径改变？</h3></div>
       <p>巴黎2024，荷兰有67条成员金牌记录，按此口径列第3；改数金牌枚数，15枚列第6。连接同一代表团在两种口径下的位置，再按项目查看差异。</p>
     </div>
     <div class="section-controls supplement-controls">
@@ -123,7 +123,7 @@ function inspect(){
       <div class="bridge-workbench">
         <Chart reading="固定巴黎 2024。斜线连接同一代表团在两种统计口径下的排名，位置越靠上名次越高，橙线为当前选中队伍。" interaction="点击连线或下拉框选择代表团，展开下方项目明细" :option="bridgePlot" label="同一代表团在两种口径下的名次位移" :height="280" source="任一口径前八名及当前所选队伍 · 各按所选数量降序，同值共享名次，零值无名次" @select="pickLine"/>
         <div v-if="pair" class="bridge-readout">
-          <p class="eyebrow">PARIS / {{pair.record.noc}}</p>
+          
           <h4>{{cname(pair.record.noc)}}</h4>
           <div class="bridge-numbers" aria-live="polite">
             <div><strong>{{pair.record[metric]}}<small>条</small></strong><span>{{rankText(pair.record.rank)}}</span></div>

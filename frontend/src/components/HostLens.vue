@@ -40,7 +40,7 @@ function pick(point:{dataIndex:number}){
 <template>
   <section id="host-lens" class="atlas-module" aria-labelledby="host-lens-title">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">S1 / BEFORE AND AFTER</p><h3 id="host-lens-title">主办那年，峰值在哪里？</h3></div>
+      <div><h3 id="host-lens-title">主办那年，峰值在哪里？</h3></div>
     </div>
     <div class="section-controls supplement-controls host-controls">
       <label class="control-group">主办案例<select v-model.number="selected" aria-label="主办对照案例"><option v-for="row in data.hosts" :key="row.year" :value="row.year">{{row.year}} · {{names[row.noc]??row.noc}}</option></select></label>

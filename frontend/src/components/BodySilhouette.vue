@@ -154,7 +154,7 @@ const callouts=computed(()=>{
      >
       <title>{{tileDescription(tile)}}</title>
      </path>
-     <text class="body-archive-caption" x="511.5" y="1034" text-anchor="middle" pointer-events="none">早期历史停办项目 · XV ARCHIVE</text>
+     <text class="body-archive-caption" x="511.5" y="1034" text-anchor="middle" pointer-events="none">早期历史停办项目</text>
     </g>
 
     <!-- 38 Modern Olympic sports mapped to sculpted Vitruvian anatomical muscles -->

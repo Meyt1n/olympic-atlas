@@ -41,7 +41,7 @@ const hoveredPodium=ref<number>(0)
 <template>
   <section id="efficiency-lens" class="atlas-module efficiency-lens" aria-labelledby="efficiency-title">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">SMALL DELEGATIONS / 小队伍的记录构成</p><h3 id="efficiency-title">36条参赛记录，对应多少条获奖记录？</h3></div>
+      <div><h3 id="efficiency-title">36条参赛记录，对应多少条获奖记录？</h3></div>
       <p>同看参赛记录与获奖记录，比较各队记录构成。两轴均以「条」计数，团体成员分别计入；比例较高不等于奖牌更多，也不能直接解释为训练或投入效率。</p>
     </div>
     <div v-if="!scatter.length" class="empty-state">当前快照未包含参赛与获奖记录对照。</div>
@@ -50,7 +50,7 @@ const hoveredPodium=ref<number>(0)
         <div>
           <p class="eyebrow">2024 巴黎 / 获奖记录占比</p>
           <h3>朝鲜参赛记录中，约44%有获奖标记。</h3>
-          <AtlasTable title="小代表团 · 记录构成" kicker="PARIS / RECORD SHARE" meta="2024 · 条 / %" :min-width="440" compact><table role="table" class="efficiency-table">
+          <AtlasTable title="小代表团 · 记录构成" meta="2024 · 条 / %" :min-width="440" compact><table role="table" class="efficiency-table">
             <thead><tr><th>代表团</th><th data-numeric>参赛记录</th><th data-numeric>获奖记录</th><th data-numeric>获奖占比</th></tr></thead>
             <tbody>
               <tr v-for="r in ranked" :key="r.noc"><td class="table-key">{{cname(r.noc)}} <small>{{r.noc}}</small></td><td data-numeric>{{num(r.rows)}}</td><td data-numeric>{{num(r.medalRows)}}</td><td data-numeric><span class="table-meter"><b>{{pct(r.rate)}}</b><span class="table-meter-track" aria-hidden="true"><i :style="{width:r.rate*100+'%'}"></i></span></span></td></tr>

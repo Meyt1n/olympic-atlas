@@ -3,9 +3,9 @@ import {computed,nextTick,onBeforeUnmount,onMounted,onUpdated,ref,useId} from 'v
 import {ArrowLeft,ArrowRight,LocateFixed} from 'lucide-vue-next'
 
 withDefaults(defineProps<{
- title:string;kicker?:string;meta?:string;note?:string;minWidth?:number;activeRow?:number|string
+ title:string;meta?:string;note?:string;minWidth?:number;activeRow?:number|string
  layout?:'scroll'|'stack';compact?:boolean;art?:boolean;artSrc?:string;hideFooter?:boolean
-}>(),{kicker:'DATA INDEX',meta:'',note:'',minWidth:640,layout:'scroll',compact:false,art:false,artSrc:'',hideFooter:false})
+}>(),{meta:'',note:'',minWidth:640,layout:'scroll',compact:false,art:false,artSrc:'',hideFooter:false})
 const id=useId(),viewport=ref<HTMLElement>(),frame=ref<HTMLElement>()
 const overflow=ref(false),verticalOverflow=ref(false),atStart=ref(true),atEnd=ref(true),visible=ref(false)
 const controls=computed(()=>overflow.value)
@@ -54,7 +54,7 @@ defineExpose({scrollToStart:()=>viewport.value?.scrollTo({top:0,left:0,behavior:
 <template>
  <section ref="frame" class="atlas-table" :class="{'atlas-table--stack':layout==='stack','atlas-table--compact':compact,'atlas-table--art':art,'is-overflowing':overflow,'is-at-start':atStart,'is-at-end':atEnd,'is-visible':visible}" :style="{'--atlas-table-width':minWidth+'px'}" :aria-labelledby="id+'-title'">
   <div class="atlas-table-heading">
-   <div><span class="atlas-table-kicker">{{kicker}}</span><h4 :id="id+'-title'">{{title}}</h4></div>
+   <div><h4 :id="id+'-title'">{{title}}</h4></div>
    <div v-if="meta||activeRow!==undefined" class="atlas-table-meta"><span v-if="meta">{{meta}}</span><button v-if="activeRow!==undefined" type="button" class="atlas-table-locate" :aria-controls="id+'-viewport'" @click="locate"><LocateFixed :size="12"/>定位{{activeRow}}</button></div>
    <img v-if="art||artSrc" class="atlas-table-art" :src="artSrc||'/media/ledger/olympic-engraving-v1.webp'" alt="" aria-hidden="true" loading="lazy" decoding="async" :width="artSrc?320:1120" :height="artSrc?320:560"/>
   </div>

@@ -72,7 +72,7 @@ function selectTeam(noc:string){
 <template>
   <section id="medal-ledger" class="atlas-module medal-ledger" aria-labelledby="medal-ledger-title">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">A / MEDAL LEDGER</p><h3 id="medal-ledger-title">百年奖牌簿</h3></div>
+      <div><h3 id="medal-ledger-title">百年奖牌簿</h3></div>
     </div>
     <div class="section-controls supplement-controls">
       <div class="ledger-filter-controls">
@@ -95,7 +95,7 @@ function selectTeam(noc:string){
       <div class="ledger-sheet" :aria-busy="busy" :data-metric="ledger.metric">
         <div class="ledger-sheet-heading">
           <svg class="ledger-traces" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true"><path d="M-30 158 C180 195 344 9 630 60 S1015 190 1240 63"/><path d="M-30 172 C210 190 350 24 635 72 S1000 200 1240 82"/><path class="ledger-trace-moving" d="M-30 158 C180 195 344 9 630 60 S1015 190 1240 63"/></svg>
-          <div class="ledger-edition"><span class="ledger-kicker">OLYMPIC ARCHIVE / MEDAL INDEX</span><h4>{{ledger.scope==='cumulative'?'1896—'+ledger.year:ledger.year+' 届'}}<span>{{ledger.scope==='cumulative'?'历史累计':'当届榜单'}}</span></h4><p class="ledger-intro">一页奖牌簿，读一段奥运史。</p></div>
+          <div class="ledger-edition"><h4>{{ledger.scope==='cumulative'?'1896—'+ledger.year:ledger.year+' 届'}}<span>{{ledger.scope==='cumulative'?'历史累计':'当届榜单'}}</span></h4><p class="ledger-intro">一页奖牌簿，读一段奥运史。</p></div>
           <figure class="ledger-art"><img src="/media/ledger/olympic-engraving-v1.webp" alt="铁饼、跑步与游泳运动员的奥运主题线刻版画" loading="lazy" decoding="async" width="1120" height="560"/></figure>
           <div class="ledger-reading"><span class="ledger-unit">{{ledger.basis==='medals'?'颁发奖牌':'成员获奖记录'}} / {{unit}}</span><p>条长对应{{measure}}<span v-if="ledger.metric==='total'"> · 三色展示金银铜构成</span><span v-if="busy" class="ledger-updating" role="status"> · 正在更新</span></p></div>
         </div>
@@ -103,7 +103,7 @@ function selectTeam(noc:string){
           <table role="table">
             <caption class="ledger-sr-only">{{ledger.scope==='cumulative'?'1896—'+ledger.year:ledger.year+' 届'}} · {{ledger.basis==='medals'?'颁发奖牌':'成员获奖记录'}} / {{unit}}，按{{measure}}排序，同值共享名次</caption>
             <colgroup><col class="ledger-col-rank"/><col class="ledger-col-team"/><col v-for="kind in medalKinds" :key="kind.key" class="ledger-col-medal"/><col class="ledger-col-total"/></colgroup>
-            <thead role="rowgroup"><tr role="row"><th scope="col">名次</th><th scope="col">代表团<span class="ledger-column-note">点击名称选择</span></th><th v-for="kind in medalKinds" :key="kind.key" scope="col"><span class="ledger-column-kind" :class="'is-'+kind.key"><span class="ledger-column-roman" aria-hidden="true">{{kind.key}}</span>{{kind.label}}</span></th><th scope="col">合计<span class="ledger-column-unit"> / {{unit}}</span></th></tr></thead>
+            <thead role="rowgroup"><tr role="row"><th scope="col">名次</th><th scope="col">代表团<span class="ledger-column-note">点击名称选择</span></th><th v-for="kind in medalKinds" :key="kind.key" scope="col"><span class="ledger-column-kind" :class="'is-'+kind.key">{{kind.label}}</span></th><th scope="col">合计<span class="ledger-column-unit"> / {{unit}}</span></th></tr></thead>
             <tbody :key="[ledger.scope,ledger.year,ledger.basis,ledger.metric,query].join('-')" role="rowgroup">
               <tr v-for="(row,index) in filtered" :key="row.noc" role="row" :data-noc="row.noc" :data-rank="row.rank" :style="{'--ledger-row-index':Math.min(index,7)}" :class="{'ledger-current':country===row.noc,'ledger-leading':row.rank!==null&&row.rank<=3}">
                 <td class="ledger-rank-cell" role="cell"><span class="ledger-rank" :data-place="row.rank">{{row.rank??'—'}}</span></td>

@@ -39,7 +39,7 @@ const chart=computed(()=>{
 
 <template>
  <section id="medal-growth" class="research-addition medal-growth" aria-labelledby="medal-growth-title">
-  <div class="atlas-module-heading"><div><p class="eyebrow">A / GROWTH AND SHARE</p><h3 id="medal-growth-title">增牌，来自更大的奖池，还是更高的份额？</h3></div></div>
+  <div class="atlas-module-heading"><div><h3 id="medal-growth-title">增牌，来自更大的奖池，还是更高的份额？</h3></div></div>
   <div class="growth-presets" aria-label="选择增牌案例"><button class="outline-button" @click="preset('CHN',2000,2024)">中国 · 长期增长</button><button class="outline-button" @click="preset('FRA',2020,2024)">法国 · 奖池缩小仍增牌</button><button class="outline-button" @click="preset('CHN',2020,2024)">中国 · 小增量的两股变化</button></div>
   <div class="section-controls"><label class="control-group">代表团<select v-model="country" aria-label="增量分解代表团" @change="emit('pick',{country})"><option v-for="[code,name] in countries" :key="code" :value="code">{{name}} · {{code}}</option></select></label><label class="control-group">起始届次<select :value="start" aria-label="增量分解起始届次" @change="changeYear('start',Number(($event.target as HTMLSelectElement).value))"><option v-for="year in years.slice(0,-1)" :key="year">{{year}}</option></select></label><label class="control-group">结束届次<select :value="end" aria-label="增量分解结束届次" @change="changeYear('end',Number(($event.target as HTMLSelectElement).value))"><option v-for="year in years.slice(1)" :key="year">{{year}}</option></select></label></div>
   <p v-if="loading" role="status" class="small-note">正在分解两届变化…</p><p v-else-if="error" role="alert" class="api-error">{{error}} <button @click="load">重试</button></p>

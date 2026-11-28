@@ -11,9 +11,9 @@ const props=defineProps<{data:EditionData;year:number;mode:'supply'|'women'|'pro
 const emit=defineEmits<{pick:[selection:Selection];jump:[id:string]}>()
 const current=computed(()=>props.data.editions.find(row=>row.year===props.year)!)
 const headings={
-  supply:{id:'award-supply',kicker:'A / PODIUMS AND SHARE',title:'领奖台变多之后',intro:'正式小项、实际颁发、获奖队伍和头部份额，放在同一条夏奥时间线上。'},
-  women:{id:'women-opportunities',kicker:'C / ACCESS TO THE GAMES',title:'多少人来了，又有多少小项可比？',intro:''},
-  programme:{id:'programme-lens',kicker:'D / PROGRAMME AND LABELS',title:'赛程的尺度，字段的尺度',intro:''},
+  supply:{id:'award-supply',title:'领奖台变多之后',intro:'正式小项、实际颁发、获奖队伍和头部份额，放在同一条夏奥时间线上。'},
+  women:{id:'women-opportunities',title:'多少人来了，又有多少小项可比？',intro:''},
+  programme:{id:'programme-lens',title:'赛程的尺度，字段的尺度',intro:''},
 }
 const heading=computed(()=>headings[props.mode])
 const seriesYears=computed(()=>props.data.editions.map(row=>String(row.year)))
@@ -63,7 +63,7 @@ function select(point:{name?:string}){
 <template>
   <section :id="heading.id" class="atlas-module" :aria-labelledby="heading.id+'-title'">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">{{heading.kicker}}</p><h3 :id="heading.id+'-title'">{{heading.title}}</h3></div>
+      <div><h3 :id="heading.id+'-title'">{{heading.title}}</h3></div>
     </div>
     <div class="section-controls supplement-controls">
       <label class="control-group">观察届次<select :value="year" :aria-label="heading.title+'届次'" @change="emit('pick',{year:Number(($event.target as HTMLSelectElement).value)})"><option v-for="row in data.editions" :key="row.year" :value="row.year">{{row.year}}</option></select></label>

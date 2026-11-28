@@ -61,7 +61,7 @@ const cname=(noc:string)=>nameOf(props.d,noc)
 <template>
   <section id="age-lens" class="atlas-module age-lens" aria-labelledby="age-title">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">ATHLETE AGES / 年龄画像</p><h3 id="age-title">百年领奖台的年龄曲线</h3></div>
+      <div><h3 id="age-title">百年领奖台的年龄曲线</h3></div>
       <p>接入1896–2016公开历史数据集中的夏奥获奖记录，观察年龄中位数与四分位分布。年龄字段不在赛题CSV内，两份数据未作行级合并。</p>
     </div>
     <div v-if="!dem" class="empty-state">
@@ -78,11 +78,11 @@ const cname=(noc:string)=>nameOf(props.d,noc)
       <div class="age-facts">
         <div>
           <span class="eyebrow">最年轻的获奖记录</span>
-          <AtlasTable title="最年轻的获奖记录" kicker="AGES / YOUNGEST" meta="外部历史快照" :min-width="330" layout="stack" compact><table role="table"><thead><tr><th data-numeric>年龄 / 岁</th><th>姓名</th><th>代表团</th></tr></thead><tbody><tr v-for="r in extremes.youngest" :key="'y'+r.name+r.event"><td data-label="年龄 / 岁" data-numeric>{{r.age}}</td><td data-label="姓名" class="table-key table-text">{{r.name}}</td><td data-label="代表团">{{cname(r.noc)}}</td></tr></tbody></table></AtlasTable>
+          <AtlasTable title="最年轻的获奖记录" meta="外部历史快照" :min-width="330" layout="stack" compact><table role="table"><thead><tr><th data-numeric>年龄 / 岁</th><th>姓名</th><th>代表团</th></tr></thead><tbody><tr v-for="r in extremes.youngest" :key="'y'+r.name+r.event"><td data-label="年龄 / 岁" data-numeric>{{r.age}}</td><td data-label="姓名" class="table-key table-text">{{r.name}}</td><td data-label="代表团">{{cname(r.noc)}}</td></tr></tbody></table></AtlasTable>
         </div>
         <div>
           <span class="eyebrow">最年长的获奖记录</span>
-          <AtlasTable title="最年长的获奖记录" kicker="AGES / OLDEST" meta="外部历史快照" :min-width="330" layout="stack" compact><table role="table"><thead><tr><th data-numeric>年龄 / 岁</th><th>姓名</th><th>代表团</th></tr></thead><tbody><tr v-for="r in extremes.oldest" :key="'o'+r.name+r.event"><td data-label="年龄 / 岁" data-numeric>{{r.age}}</td><td data-label="姓名" class="table-key table-text">{{r.name}}</td><td data-label="代表团">{{cname(r.noc)}}</td></tr></tbody></table></AtlasTable>
+          <AtlasTable title="最年长的获奖记录" meta="外部历史快照" :min-width="330" layout="stack" compact><table role="table"><thead><tr><th data-numeric>年龄 / 岁</th><th>姓名</th><th>代表团</th></tr></thead><tbody><tr v-for="r in extremes.oldest" :key="'o'+r.name+r.event"><td data-label="年龄 / 岁" data-numeric>{{r.age}}</td><td data-label="姓名" class="table-key table-text">{{r.name}}</td><td data-label="代表团">{{cname(r.noc)}}</td></tr></tbody></table></AtlasTable>
         </div>
         <p class="small-note">{{insight}} 姓名沿用该数据集原文；团体成员行让集体项目在分布中权重更大，读数时先看单位。</p>
       </div>

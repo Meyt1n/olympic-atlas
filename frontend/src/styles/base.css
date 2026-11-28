@@ -29,8 +29,8 @@ code, pre, kbd, samp { font-family: var(--f-mono); font-size: 0.92em; }
 .skip-link:focus { top: var(--s3); }
 
 /* ── 字体角色 ─────────────────────────────────────────── */
-.eyebrow, .kicker {
-  font: 500 var(--t-micro)/1.5 var(--f-mono); letter-spacing: var(--kicker-track); text-transform: uppercase; color: var(--mute);
+.eyebrow, .kicker {   /* 只剩功能性的中文标签（年份城市、缺席支数……），不再是装饰性的英文眉题 */
+  font: 500 var(--t-small)/1.5 var(--f-ui); letter-spacing: 0.04em; color: var(--mute);
 }
 .display { font-family: var(--f-display); font-weight: var(--w-display); letter-spacing: var(--tr-display); line-height: var(--lh-display); text-wrap: balance; }
 .num { font-family: var(--f-num); font-weight: var(--w-num); font-variant-numeric: lining-nums tabular-nums; letter-spacing: var(--tr-num); line-height: 0.92; }

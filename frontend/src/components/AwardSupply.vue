@@ -34,7 +34,7 @@ const chart=computed(()=>{
 </script>
 <template>
  <section id="award-rules" class="award-rules" aria-labelledby="award-rules-title">
-  <div class="atlas-module-heading"><div><p class="eyebrow">Q6 / HOW PODIUMS ADD UP</p><h3 id="award-rules-title">329 个小项，为何颁出 1,044 枚奖牌？</h3></div></div>
+  <div class="atlas-module-heading"><div><h3 id="award-rules-title">329 个小项，为何颁出 1,044 枚奖牌？</h3></div></div>
   <p v-if="failure" class="api-error" role="alert">{{failure}} <button @click="load">重试</button></p>
   <p v-else-if="!data" role="status" class="small-note">正在核对小项领奖台…</p>
   <template v-else>

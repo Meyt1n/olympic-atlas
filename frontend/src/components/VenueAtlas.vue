@@ -14,7 +14,7 @@ const story = computed(() => props.cases.find(item => item.year === selected.val
 <template>
   <section id="venue-atlas" class="atlas-module venue-atlas" aria-labelledby="venue-title">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">主办地与赛场 / WHERE THE GAMES HAPPENED</p><h3 id="venue-title">同一届奥运，另一座赛场。</h3></div>
+      <div><h3 id="venue-title">同一届奥运，另一座赛场。</h3></div>
     </div>
     <div class="route-picks" role="group" aria-label="选择跨城赛场案例">
       <button v-for="item in cases" :key="item.year" :aria-pressed="selected === item.year"

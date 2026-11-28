@@ -36,7 +36,7 @@ const option=computed(()=>{
 <template>
   <section id="geopolitics-lens" class="atlas-module geopolitics-lens" aria-labelledby="geo-title">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">GEO SHIFTS / 地缘的投影</p><h3 id="geo-title">两次抵制，奖牌版图上的断层。</h3></div>
+      <div><h3 id="geo-title">两次抵制，奖牌版图上的断层。</h3></div>
     </div>
     <div v-if="!boycotts.length" class="empty-state">当前快照没有地缘数据。</div>
     <template v-else>
@@ -49,7 +49,7 @@ const option=computed(()=>{
       </div>
       <div v-if="merge" class="analysis-split merge-block">
         <div>
-          <p class="eyebrow">假设的镜子 / MERGE TEST</p>
+          <p class="eyebrow">假设的镜子</p>
           <h3>把苏联一脉全部合并，也追不上美国。</h3>
           <p>将 URS＋EUN＋RUS＋ROC 的 {{num(merge.sovietLineRecords)}} 行获奖记录全部加总，只有美国 {{num(merge.usaRecords)}} 行的 {{(merge.sovietLineRecords/merge.usaRecords*100).toFixed(0)}}%。冷战叙事里"苏联与美国势均力敌"的直觉，在百年累计口径下并不成立——势均力敌的是 1952–1988 的特定窗口，不是整部奥运史。</p>
         </div>

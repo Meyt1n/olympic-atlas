@@ -32,7 +32,7 @@ function selectGender(value: 'men'|'women') {
 <template>
   <section id="sport-programme" class="atlas-module sport-programme" aria-labelledby="sport-programme-title">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">赛程微调与重返 / PROGRAMME NOTES</p><h3 id="sport-programme-title">赛场菜单的重写：缩编与回归</h3></div>
+      <div><h3 id="sport-programme-title">赛场菜单的重写：缩编与回归</h3></div>
       <div class="route-picks" role="group" aria-label="选择项目变迁案例">
         <button :aria-pressed="!isCricket" @click="emit('pick', 'Weightlifting')">举重级别演变</button>
         <button :aria-pressed="isCricket" @click="emit('pick', 'Cricket')">板球百年回归</button>

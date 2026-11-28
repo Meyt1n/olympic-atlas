@@ -43,7 +43,7 @@ onMounted(load)
 <template>
   <section class="athletics-details atlas-module" aria-labelledby="athletics-details-title">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">色块之下 / ATHLETICS · PARIS 2024</p><h4 id="athletics-details-title">田径赛场的跑、跳、投、全能</h4></div>
+      <div><h4 id="athletics-details-title">田径赛场的跑、跳、投、全能</h4></div>
       <p>田径涵盖场地跑、公路跑与竞走、跳跃、投掷及全能五类。点击类别，对比两队在具体小项上的奖牌分布。</p>
     </div>
     <p v-if="error" class="empty-state" role="alert">未能读取小项。 <button class="outline-button" @click="load">重试</button></p>
@@ -65,7 +65,7 @@ onMounted(load)
           </span>
         </button>
       </div>
-      <AtlasTable class="athletics-event-table" v-if="visible.length" title="田径小项 · 奖牌明细" kicker="PARIS / ATHLETICS" :meta="visible.length+'枚 · 当前两队'" :min-width="640" layout="stack" note="接力按队伍计一枚，类别是阅读分组。">
+      <AtlasTable class="athletics-event-table" v-if="visible.length" title="田径小项 · 奖牌明细" :meta="visible.length+'枚 · 当前两队'" :min-width="640" layout="stack" note="接力按队伍计一枚，类别是阅读分组。">
         <table role="table">
           <thead><tr><th>小项</th><th>代表团</th><th>奖牌</th><th>获奖运动员或队伍</th></tr></thead>
           <tbody>

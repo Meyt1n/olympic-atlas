@@ -219,7 +219,7 @@ function inspect() {
 <template>
   <section id="country-journeys" class="atlas-module country-journeys" aria-labelledby="journey-title" :aria-busy="busy">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">一队一条时间轴 / ROAD TO THE PODIUM</p><h3 id="journey-title">从奥运首秀，到首登领奖台。</h3></div>
+      <div><h3 id="journey-title">从奥运首秀，到首登领奖台。</h3></div>
       <p>沿着三十届夏奥时间线，观察各代表团何时首次亮相、历经几届夺得首牌，以及突破之后的长期走势。</p>
     </div>
     <p v-if="busy" class="small-note" role="status">正在读取代表团奥运时间轴…</p>
@@ -271,7 +271,7 @@ function inspect() {
           <p>参赛状态综合赛题CSV与历史奖牌表核定，奖牌数统一用「枚」（团体按小项结果计一枚）。1956年合并墨尔本与斯德哥尔摩，东京沿用届次年份2020。</p>
           <p>缺少参赛证据时留空，有参赛证据且未获奖时记0。</p>
           <p class="story-links"><a :href="data.sources.historical" target="_blank" rel="noreferrer">历史奖牌表 <ArrowUpRight :size="12"/></a><a :href="data.sources.paris" target="_blank" rel="noreferrer">巴黎政府结果 <ArrowUpRight :size="12"/></a></p>
-          <AtlasTable :title="team.name+' · 逐届奖牌账本'" kicker="JOURNEY / EDITION INDEX" meta="奖牌 / 枚 · 实际举办届次" :active-row="year" :min-width="570" note="圆点标首秀、菱形标首奖；「—」为未见参赛证据，0为参赛无奖。">
+          <AtlasTable :title="team.name+' · 逐届奖牌账本'" meta="奖牌 / 枚 · 实际举办届次" :active-row="year" :min-width="570" note="圆点标首秀、菱形标首奖；「—」为未见参赛证据，0为参赛无奖。">
             <table role="table">
               <thead><tr><th>届次</th><th>参赛状态</th><th data-numeric data-medal="gold">金</th><th data-numeric data-medal="silver">银</th><th data-numeric data-medal="bronze">铜</th><th data-numeric>共 / 枚</th></tr></thead>
               <tbody><tr v-for="(edition, index) in data.years" :key="edition" :class="{'table-current':edition===year,'table-muted':!team.points[index]}">
@@ -285,7 +285,7 @@ function inspect() {
           </AtlasTable>
         </details>
         <section id="first-medal-followup" class="journey-followup" aria-labelledby="followup-title">
-          <div class="atlas-module-heading"><div><p class="eyebrow">AFTER THE FIRST / 首奖之后</p><h4 id="followup-title">零的突破之后，奖牌能否延续？</h4></div><p>追踪首奖之后的两次实际参赛，跳过未见参赛证据的届次。此处固定统计全部奖牌枚数，区分再次获奖、参赛无奖与观察不足。</p></div>
+          <div class="atlas-module-heading"><div><h4 id="followup-title">零的突破之后，奖牌能否延续？</h4></div><p>追踪首奖之后的两次实际参赛，跳过未见参赛证据的届次。此处固定统计全部奖牌枚数，区分再次获奖、参赛无奖与观察不足。</p></div>
           <div class="route-picks" role="group" aria-label="首奖之后的案例"><button v-for="noc in ['FIJ','KOS','LCA','SMR']" :key="noc" :aria-pressed="country===noc" @click="openJourney(noc,2024)">{{data.teams.find(t=>t.noc===noc)?.name ?? noc}}</button></div>
           <p v-if="!team.firstMedal" class="scope-note">{{team.name}}截至巴黎2024未见夏奥获奖记录，尚不能观察首奖后的延续。</p>
           <template v-else>

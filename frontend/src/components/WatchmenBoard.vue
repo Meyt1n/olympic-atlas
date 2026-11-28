@@ -17,7 +17,7 @@ function attWidth(r:Watchman){return r.attendedInGap/maxGap.value*100}
 <template>
   <section id="watchmen-board" class="atlas-module watchmen-board" aria-labelledby="watchmen-title">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">THE LONG WAIT / 漫长守望</p><h3 id="watchmen-title">跨越世纪的领奖台守望</h3></div>
+      <div><h3 id="watchmen-title">跨越世纪的领奖台守望</h3></div>
       <p>列出历史曾获奖、巴黎2024仍有参赛记录且距上一枚奖牌间隔最久的十二支代表团。按实际举办的空窗届数排序，同时列出期间实际参赛届数；缺席与参赛无奖分别阅读。</p>
     </div>
     <p v-if="!rows.length" class="empty-state">当前快照未包含守望者数据。</p>

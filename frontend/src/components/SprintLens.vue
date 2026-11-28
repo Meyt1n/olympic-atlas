@@ -42,7 +42,7 @@ function pickPoint(point:{data?:{result?:SprintResult}}){
 <template>
   <section id="sprint-lens" class="atlas-module" aria-labelledby="sprint-lens-title">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">EVENT FILE / WOMEN'S 100 M</p><h3 id="sprint-lens-title">女子百米：计时与风速对读</h3></div>
+      <div><h3 id="sprint-lens-title">女子百米：计时与风速对读</h3></div>
     </div>
     <div class="section-controls supplement-controls"><label class="wind-control"><input v-model="withinLimit" type="checkbox"/>仅显示顺风 ≤ {{data.windLimit.toFixed(1)}} m/s 的决赛</label></div>
     <div class="bridge-workbench">

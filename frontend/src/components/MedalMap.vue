@@ -112,7 +112,7 @@ onBeforeUnmount(()=>{observer?.disconnect();cancelAnimationFrame(frame);window.r
 <template>
   <section id="medal-map" ref="root" class="atlas-module" aria-labelledby="medal-map-title">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">PARIS / WHERE THE MEDALS WENT</p><h3 id="medal-map-title">奖牌的地理分布</h3></div>
+      <div><h3 id="medal-map-title">奖牌的地理分布</h3></div>
     </div>
     <div class="section-controls supplement-controls">
       <label class="control-group">巴黎代表团<select :value="active?.noc??''" aria-label="奖牌地图代表团" @change="select(($event.target as HTMLSelectElement).value,$event)">

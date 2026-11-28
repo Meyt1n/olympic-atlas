@@ -44,7 +44,7 @@ const selected=computed(()=>cases.value.find(item=>item.id===active.value)!)
 <template>
   <section id="evidence-trail" class="atlas-module" aria-labelledby="evidence-trail-title">
     <div class="atlas-module-heading">
-      <div><p class="eyebrow">DATA AUDIT / FOLLOW THE ROW</p><h3 id="evidence-trail-title">一条规则怎样改变读图结果？</h3></div>
+      <div><h3 id="evidence-trail-title">一条规则怎样改变读图结果？</h3></div>
     </div>
     <div class="section-controls supplement-controls"><div class="segmented" role="group" aria-label="数据体检证据案例">
       <button v-for="item in cases" :key="item.id" :aria-pressed="item.id===active" :class="{selected:item.id===active}" @click="active=item.id">{{item.title}}</button>

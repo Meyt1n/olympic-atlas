@@ -81,7 +81,7 @@ button svg,a svg{flex-shrink:0}
 /* 复核信息与表格，保持至少 12px 的说明字号。 */
 .atlas-table{background:transparent}
 .atlas-table-heading{padding:18px 20px}.atlas-table-heading:after{opacity:.45}
-.atlas-table-kicker{font-size:12px;color:var(--mute)}
+
 .atlas-table-heading h4{font:500 18px/1.6 var(--ui-font);letter-spacing:0;color:var(--mute)}
 .atlas-table-meta{font-size:12px;color:var(--mute)}
 .atlas-table .atlas-table-scroll table{font-size:13px}
