@@ -26,6 +26,8 @@ fs.mkdirSync(out,{recursive:true});
   await page.waitForFunction(()=>{const panel=document.querySelector('.map-lens-anchor'),card=panel?.firstElementChild;return card&&card.getBoundingClientRect().height>300});
   // 国家内容与地图定位各在一次Vue更新/动画帧中完成，等待真实几何就绪，不依赖固定60ms。
   await page.waitForFunction(noc=>{if(innerWidth<920)return true;const pin=document.querySelector(`[data-map-noc="${noc}"]`)?.getBoundingClientRect(),card=document.querySelector('#map-country-lens')?.getBoundingClientRect(),side=document.querySelector('.map-lens-anchor')?.dataset.side;return !pin||card&&(side==='right'?card.x>=pin.right:card.right<=pin.x)},noc);
+  // 等位置稳定（连续两帧不变）再量：国家内容加载后卡片会长高，锚点要隔一帧才重新定位，抢在这一帧里量会量到「已长高、还没挪位」的瞬态。
+  await page.waitForFunction(()=>new Promise(done=>{const key=()=>{const c=document.querySelector('#map-country-lens')?.getBoundingClientRect();return c?[c.x,c.y,c.width,c.height].map(Math.round).join():''};const a=key();requestAnimationFrame(()=>requestAnimationFrame(()=>done(a!==''&&a===key())))}));
   const data=await page.evaluate(noc=>{
    const stage=document.querySelector('.medal-map-stage').getBoundingClientRect(),card=document.querySelector('#map-country-lens').getBoundingClientRect(),pin=document.querySelector(`[data-map-noc="${noc}"]`)?.getBoundingClientRect();
    return {noc,width:innerWidth,height:innerHeight,side:document.querySelector('.map-lens-anchor').dataset.side,stage:{x:stage.x,y:stage.y,right:stage.right,bottom:stage.bottom},card:{x:card.x,y:card.y,right:card.right,bottom:card.bottom},pin:pin?{x:pin.x,right:pin.right}:null,client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth};
