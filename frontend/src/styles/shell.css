@@ -54,7 +54,7 @@
 .brand { display: flex; align-items: center; gap: 8px; white-space: nowrap; color: var(--fg); }
 .brand-mark { font: 500 46px/1 var(--f-brand); color: var(--brand); letter-spacing: -0.02em; margin-top: -4px; }
 .brand > span:last-child { display: grid; gap: 3px; font: 600 20px/1.1 var(--f-display); letter-spacing: 0.02em; }
-.brand small { font: 600 12px/1 var(--f-brand); letter-spacing: 0.2em; color: var(--mute); text-transform: uppercase; }
+.brand small { font: 600 12px/1 var(--f-brand); letter-spacing: 0.2em; color: color-mix(in srgb, var(--mute) 78%, var(--fg)); text-transform: uppercase; }
 
 .desktop-nav { display: flex; gap: clamp(14px, 2.2vw, 34px); font-size: var(--t-small); }
 .desktop-nav a { position: relative; padding: 6px 0; color: var(--mute); transition: color var(--d2) linear; white-space: nowrap; }
@@ -77,6 +77,15 @@
   .brand small { display: none; }
   .brand-mark { font-size: 40px; }
   .edition-picker > span { display: none; }
+}
+
+/* 320px 级窄屏：品牌 + 届次 + 两个圆形按钮要挤进 280px，收紧间距与字号 */
+@media (max-width: 380px) {
+  .site-header { gap: var(--s3); }
+  .header-actions { gap: var(--s2); }
+  .header-actions .icon-button { width: 36px; height: 36px; }
+  .brand-mark { font-size: 36px; }
+  .brand > span:last-child { font-size: 18px; }
 }
 
 /* 页面工具：一个圆形按钮，展开成一张不透明的小清单 */

@@ -43,6 +43,15 @@ def build():
     # 首页与章节页还有不在 <h1-5> 里的显示文字（导语、章名、数字标签等），也按显示字体取字
     source+=''.join(re.findall(r'class="(?:display|brush|lead|stat-label)[^"]*"[^>]*>(.*?)<',vue,flags=re.S))
     nav=(src/'navigation.ts').read_text(encoding='utf-8')
+    # 页面名、栏目名与章节副题写在 navigation.ts 里，模板里只有 {{插值}}，同样按显示字体取字
+    source+=''.join(re.findall(r"(?:label|sub):'([^']+)'",nav))
+    # 折叠标题（<summary>）与每页都出现的品牌名也用显示字体；另有几处小标题由数据拼出，补上实测漏掉的字
+    source+=''.join(re.findall(r'<summary[^>]*>(.*?)</summary>',vue,flags=re.S))+'奥运观察又见程尺字段除疑似账'
+    # 折叠面板的标题经 label="…" / title="…" 属性传入 <summary>
+    source+=''.join(re.findall(r'(?<![\w-])(?:label|title)="([^"]*)"',vue))   # 不含 aria-label 等无障碍属性
+    # 首页脚本拼出来的显示文字：举办城市（home/data.ts 的 CITY_ZH）与「N 个代表团缺席」「当届」等标注
+    home=(src/'home/data.ts').read_text(encoding='utf-8')
+    source+=''.join(re.findall(r":'([^']+)'",home.split('CITY_ZH',1)[1].split('}',1)[0]))+'个代表团缺席当届条枚第名'
     # 笔触字体很大（158KB 的全集），A+ 只在首页标题与六个章节名上使用
     brush=chars('机会与版图百年奥运'+''.join(re.findall(r"\{id:'[a-z]+',path:'[^']*',anchor:'[a-z]+',label:'([^']+)'",nav)))
     chinese=chars(source)

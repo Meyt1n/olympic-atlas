@@ -8,7 +8,7 @@ const ROOT=path.join(__dirname,'..'),OUT=path.join(ROOT,'artifacts'),temp=path.j
  await page.evaluate(()=>{const overlay=document.createElement('div');overlay.id='demo-caption';Object.assign(overlay.style,{position:'fixed',zIndex:'9999',bottom:'24px',left:'18%',right:'18%',background:'rgba(37,52,81,.96)',color:'#f8f7ed',padding:'15px 28px',borderRadius:'5px',font:'22px/1.6 Microsoft YaHei',textAlign:'center',boxShadow:'0 5px 30px #243b3022',pointerEvents:'none'});document.body.appendChild(overlay)});
  async function cue(text,selector,seconds=7){console.log(text);await page.evaluate(([text,selector])=>{document.getElementById('demo-caption').textContent=text;if(selector){const el=document.querySelector(selector);if(el)window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-128,behavior:'smooth'})}},[text,selector]);await page.waitForTimeout(seconds*1000)}
  await cue('百年奥运：从25万条真实记录，探索机会与版图。','#intro',6);
- await cue('封面与六章各有一张AI主题插画，统计图全部来自真实数据。','.cover-story-art',6);
+ await cue('封面与六章各有一张AI主题插画，统计图全部来自真实数据。','.hm-plate',6);
  await cue('先问数据：0个空值，也不代表每条记录都可信。','#quality',7);
  await page.locator('.quality-list button').filter({hasText:'外部核验发现'}).click();
  await cue('独立政府结果表发现：美国、德国混合接力获奖组在CSV中缺失。','.quality-layout',7);

@@ -11,7 +11,7 @@ const out=path.join(__dirname,'../artifacts/qa/pages');fs.mkdirSync(out,{recursi
  async function settle(){await page.waitForTimeout(180)}
  async function shot(file,selector){await page.locator(selector).evaluate(e=>e.scrollIntoView({block:'start',behavior:'instant'}));await page.waitForTimeout(160);await page.screenshot({path:path.join(out,file+'.png')})}
  await go('/','#intro h1');
- assert.equal(await page.locator('main>.chapter').count(),1);assert.equal(await page.locator('.page-cards>a').count(),6);assert.equal(await page.locator('#body-atlas,#medal-ledger,#forecast-lens').count(),0);
+ assert.equal(await page.locator('main>.home').count(),1);assert.equal(await page.locator('.hm-chapters>a').count(),6);assert.equal(await page.locator('.hm-find').count(),5);assert.equal(await page.locator('#body-atlas,#medal-ledger,#forecast-lens').count(),0);
  await shot('home','#intro');
  await page.locator('.desktop-nav a').filter({hasText:'国家兴衰'}).click();await page.waitForURL(/\/countries/);await page.locator('.body-workbench').waitFor();
  assert.equal(await page.locator('.body-workbench .body-patch').count(),106);assert.equal(await page.locator('#country-journeys').count(),0);
@@ -42,7 +42,7 @@ const out=path.join(__dirname,'../artifacts/qa/pages');fs.mkdirSync(out,{recursi
  await go('/?view=body#body-atlas','.body-workbench');assert.equal(new URL(page.url()).pathname,'/countries');
  await go('/?year=1988&noc=JPN&sport=Judo&bodyCompare=year&compareYear=1964&bodyBasis=records&scale=share#body-atlas','.body-workbench');
  assert.equal(await page.getByLabel('身体图谱对照届次',{exact:true}).inputValue(),'1964');assert.equal(await page.locator('.body-specialization').count(),0);await page.reload({waitUntil:'networkidle'});await page.locator('.body-workbench').waitFor();assert.equal(await page.getByLabel('身体图谱观察届次',{exact:true}).inputValue(),'1988');
- await go('/');await page.locator('.story-entry-picks button').first().click();await page.locator('#rank-bridge .chart-canvas').waitFor();for(const selector of ['#programme-lens','#body-atlas','#country-journeys']){await page.getByRole('button',{name:'下一站',exact:true}).click();await page.locator(selector).waitFor();await settle()}
+ await go('/');await page.locator('.hm-find').first().click();await page.locator('#rank-bridge .chart-canvas').waitFor();for(const selector of ['#programme-lens','#body-atlas','#country-journeys']){await page.getByRole('button',{name:'下一站',exact:true}).click();await page.locator(selector).waitFor();await settle()}
  const screenshots=[['/medals','medals','#landscape'],['/women','women','#women'],['/sports','sports','#sports'],['/insights','insights','#lab'],['/methods','methods','#quality']];
  for(const [url,file,selector] of screenshots){await go(url,selector);for(const chart of await page.locator(selector+' .chart-canvas').all()){await chart.scrollIntoViewIfNeeded();await chart.locator('svg').waitFor()}await shot(file,selector)}
  const mobile=[];

@@ -12,13 +12,13 @@ fs.mkdirSync(out,{recursive:true});
  async function settle(){await page.waitForTimeout(200)}
  async function reset(scope){await page.getByLabel('页面工具',{exact:true}).click();await page.getByRole('button',{name:scope,exact:true}).click();await page.keyboard.press('Escape');await settle()}
  await go('/');
- assert.equal(await page.locator('#intro').evaluate(el=>el.lastElementChild.classList.contains('cover-start--closing')),true);
- const guideButton=page.locator('.cover-heading').getByRole('button',{name:'开始5分钟导览',exact:true});
+ assert.equal(await page.locator('.home').evaluate(el=>el.lastElementChild.classList.contains('hm-closing')),true);
+ const guideButton=page.locator('.hm-hero-copy').getByRole('button',{name:'开始5分钟导览',exact:true});
  const cta=await guideButton.boundingBox();
  assert.equal(await page.evaluate(()=>window.scrollY),0);
  assert.ok(cta&&cta.y>70&&cta.y+cta.height<768,JSON.stringify(cta));
  await page.screenshot({path:path.join(out,'home-desktop.png')});
- await page.locator('.cover-start--closing').getByRole('button',{name:'开始5分钟导览',exact:true}).click();
+ await page.locator('.hm-closing').getByRole('button',{name:'开始5分钟导览',exact:true}).click();
  await page.locator('.reader-guide-step').filter({hasText:'1 / 23'}).waitFor();
  await page.locator('#rank-bridge .bridge-numbers').waitFor();
  checks.push('桌面首屏入口、页尾启动同一五分钟导览');
@@ -119,7 +119,7 @@ fs.mkdirSync(out,{recursive:true});
 
  for(const width of [390,320]){
   await page.setViewportSize({width,height:844});await go('/');
-  assert.equal(await page.locator('#intro').evaluate(el=>el.lastElementChild.classList.contains('cover-start--closing')),true);
+  assert.equal(await page.locator('.home').evaluate(el=>el.lastElementChild.classList.contains('hm-closing')),true);
   const box=await guideButton.boundingBox();assert.equal(await page.evaluate(()=>window.scrollY),0);assert.ok(box&&box.y>=0&&box.y+box.height<844,JSON.stringify(box));await page.screenshot({path:path.join(out,'home-'+width+'.png')});
   await go('/countries','.body-comparison-summary');assert.equal(await page.locator('.body-leaders article').count(),2);
   assert.ok(await page.locator('.body-method').evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=12));

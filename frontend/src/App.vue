@@ -3,7 +3,6 @@ import {ref,reactive,toRefs,provide,computed,onMounted,onBeforeUnmount,watch,nex
 import {ArrowUpRight,ArrowRight,ArrowDown,ArrowUp,Download,Database,Check,ChevronRight,Menu,X,Info,ExternalLink,Search,RefreshCw} from 'lucide-vue-next'
 import Chart from './components/Chart.vue'
 import AtlasTable from './components/AtlasTable.vue'
-import EditorialOrnament from './components/EditorialOrnament.vue'
 import ChapterHead from './components/ChapterHead.vue'
 import HomeNarrative from './home/HomeNarrative.vue'
 import type {StoryId} from './home/data'
@@ -15,7 +14,6 @@ import CountryTrajectories from './components/CountryTrajectories.vue'
 import ChapterOverview from './components/ChapterOverview.vue'
 import ResearchContent from './components/ResearchContent.vue'
 import TopicNav from './components/TopicNav.vue'
-import MotionCard from './components/MotionCard.vue'
 import PageBackdrop from './components/PageBackdrop.vue'
 import {pages,getPage,firstTopic,topicValid,anchorDestination,type PageId} from './navigation'
 import {readingRoute} from './readingRoute'
@@ -325,6 +323,11 @@ function playEditions(source:PlaybackSource){
     else stopPlayback()
   },1600)
 }
+/** 手机上用下拉框选检查项：选中后把「选择框 + 结果」一并带到页眉下方，不必自己再往下找。 */
+async function revealQualityDetail(){
+  await nextTick()
+  document.querySelector('.quality-mobile-picker')?.scrollIntoView({block:'start',behavior:'instant'})
+}
 /** 首页「五个发现」：每一条通往一个具体的页面与筛选。 */
 function openStory(id:StoryId){
   if(id==='counts')return startGuide()
@@ -339,7 +342,6 @@ function applyResearch(value:Selection){
   if(value.sport)selectedSport.value=value.sport
   if(value.year&&value.year!==year.value){stopPlayback();year.value=value.year}
 }
-function selectEdition(p:any){const y=Number(p.name);if(d.value.meta.years.includes(y))applyResearch({year:y})}
 function openProgramme(sport:string){
  applyResearch({sport})
  void jump('sport-programme')
@@ -474,31 +476,6 @@ function inspectJourney(selection:Selection){
 const landscapeLine=computed(()=>{if(!d.value)return {};return lineOption(d.value,'top5Share','前五代表团份额')})
 const dilutionChart=computed(()=>{if(!d.value)return {};return {tooltip:{trigger:'axis',formatter:(p:any)=>{const r=p[0];const row=d.value.dilution[r.dataIndex];return `${row.year} 届<br/>${p[0].marker}获奖记录占比 ${pct(row.medalShare)}<br/>参赛/获奖记录比 ${row.rowsPerAward.toFixed(1)}`}},legend:{top:0,data:['获奖记录占比','参赛/获奖记录比'],itemWidth:12,itemHeight:8,textStyle:{fontSize:11}},grid:{...baseGrid,top:48,left:52,right:58},xAxis:{type:'category',boundaryGap:false,data:d.value.dilution.map((r:any)=>r.year),axisLabel:{interval:4,showMinLabel:true,showMaxLabel:true,fontSize:11},axisLine:{lineStyle:{color:'#c6c7c0'}}},yAxis:[{type:'value',name:'获奖记录占比',min:0,max:.4,axisLabel:{formatter:(v:number)=>(v*100).toFixed(0)+'%'},splitLine:{lineStyle:{color:'#e3e5dc'}}},{type:'value',name:'参赛/获奖比',min:0,max:10,splitLine:{show:false},axisLabel:{formatter:(v:number)=>v.toFixed(0)}}],series:[{name:'获奖记录占比',type:'line',data:d.value.dilution.map((r:any)=>r.medalShare),symbol:'circle',symbolSize:5,lineStyle:{width:2.5,color:colors[0]},itemStyle:{color:colors[0]},areaStyle:{color:colors[0],opacity:.06}},{name:'参赛/获奖记录比',type:'line',yAxisIndex:1,data:d.value.dilution.map((r:any)=>r.rowsPerAward),symbol:'none',lineStyle:{width:1.8,type:'dashed',color:colors[1]}}]}})
 const heroChart=computed(()=>{if(!d.value)return {};return {grid:{top:15,right:10,left:5,bottom:27,containLabel:true},tooltip:{trigger:'axis',formatter:(p:any)=>`${p[0].axisValue} 届<br/>${num(p[0].value)} 条参赛记录`},xAxis:{type:'category',boundaryGap:false,data:d.value.timeline.map((r:any)=>r.year),axisLabel:{color:'#d0d9bf',interval:9,fontSize:10},axisLine:{show:false},axisTick:{show:false}},yAxis:{show:false,type:'value'},series:[{type:'line',data:d.value.timeline.map((r:any)=>r.records),smooth:false,showSymbol:false,lineStyle:{color:'#c5d6a3',width:2},areaStyle:{color:'#c5d6a3',opacity:.12}}]}})
-const coverChart = computed(() => ({
-  color: ['#7e9fd4', '#e87665'],
-  tooltip: { trigger: 'axis' },
-  legend: { top: 0, left: 2, data: ['男性参赛记录', '女性参赛记录'], itemWidth: 15, itemHeight: 7, textStyle: { fontSize: 11 } },
-  grid: { left: 45, right: 20, top: 45, bottom: 32 },
-  xAxis: {
-    type: 'category',
-    name: '夏奥届次',
-    boundaryGap: false,
-    data: d.value.timeline.map((r: any) => r.year),
-    axisLabel: { interval: 4, fontSize: 11, showMinLabel: true, showMaxLabel: true },
-    axisTick: { show: false },
-    axisLine: { lineStyle: { color: '#c6c7c0' } },
-  },
-  yAxis: {
-    type: 'value',
-    name: '参赛记录数（条）',
-    splitLine: { lineStyle: { color: '#e5e5de' } },
-    axisLabel: { formatter: (v: number) => v >= 1000 ? (v / 1000) + 'k' : String(v) },
-  },
-  series: [
-    { name: '女性参赛记录', type: 'line', stack: 'records', areaStyle: { opacity: .9 }, lineStyle: { width: 1, color: '#e87665' }, itemStyle: { color: '#e87665' }, data: d.value.timeline.map((r: any) => r.femaleRecords), showSymbol: false },
-    { name: '男性参赛记录', type: 'line', stack: 'records', areaStyle: { opacity: .8 }, lineStyle: { width: 1, color: '#7e9fd4' }, itemStyle: { color: '#7e9fd4' }, data: d.value.timeline.map((r: any) => r.records - r.femaleRecords), showSymbol: false },
-  ],
-}))
 const fingerprint=computed(()=>fingerprintOption(composition.value,d.value,isOfficial.value))
 const scatter=computed(()=>{if(!d.value)return {};const rows=isOfficial.value?d.value.officialStructures:d.value.structures.filter((r:any)=>r.year===year.value);return {tooltip:{formatter:(p:any)=>`${cname(p.data.noc)}<br/>获奖项目组 ${p.value[0]}<br/>有效项目数 ${p.value[1].toFixed(2)}`},grid:baseGrid,xAxis:{type:'value',name:'获奖项目组数',nameLocation:'middle',nameGap:30,min:0,splitLine:{lineStyle:{color:'#e4e5de'}}},yAxis:{type:'value',name:'有效项目数',min:0,splitLine:{lineStyle:{color:'#e4e5de'}}},dataZoom:[{type:'slider',height:13,bottom:5,filterMode:'filter',showDataShadow:false,showDetail:false}],series:[{type:'scatter',data:rows.map((r:any)=>({name:cname(r.noc),noc:r.noc,value:[r.breadth,r.effective],symbolSize:r.noc===country.value?17:9,label:{show:[country.value,'USA','CHN','KEN','JAM'].includes(r.noc),position:r.noc==='KEN'?'top':'right',formatter:cname(r.noc),fontSize:11},itemStyle:{color:r.noc===country.value?colors[1]:colors[0],opacity:r.noc===country.value?1:.45}}))}]}})
 const smallMultiples=computed(()=>{if(!d.value)return {};const years=d.value.meta.years;const max=Math.max(...d.value.countryYears.filter((r:any)=>d.value.meta.core.includes(r.noc)).map((r:any)=>r.share));const grids:any[]=[],xAxes:any[]=[],yAxes:any[]=[],series:any[]=[],titles:any[]=[];d.value.meta.core.forEach((noc:string,i:number)=>{const col=i%4,row=Math.floor(i/4);grids.push({left:(col*25+4)+'%',top:(row*49+12)+'%',width:'18%',height:'28%'});titles.push({text:cname(noc),left:(col*25+4)+'%',top:(row*49+1)+'%',textStyle:{fontSize:12,fontWeight:500,color:'#334d3e'}});xAxes.push({gridIndex:i,type:'category',data:years,axisLabel:{interval:28,fontSize:10},axisTick:{show:false},axisLine:{lineStyle:{color:'#bec7bb'}}});yAxes.push({gridIndex:i,type:'value',min:0,max:Math.ceil(max*100)/100,axisLabel:{show:col===0,formatter:(v:number)=>(v*100).toFixed(0)+'%',fontSize:10},splitNumber:2,splitLine:{lineStyle:{color:'#e8e8e0'}}});series.push({type:'line',xAxisIndex:i,yAxisIndex:i,data:years.map((y:number)=>d.value.countryYears.find((r:any)=>r.year===y&&r.noc===noc)?.share??null),connectNulls:false,showSymbol:false,lineStyle:{width:2,color:noc===country.value?colors[1]:colors[0]},areaStyle:{color:colors[0],opacity:.04}})});return {title:titles,tooltip:{trigger:'axis',valueFormatter:(v:number)=>pct(v)},grid:grids,xAxis:xAxes,yAxis:yAxes,series}})
@@ -781,7 +758,7 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 <ChapterHead :page="currentPage"/>
 <TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
 <template v-if="topic==='audit'">
-<div id="quality-checks" class="quality-layout"><label class="quality-mobile-picker">选择检查项<select v-model="qualityOpen" aria-label="选择数据体检项目"><option v-for="q in d.quality" :key="q.id" :value="q.id">{{q.title}} · {{num(q.value)}}{{q.unit}}</option></select><span>{{d.quality.length}}项检查 · 切换后在下方查看处理决定和样例</span></label><div class="quality-list" role="group" aria-label="数据体检项目"><button v-for="q in d.quality" :key="q.id" :class="{selected:qualityOpen===q.id}" :aria-pressed="qualityOpen===q.id" @click="qualityOpen=q.id"><span>{{q.title}}</span><strong>{{num(q.value)}}<small>{{q.unit}}</small></strong><ChevronRight :size="15"/></button></div><div v-if="qdetail" class="quality-detail" aria-live="polite"><p class="eyebrow">检查结果</p><h3>{{qdetail.title}}</h3><p>{{qdetail.decision}}</p><details class="method-details"><summary>查看检查规则</summary><code>{{qdetail.code}}</code></details><AtlasTable v-if="qdetail.examples.length" :title="qdetail.title+' · 原始样例'" kicker="AUDIT / EVIDENCE" :meta="qdetail.examples.length+'条展示样例'" :min-width="520" layout="stack" compact note="保留原始姓名、项目与行号，便于回到CSV核验。"><table role="table"><thead><tr><th>原始行号</th><th>届次 / NOC</th><th>姓名</th><th>原始项目</th></tr></thead><tbody><tr v-for="r in qdetail.examples" :key="r.record_id"><td data-label="原始行号" class="table-key table-code">{{r.record_id}}</td><td data-label="届次 / NOC" class="table-code">{{r.Year}} / {{r.NOC}}</td><td data-label="姓名" class="table-text">{{r.Name}}</td><td data-label="原始项目与小项" class="table-text table-span">{{r.Sport}}<small class="event-text">{{r.Event}} · {{r.Medal}}</small></td></tr></tbody></table></AtlasTable><p v-else class="small-note">完整检查与规则可通过下方分析文件下载复核。</p></div></div>
+<div id="quality-checks" class="quality-layout"><label class="quality-mobile-picker">选择检查项<select v-model="qualityOpen" aria-label="选择数据体检项目" @change="revealQualityDetail"><option v-for="q in d.quality" :key="q.id" :value="q.id">{{q.title}} · {{num(q.value)}}{{q.unit}}</option></select><span>{{d.quality.length}}项检查 · 切换后在下方查看处理决定和样例</span></label><div class="quality-list" role="group" aria-label="数据体检项目"><button v-for="q in d.quality" :key="q.id" :class="{selected:qualityOpen===q.id}" :aria-pressed="qualityOpen===q.id" @click="qualityOpen=q.id"><span>{{q.title}}</span><strong>{{num(q.value)}}<small>{{q.unit}}</small></strong><ChevronRight :size="15"/></button></div><div v-if="qdetail" class="quality-detail" aria-live="polite"><p class="eyebrow">检查结果</p><h3>{{qdetail.title}}</h3><p>{{qdetail.decision}}</p><details class="method-details"><summary>查看检查规则</summary><code>{{qdetail.code}}</code></details><AtlasTable v-if="qdetail.examples.length" :title="qdetail.title+' · 原始样例'" kicker="AUDIT / EVIDENCE" :meta="qdetail.examples.length+'条展示样例'" :min-width="520" layout="stack" compact note="保留原始姓名、项目与行号，便于回到CSV核验。"><table role="table"><thead><tr><th>原始行号</th><th>届次 / NOC</th><th>姓名</th><th>原始项目</th></tr></thead><tbody><tr v-for="r in qdetail.examples" :key="r.record_id"><td data-label="原始行号" class="table-key table-code">{{r.record_id}}</td><td data-label="届次 / NOC" class="table-code">{{r.Year}} / {{r.NOC}}</td><td data-label="姓名" class="table-text">{{r.Name}}</td><td data-label="原始项目与小项" class="table-text table-span">{{r.Sport}}<small class="event-text">{{r.Event}} · {{r.Medal}}</small></td></tr></tbody></table></AtlasTable><p v-else class="small-note">完整检查与规则可通过下方分析文件下载复核。</p></div></div>
 <section class="data-details exploration-panel" aria-labelledby="quality-overview-title">
   <h3 id="quality-overview-title" class="exploration-heading">数据质量概览图</h3>
   <div class="exploration-content">

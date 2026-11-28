@@ -45,7 +45,7 @@ fs.mkdirSync(out,{recursive:true});
    const visible=[...e.querySelectorAll('.race-country-row')].filter(row=>Number(row.dataset.raceRank)<10&&Number(row.dataset.raceValue)>0),rect=e.getBoundingClientRect();
    return {width:innerWidth,client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,overlaps:visible.filter(row=>{const name=row.querySelector('.race-country-name').getBoundingClientRect(),flag=row.querySelector('image').getBoundingClientRect();return name.left<flag.right+2}).length,clippedValues:visible.filter(row=>row.querySelector('.race-country-value').getBoundingClientRect().right>rect.right+1).length,font:getComputedStyle(visible[0].querySelector('.race-country-value')).fontFamily,transition:getComputedStyle(visible[0]).transitionDuration};
   });
-  assert.ok(dimensions.scroll<=dimensions.client+2,JSON.stringify(dimensions));assert.equal(dimensions.overlaps,0);assert.equal(dimensions.clippedValues,0);assert.match(dimensions.font,/Atlas Numerals/);assert.equal(dimensions.transition,'0s');mobile.push(dimensions);
+  assert.ok(dimensions.scroll<=dimensions.client+2,JSON.stringify(dimensions));assert.equal(dimensions.overlaps,0);assert.equal(dimensions.clippedValues,0);assert.match(dimensions.font,/Atlas Numerals/);assert.ok(parseFloat(dimensions.transition)<0.001,'减少动效下过渡应为 0（全站以 0.001ms 关闭）：'+dimensions.transition);mobile.push(dimensions);
   if(width===390)await shot('mobile-390');
  }
  // A real animated transition: unchanged ranks must stay still at every sampled frame.

@@ -105,6 +105,8 @@ fs.mkdirSync(out,{recursive:true});
  await lens().getByRole('button',{name:'关闭国家观察窗',exact:true}).click();
  await page.locator('.medal-map-stage').evaluate(e=>window.scrollTo({top:scrollY+e.getBoundingClientRect().top+120,behavior:'instant'}));
  await page.locator('[data-map-noc="NZL"]').click();await ready('NZL');
+ // 内容就绪的下一帧才落位：等它落进视口再量；若始终落不进视口，下面的断言照样失败
+ await page.waitForFunction(()=>{const r=document.querySelector('#map-country-lens')?.getBoundingClientRect();return Boolean(r&&r.y>=80&&r.y+r.height<=1000)},undefined,{timeout:3000}).catch(()=>{});
  const scrolledCard=await lens().boundingBox();assert.ok(scrolledCard.y>=80&&scrolledCard.y+scrolledCard.height<=1000,'scrolled map window outside viewport');
  await page.locator('.medal-map-stage').scrollIntoViewIfNeeded();
  await select('FRA');await page.getByLabel('奖牌地图地区',{exact:true}).selectOption('europe');await geometry('FRA');
