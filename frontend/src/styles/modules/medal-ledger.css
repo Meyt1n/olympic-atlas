@@ -1,0 +1,143 @@
+/* 由旧版 medal-ledger.css 去掉皮肤（阴影、毛玻璃、渐变、圆角）并归并色值后保留的版面规则（迁移于 2026-11-27）。
+   颜色只引用 tokens.css；新写的组件样式放在 shell / home / chapter / charts。 */
+/* 奖牌簿：线刻版画与纸上索引。所有图形动画仅作呈现，不改变读数。 */
+.medal-ledger{--ledger-gold:var(--mute);--ledger-silver:var(--accink);--ledger-bronze:var(--acc);--ledger-ink:var(--fg)}
+.medal-ledger .ledger-sheet{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);background:transparent}
+.medal-ledger .ledger-sheet-heading{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(250px,1fr) minmax(230px,360px) minmax(185px,auto);align-items:center;gap:17px;min-height:195px;padding:18px 27px 17px;border-bottom:1px solid var(--line);overflow:hidden}
+.ledger-traces{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;fill:none;stroke:var(--rec);stroke-width:.6;opacity:.35}
+.ledger-traces>path:nth-child(2){stroke:var(--acc);stroke-width:.5}
+.ledger-traces>.ledger-trace-moving{stroke:var(--rec);stroke-width:1.15;stroke-dasharray:35 590;animation:ledger-line-flow 16s linear infinite}
+.ledger-kicker{display:block;color:var(--mute);font-size:12px;line-height:1.7;letter-spacing:2px}
+.ledger-edition h4{display:flex;align-items:baseline;flex-wrap:wrap;gap:11px;margin:10px 0 0;color:var(--fg);font:400 32px/1.35 var(--numerals),var(--serif);letter-spacing:-.9px}
+.ledger-edition h4>span{padding-left:12px;border-left:1px solid var(--line);color:var(--mute);font:400 12px/1.6 var(--numerals),var(--serif);letter-spacing:2px}
+.ledger-intro{margin-top:10px;color:var(--mute);font:400 12px/1.7 var(--numerals),var(--serif);letter-spacing:1.2px}
+.ledger-art{position:relative;align-self:stretch;display:grid;align-content:center;min-width:0;margin:0;pointer-events:none}
+.ledger-art img{display:block;width:100%;height:160px;object-fit:contain;opacity:.92;mix-blend-mode:multiply;animation:ledger-etching-drift 10s ease-in-out infinite alternate}
+.ledger-art figcaption{position:absolute;right:0;bottom:0;color:var(--mute);font-size:12px;line-height:1.4;letter-spacing:.5px}
+.ledger-reading{text-align:right;align-self:end;padding-bottom:15px}
+.ledger-unit{display:inline-block;padding:0 0 6px;border-bottom:1px solid var(--line);color:var(--mute);font-size:12px;letter-spacing:.5px}
+.ledger-reading>p{max-width:225px;margin-top:8px;color:var(--mute);font-size:12px;line-height:1.8}
+.ledger-updating{color:var(--mute)}
+.medal-ledger .ledger-table{padding:0 22px 8px;max-height:min(620px,65vh);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--c3) var(--line);scroll-padding-block:76px 12px;-webkit-overflow-scrolling:touch}
+.medal-ledger .ledger-table:focus-visible{outline:2px solid var(--accink);outline-offset:-2px}
+.medal-ledger .ledger-table::-webkit-scrollbar{width:7px;height:7px}.medal-ledger .ledger-table::-webkit-scrollbar-track{background:transparent}.medal-ledger .ledger-table::-webkit-scrollbar-thumb{background:var(--c3);border:1px solid var(--line)}
+.medal-ledger .ledger-table table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:13px}
+.ledger-col-rank{width:8%}.ledger-col-team{width:38%}.ledger-col-medal{width:12%}.ledger-col-total{width:18%}
+.medal-ledger .ledger-table thead{position:sticky;top:0;z-index:3}
+.medal-ledger .ledger-table thead th{height:61px;padding:12px 12px 13px;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--mute);font-size:12px;font-weight:400;text-align:right}
+.medal-ledger .ledger-table thead th:nth-child(-n+2){text-align:left}
+.ledger-column-note{margin-left:12px;color:var(--mute);font-size:12px}
+.ledger-column-unit{color:var(--mute);font-size:12px}
+.ledger-column-kind{display:inline-flex;flex-direction:column;align-items:flex-end;gap:3px}
+.ledger-column-roman{position:relative;padding-top:5px;font:400 12px/1.2 Georgia,serif;text-transform:uppercase;letter-spacing:1.25px}
+.ledger-column-roman:before{content:'';position:absolute;right:0;top:0;width:18px;height:1px;background:currentColor;opacity:.6}
+.ledger-column-kind.is-gold{color:var(--mute)}.ledger-column-kind.is-silver{color:var(--mute)}.ledger-column-kind.is-bronze{color:var(--mute)}
+.medal-ledger .ledger-table tbody :is(td,th){position:relative;height:76px;padding:15px 12px;background:transparent;border:0;border-bottom:1px solid color-mix(in srgb, var(--line) 46%, transparent);vertical-align:middle;transition:background .28s,color .28s;animation:ledger-row-reveal .55s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--ledger-row-index,0)*40ms)}
+.medal-ledger .ledger-table tbody td{text-align:right;white-space:nowrap}
+.medal-ledger .ledger-table tbody th[scope=row]{min-width:0;background:transparent;font-weight:400;text-align:left}
+.medal-ledger .ledger-table tbody tr>:first-child{text-align:left}
+.medal-ledger .ledger-table tbody tr>:last-child{padding-right:12px}
+.medal-ledger .ledger-table tr.ledger-current>:is(th,td){background:var(--chapter-soft);border-bottom-color:var(--line)}
+.ledger-rank{position:relative;display:inline-grid;place-items:center;width:32px;height:32px;color:var(--mute);font:400 14px/1 var(--numerals),sans-serif}
+.ledger-leading .ledger-rank{color:var(--mute);font-size:25px;font-weight:400;letter-spacing:-1px}
+.ledger-leading .ledger-rank:after{content:'';position:absolute;left:9px;right:9px;bottom:-2px;height:1px;background:var(--acc);transform:rotate(-12deg)}
+.ledger-rank[data-place="1"]{color:var(--accink)}.ledger-rank[data-place="2"]{color:var(--mute)}.ledger-rank[data-place="3"]{color:var(--accink)}
+.ledger-team-line{display:flex;align-items:center;gap:12px;min-width:0}
+.medal-ledger .ledger-team{display:inline-flex;align-items:baseline;gap:9px;min-width:0;max-width:100%;padding:2px 0;border:0;background:transparent;color:var(--mute);font:500 14px/1.7 var(--numerals),"Microsoft YaHei",sans-serif;text-align:left;white-space:normal}
+.medal-ledger .ledger-team>span{min-width:0;overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:5px;transition:text-decoration-color .2s}
+.medal-ledger .ledger-team>small{flex-shrink:0;margin:0;color:var(--mute);font-size:12px;font-weight:400;letter-spacing:1px}
+.ledger-team-arrow{flex-shrink:0;align-self:center;color:var(--mute);opacity:0;transition:opacity .2s,translate .2s}
+.ledger-selected-label{display:inline-flex;align-items:center;gap:5px;flex-shrink:0;color:var(--mute);font-size:12px;letter-spacing:1px}
+.ledger-selected-label:before{content:'';width:10px;height:1px;background:var(--rec)}
+.medal-ledger .ledger-bar{display:block;width:min(100%,280px);height:4px;margin-top:9px;overflow:hidden;background:transparent}
+.ledger-bar-fill{display:flex;height:100%;overflow:hidden;transform-origin:left;transition:width .65s cubic-bezier(.2,.7,.3,1);animation:ledger-bar-draw .8s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--ledger-row-index,0)*40ms + 80ms)}
+.medal-ledger .ledger-bar .ledger-bar-fill>i{display:block;height:100%;flex-shrink:0;transition:width .65s cubic-bezier(.2,.7,.3,1)}
+.ledger-bar-fill>.is-gold{background:var(--gold)}.ledger-bar-fill>.is-silver{background:var(--rec)}.ledger-bar-fill>.is-bronze{background:var(--acc)}
+.ledger-medal-count{display:inline-flex;justify-content:flex-end;align-items:center;min-width:55px;padding:0;font:400 16px/1.3 var(--numerals),sans-serif}
+.ledger-medal-cell.is-gold .ledger-medal-count{color:var(--goldink)}.ledger-medal-cell.is-silver .ledger-medal-count{color:var(--mute)}.ledger-medal-cell.is-bronze .ledger-medal-count{color:var(--accink)}
+.ledger-sheet[data-metric="gold"] .ledger-medal-cell.is-gold{background:#c5a46b0c}
+.ledger-total-cell>strong{display:inline-block;color:var(--fg);font:500 22px/1.2 var(--numerals),sans-serif;letter-spacing:-.8px}
+.ledger-current .ledger-total-cell>strong{color:var(--mute)}
+.ledger-mobile-kind,.ledger-mobile-total{display:none}
+.medal-ledger .ledger-pagination{margin-top:18px;align-items:center}
+.ledger-pagination>span{margin-right:auto;color:var(--mute);font-size:12px;letter-spacing:.3px}
+.ledger-scroll-hint{margin-left:16px;color:var(--mute)}
+.ledger-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(hover:hover){
+ .medal-ledger .ledger-table tbody tr:hover>:is(th,td){background:var(--chapter-soft)}.medal-ledger .ledger-table tr.ledger-current:hover>:is(th,td){background:var(--chapter-soft)}
+ .ledger-team:hover>span{text-decoration-color:var(--mute)}.ledger-team:hover .ledger-team-arrow{opacity:1;translate:2px -2px}
+ .ledger-sheet:hover .ledger-traces{opacity:.55}
+}
+@keyframes ledger-row-reveal{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+@keyframes ledger-bar-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ledger-line-flow{to{stroke-dashoffset:-625}}
+@keyframes ledger-etching-drift{from{translate:0 1px;rotate:-.25deg}to{translate:0 -2px;rotate:.25deg}}
+@media(max-width:1050px) and (min-width:641px){
+ .medal-ledger .ledger-sheet-heading{grid-template-columns:minmax(215px,1fr) minmax(200px,300px);gap:8px;padding:18px 22px}
+ .ledger-reading{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:15px;padding:0}.ledger-reading>p{max-width:none;margin:0}
+ .ledger-art{grid-column:2;grid-row:1}.ledger-art img{height:135px}.ledger-art figcaption{font-size:12px}
+ .ledger-edition h4{font-size:29px}.ledger-kicker{font-size:12px}.ledger-column-note{display:none}
+ .ledger-col-rank{width:9%}.ledger-col-team{width:32%}.ledger-col-medal{width:13%}.ledger-col-total{width:20%}
+ .medal-ledger .ledger-table{padding-inline:14px}.medal-ledger .ledger-table tbody :is(td,th){padding-inline:9px}.ledger-medal-count{min-width:45px;font-size:14px}
+ .ledger-selected-label{font-size:0;gap:0}.ledger-selected-label:before{width:7px}.ledger-team-arrow{display:none}
+}
+@media(max-width:640px){
+ .medal-ledger .ledger-sheet{border:0;background:transparent;overflow:visible}
+ .medal-ledger .ledger-sheet-heading{display:grid;grid-template-columns:1fr;gap:0;min-height:0;padding:19px 0 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+ .ledger-traces{height:75%;top:30px;opacity:.24}.ledger-edition{grid-row:1;z-index:1}.ledger-kicker{font-size:12px;letter-spacing:1.6px}
+ .ledger-edition h4{font-size:27px;margin-top:6px;gap:12px}.ledger-edition h4>span{font-size:12px;padding-left:11px}.ledger-intro{font-size:12px;margin-top:6px;letter-spacing:.7px}
+ .ledger-art{grid-row:2;width:100%;height:132px;margin-top:2px}.ledger-art img{height:129px;object-position:right center}.ledger-art figcaption{right:0;bottom:0;font-size:12px}
+ .ledger-reading{grid-row:3;display:flex;align-items:baseline;justify-content:space-between;gap:9px;margin-top:13px;padding:0;text-align:left}
+ .ledger-unit{padding-bottom:4px;font-size:12px;white-space:nowrap}.ledger-reading>p{max-width:52%;margin:0;font-size:12px;line-height:1.7;text-align:right}
+ .medal-ledger .ledger-table{padding:0;overflow:auto;max-height:62vh;max-height:62svh;scroll-padding-block:10px}
+ .medal-ledger .ledger-table table{display:block;width:100%;border-spacing:0}.medal-ledger .ledger-table colgroup{display:none}
+ .medal-ledger .ledger-table thead{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+ .medal-ledger .ledger-table tbody{display:grid;gap:0}
+ .medal-ledger .ledger-table tbody tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 7px;padding:18px 9px 15px;border:0;border-bottom:1px solid var(--line);background:transparent;transition:background .25s}
+ .medal-ledger .ledger-table tbody tr.ledger-current{background:var(--chapter-soft)}
+ .medal-ledger .ledger-table tbody tr>:is(td,th){width:auto;height:auto;min-width:0;padding:0;border:0!important;background:transparent!important}
+ .ledger-rank-cell{grid-column:1;grid-row:1;align-self:center;padding-top:3px!important}.ledger-rank{width:28px;height:30px;font-size:13px}.ledger-leading .ledger-rank{font-size:23px}
+ .medal-ledger .ledger-table tbody .ledger-country-cell{grid-column:2/5;grid-row:1;align-self:center}
+ .medal-ledger .ledger-team{display:flex;flex-wrap:wrap;column-gap:6px;row-gap:0;font-size:13px;line-height:1.5}.medal-ledger .ledger-team>small{font-size:12px;letter-spacing:.6px}
+ .ledger-team-arrow{display:none}.ledger-team-line{display:block}.ledger-selected-label{font-size:12px;margin-top:3px;gap:4px;line-height:1.4;letter-spacing:.5px}.ledger-selected-label:before{width:7px}
+ .medal-ledger .ledger-bar{height:3px;margin-top:7px}
+ .medal-ledger .ledger-table tbody .ledger-total-cell{grid-column:5/7;grid-row:1;display:grid;justify-items:end;align-content:center;gap:5px}
+ .ledger-total-cell>strong{font-size:22px;letter-spacing:-.8px}.ledger-mobile-total{display:block;color:var(--mute);font-size:12px;letter-spacing:.8px}
+ .medal-ledger .ledger-table tbody .ledger-medal-cell{grid-row:2;margin-top:14px;padding-top:9px;border-top:1px solid color-mix(in srgb, var(--line) 45%, transparent)!important}
+ .medal-ledger .ledger-table tbody .ledger-medal-cell.is-gold{grid-column:1/3}.medal-ledger .ledger-table tbody .ledger-medal-cell.is-silver{grid-column:3/5}.medal-ledger .ledger-table tbody .ledger-medal-cell.is-bronze{grid-column:5/7}
+ .ledger-medal-count{display:flex;justify-content:center;gap:8px;width:100%;min-width:0;padding:0;font-size:13px;line-height:1.4}.ledger-mobile-kind{display:inline;font:400 12px/1 var(--numerals),"Microsoft YaHei",sans-serif;opacity:.7}
+ .medal-ledger .ledger-pagination{gap:7px;flex-wrap:wrap;margin-top:15px}.ledger-pagination>span{width:100%;margin:0 0 2px;font-size:12px}.ledger-scroll-hint{margin-left:12px}.ledger-fixed-head-hint{display:none}
+}
+@media(max-width:360px){.ledger-art{height:116px}.ledger-art img{height:113px}.ledger-edition h4{font-size:25px}.ledger-edition h4>span{font-size:12px;letter-spacing:1px}}
+@media(prefers-reduced-motion:reduce){.ledger-sheet *,.ledger-pagination *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* 字号与共用纸面保持一致，统计单位和操作提示不依赖小字。 */
+.medal-ledger .ledger-sheet-heading{min-height:170px;padding:20px 24px}
+.ledger-kicker{font-size:12px;color:var(--mute)}
+.ledger-edition h4>span,.ledger-intro,.ledger-unit,.ledger-reading>p{font-size:12px;line-height:1.8;color:var(--mute)}
+.ledger-art figcaption{font-size:12px;color:var(--mute);letter-spacing:0}
+.medal-ledger .ledger-table thead th{font-size:12px;color:var(--mute)}
+.ledger-column-note,.ledger-column-unit{font-size:12px;color:var(--mute)}
+.ledger-column-roman{font-size:12px}
+.medal-ledger .ledger-team>small{font-size:12px;color:var(--mute);letter-spacing:0}
+.ledger-selected-label{font-size:12px;color:var(--mute);letter-spacing:0}
+.ledger-pagination>span{font-size:12px;color:var(--mute)}
+@media(max-width:1050px) and (min-width:641px){.ledger-selected-label{font-size:0}.ledger-column-note{display:none}}
+@media(max-width:640px){
+ .medal-ledger .ledger-sheet-heading{padding:18px 0;min-height:0}
+ .ledger-edition h4>span{font-size:12px;letter-spacing:0}
+ .ledger-art{height:120px}.ledger-art img{height:110px}
+ .ledger-reading{align-items:flex-start;gap:10px}.ledger-reading>p{max-width:57%;font-size:12px}
+ .ledger-unit{font-size:12px;white-space:normal}
+ .ledger-kicker{font-size:12px}.ledger-intro{font-size:12px}
+ .medal-ledger .ledger-team{font-size:14px}
+ .medal-ledger .ledger-team>small{font-size:12px}
+ .ledger-mobile-kind,.ledger-mobile-total{font-size:12px;color:var(--mute)}
+ .ledger-selected-label{font-size:12px}
+ .ledger-pagination>span{font-size:12px}
+}
+
+.medal-ledger .supplement-controls{align-items:center}
+.medal-ledger .ledger-filter-controls{display:flex;flex:1 1 620px;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px}
+.medal-ledger .supplement-controls>.lens-search{margin-left:auto}
+@media(max-width:640px){.medal-ledger .ledger-filter-controls{flex:1 1 100%;justify-content:flex-start}.medal-ledger .supplement-controls>.lens-search{margin-left:0}}

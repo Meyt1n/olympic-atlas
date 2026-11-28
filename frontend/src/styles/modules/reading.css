@@ -1,0 +1,36 @@
+/* 由旧版 reading.css 去掉皮肤（阴影、毛玻璃、渐变、圆角）并归并色值后保留的版面规则（迁移于 2026-11-27）。
+   颜色只引用 tokens.css；新写的组件样式放在 shell / home / chapter / charts。 */
+.chart-scroll { width: 100%; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--rec) transparent; }
+.chart-scroll:focus-visible { outline: 1px solid var(--chapter,var(--accink)); outline-offset: 3px; }
+.chart-canvas { width: 100%; }
+.chart-colour-key { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--mute); font-size: 12px; margin-top: 3px; }
+.chart-colour-key i { display: block; width: 120px; max-width: 40%; height: 8px; }
+.reading-guide { margin: 18px 0 8px; }
+.reading-guide > summary { font-family: var(--numerals),var(--note); font-size: 15px; color: var(--mute); }
+.reading-guide .story-links { margin-bottom: 15px; }
+.reading-guide .story-links button { display: inline-flex; align-items: center; gap: 6px; }
+.reading-guide .small-note { margin-bottom: 12px; }
+.chart-empty { padding: 25px 12px; color: var(--muted); text-align: center; }
+.map-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 13px; margin-block: 12px; }
+.map-controls button { display: inline-flex; gap: 4px; align-items: center; }
+.map-controls span { color: var(--muted); font-size: 12px; }
+.map-key { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 17px; color: var(--mute); font-size: 12px; margin-block: 10px; }
+.map-key span { display: inline-flex; gap: 6px; align-items: center; }
+.map-key i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--rec); }
+.map-key i.zero { background: var(--paper); border: 1px solid var(--accink); }
+.map-key i.selected { background: var(--acc); }
+.map-team-list { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; max-height: 260px; overflow-y: auto; padding-bottom: 14px; }
+.map-team-list button { display: flex; gap: 7px; justify-content: space-between; align-items: baseline; min-width: 0; text-align: left; padding: 6px 9px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: 12px; }
+.map-team-list button[aria-pressed=true] { border-color: var(--chapter,var(--accink)); background: var(--chapter-soft,var(--chapter-soft)); }
+.map-team-list small { color: var(--muted); white-space: nowrap; }
+.map-team-list span { overflow-wrap: anywhere; }
+.route-place-label { font-family: var(--numerals),"Microsoft YaHei",sans-serif; fill: var(--mute); paint-order: stroke; stroke: var(--line); stroke-width: 3px; stroke-linejoin: round; }
+.scope-note { color: var(--mute); font-size: 12px; line-height: 1.85; margin-block: 9px; }
+.body-mobile-hint { display: none; }
+@media(max-width:640px) {
+ .map-team-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+ .reading-guide .story-links { align-items: flex-start; }
+ .body-workbench .body-pair { grid-template-columns: repeat(2,minmax(260px,1fr)); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding-bottom: 9px; }
+ .body-workbench .body-callout { font-size: 14px; }
+ .body-mobile-hint { display: block; font-size: 12px; color: var(--mute); margin-block: 8px; }
+}

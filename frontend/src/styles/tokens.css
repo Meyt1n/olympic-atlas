@@ -1,0 +1,70 @@
+/* 奥运观察 · 设计令牌（A+「纸·墨·朱」）
+   颜色、字体、字号、间距、动效都从这里来；组件只引用令牌，不写色值。
+   分工：墨 = 文字；锈红 = 焦点与当前项；金 = 只给奖牌；石板蓝灰 = 「记录」类数据。
+   页面刻意不使用：卡片、阴影、毛玻璃、圆角（圆点除外）。插画只出现在留白里，一屏至多一幅主插画。 */
+
+:root {
+  color-scheme: light;
+
+  /* ── 两端色板：p0 = 水彩纸（日场），p1 = 深石板蓝（夜场）──────────────
+     首页「反转」一幕在视口里没有可读内容时，JS 在两端间插值写入下面的「活色」；
+     其余页面始终是日场。夜场色值已按纸面对比度测过。 */
+  --p0-bg: #FAF2E3; --p0-fg: #263D4B; --p0-mute: #4D616E; --p0-line: #D9D1BD;
+  --p0-acc: #AD5136; --p0-accink: #A04A30; --p0-rec: #7D93A3; --p0-gold: #B98A1F; --p0-goldink: #8A6410; --p0-brand: #355E7A;
+  --p1-bg: #14232E; --p1-fg: #F6EAD2; --p1-mute: #A9B7BE; --p1-line: #2D4351;
+  --p1-acc: #EE8F6A; --p1-accink: #F29C79; --p1-rec: #7F97A6; --p1-gold: #EBBE55; --p1-goldink: #EBBE55; --p1-brand: #8FB6CE;
+
+  --bg: var(--p0-bg); --fg: var(--p0-fg); --mute: var(--p0-mute); --line: var(--p0-line);
+  --acc: var(--p0-acc); --accink: var(--p0-accink); --rec: var(--p0-rec); --gold: var(--p0-gold); --goldink: var(--p0-goldink);
+  --brand: var(--p0-brand);
+  --tone: 0;
+
+  /* 奖牌三色：金只给奖牌；银、铜是数据里的第二、第三名，不参与装饰 */
+  --silver: #8798A4; --bronze: #A9683F;
+  --paper-tint: rgba(255, 253, 247, 0.62);   /* 需要压住背景才能读的小片区域（下拉层、提示框）才用 */
+
+  /* 分类色板：多系列图表与图例共用，取自水彩纸上能并排的低饱和色；第 1 是墨蓝，第 2 是锈红 */
+  --c1: #355E7A; --c2: #AD5136; --c3: #4F8F8B; --c4: #8C6A9F; --c5: #6F9A5E; --c6: #C98B5B;
+  --c7: #7D93A3; --c8: #B7A06A; --c9: #5E7FA8; --c10: #A8606E; --c11: #6C8C7B; --c12: #B5A99A;
+
+  /* ── 字体：显示字 / 数字 / 界面 / 数据微标 ───────────────────────────── */
+  --f-display: "Newsreader", "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", serif;
+  --f-num: "Newsreader", "Iowan Old Style", Palatino, Georgia, serif;
+  --f-ui: "Atlas Numerals", system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --f-mono: "IBM Plex Mono", "Atlas Numerals", ui-monospace, "SF Mono", Menlo, monospace;
+  --f-brush: "Ma Shan Zheng", "STKaiti", "Kaiti SC", "KaiTi", cursive;   /* 笔触标题：首页标题、章名 */
+  --f-script: "Caveat", "Bradley Hand", cursive;                          /* 手写点缀 */
+  --f-brand: "Cormorant Garamond", "Newsreader", Georgia, serif;          /* 品牌「O.」与 OLYMPIC ATLAS */
+  --w-display: 600; --w-num: 300; --tr-display: -0.012em; --lh-display: 1.08; --tr-num: -0.035em;
+  --rule: 1px; --kicker-track: 0.16em;
+
+  /* 字号阶梯：9 级，最小 12px */
+  --t-num-xl: clamp(120px, 24vw, 360px);
+  --t-num-l: clamp(76px, 12vw, 200px);
+  --t-num-m: clamp(52px, 7.4vw, 124px);
+  --t-d1: clamp(54px, 8.6vw, 148px);
+  --t-d2: clamp(34px, 5vw, 80px);
+  --t-h1: clamp(28px, 3.5vw, 54px);
+  --t-h2: clamp(21px, 2vw, 30px);
+  --t-lead: clamp(17px, 1.4vw, 22px);
+  --t-body: 16px; --t-small: 14px; --t-micro: 12px;
+
+  /* 间距：8 点网格 */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px; --s10: 144px;
+  --gutter: clamp(20px, 5.4vw, 104px);
+  --measure: 38em;       /* 正文行宽 */
+  --wrap: 1480px;
+
+  /* 动效 */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --d1: 160ms; --d2: 320ms; --d3: 640ms; --d4: 1100ms;
+
+  /* ── 与旧版样式的兼容别名：功能样式文件仍引用这些名字，色值统一由上面决定 ── */
+  --ink: var(--fg); --muted: var(--mute); --paper: var(--bg); --surface: transparent;
+  --focus: var(--acc); --coral: var(--accink); --green: var(--rec);
+  --chapter: var(--acc); --chapter-soft: rgba(173, 81, 54, 0.07);
+  --serif: var(--f-display); --latin: var(--f-brand); --display: var(--f-brush); --hand: var(--f-script); --note: var(--f-display);
+  --ui-font: var(--f-ui); --numerals: "Atlas Numerals";
+  --radius: 0; --card-radius: 0;
+}

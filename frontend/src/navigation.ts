@@ -34,6 +34,16 @@ export const pages:AtlasPage[]=[
   {id:'evidence',label:'证据追踪'},
   {id:'sources',label:'来源与下载',description:'查阅来源、统计口径与版本，下载分析快照及项目映射。'}]},
 ]
+/** 章节页页眉文案：序号、英文眉题、副题、导语与插画说明；页面名与插画文件取自 pages。 */
+export interface ChapterHeadCopy {no:string;kicker:string;sub:string;lead:string;alt:string}
+export const chapterHeads:Record<Exclude<PageId,'home'>,ChapterHeadCopy>={
+ landscape:{no:'01',kicker:'THE MEDAL LANDSCAPE',sub:'规模之外，看份额。',lead:'赛程规模会影响奖牌总量。比较跨届表现时，还要看各代表团占当届总量的份额。',alt:'奖牌与领奖台主题插画'},
+ countries:{no:'02',kicker:'NATIONAL FINGERPRINTS',sub:'不同代表团，不同的获奖路径。',lead:'将获奖表现拆回具体项目：广度表示覆盖多少项目组，均衡度描述获奖分布是否依赖少数项目。',alt:'不同运动项目主题插画'},
+ women:{no:'03',kicker:'HER GAMES',sub:'总体接近半数，内部结构各异。',lead:'全球女性参赛记录占比已逼近 50%，但各代表团与各项目间的演进并不均衡。辨析统计分母，是读懂性别结构的前提。',alt:'女性运动员主题插画'},
+ sports:{no:'04',kicker:'A RIVER OF SPORTS',sub:'赛场的边界，在百年间不断重塑。',lead:'从早期的拔河、艺术竞赛，到当代的滑板、攀岩与霹雳舞。河流带宽呈现各项目的参赛记录结构，项目的加入与退出另作赛程核验。',alt:'历史与新增运动项目主题插画'},
+ lab:{no:'05',kicker:'CHANGE THE UNIT',sub:'转换分母，重看赛场格局。',lead:'一枚团体奖牌可衍生出数十条队员记录；一个国家的奖牌总量亦可放入人口与经济规模中重估。转换统计分母，往往能揭示被总量掩盖的结构特征。',alt:'奖牌与观察方法主题插画'},
+ quality:{no:'06',kicker:'TRUST THE PROCESS',sub:'0 个空值，也可能算错。',lead:'对记录负责，才能对结论负责。每项检查都保留统计方式、处理决定和可追溯样例。',alt:'数据体检主题插画'},
+}
 export const getPage=(id:PageId)=>pages.find(page=>page.id===id)!
 export const firstTopic=(page:PageId)=>getPage(page).topics[0]?.id??''
 export const topicValid=(page:PageId,topic:string)=>getPage(page).topics.some(row=>row.id===topic)

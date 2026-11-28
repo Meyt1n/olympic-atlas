@@ -1,0 +1,27 @@
+/* 由旧版 editorial.css 去掉皮肤（阴影、毛玻璃、渐变、圆角）并归并色值后保留的版面规则（迁移于 2026-11-27）。
+   颜色只引用 tokens.css；新写的组件样式放在 shell / home / chapter / charts。 */
+/* 曲线、书写与留白：装饰层与数据图层各自保持清晰。 */
+.section-wrap,.alt-section,.river-section{padding-top:52px;padding-bottom:52px;position:relative;isolation:isolate}
+.section-wrap:not(:first-of-type){border-top:0}
+.comparison-controls select,.subsection-title select{border:1px solid var(--line);padding-left:11px;background:transparent}
+.country-pills{border:0;padding:9px 0;gap:5px;margin-bottom:8px}.country-pills button{padding:8px 13px;border:1px solid transparent}
+.chapter .country-pills button.selected{border-color:var(--chapter);background:var(--chapter-soft);text-decoration:none;transform:rotate(-4deg)}
+.country-pills select{border:1px solid var(--line);margin-left:auto}
+.profile-header{padding:18px 24px;background:var(--chapter-soft);position:relative}
+.country-title h3{font-family:var(--numerals),var(--serif);font-weight:500}.country-code{font-family:var(--numerals),var(--latin);font-size:37px}.profile-numbers strong{font-family:var(--numerals),var(--latin);font-weight:500;font-size:35px}
+.chart-grid{gap:32px}.chart-figure{position:relative}.chart-grid>.chart-figure+figure{border-left:0;padding-left:14px}.chart-source{font-family:var(--numerals),"Microsoft YaHei",sans-serif;font-size:12px;line-height:1.9}
+.reading-note{padding:15px 4px 14px 0}.chapter .reading-note>span{font-family:var(--numerals),var(--note);font-size:12px;border-radius:50%;padding:8px 12px;transform:rotate(-5deg)}
+.reading-note>p{font-size:12px;line-height:2}.reading-note b{font-size:1.08em}
+.analysis-split{border-top-style:dotted}.analysis-split>.chart-figure{border:0;padding-left:20px}.analysis-split h3{font-family:var(--numerals),var(--display);font-size:28px;font-weight:400;line-height:1.6}
+.subsection-title{border-top:1px dashed var(--line)}.subsection-title h3{font-family:var(--numerals),var(--display);font-size:25px;font-weight:400}
+.deep-dive>.chart-grid>div{border-left:0;padding-left:14px}.deep-controls>span{font-family:var(--numerals),var(--note);font-size:14px}
+.era-notes>div{position:relative;border-top:0;padding:19px 15px;background:transparent}
+.era-notes>div:before{content:"";position:absolute;top:0;left:4px;right:4px;height:15px;border-top:1px solid var(--accink);border-radius:50%;transform:rotate(-5deg)}
+.era-notes span{font-family:var(--numerals),var(--latin);font-size:23px}.era-notes strong{font-family:var(--numerals),var(--note);font-size:15px;font-weight:400}.era-notes p{font-size:12px}
+.lab-banner{padding:27px 32px;gap:65px}.lab-banner h3{font-family:var(--numerals),var(--display);font-size:33px;font-weight:400}.lab-banner em{font-family:var(--numerals),var(--latin);font-size:47px;font-weight:500}
+.lab-banner>div>span{font-family:var(--numerals),var(--latin);font-size:14px;letter-spacing:2px}.lab-banner>p{font-family:var(--numerals),var(--note);font-size:14px}
+.lab-explainer{border-left:0;padding-left:25px}.lab-explainer h3{font-family:var(--numerals),var(--display);font-size:26px;font-weight:400}.count-equation strong{font-family:var(--numerals),var(--latin);font-size:41px;font-weight:500}
+.quality-list button{margin:4px 0}.quality-list strong{font-family:var(--numerals),var(--latin);font-size:29px;font-weight:500}.quality-detail{border-left:0;background:transparent;padding:25px 27px}.quality-detail h3{font-family:var(--numerals),var(--display);font-size:30px;font-weight:400}
+.method-grid{border-top-style:dotted}.method-grid h3{font-family:var(--numerals),var(--note);font-size:22px;font-weight:400}
+.event-snapshots>div{border-right:1px dotted var(--line)}.event-snapshots strong{font-family:var(--numerals),var(--latin);font-size:36px;font-weight:500}
+@media(max-width:640px){.section-wrap,.alt-section,.river-section{padding-top:37px;padding-bottom:37px}.chart-grid{gap:15px}.chart-grid>.chart-figure+figure{padding-left:0;border-top:1px dotted var(--line);padding-top:18px}.country-pills{gap:3px}.country-pills button{padding:7px 8px}.country-pills select{font-size:12px;width:115px;margin-left:0}.profile-header{padding:17px 19px}.country-code{font-size:33px}.profile-numbers strong{font-size:31px}.profile-numbers{gap:24px}.reading-note{gap:13px}.chapter .reading-note>span{font-size:12px;padding:7px 9px}.reading-note>p{font-size:12px}.analysis-split>.chart-figure{padding-left:0}.analysis-split h3{font-size:26px}.subsection-title h3{font-size:23px}.deep-dive>.chart-grid>div{padding-left:0;border-top:1px dotted var(--line)}.deep-controls>span{font-size:13px}.era-notes{gap:15px}.era-notes>div{padding:17px 12px 13px}.era-notes span{font-size:21px}.era-notes strong{font-size:14px}.lab-banner{padding:23px 23px;gap:18px}.lab-banner h3{font-size:31px}.lab-banner em{font-size:43px}.lab-banner>p{font-size:13px;line-height:1.95}.lab-explainer{padding-left:0}.lab-explainer h3{font-size:26px}.quality-detail{padding:22px 20px;border-top:0}.quality-detail h3{font-size:28px}.quality-list strong{font-size:28px}.method-grid h3{font-size:21px}.event-snapshots strong{font-size:32px}}

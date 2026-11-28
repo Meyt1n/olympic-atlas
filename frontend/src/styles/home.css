@@ -1,0 +1,250 @@
+/* 首页：滚动叙事。
+   首屏（年轮 + 插画板）→ 问题 → 夜场「同一个荷兰，两个名次」→ 百年追逐 → 五个发现 → 六个章节入口。
+   只动 transform / opacity；不用卡片、阴影、毛玻璃、圆角（圆点除外）；插画只放在留白区。
+   类名一律带 hm- 前缀，避免与旧版功能样式撞名。动画由 src/home/ 里的脚本驱动。 */
+
+.home { overflow-x: clip; }
+.hm-gutter { padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
+.hm-wrap { max-width: var(--wrap); width: 100%; margin-inline: auto; }
+.hm-d2 { font-size: var(--t-d2); }
+
+/* ── 进场：脚本就绪（.is-ready）后才隐藏，保证无脚本时内容可见 ───────────── */
+.is-ready .hm-rv { opacity: 0; transform: translateY(26px); transition: opacity var(--d4) var(--ease-out), transform var(--d4) var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
+.is-ready .hm-rv.in { opacity: 1; transform: none; }
+.hm-mask { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.hm-mask > span { display: block; }
+.is-ready .hm-mask > span { transform: translateY(108%); transition: transform 1.2s var(--ease-out); transition-delay: calc(var(--i, 0) * 110ms); }
+.is-ready .hm-mask.in > span { transform: none; }
+
+/* ── ① 首屏 ─────────────────────────────────────────────────────────
+   页眉在首屏透明，所以首屏上移一个页眉高度，铺满整个视口；下面的偏移都以页眉高度为基准。 */
+.hm-hero { position: relative; height: calc(100vh + 70vh); height: calc(100svh + 70vh); margin-top: calc(-1 * var(--atlas-header-height)); }
+.hm-hero-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.hm-hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.hm-hero-top { position: absolute; left: 0; right: 0; top: calc(var(--atlas-header-height) + 12px); }
+.hm-hero-copy { position: absolute; left: 0; right: 0; top: calc(var(--atlas-header-height) + 48px); pointer-events: none; }
+.hm-hero-copy > * { pointer-events: auto; }
+.hm-h1 { margin: 0; font-size: var(--t-d1); font-weight: 700; }
+.hm-l2 { font-size: 0.64em; margin-top: 0.02em; }
+.hm-l2 > span { font-family: var(--f-brush); font-weight: 400; color: var(--acc); letter-spacing: 0.02em; line-height: 1.2; }
+.hm-swash { display: block; width: min(400px, 72%); height: auto; overflow: visible; margin-top: -4px; }
+.hm-swash path { fill: none; stroke: var(--acc); stroke-width: 3; stroke-linecap: round; }
+.is-ready .hm-swash path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s var(--ease-out) 1s; }
+.is-ready .hm-flourish.in .hm-swash path { stroke-dashoffset: 0; }
+.hm-script { font: 500 30px/1 var(--f-script); color: var(--acc); transform: rotate(-3deg); transform-origin: 0 50%; margin-top: 8px; }
+.hm-hero .lead { margin-top: 24px; max-width: 23em; text-wrap: balance; }
+.hm-hero .lead em { color: var(--goldink); }
+.hm-cta { margin-top: 28px; }
+
+/* 插画板：羽化边缘，首次进入时自左向右「铺开」。揭开动画放在内层，外层不被裁剪，IntersectionObserver 才看得到它。 */
+.hm-plate {
+  position: absolute; right: max(var(--gutter), env(safe-area-inset-right, 0px)); top: var(--plate-top, 104px); width: var(--pw, 760px); pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+}
+.hm-plate img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; }
+.is-ready .hm-plate-in { clip-path: inset(0 100% 0 0); transition: clip-path 1.8s var(--ease-out) 0.3s; }
+.is-ready .hm-plate.in .hm-plate-in { clip-path: inset(0 0 0 0); }
+.hm-hero-tag { position: absolute; right: max(var(--gutter), env(safe-area-inset-right, 0px)); top: calc(var(--plate-top, 104px) - 26px); display: flex; gap: 18px; font: 500 var(--t-micro)/1 var(--f-ui); letter-spacing: 0.14em; color: var(--mute); }
+
+.hm-hero-stats { position: absolute; left: 0; right: 0; bottom: clamp(28px, 6vh, 56px); display: flex; gap: clamp(28px, 4vw, 64px); pointer-events: none; }
+.hm-hero-stats .num { display: block; font-size: clamp(38px, 3.8vw, 58px); }
+.hm-hero-stats .hm-hot { color: var(--accink); }
+.hm-hero-stats .small { margin-top: 6px; }
+.hm-cue { position: absolute; right: max(var(--gutter), env(safe-area-inset-right, 0px)); bottom: clamp(28px, 7vh, 80px); display: flex; align-items: center; gap: var(--s3); }
+.hm-cue::after { content: ""; width: 1px; height: 56px; background: var(--mute); transform-origin: 0 0; animation: hm-cue 2.4s var(--ease-io) infinite; }
+@keyframes hm-cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* 年轮中心的读数：悬停在哪一圈，就读哪一届 */
+.hm-readout { position: absolute; left: var(--rx, 68%); top: var(--ry, 50%); width: var(--rw, 200px); transform: translate(-50%, -50%); text-align: center; pointer-events: none; }
+.hm-yr { display: block; font-size: var(--ryr, 64px); }
+.hm-ct { display: block; font-size: var(--t-small); margin-top: 6px; }
+.hm-st { display: grid; gap: 2px; margin-top: 10px; font: 500 var(--t-micro)/1.45 var(--f-mono); letter-spacing: 0.04em; color: var(--mute); }
+.hm-st > span { white-space: nowrap; }
+.hm-st b { font-family: var(--f-num); font-weight: 500; font-size: 15px; color: var(--fg); letter-spacing: 0; margin-right: 4px; }
+.hm-st .hm-w b { color: var(--accink); }
+.hm-readout.is-below { transform: translate(-50%, 0); }
+.hm-readout.is-below .hm-yr, .hm-readout.is-below .hm-ct { display: inline; }
+.hm-readout.is-below .hm-ct::before { content: " · "; }
+.hm-readout.is-below .hm-st { display: flex; justify-content: center; gap: var(--s4); margin-top: 6px; }
+
+/* ── ② 问题：纸剪插画与标题并排 ─────────────────────────────────────── */
+.hm-thesis { padding-block: var(--s10) calc(var(--s10) + 8vh); }
+.hm-grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s5); position: relative; }
+.hm-idx { grid-column: 1 / 3; padding-top: 1.1em; }
+.hm-stmt { grid-column: 3 / 10; font-size: var(--t-d2); }
+.hm-thesis .lead { grid-column: 3 / 8; margin-top: var(--s7); }
+.hm-thesis-art { position: absolute; right: 0; top: -20px; width: min(430px, 31vw); pointer-events: none; }
+.hm-thesis-art img { display: block; width: 100%; height: auto; transform: rotate(-2.5deg); }
+
+/* ── ③④ 固定舞台：滚动进度驱动（舞台 sticky，轨道高度 --track）─────────── */
+.hm-scene { position: relative; height: var(--track, 500vh); }
+.hm-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.hm-stage-grid { height: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s5); align-items: center; padding-top: calc(var(--atlas-header-height) - 8px); }
+.hm-stage-grid.hm-wrap { max-width: calc(var(--wrap) + 2 * var(--gutter)); }
+
+/* 夜场：同一个荷兰，两个名次 */
+.hm-txt { grid-column: 1 / 6; position: relative; height: min(66vh, 620px); }
+.hm-viz { grid-column: 6 / 13; position: relative; height: min(76vh, 700px); }
+.hm-viz svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hm-blk { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: var(--s5); opacity: 0; will-change: opacity, transform; pointer-events: none; }
+.hm-blk .lead { font-size: clamp(16px, 1.25vw, 20px); }
+.hm-pair { display: grid; gap: var(--s3); }
+.hm-prow { display: flex; align-items: baseline; gap: var(--s4); flex-wrap: wrap; }
+.hm-pair .num { font-size: var(--t-num-l); }
+.hm-u { font: var(--w-display) var(--t-h1)/1 var(--f-display); letter-spacing: var(--tr-display); }
+.hm-rk { font: 500 var(--t-micro)/1 var(--f-mono); letter-spacing: 0.06em; color: var(--mute); }
+.hm-hk { display: flex; align-items: baseline; gap: var(--s5); }
+.hm-hk .num { font-size: var(--t-num-l); }
+.hm-arr { font: var(--w-num) var(--t-d2)/1 var(--f-num); color: var(--mute); }
+.hm-eq { font-size: clamp(60px, 8.2vw, 132px); display: flex; gap: 0.2em; align-items: baseline; }
+.hm-ne { color: var(--mute); font-weight: var(--w-num); }
+.hm-sl-name { font: 500 14px/1 var(--f-ui); fill: var(--fg); }
+.hm-sl-val { font: 400 12px/1 var(--f-mono); fill: var(--mute); }
+.hm-sl-rk { font: 400 12px/1 var(--f-mono); fill: var(--mute); }
+.hm-sl-head { font: 600 14px/1 var(--f-ui); fill: var(--fg); }
+.hm-sl-sub { font: 400 12px/1 var(--f-ui); fill: var(--mute); }
+.hm-sl-focus-val { font: 500 13px/1 var(--f-mono); fill: var(--accink); }
+.hm-lg-name { font: 500 14px/1 var(--f-ui); fill: var(--fg); }
+.hm-lg-num { font: 500 12px/1 var(--f-mono); fill: var(--mute); }
+.hm-lg-num-acc { font: 500 12px/1 var(--f-mono); fill: var(--goldink); }
+.hm-lg-gold { font: 600 14px/1 var(--f-ui); fill: var(--goldink); }
+
+/* 百年追逐 */
+.hm-race-inner { position: absolute; inset: 0; padding-top: calc(var(--atlas-header-height) + 3vh); padding-bottom: 20px; display: flex; flex-direction: column; }
+.hm-race-head { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--s5); flex: 0 0 auto; }
+.hm-race-head .hm-d2 { font-size: var(--t-h1); margin: var(--s2) 0; }
+.hm-race-art { position: absolute; right: clamp(210px, 20vw, 300px); top: -10px; width: clamp(96px, 9vw, 132px); pointer-events: none; }
+.hm-race-art img { display: block; width: 100%; height: auto; }
+.hm-race-cap { text-align: right; }
+.hm-race-cap b { display: block; font: var(--w-display) var(--t-h2)/1.2 var(--f-display); letter-spacing: var(--tr-display); margin: 6px 0 2px; }
+.hm-rw { flex: 1 1 auto; position: relative; min-height: 0; }
+.hm-chart { position: relative; margin-top: var(--s5); height: calc(var(--rowh, 52px) * 10); --namew: 124px; }
+.hm-rrow { position: absolute; left: 0; top: 0; width: 100%; height: var(--rowh, 52px); will-change: transform, opacity; }
+.hm-rn { position: absolute; left: 0; top: 0; width: var(--namew); height: 100%; display: flex; align-items: center; justify-content: flex-end; padding-right: var(--s4); font-size: var(--t-small); white-space: nowrap; }
+.hm-rbar { position: absolute; left: var(--namew); top: 50%; width: var(--barmax, 600px); height: var(--barh, 16px); margin-top: calc(var(--barh, 16px) / -2); transform-origin: 0 50%; background: var(--rec); transition: background-color var(--d3) linear; will-change: transform; }
+.hm-rrow.is-lead .hm-rbar { background: var(--acc); }
+.hm-rval { position: absolute; left: var(--namew); top: 0; height: 100%; display: flex; align-items: center; padding-left: var(--s3); font: 500 var(--t-small)/1 var(--f-mono); will-change: transform; }
+.hm-rrow.is-lead .hm-rval { color: var(--accink); }
+.hm-ryear { position: absolute; right: 0; bottom: 38px; display: flex; font-family: var(--f-num); font-weight: var(--w-num); font-size: var(--t-num-xl); line-height: 1; letter-spacing: 0; color: var(--fg); opacity: 0.085; pointer-events: none; font-variant-numeric: lining-nums tabular-nums; }
+.hm-dg { display: block; height: 1em; width: 0.56em; overflow: hidden; position: relative; }
+.hm-strip { display: block; position: absolute; left: 0; top: 0; will-change: transform; }
+.hm-strip i { display: block; height: 1em; font-style: normal; line-height: 1; text-align: center; width: 0.56em; }
+.hm-rnote { position: absolute; left: 52%; top: calc(var(--rowh, 52px) * 4.2 + var(--s5)); width: min(420px, 40%); padding-left: var(--s5); border-left: var(--rule) solid var(--accink); opacity: 0; will-change: opacity, transform; pointer-events: none; }
+.hm-rnote b { display: block; font: var(--w-display) var(--t-h2)/1.25 var(--f-display); letter-spacing: var(--tr-display); margin: 6px 0 4px; }
+.hm-scrub { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: flex-end; height: 44px; margin-right: 124px; }
+.hm-scrub button { all: unset; box-sizing: border-box; flex: 1 1 0; height: 100%; position: relative; cursor: pointer; }
+.hm-scrub button::before { content: ""; position: absolute; left: 50%; bottom: 20px; width: var(--rule); height: 8px; background: var(--mute); transition: height var(--d2) var(--ease-out), background-color var(--d2) linear; }
+.hm-scrub button.on::before { height: 18px; background: var(--accink); }
+.hm-scrub button:hover::before { height: 14px; background: var(--fg); }
+.hm-scrub button span { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); font: 500 var(--t-micro)/1 var(--f-mono); color: var(--mute); white-space: nowrap; }
+.hm-scrub button.on span { color: var(--fg); }
+.hm-scrub button:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
+
+/* ── ⑤ 五个可以直接读的发现：一行一条，不用卡片 ─────────────────────── */
+.hm-finds { padding-block: var(--s10) var(--s9); }
+.hm-finds h2, .hm-gate h2 { margin-top: var(--s4); }
+.hm-find-list { list-style: none; margin: var(--s7) 0 0; padding: 0; border-top: var(--rule) solid var(--fg); }
+.hm-find-list li { border-bottom: var(--rule) solid var(--line); }
+.hm-find { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr) auto; align-items: baseline; column-gap: var(--s6); padding: var(--s6) 0; }
+.hm-find:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.hm-find-t { font: var(--w-display) var(--t-h1)/1.25 var(--f-display); letter-spacing: var(--tr-display); text-wrap: balance; transition: color var(--d2) linear; }
+.hm-find-go { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-small); color: var(--mute); transition: color var(--d2) linear; }
+.hm-find:hover .hm-find-t, .hm-find:hover .hm-find-go { color: var(--accink); }
+
+/* ── ⑥ 六个章节入口：笔触章名 + 一句问题 + 原有章节插画 ──────────────── */
+.hm-gate { padding-block: var(--s9) var(--s10); }
+.hm-chapters { display: grid; margin-top: var(--s7); border-top: var(--rule) solid var(--fg); }
+.hm-chapter {
+  position: relative; display: grid; grid-template-columns: 48px minmax(220px, 0.9fr) minmax(0, 1.1fr) minmax(120px, 200px) 28px;
+  align-items: center; column-gap: var(--s5); min-height: 148px; padding: var(--s4) 0; border-bottom: var(--rule) solid var(--line);
+}
+.hm-chapter-name { font: 400 clamp(40px, 4.6vw, 72px)/1.1 var(--f-brush); letter-spacing: 0.02em; color: var(--fg); transition: color var(--d2) linear; }
+.hm-chapter-q { font-size: var(--t-lead); line-height: 1.6; color: var(--mute); text-wrap: balance; }
+.hm-chapter-art { justify-self: end; height: 120px; width: auto; max-width: 100%; object-fit: contain; transition: transform var(--d3) var(--ease-out); }
+.hm-chapter-go { justify-self: end; color: var(--mute); transition: transform var(--d3) var(--ease-out), color var(--d2) linear; }
+.hm-chapter:hover .hm-chapter-name { color: var(--accink); }
+.hm-chapter:hover .hm-chapter-art { transform: translateY(-4px) rotate(-1.5deg); }
+.hm-chapter:hover .hm-chapter-go { transform: translateX(6px); color: var(--accink); }
+
+/* ── ⑦ 收尾 ─────────────────────────────────────────────────────── */
+.hm-closing { padding-block: var(--s7) var(--s10); }
+.hm-closing-in { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s6); flex-wrap: wrap; border-top: var(--rule) solid var(--fg); padding-top: var(--s7); }
+.hm-closing-in h2 { margin: var(--s4) 0 var(--s3); }
+
+/* 夜场里下拉框的箭头换成浅色 */
+[data-night] select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23F6EAD2' stroke-width='1.4'/%3E%3C/svg%3E"); }
+[data-night] select option { background: #14232E; color: #F6EAD2; }
+
+/* ── 中等高度：压缩首屏底部的三个数，避免与标题块相撞 ──────────────────── */
+@media (min-width: 861px) and (max-height: 780px) { .hm-hero-stats { display: none; } }
+
+/* ── 窄屏 ─────────────────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .hm-h1 { font-size: clamp(54px, 17vw, 120px); }
+  .hm-hero-top { top: calc(var(--atlas-header-height) + 14px); }
+  .hm-hero-copy { top: calc(var(--atlas-header-height) + 66px); }
+  .hm-hero .lead { margin-top: 10px; font-size: 16px; }
+  .hm-cta { margin-top: 16px; min-height: 44px; }
+  .hm-hero-stats, .hm-hero-tag, .hm-script, .hm-cue, .hm-race-art, .hm-rnote { display: none; }
+  .hm-idx { grid-column: 1 / 13; padding: 0 0 var(--s4); }
+  .hm-stmt, .hm-thesis .lead { grid-column: 1 / 13; }
+  .hm-thesis-art { position: static; grid-column: 1 / 13; justify-self: end; width: min(260px, 70%); margin-top: var(--s5); }
+  .hm-stage-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: 36% 1fr; align-items: stretch; padding-top: var(--atlas-header-height); padding-bottom: 58px; row-gap: var(--s3); }
+  .hm-txt, .hm-viz { grid-column: 1; height: 100%; }
+  .hm-txt { padding-top: var(--s3); }
+  .hm-blk { justify-content: flex-start; gap: var(--s3); }
+  .hm-pair { gap: 2px; }
+  .hm-pair .num, .hm-hk .num { font-size: clamp(60px, 16vw, 96px); }
+  .hm-eq { font-size: clamp(60px, 17vw, 96px); }
+  .hm-race-head { grid-template-columns: minmax(0, 1fr); }
+  .hm-race-cap { text-align: left; }
+  .hm-chart { --namew: 84px; }
+  .hm-rn { font-size: 13px; padding-right: var(--s2); }
+  .hm-scrub { margin-right: 0; margin-bottom: 36px; }
+  .hm-scrub button span { display: none; }
+  .hm-scrub button:nth-child(6n+1) span, .hm-scrub button:last-child span { display: block; }
+  .hm-find { grid-template-columns: minmax(0, 1fr); row-gap: var(--s2); padding: var(--s5) 0; }
+  .hm-chapter {
+    grid-template-columns: minmax(0, 1fr) 96px; grid-template-areas: "no art" "name art" "q art"; row-gap: 2px; min-height: 0; padding: var(--s5) 0;
+  }
+  .hm-chapter-no { grid-area: no; }
+  .hm-chapter-name { grid-area: name; font-size: clamp(40px, 12vw, 56px); }
+  .hm-chapter-q { grid-area: q; font-size: var(--t-body); }
+  .hm-chapter-art { grid-area: art; height: 96px; align-self: center; }
+  .hm-chapter-go { display: none; }
+}
+
+/* ── 矮屏（如手机横屏）：固定舞台装不下内容，改成顺着页面往下读的静态版本 ──────
+   首屏只留标题、导语与插画板；荷兰反转把五段文字依次排开；百年追逐这一幕不出现。
+   阈值与 src/home/view.ts 的 COMPACT_QUERY 一致。 */
+@media (max-height: 520px) {
+  .hm-hero { height: auto; }
+  .hm-hero-stage { position: relative; height: auto; overflow: visible; display: flex; flex-direction: column; padding-top: calc(var(--atlas-header-height) + var(--s3)); padding-bottom: var(--s7); }
+  .hm-hero canvas, .hm-readout, .hm-hero-stats, .hm-hero-tag, .hm-cue, .hm-race { display: none; }
+  .hm-hero-top, .hm-hero-copy { position: static; }
+  .hm-hero-top { order: 1; }
+  .hm-hero-copy { order: 2; margin-top: var(--s3); }
+  .hm-h1 { font-size: clamp(44px, 8vw, 84px); }
+  .hm-plate { order: 3; position: static; align-self: flex-end; width: min(560px, calc(100% - 2 * var(--gutter))); margin: var(--s5) var(--gutter) 0 0; }
+  .hm-scene { height: auto; }
+  .hm-stage { position: static; height: auto; overflow: visible; }
+  .hm-bridge .hm-stage-grid { display: block; height: auto; padding-block: var(--s8); }
+  .hm-bridge .hm-txt { height: auto; display: grid; gap: var(--s7); }
+  .hm-bridge .hm-blk { position: static; opacity: 1 !important; visibility: visible !important; transform: none !important; }
+  .hm-bridge .hm-viz { display: none; }
+  .hm-thesis { padding-block: var(--s8); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-ready .hm-rv, .is-ready .hm-mask > span { transition: none; opacity: 1; transform: none; }
+  .is-ready .hm-plate-in { transition: none; clip-path: none; }
+  .is-ready .hm-swash path { transition: none; stroke-dashoffset: 0; }
+  .hm-cue::after { animation: none; }
+}
+/* 地址带 ?static（截图与录屏）时，脚本给根节点加 is-still，效果与减少动效一致 */
+.is-still .hm-rv, .is-still .hm-mask > span { transition: none !important; }
+.is-still .hm-plate-in, .is-still .hm-swash path { transition: none !important; }
+.is-still .hm-cue::after { animation: none; }

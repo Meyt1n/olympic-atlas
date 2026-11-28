@@ -1,0 +1,106 @@
+/* 章节页框架：页眉（笔触页名 + 插画 + 丝带）、栏目标签、概览、模块标题、注记、折叠分析、上一页/下一页。
+   图与表直接落在水彩纸上，用细线分隔，不做卡片。 */
+
+.chapter { position: relative; }
+.section-wrap {
+  width: 100%; max-width: var(--wrap); margin-inline: auto;
+  padding: 0 max(var(--gutter), env(safe-area-inset-left, 0px)) var(--s9);
+}
+
+/* ── 页眉 ─────────────────────────────────────────────── */
+.chapter-head {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: end;
+  column-gap: var(--s7); min-height: clamp(280px, 33vw, 430px); padding: var(--s6) 0 var(--s7);
+}
+/* 丝带素材左下角还有一小段，这里只露出右上那一大束 */
+.chapter-ribbon {
+  position: absolute; z-index: 0; right: calc(-1 * max(var(--gutter), env(safe-area-inset-right, 0px)));
+  top: calc(-1 * var(--atlas-header-height)); width: min(560px, 42vw); height: 680px; overflow: hidden; pointer-events: none; opacity: 0.9;
+}
+.chapter-ribbon img { position: absolute; right: 0; top: 0; height: 100%; width: auto; max-width: none; }
+.chapter-head-text { position: relative; z-index: 1; min-width: 0; }
+.chapter-no { color: var(--accink); }
+.chapter-title { margin: var(--s2) 0 0; font-weight: 400; }
+.chapter-title .brush { display: block; font: 400 clamp(64px, 9vw, 136px)/1.08 var(--f-brush); letter-spacing: 0.02em; color: var(--fg); }
+.chapter-sub { display: block; margin-top: var(--s2); font: 500 var(--t-lead)/1.5 var(--f-display); color: var(--mute); }
+.chapter-lead { margin-top: var(--s4); max-width: 32em; font-size: var(--t-body); line-height: 1.85; color: var(--mute); text-wrap: pretty; }
+.chapter-art { position: relative; z-index: 1; margin: 0; justify-self: end; width: min(100%, 460px); pointer-events: none; }
+.chapter-art img { display: block; width: 100%; height: auto; }
+@media (max-width: 850px) {
+  .chapter-head { grid-template-columns: minmax(0, 1fr); row-gap: var(--s4); min-height: 0; padding: var(--s5) 0 var(--s6); }
+  .chapter-ribbon { width: 62%; height: 420px; opacity: 0.55; }
+  .chapter-art { justify-self: end; width: min(78%, 320px); margin-top: calc(-1 * var(--s3)); }
+}
+
+/* ── 栏目标签：文字加底线，当前项锈红 ──────────────────────── */
+.topic-navigation { margin: 0 0 var(--s7); border-bottom: var(--rule) solid var(--line); }
+.topic-navigation-track { display: flex; align-items: center; gap: var(--s2); }
+.topic-navigation nav { flex: 1 1 auto; min-width: 0; display: flex; gap: var(--s6); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.topic-navigation nav::-webkit-scrollbar { display: none; }
+.topic-navigation nav a {
+  flex: none; padding: 14px 0; margin-bottom: -1px; border-bottom: 2px solid transparent; white-space: nowrap;
+  font-size: var(--t-body); color: var(--mute); transition: color var(--d2) linear, border-color var(--d2) linear;
+}
+.topic-navigation nav a:hover { color: var(--fg); }
+.topic-navigation nav a[aria-current="page"] { color: var(--fg); font-weight: 600; border-bottom-color: var(--accink); }
+.topic-scroll-button { flex: none; width: 34px; height: 34px; display: grid; place-items: center; padding: 0; border: var(--rule) solid var(--line); border-radius: 50%; background: none; color: var(--fg); }
+.topic-scroll-button:hover:not(:disabled) { border-color: var(--fg); }
+.topic-content { min-width: 0; }
+
+/* ── 概览：顶部两幅并排的图 ──────────────────────────────── */
+.chapter-overview { margin-bottom: var(--s8); }
+.chapter-overview-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s4) var(--s6); margin-bottom: var(--s5); }
+.chapter-overview-heading h3 { font: var(--w-display) var(--t-h2)/1.25 var(--f-display); letter-spacing: var(--tr-display); }
+.chapter-overview-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6); align-items: start; }
+.chapter-overview-status { grid-column: 1 / -1; }
+.chapter-overview-edition { display: grid; gap: var(--s2); align-content: start; padding-top: var(--s3); border-top: var(--rule) solid var(--line); }
+.chapter-overview-stat { font: var(--w-num) var(--t-num-m)/1 var(--f-num); letter-spacing: var(--tr-num); }
+.chapter-overview-stat span { font: 400 var(--t-small)/1.4 var(--f-ui); letter-spacing: 0; color: var(--mute); }
+.chapter-overview-links { display: grid; justify-items: start; gap: var(--s2); margin-top: var(--s3); }
+@media (max-width: 850px) { .chapter-overview-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── 模块标题与正文节奏 ──────────────────────────────────── */
+.topic-content h3, .atlas-module h3, .atlas-module h4 { font-family: var(--f-display); letter-spacing: var(--tr-display); text-wrap: balance; }
+.topic-content h3 { font-size: var(--t-h2); font-weight: var(--w-display); line-height: 1.25; }
+.atlas-module { margin-bottom: var(--s8); min-width: 0; }
+.atlas-module-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s3) var(--s6); margin-bottom: var(--s5); }
+.atlas-module-heading h3, .atlas-module-heading h4 { font-size: var(--t-h2); font-weight: var(--w-display); line-height: 1.25; margin-top: 2px; }
+.atlas-module-heading > p:not(.eyebrow), .atlas-module-heading > div > p:not(.eyebrow) { max-width: 36em; color: var(--mute); font-size: var(--t-small); line-height: 1.75; }
+.subsection-title { font: var(--w-display) var(--t-h2)/1.25 var(--f-display); margin: var(--s7) 0 var(--s4); }
+
+/* 注记：核心观察、证据边界、范围说明——一条细竖线 + 正文 */
+.reading-note, .evidence-boundary, .scope-note {
+  margin: var(--s5) 0; padding: 0 0 0 var(--s4); border-left: var(--rule) solid var(--accink); max-width: var(--measure);
+  font-size: var(--t-small); line-height: 1.8; color: var(--mute);
+}
+.reading-note > span { display: block; font: 500 var(--t-micro)/1.5 var(--f-mono); letter-spacing: var(--kicker-track); text-transform: uppercase; color: var(--accink); margin-bottom: 2px; }
+.reading-note p, .evidence-boundary p { margin: 0 0 var(--s2); }
+.evidence-boundary b { color: var(--fg); font-weight: 600; }
+.method-details, .data-details { margin: var(--s5) 0; }
+.method-details > summary { font-size: var(--t-small); }
+
+/* 折叠分析：目录式，顶线 + 标题 + 加减号 */
+.data-details > summary, .exploration-panel > summary { font: var(--w-display) var(--t-h2)/1.3 var(--f-display); letter-spacing: var(--tr-display); }
+.exploration-panel { margin: var(--s7) 0; border-top: var(--rule) solid var(--line); }
+.exploration-heading { font: var(--w-display) var(--t-h2)/1.3 var(--f-display); letter-spacing: var(--tr-display); padding: var(--s5) 0 var(--s3); }
+.exploration-content { padding-bottom: var(--s5); }
+
+/* 链接行：「查看……」类行动入口，横向排成一排 */
+.story-links, .route-picks, .story-case-links { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin: var(--s4) 0; }
+.story-links button, .route-picks button, .story-case-links button {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; border: 0; border-bottom: var(--rule) solid var(--line); background: none;
+  font-size: var(--t-small); color: var(--fg); text-align: left; transition: color var(--d2) linear, border-color var(--d2) linear;
+}
+.story-links button:hover, .route-picks button:hover, .story-case-links button:hover { color: var(--accink); border-bottom-color: currentColor; }
+
+/* ── 上一页 / 下一页 ─────────────────────────────────────── */
+.page-pagination { display: flex; justify-content: space-between; gap: var(--s5); margin-top: var(--s9); padding-top: var(--s5); border-top: var(--rule) solid var(--line); }
+.page-pagination a { display: grid; gap: 4px; font: var(--w-display) var(--t-h2)/1.25 var(--f-display); letter-spacing: var(--tr-display); transition: color var(--d2) linear; }
+.page-pagination a:hover { color: var(--accink); }
+.page-pagination a:last-child:not(:first-child) { text-align: right; justify-items: end; margin-left: auto; }
+.page-pagination small { font: 500 var(--t-micro)/1.5 var(--f-mono); letter-spacing: var(--kicker-track); text-transform: uppercase; color: var(--mute); }
+
+@media (max-width: 640px) {
+  .atlas-module { margin-bottom: var(--s7); }
+  .topic-navigation nav { gap: var(--s5); }
+}

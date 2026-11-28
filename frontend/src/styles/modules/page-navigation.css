@@ -1,0 +1,8 @@
+/* 由旧版 page-navigation.css 去掉皮肤（阴影、毛玻璃、渐变、圆角）并归并色值后保留的版面规则（迁移于 2026-11-27）。
+   颜色只引用 tokens.css；新写的组件样式放在 shell / home / chapter / charts。 */
+/* 页面与栏目复用原刊的纸色、字形、插画和曲线，只改变信息层级。 */
+.topic-content>.research-content>.atlas-module:first-child,.topic-content>.atlas-module:first-child{margin-top:0}
+.topic-content>.method-details{margin-top:24px}.topic-content>.method-details>article{margin:18px 0}.topic-content .quality-detail>.method-details{margin:13px 0}.topic-content .quality-detail>.method-details code{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+.award-podium-details{margin-top:20px}.award-podium-details>summary{font-size:13px}
+
+.topic-content>.method-grid{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:640px){.topic-content>.method-grid{grid-template-columns:1fr}}

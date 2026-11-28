@@ -4,6 +4,9 @@ import {ArrowUpRight,ArrowRight,ArrowDown,ArrowUp,Download,Database,Check,Chevro
 import Chart from './components/Chart.vue'
 import AtlasTable from './components/AtlasTable.vue'
 import EditorialOrnament from './components/EditorialOrnament.vue'
+import ChapterHead from './components/ChapterHead.vue'
+import HomeNarrative from './home/HomeNarrative.vue'
+import type {StoryId} from './home/data'
 import ResearchCharts from './components/ResearchCharts.vue'
 import DeepDiveCharts from './components/DeepDiveCharts.vue'
 import CountryBodyAtlas from './components/CountryBodyAtlas.vue'
@@ -322,6 +325,14 @@ function playEditions(source:PlaybackSource){
     else stopPlayback()
   },1600)
 }
+/** 首页「五个发现」：每一条通往一个具体的页面与筛选。 */
+function openStory(id:StoryId){
+  if(id==='counts')return startGuide()
+  if(id==='supply')return void jump('award-rules')
+  if(id==='first'){applyResearch({country:'FIJ',year:2024});return void jump('country-journeys')}
+  if(id==='host'){observation.lenses.host={selected:1996,measure:'share'};return void jump('host-lens')}
+  applyResearch({country:'FRA'});observation.lenses.growth={start:2020,end:2024};void jump('medal-growth')
+}
 function chooseCountry(noc:string){country.value=noc}
 function applyResearch(value:Selection){
   if(value.country)country.value=value.country
@@ -546,44 +557,9 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
       <aside v-if="needsStories&&(optional.stories.busy||optional.stories.error)" class="optional-notice" :role="optional.stories.error?'alert':'status'">
         <span>{{optional.stories.busy?'正在读取赛程与地点资料。':optional.stories.error}}</span><button v-if="optional.stories.error" class="text-button" @click="loadOptional('stories')">重新读取赛程资料</button>
       </aside>
-<section v-if="page==='home'" id="intro" class="cover chapter">
-<div class="cover-meta"><span>数据专题 / DATA JOURNAL</span><span>1896—2024 · 夏季奥运会</span><span>VOL. 01</span></div>
-<EditorialOrnament variant="motion" class="cover-motion"/>
-<div class="cover-heading">
-  <div>
-    <p class="eyebrow">THE CHANGING GAMES</p>
-    <h1>百年奥运，<em>机会与版图。</em></h1>
-    <button type="button" class="primary-button cover-guide-button" @click="startCompetitionGuide">开始5分钟导览 <ArrowRight :size="16"/></button>
-  </div>
-  <div class="cover-editorial"><span class="issue-script" aria-hidden="true">A century in motion</span><p>一场延续128年的比赛，胜负之外，还有怎样的变化？从项目结构、国家路径和女性参与，观察奥运机会的分配。</p><p class="cover-byline">30 届夏奥 · 232 条代表团轨迹 · 53 个项目色块</p></div>
-</div>
-<figure class="cover-story-art"><img src="/media/cover-sports.webp" alt="从古典运动场景延伸至现代田径、游泳、自行车等项目的彩色主题插画" width="1800" height="600" fetchpriority="high"/></figure>
-<div class="story-entry-picks" aria-label="从三个核心发现切入">
-  <MotionCard variant="story" tone="counts" eyebrow="01 / 名次与口径" title="荷兰的67条金牌记录，为何对应15枚金牌？" image="/media/navigation/story-counts.webp" @activate="startGuide">
-    <template #title><span class="motion-card__phrase">荷兰的67条</span><wbr/><span class="motion-card__phrase">金牌记录，</span><wbr/><span class="motion-card__phrase">为何对应15枚金牌？</span></template>
-  </MotionCard>
-  <MotionCard variant="story" tone="supply" eyebrow="02 / 奖牌供给" title="329个小项，如何颁出1,044枚奖牌？" image="/media/navigation/story-supply.webp" @activate="jump('award-rules')">
-    <template #title><span class="motion-card__phrase">329个小项，</span><wbr/><span class="motion-card__phrase">如何颁出</span><wbr/><span class="motion-card__phrase">1,044枚奖牌？</span></template>
-  </MotionCard>
-  <MotionCard variant="story" tone="first" eyebrow="03 / 首奖之后" title="夺得首枚奖牌后，突破如何延续？" image="/media/navigation/story-first.webp" @activate="applyResearch({country:'FIJ',year:2024});jump('country-journeys')">
-    <template #title><span class="motion-card__phrase">夺得首枚奖牌后，</span><wbr/><span class="motion-card__phrase">突破如何延续？</span></template>
-  </MotionCard>
-</div>
-<div class="story-case-links">
-  <button @click="observation.lenses.host={selected:1996,measure:'share'};jump('host-lens')">美国主办年，奖牌一定更多吗？ <ArrowUpRight :size="14"/></button>
-  <button @click="applyResearch({country:'FRA'});observation.lenses.growth={start:2020,end:2024};jump('medal-growth')">法国增牌，来自奖池还是份额？ <ArrowUpRight :size="14"/></button>
-</div>
-<section class="page-directory" aria-labelledby="directory-title">
-  <div><p class="eyebrow">CHOOSE A LENS</p><h2 id="directory-title">你想先看哪一面？</h2></div>
-  <nav class="page-cards" aria-label="主题页面">
-    <MotionCard v-for="(item,i) in topicPages" :key="item.id" :href="pageHref(item.id)" :tone="item.id" :eyebrow="'0'+(i+1)" :title="item.label" :description="item.question" :image="'/media/'+item.art+'.webp'" @activate="openPage(item.id)"/>
-  </nav>
-</section>
-<div class="cover-visual"><Chart interaction="点击年份切换全局届次 · 点击图例筛选性别" :option="coverChart" label="参赛规模扩张与女性参与增长" :height="270" source="口径：参赛记录数，非独立运动员人数 · 排除1906届间运动会 · 点击时间点切换届次" @select="selectEdition"/><aside class="cover-observation"><span class="eyebrow">本期观察 / {{year}}</span><strong>{{num(current.records)}}</strong><span>条参赛记录</span><dl><div><dt>参赛代表团</dt><dd>{{current.nocs}}</dd></div><div><dt>女性记录占比</dt><dd>{{pct(current.femaleShare)}}</dd></div><div><dt>获奖代表团</dt><dd>{{current.winnerNocs}}</dd></div></dl><button class="text-button" @click="jump('landscape')">从图表开始<ArrowDown :size="15"/></button></aside></div>
-<div class="cover-start cover-start--closing"><div><strong>同一届巴黎，荷兰从第3变为第6。</strong><p>67条金牌成员记录，对应15枚小项金牌。</p></div><button class="primary-button" @click="startCompetitionGuide">开始5分钟导览 <ArrowRight :size="16"/></button></div>
-</section>
+<HomeNarrative v-if="page==='home'" :d="d" :pages="topicPages" :page-href="pageHref" @guide="startCompetitionGuide" @story="openStory" @open-page="openPage"/>
 <section v-if="page==='landscape'" id="landscape" class="chapter section-wrap">
-<div class="section-heading"><span class="chapter-numeral" aria-hidden="true">01</span><div><p class="eyebrow">01 / THE MEDAL LANDSCAPE</p><h2>{{currentPage.label}}<span>规模之外，看份额。</span></h2></div><p>赛程规模会影响奖牌总量。比较跨届表现时，还要看各代表团占当届总量的份额。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-medals.webp" alt="奖牌与领奖台主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>
+<ChapterHead :page="currentPage"/>
 <ChapterOverview v-if="!observation.reading" mode="medals" :year="year" @year="applyResearch({year:$event})">
  <Chart v-if="overviewRankReady" :option="rankOption(overviewRankings,'value',d,true)" :label="year+' 年奖牌总数前八'"
    :height="280" compact :source="year===2024?'法国体育主管部门 · 巴黎小项奖牌 / 枚':'olympicAthletes 历史奖牌表 / 枚'"
@@ -636,7 +612,7 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 </template>
 </div></section>
 <section v-if="page==='countries'" id="countries" class="chapter section-wrap alt-section">
-<div class="section-heading"><span class="chapter-numeral" aria-hidden="true">02</span><div><p class="eyebrow">02 / NATIONAL FINGERPRINTS</p><h2>{{currentPage.label}}<span>不同代表团，不同的获奖路径。</span></h2></div><p>将获奖表现拆回具体项目：广度表示覆盖多少项目组，均衡度描述获奖分布是否依赖少数项目。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-countries.webp" alt="不同运动项目主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>
+<ChapterHead :page="currentPage"/>
 <CountryTrajectories v-if="!observation.reading" overview :data="d" :country="country" @pick="applyResearch"/>
 <TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
 <template v-if="topic==='body'">
@@ -669,7 +645,7 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 </template>
 </div></section>
 <section v-if="page==='women'" id="women" class="chapter section-wrap">
-<div class="section-heading"><span class="chapter-numeral" aria-hidden="true">03</span><div><p class="eyebrow">03 / HER GAMES</p><h2>{{currentPage.label}}<span>总体接近半数，内部结构各异。</span></h2></div><p>全球女性参赛记录占比已逼近 50%，但各代表团与各项目间的演进并不均衡。辨析统计分母，是读懂性别结构的前提。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-women.webp" alt="女性运动员主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>
+<ChapterHead :page="currentPage"/>
 <ChapterOverview v-if="!observation.reading" mode="women" :year="year" @year="applyResearch({year:$event})"/>
 <TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
 <template v-if="topic==='opportunities'">
@@ -696,7 +672,7 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 </template>
 </div></section>
 <section v-if="page==='sports'" id="sports" class="chapter section-wrap river-section">
-<div class="section-heading"><span class="chapter-numeral" aria-hidden="true">04</span><div><p class="eyebrow">04 / A RIVER OF SPORTS</p><h2>{{currentPage.label}}<span>赛场的边界，在百年间不断重塑。</span></h2></div><p>从早期的拔河、艺术竞赛，到当代的滑板、攀岩与霹雳舞。河流带宽呈现各项目的参赛记录结构，项目的加入与退出另作赛程核验。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-sports.webp" alt="历史与新增运动项目主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>
+<ChapterHead :page="currentPage"/>
 <ChapterOverview v-if="!observation.reading" mode="sports" :year="year" @year="applyResearch({year:$event})" @programme="openProgramme"/>
 <TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
 <template v-if="topic==='river'">
@@ -724,7 +700,7 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 </template>
 </div></section>
 <section v-if="page==='lab'" id="lab" class="chapter section-wrap alt-section">
-<div class="section-heading"><span class="chapter-numeral" aria-hidden="true">05</span><div><p class="eyebrow">05 / CHANGE THE UNIT</p><h2>专题研究<span>转换分母，重看赛场格局。</span></h2></div><p>一枚团体奖牌可衍生出数十条队员记录；一个国家的奖牌总量亦可放入人口与经济规模中重估。转换统计分母，往往能揭示被总量掩盖的结构特征。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-lab.webp" alt="奖牌与观察方法主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>
+<ChapterHead :page="currentPage"/>
 <TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
 <template v-if="topic==='counting'">
 <div id="paris-counting" class="lab-banner"><div><span>2024 PARIS</span><h3>同为<em>40</em>枚金牌，<br/>成员记录却是<em>131</em>条与<em>71</em>条。</h3></div><p>巴黎2024，中美均获40枚金牌；赛题CSV中，美国有131条成员金牌记录，中国有71条。前者数获奖实体或队伍，后者数表中的成员获奖记录，不能互换为独立运动员人数。</p></div>
@@ -802,7 +778,7 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 </template>
 </div></section>
 <section v-if="page==='quality'" id="quality" class="chapter section-wrap">
-<div class="section-heading"><span class="chapter-numeral" aria-hidden="true">06</span><div><p class="eyebrow">06 / TRUST THE PROCESS</p><h2>数据与方法<span>0 个空值，也可能算错。</span></h2></div><p>对记录负责，才能对结论负责。每项检查都保留统计方式、处理决定和可追溯样例。</p><div class="chapter-art-frame"><EditorialOrnament variant="orbit"/><img class="chapter-art" src="/media/chapter-quality.webp" alt="数据体检主题插画" loading="lazy"/></div><EditorialOrnament class="section-flow"/></div>
+<ChapterHead :page="currentPage"/>
 <TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
 <template v-if="topic==='audit'">
 <div id="quality-checks" class="quality-layout"><label class="quality-mobile-picker">选择检查项<select v-model="qualityOpen" aria-label="选择数据体检项目"><option v-for="q in d.quality" :key="q.id" :value="q.id">{{q.title}} · {{num(q.value)}}{{q.unit}}</option></select><span>{{d.quality.length}}项检查 · 切换后在下方查看处理决定和样例</span></label><div class="quality-list" role="group" aria-label="数据体检项目"><button v-for="q in d.quality" :key="q.id" :class="{selected:qualityOpen===q.id}" :aria-pressed="qualityOpen===q.id" @click="qualityOpen=q.id"><span>{{q.title}}</span><strong>{{num(q.value)}}<small>{{q.unit}}</small></strong><ChevronRight :size="15"/></button></div><div v-if="qdetail" class="quality-detail" aria-live="polite"><p class="eyebrow">检查结果</p><h3>{{qdetail.title}}</h3><p>{{qdetail.decision}}</p><details class="method-details"><summary>查看检查规则</summary><code>{{qdetail.code}}</code></details><AtlasTable v-if="qdetail.examples.length" :title="qdetail.title+' · 原始样例'" kicker="AUDIT / EVIDENCE" :meta="qdetail.examples.length+'条展示样例'" :min-width="520" layout="stack" compact note="保留原始姓名、项目与行号，便于回到CSV核验。"><table role="table"><thead><tr><th>原始行号</th><th>届次 / NOC</th><th>姓名</th><th>原始项目</th></tr></thead><tbody><tr v-for="r in qdetail.examples" :key="r.record_id"><td data-label="原始行号" class="table-key table-code">{{r.record_id}}</td><td data-label="届次 / NOC" class="table-code">{{r.Year}} / {{r.NOC}}</td><td data-label="姓名" class="table-text">{{r.Name}}</td><td data-label="原始项目与小项" class="table-text table-span">{{r.Sport}}<small class="event-text">{{r.Event}} · {{r.Medal}}</small></td></tr></tbody></table></AtlasTable><p v-else class="small-note">完整检查与规则可通过下方分析文件下载复核。</p></div></div>

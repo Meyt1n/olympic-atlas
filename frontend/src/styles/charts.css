@@ -1,0 +1,35 @@
+/* 图表容器：图直接落在水彩纸上，只用一条顶线与上方标题行；工具按钮是圆形图标。
+   ECharts 自身的配色、字体与提示框在 charts.ts / chartPresentation.ts 里统一。 */
+
+.chart-grid, .analysis-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6); align-items: start; margin-bottom: var(--s6); }
+@media (max-width: 850px) { .chart-grid, .analysis-split { grid-template-columns: minmax(0, 1fr); } }
+
+.chart-figure {
+  position: relative; margin: 0; min-width: 0; padding: var(--s3) 0 0; border: 0; border-top: var(--rule) solid var(--line);
+  background: none; border-radius: 0;
+}
+.chart-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s4); margin-bottom: var(--s3); }
+.chart-title { min-width: 0; }
+.chart-title > div { display: grid; gap: 2px; }
+.chart-title figcaption { font: 600 var(--t-body)/1.45 var(--f-ui); color: var(--fg); text-wrap: balance; }
+.chart-kind { font: 500 var(--t-micro)/1.5 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute); }
+.chart-mark { display: none; }
+.chart-tools { display: flex; flex: none; gap: var(--s2); }
+.chart-tools .icon-button { width: 32px; height: 32px; }
+.chart-scroll { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.chart-scroll:focus-visible { outline-offset: -2px; }
+.chart-canvas { width: 100%; }
+.chart-source { margin-top: var(--s2); }
+.chart-empty { padding: var(--s5) 0; font-size: var(--t-small); color: var(--mute); }
+.chart-colour-key { display: flex; align-items: center; gap: var(--s3); margin-top: var(--s3); font: 500 var(--t-micro)/1 var(--f-mono); color: var(--mute); }
+.chart-colour-key i { flex: 0 1 220px; height: 8px; display: block; }
+.chart-figure--compact { padding-top: var(--s2); }
+
+/* 放大查看：原生 <dialog>，纸色底 + 一条墨线 */
+.chart-dialog {
+  width: min(1180px, calc(100vw - 2 * var(--s5))); max-height: calc(100dvh - 2 * var(--s5)); padding: var(--s5) var(--s6) var(--s6);
+  background: var(--bg); color: var(--fg); border: var(--rule) solid var(--fg); border-radius: 0;
+}
+.chart-dialog::backdrop { background: color-mix(in srgb, var(--fg) 40%, transparent); }
+.expanded-chart { width: 100%; height: min(70vh, 640px); }
+@media (max-width: 640px) { .chart-dialog { padding: var(--s4); } }

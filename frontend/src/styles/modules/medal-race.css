@@ -1,0 +1,14 @@
+/* 由旧版 medal-race.css 去掉皮肤（阴影、毛玻璃、渐变、圆角）并归并色值后保留的版面规则（迁移于 2026-11-27）。
+   颜色只引用 tokens.css；新写的组件样式放在 shell / home / chapter / charts。 */
+.medal-race .race-svg{display:block;width:100%;height:100%;overflow:visible;font-family:var(--numerals),Arial,"Microsoft YaHei",sans-serif}
+.race-grid line{stroke:var(--line);stroke-width:1}
+.race-grid text{font-size:11px;fill:var(--rec);font-family:var(--numerals),Arial,sans-serif}
+.race-country-row{transition:transform 650ms cubic-bezier(.22,.7,.2,1),opacity 300ms ease;will-change:transform}
+.race-country-name{fill:var(--fg);font-size:12px}
+.race-country-bar{opacity:.93;transition:width 650ms linear}
+.race-country-value{fill:var(--fg);font-size:12px;transition:transform 650ms linear}
+.medal-race .race-edition-picker{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.race-edition-picker select{font:12px var(--numerals),Arial,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);padding:7px 9px;min-height:33px}
+@media(max-width:640px){.race-country-name{font-size:12px}.race-country-value,.race-grid text{font-size:10px}.medal-race .race-controls{gap:10px}.race-edition-picker{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.race-country-row,.race-country-bar,.race-country-value{transition:none;will-change:auto}}
+@media(forced-colors:active){.race-grid line{stroke:GrayText}.race-grid text,.race-country-name,.race-country-value{fill:CanvasText}.race-country-bar{stroke:CanvasText;stroke-width:1}}

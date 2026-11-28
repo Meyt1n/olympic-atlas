@@ -5,7 +5,6 @@ import {Play,Pause,RotateCcw} from 'lucide-vue-next'
 import {nameOf,num} from '../charts'
 import type {JourneyData} from '../olympicStories'
 import {prepareRaceFrames,raceAxis,raceFlag,RACE_COLOURS,RACE_NAMES,type RaceFrames,type RaceMode} from '../medalRace'
-import '../medal-race.css'
 
 const props=defineProps<{d:any}>()
 const journeys=ref<JourneyData>(),frames=ref<RaceFrames>(),failure=ref(false),busy=ref(true)

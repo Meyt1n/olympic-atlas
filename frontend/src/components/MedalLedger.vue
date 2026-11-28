@@ -130,4 +130,4 @@ function selectTeam(noc:string){
   </section>
 </template>
 
-<style src="../medal-ledger.css" scoped></style>
+<style src="../styles/modules/medal-ledger.css" scoped></style>

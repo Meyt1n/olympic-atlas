@@ -3,7 +3,6 @@ import {useLensState} from '../observation'
 import {computed,defineAsyncComponent,nextTick,onBeforeUnmount,onMounted,ref,watch} from 'vue'
 import {ArrowUpRight} from 'lucide-vue-next'
 import type {MedalMapData,Selection} from '../editionLens'
-import '../map-country-lens.css'
 
 const CountryMapLens=defineAsyncComponent(()=>import('./CountryMapLens.vue'))
 const props=defineProps<{data:MedalMapData;names:Record<string,string>;sports:Record<string,string>;country:string;source:string}>()

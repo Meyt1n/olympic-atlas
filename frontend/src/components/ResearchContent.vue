@@ -10,7 +10,6 @@ import MedalMap from './MedalMap.vue'
 import RankBridge from './RankBridge.vue'
 import SprintLens from './SprintLens.vue'
 import {readEditionData,type EditionData,type MedalMetric,type RecordsScope,type ResearchChapter,type ResearchContext,type Selection} from '../editionLens'
-import '../edition-lens.css'
 
 const props=defineProps<{chapter:ResearchChapter;context:ResearchContext;playing?:boolean;slices?:string[]}>()
 const metric=defineModel<MedalMetric>('metric',{required:true})

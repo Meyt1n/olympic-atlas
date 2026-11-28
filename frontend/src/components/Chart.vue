@@ -93,7 +93,7 @@ defineExpose({getInstance:()=>chart})
 </script>
 <template>
  <figure class="chart-figure" :data-chart-kind="identity.kind" :class="{'chart-figure--compact':compact}">
-  <div class="chart-heading"><div class="chart-title"><span class="chart-mark" aria-hidden="true"><img :src="'/media/chart-emblems/'+identity.kind+'.webp'" alt="" width="96" height="96" loading="lazy" decoding="async"/></span><div><figcaption>{{label}}</figcaption><span v-if="!compact" class="chart-kind">{{identity.label}}</span></div></div><div class="chart-tools">
+  <div class="chart-heading"><div class="chart-title"><div><figcaption>{{label}}</figcaption><span v-if="!compact" class="chart-kind">{{identity.label}}</span></div></div><div class="chart-tools">
    <button class="icon-button" @click="restore" :aria-label="'重置'+label" title="重置本图图例与缩放"><RotateCcw :size="13"/></button>
    <button class="icon-button" @click="expand" :aria-label="'放大'+label" title="放大查看"><Maximize2 :size="14"/></button>
    <button class="icon-button" @click="download" :disabled="exporting" :aria-label="'导出'+label+'的SVG'" title="导出 SVG"><Download :size="14"/></button>
