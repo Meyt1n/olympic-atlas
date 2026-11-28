@@ -25,4 +25,5 @@ import './styles/shell.css'
 import './styles/home.css'
 import './styles/chapter.css'
 import './styles/charts.css'
+import './styles/flat.css'
 createApp(App).mount('#app')

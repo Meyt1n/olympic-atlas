@@ -65,7 +65,7 @@
 .topic-content h3 { font-size: var(--t-h2); font-weight: var(--w-display); line-height: 1.25; }
 .atlas-module { margin-bottom: var(--s8); min-width: 0; }
 .atlas-module-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s3) var(--s6); margin-bottom: var(--s5); }
-.atlas-module-heading h3, .atlas-module-heading h4 { font-size: var(--t-h2); font-weight: var(--w-display); line-height: 1.25; margin-top: 2px; }
+.atlas-module-heading h3, .atlas-module-heading h4 { font-size: var(--t-h2); font-weight: var(--w-display); line-height: 1.25; margin-top: var(--s2); }
 .atlas-module-heading > p:not(.eyebrow), .atlas-module-heading > div > p:not(.eyebrow) { max-width: 36em; color: var(--mute); font-size: var(--t-small); line-height: 1.75; }
 .subsection-title { font: var(--w-display) var(--t-h2)/1.25 var(--f-display); margin: var(--s7) 0 var(--s4); }
 

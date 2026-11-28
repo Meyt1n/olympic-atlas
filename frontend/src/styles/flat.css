@@ -1,0 +1,47 @@
+/* 旧盒子 → 细线目录式（集中覆盖）。
+   styles/modules/ 里的旧版模块还留着整圈边框、实心底色与虚线；这里把它们统一成 A+ 的写法：
+   顶部一条细线 + 留白，不用卡片。覆盖用 #app main 提高优先级；某个模块被重写之后，就把它从下面的清单里删掉。
+   有意保留的展品：百年奖牌簿的「账页」（.ledger-sheet，带线刻插画）。
+
+   注意：只改「已经有」的那一侧的线型。给没有边框的一侧设 border-*-style 会让宽度回到默认的 medium（3px）。 */
+
+/* ① 带整圈边框的容器 → 只留顶线 */
+#app main :is(
+  .chart-figure, .atlas-table, .award-event, .body-figure, .body-culture-card, .bridge-readout, .sprint-readout,
+  .journey-readout, .athlete-profile, .dynasty-scroll, .forecast-benchmark, .quality-list, .quality-detail,
+  .country-body-atlas, .body-reading, .body-comparison-summary, .body-specialization,
+  .method-grid article, .source-list article
+) {
+  border: 0; border-top: var(--rule) solid var(--line); border-radius: 0; background: transparent; box-shadow: none; padding-inline: 0;
+}
+
+/* ② 实心底色的小块（锈红 7% 的淡粉底）→ 去底色，顶线分隔 */
+#app main :is(.journey-milestones article, .boycott-lists > div) {
+  background: transparent; border: 0; border-top: var(--rule) solid var(--line); border-radius: 0; padding-inline: 0;
+}
+#app main :is(.first-medal-notes, .profile-header, .forecast-stats) { background: transparent; border-radius: 0; }
+
+/* 身体图谱的「铜版纸」底板（圆角 + 径向渐变 + 描边框）：页面里让人体直接落在纸上。
+   底板不能删：人体线稿是不透明白底，靠它下面有一层纸色再「正片叠底」才看不出方块；所以改成与页面同色的纯色、去圆角与描边框。
+   只用 CSS 覆盖，模板属性不动——导出的 SVG 不带页面样式，仍保留原底板，作为独立文件需要它。 */
+#app main .body-plate-bg { fill: var(--bg); rx: 0; }
+#app main .body-plate-frame { display: none; }
+
+/* ④ 卡片式按钮（奖牌规则三选一、首次获奖后的三站）→ 顶线单元；选中 = 2px 锈红顶线，不再用淡粉底 + 整圈边框。
+   「待观察」是数据缺席，保留点线作语义。 */
+#app main :is(.award-category-picks button, .followup-stop) {
+  border: 0; border-top: var(--rule) solid var(--line); border-radius: 0; background: transparent; padding-inline: 0;
+}
+#app main .award-category-picks button[aria-pressed="true"] { border-top: 2px solid var(--accink); background: transparent; }
+#app main .followup-stop.breakthrough { border-top: 2px solid var(--acc); }
+#app main .followup-stop.pending { border-top: var(--rule) dotted var(--mute); }
+#app main .followup-stop:not(:last-child)::after { display: none; }   /* 原来是连接两个方框的小弧线，方框没了，弧线就成了浮着的碎片 */
+
+/* ③ 虚线 / 点线分隔 → 实线细线（按边分别写） */
+#app main :is(
+  .subsection-title, .research-addition, .analysis-split, .award-rules, .body-controls, .body-history,
+  .body-culture-heading, .body-mapping, .journey-followup, .method-grid, .deep-dive > .chart-grid > div,
+  .chart-grid > .chart-figure + figure
+) { border-top-style: solid; border-top-color: var(--line); }
+#app main .body-selection { border-bottom-style: solid; border-bottom-color: var(--line); }
+#app main .event-snapshots > div { border-right-style: solid; }
