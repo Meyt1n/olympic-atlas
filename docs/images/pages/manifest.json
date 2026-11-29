@@ -8,8 +8,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 2439459,
-      "sha256": "d570d44492964f50093dae6e2b906a3a4d2e070cd09b5f7784f2e05935776f3d"
+      "bytes": 2446669,
+      "sha256": "60068d13bdc90442cb99ad271b75d452af4c9ebb9b8d574d7af88a6dd1f6aecb"
     },
     {
       "file": "docs/images/pages/medals.png",
@@ -28,8 +28,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 1860083,
-      "sha256": "c978711556e99c77aa9d49842f0475f81c6ec8606c97c6d3648c24f0b63082d4"
+      "bytes": 1860086,
+      "sha256": "466ce219dea131c710b3700c62fb02e3e596ab662be5bf7d12599b82bb732992"
     },
     {
       "file": "docs/images/pages/journeys.png",
@@ -158,8 +158,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 1961660,
-      "sha256": "54153bd6b8483599f8dcff9d1cc131191532d4bdee8bd337d6d7974117c57329"
+      "bytes": 1963654,
+      "sha256": "b7d95962ec1234083de6b1afc9b95582d07c36a00d795f473099865528d617a5"
     },
     {
       "file": "docs/images/pages/mobile-menu.png",
@@ -168,8 +168,8 @@
         "width": 390,
         "height": 950
       },
-      "bytes": 211385,
-      "sha256": "831f6a4ece01821b87a447170f2ae067d866a1612db7221e45554f0542390c74"
+      "bytes": 202183,
+      "sha256": "9c9b8ad218acfdeaac583854c4241921bc3fb66df54c73b13c2061e38b0bcb8a"
     },
     {
       "file": "docs/images/pages/mobile-countries.png",
@@ -213,7 +213,7 @@
     },
     {
       "file": "docs/images/pages/mobile-guide.png",
-      "url": "/medals?read=1&tab=compare&noc=NED&sport=Hockey&journey=NED&panels=landscape#rank-bridge",
+      "url": "/medals?guide=&read=1&tab=compare&noc=NED&sport=Hockey&journey=NED&panels=landscape#rank-bridge",
       "viewport": {
         "width": 390,
         "height": 950
