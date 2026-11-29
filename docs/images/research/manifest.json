@@ -8,8 +8,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 1053365,
-      "sha256": "94fef12191aa25b506c41b023f966722f5a86d4d3d2ebda08be17cd3a6febfc3"
+      "bytes": 813007,
+      "sha256": "57375afb4fdbb61a14dfd45186237b0832fc4f92399b4166d3dedb37b31537da"
     },
     {
       "file": "docs/images/research/growth-france.png",
@@ -18,8 +18,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 1053985,
-      "sha256": "97887fccb76f5817f43e1bb8b748852b0a1880f7a9c739cee8e5d0c14b203c96"
+      "bytes": 820453,
+      "sha256": "81cb9fb07ed64e4f83eea637eee56a295e6e14c0bd1ce17ba7e5569e2b7269c4"
     },
     {
       "file": "docs/images/research/gender-audit.png",
@@ -28,8 +28,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 871911,
-      "sha256": "6d0dd85af99f1a769c4eca4b2bff8f0dc5f748e0b298ef077d90030f975395b1"
+      "bytes": 1039385,
+      "sha256": "2db5837bd0c4010cbd823a769776c3cba2d8650f896c3b28807052a7bfe731ae"
     },
     {
       "file": "docs/images/research/dynasty-verified.png",
@@ -38,8 +38,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 1112534,
-      "sha256": "e0c4bf0d259761830a2d9e0b309e8281a7f1e558a170b7ef9d769aedd424c7b0"
+      "bytes": 1270603,
+      "sha256": "f26f1b194efc4df9e9501efe585766b8374084a5be2fc1c42d595e6df4f0d18f"
     },
     {
       "file": "docs/images/research/forecast-rolling.png",
@@ -48,8 +48,8 @@
         "width": 1440,
         "height": 1100
       },
-      "bytes": 687238,
-      "sha256": "79c5b5a290b42f792ce26fbb4b1a04ccf1af9e3c4dc2df71ce04d743db08be43"
+      "bytes": 1285724,
+      "sha256": "38dcbfaa6c8c98f8ba7f9d44b6e9efeeb0687ad5cd82ac992985f4935e5b2afa"
     },
     {
       "file": "docs/images/research/growth-mobile.png",
@@ -58,8 +58,8 @@
         "width": 390,
         "height": 950
       },
-      "bytes": 402847,
-      "sha256": "54032e90a9fa6d2e40eedd52a13614a90b76145d560ac1aca282c29d0d32e6f6"
+      "bytes": 455031,
+      "sha256": "a98711c721ddfb9bf59a37a14c265c8aac59f10ebb02cc4aa499a0c94a9b8052"
     },
     {
       "file": "docs/images/research/gender-audit-mobile.png",
@@ -68,8 +68,8 @@
         "width": 390,
         "height": 950
       },
-      "bytes": 359717,
-      "sha256": "262bda470df471108cd5df0e90e5704e564abc4381b105bbcf731ea881b2c1b4"
+      "bytes": 448660,
+      "sha256": "ebb24f5fc278a943f7cbb73973dd29541185afa7734e3efd6e2c36d15c034ad8"
     }
   ]
 }

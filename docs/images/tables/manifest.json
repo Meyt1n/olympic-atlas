@@ -1,7 +1,7 @@
 {
-  "captured": "2026-11-10",
-  "dataVersion": "2026-11-06-v2",
-  "note": "Real site tables at desktop and mobile widths. Reduced motion for reproducible still images. Raw record table is inside its query modal; two unavailable age tables remain hidden.",
+  "captured": "2026-11-28",
+  "dataVersion": "2026-11-11-v1",
+  "note": "Real site tables at desktop and mobile widths. Reduced motion for reproducible still images. Raw record table is inside its query modal; two unavailable age tables remain hidden.；2026-11-28 起为夜场版（全站统一夜色后重拍）",
   "pictures": [
     {
       "file": "docs/images/tables/edition-desktop.png",
@@ -11,8 +11,8 @@
         "height": 1100
       },
       "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
-      "bytes": 265882,
-      "sha256": "68adae43ef5673b73a6d3f07d5963a726def1c68f5ba594ab5687fdb15c62e7a"
+      "bytes": 574296,
+      "sha256": "05cc61d1cdb759d845d7863ca07e53eb1a1f4d32d17b967d34d779ab57cf957a"
     },
     {
       "file": "docs/images/tables/edition-mobile.png",
@@ -22,8 +22,8 @@
         "height": 1100
       },
       "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
-      "bytes": 126265,
-      "sha256": "07e48cb07c061e6b3e3643b4aabf94fe21c27dd25bf0901dcf873f7309d3485c"
+      "bytes": 302253,
+      "sha256": "8bc5550b33071accbd16ff56679736c87d0f76435261b031a541746027781b4e"
     },
     {
       "file": "docs/images/tables/sensitivity-desktop.png",
@@ -33,8 +33,8 @@
         "height": 1100
       },
       "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
-      "bytes": 95365,
-      "sha256": "368884fc13064589e51ad5a318b96f8ee6e857d1ae4e067d1701d6398b8c0180"
+      "bytes": 133480,
+      "sha256": "bbfadd485472a10848e0868de11550f89434b2a8e6659ae8254595ec2d4ab6d7"
     },
     {
       "file": "docs/images/tables/sensitivity-mobile.png",
@@ -44,8 +44,8 @@
         "height": 1100
       },
       "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
-      "bytes": 82481,
-      "sha256": "e5eaffbd6d933cc1556721d74f7f4701bffb58548cc35eb1b367186c7afd2d9e"
+      "bytes": 176407,
+      "sha256": "0b8311908abaddc43ea6f82f6962bb1eb0f9fa41dd6203498bfb2958cbfdadd5"
     },
     {
       "file": "docs/images/tables/economy-desktop.png",
@@ -55,8 +55,8 @@
         "height": 1100
       },
       "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
-      "bytes": 320217,
-      "sha256": "ab8ac63ffbc21ae66224696b4a30e43a539b64bb703a5b52756f81223f9fa32a"
+      "bytes": 600552,
+      "sha256": "cee8af3e21b33ffc35677d2a550e4c60261fe7f842c295ca6be09ca2fecaacbe"
     },
     {
       "file": "docs/images/tables/economy-mobile.png",
@@ -66,8 +66,8 @@
         "height": 1100
       },
       "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
-      "bytes": 127924,
-      "sha256": "edf9f232987c1c531490e0494c33dac51f5717e2c5bcc787a0b24fdae0f95e6e"
+      "bytes": 326996,
+      "sha256": "5506d40b6860f6be57400d5bfc07cd9d802ccbf4025a2089ea80e73bd3c71084"
     },
     {
       "file": "docs/images/tables/quality-desktop.png",
@@ -77,8 +77,8 @@
         "height": 1100
       },
       "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
-      "bytes": 130359,
-      "sha256": "1f39ca37f244de3e4947f130e87f831e21ced6a2823770259ecbe13c0e3970d6"
+      "bytes": 400739,
+      "sha256": "0875841b0b8cc3b35819388d1e43cb2382b51abe8c2ac28daef9bf6212771ef8"
     },
     {
       "file": "docs/images/tables/quality-mobile.png",
@@ -88,8 +88,8 @@
         "height": 1100
       },
       "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
-      "bytes": 135758,
-      "sha256": "c126ab43026ec042ca13eeafb17612ec93b9b79cc93ecdfb39e0f632946f24d8"
+      "bytes": 297032,
+      "sha256": "5d6e818305cc4cff54aff1842484ebc49c7b0110df00e1bfa160f4d168bd87f9"
     },
     {
       "file": "docs/images/tables/raw-desktop.png",
@@ -99,8 +99,8 @@
         "height": 1100
       },
       "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
-      "bytes": 176810,
-      "sha256": "6e218c16891d16dafe76f3c6c0b6db0a4906ad07597d0423696066cfb5f2e9b8"
+      "bytes": 65239,
+      "sha256": "a55d34af68208aba8140e41690bbbbc119e8d6ab93b7ffb4367175cdb1173ca8"
     },
     {
       "file": "docs/images/tables/raw-mobile.png",
@@ -110,8 +110,8 @@
         "height": 1100
       },
       "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
-      "bytes": 82938,
-      "sha256": "8999e6a83dcf669bf790b2601c30078d0a4423743339a315c26164adaec8f86f"
+      "bytes": 37881,
+      "sha256": "8d2f139b022cae3c261e281887e44eb399966cd1d7eb150f4b29e3c9b253817e"
     },
     {
       "file": "docs/images/tables/athletics-desktop.png",
@@ -121,8 +121,8 @@
         "height": 1100
       },
       "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
-      "bytes": 177327,
-      "sha256": "3b27c4095c86ef9d387493a370725aa3c39404c14a692b6ce9d3b3e11e50266b"
+      "bytes": 436309,
+      "sha256": "dec94da20201891c1b864df05c1c7090e3174e85faa37b5411d8dc60529ded69"
     },
     {
       "file": "docs/images/tables/athletics-mobile.png",
@@ -132,8 +132,8 @@
         "height": 1100
       },
       "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
-      "bytes": 104761,
-      "sha256": "f211edfb4fba1714ee0979e92b3703132d123ddf04edf3327784c5749a8e1481"
+      "bytes": 273491,
+      "sha256": "07cf3f01b3faa8a611e6f6c0cacf234db83a13975aefff82f3d6ce91b98511b6"
     },
     {
       "file": "docs/images/tables/paris-desktop.png",
@@ -143,8 +143,8 @@
         "height": 1100
       },
       "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
-      "bytes": 140352,
-      "sha256": "8ffb5e802eb41541a11b0ce2ef6adc262f22b2da3dceeb02821bd5fd63d8d45f"
+      "bytes": 460336,
+      "sha256": "553e799147a3de50213fb92c7da365a30c19ea1dacde97702a633d19d4dd645a"
     },
     {
       "file": "docs/images/tables/paris-mobile.png",
@@ -154,8 +154,8 @@
         "height": 1100
       },
       "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
-      "bytes": 76103,
-      "sha256": "462f038d4435241b9631fef4102ab8163d66fe7b9474dbf984ded3931a93f076"
+      "bytes": 222809,
+      "sha256": "e3c7f1d1aee8f8e85ab7ae260e3533659ab5944355e8fce3ba943d18ef8c5c10"
     },
     {
       "file": "docs/images/tables/mapping-desktop.png",
@@ -165,8 +165,8 @@
         "height": 1100
       },
       "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
-      "bytes": 178799,
-      "sha256": "8477256e336bd194d08d15f222fa170311d8c1f9889d729caddfc07f7b2f72f9"
+      "bytes": 637603,
+      "sha256": "a290d90154101d93936e5b200f1900ef894b18374ea05617308c4c4043a38c68"
     },
     {
       "file": "docs/images/tables/mapping-mobile.png",
@@ -176,8 +176,8 @@
         "height": 1100
       },
       "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
-      "bytes": 111254,
-      "sha256": "da447b9f1c44aa676903aeaab38b5b52c48d7df42f7ad5114bb2e6ecad2dbb36"
+      "bytes": 315672,
+      "sha256": "567c886e6f9289f2cc52e88cf8529d1b38bc4139a731012df59c9f905c746b63"
     },
     {
       "file": "docs/images/tables/journeys-desktop.png",
@@ -187,8 +187,8 @@
         "height": 1100
       },
       "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
-      "bytes": 281714,
-      "sha256": "99de0aa5f5fb6bfae778fe93d0c54d9e7b601952764bba16208a2a2c447c417c"
+      "bytes": 564099,
+      "sha256": "d3cfdfca8f6dc81944ebace5fabfe56014ba81920a7b11efbaa71829ac3bdd08"
     },
     {
       "file": "docs/images/tables/journeys-mobile.png",
@@ -198,8 +198,8 @@
         "height": 1100
       },
       "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
-      "bytes": 120668,
-      "sha256": "9462d9140107f3f7189668c268b44eb9baca0231cc46c2f69ed15e91bc4c1f75"
+      "bytes": 344805,
+      "sha256": "0e74e3481699b8f65e527ccdc92624c1f55abb01cee5356c71e56f0fcf7667e9"
     },
     {
       "file": "docs/images/tables/efficiency-desktop.png",
@@ -209,8 +209,8 @@
         "height": 1100
       },
       "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
-      "bytes": 119352,
-      "sha256": "fa1e5d7b451e25cc6a04c3435ce1ea0526660b578fe6e68e5f42449b4bccd2b7"
+      "bytes": 228214,
+      "sha256": "fc36c54e7bcd82c66ae685afbe4ebaea46479549ba445a16b3d87f5f354e47eb"
     },
     {
       "file": "docs/images/tables/efficiency-mobile.png",
@@ -220,8 +220,8 @@
         "height": 1100
       },
       "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
-      "bytes": 84164,
-      "sha256": "db85d899860f09afe448679cffe6862b9a5c127f5320045926918378df8c3311"
+      "bytes": 258736,
+      "sha256": "3086d4a00ff7f6d0e40cc5fe9584f9364de0132b652b4bce4847ec2edd1faf7f"
     },
     {
       "file": "docs/images/tables/forecast-desktop.png",
@@ -231,8 +231,8 @@
         "height": 1100
       },
       "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
-      "bytes": 263437,
-      "sha256": "b3f4032dc94d5f327c43f4e9f402d84bfa01b78aa2f2a2736a259d63571ad665"
+      "bytes": 373562,
+      "sha256": "c9cf636639c74fe59de69afca0c68e1723521037ef3f61bbe888ff42b871eb76"
     },
     {
       "file": "docs/images/tables/forecast-mobile.png",
@@ -242,8 +242,8 @@
         "height": 1100
       },
       "state": "Relevant table expanded; current edition located for journey table; scroll at left edge.",
-      "bytes": 104744,
-      "sha256": "c8205182bc21335a695d316f74d13a93f79a771cd486421db1ce4a94259e6a7c"
+      "bytes": 263312,
+      "sha256": "46a41bb31c61924a88b19c5308fd2165286038e0be74f7db85a57fd0b70b1082"
     },
     {
       "file": "docs/images/tables/names-desktop.png",
