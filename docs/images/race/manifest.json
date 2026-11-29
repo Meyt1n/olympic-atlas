@@ -1,7 +1,7 @@
 {
   "captured": "2026-11-28",
   "dataVersion": "2026-11-11-v1",
-  "note": "Real local browser captures with reduced motion for repeatable stills. Race controls set the local edition and mode described for each picture.；2026-11-28 起为夜场版（全站统一夜色后重拍）",
+  "note": "Real local browser captures with reduced motion for repeatable stills. Race controls set the local edition and mode described for each picture.；2026-11-28 按当前版本（纸色）重拍",
   "pictures": [
     {
       "file": "docs/images/race/cumulative-2024.png",
@@ -11,8 +11,8 @@
         "height": 1000
       },
       "state": "cumulative; 2024; total medals; paused.",
-      "bytes": 1096579,
-      "sha256": "c3fa8a6016f11ede96ad7db9abc4a57301b8690472fb653e5c624427d21873a8"
+      "bytes": 1213637,
+      "sha256": "b8515686305cf991b12413cfc55ef9f86755ad536c6a8f23831672feaabed762"
     },
     {
       "file": "docs/images/race/edition-1896.png",
@@ -22,8 +22,8 @@
         "height": 1000
       },
       "state": "cumulative; 1896; total medals equal first-edition totals; paused.",
-      "bytes": 1085833,
-      "sha256": "1b9e82afa40c674c9e35aaa6c834e35907f74a5e21624b5af869811f849d3fd2"
+      "bytes": 1223802,
+      "sha256": "d5efb15f09cacf4890eeadf95a90d76843653e602718172d1051db8e237c9301"
     },
     {
       "file": "docs/images/race/edition-1908.png",
@@ -33,8 +33,8 @@
         "height": 1000
       },
       "state": "edition; 1908; total medals; paused.",
-      "bytes": 1067783,
-      "sha256": "72bd6273168084f7d92adee40e1c2396688650e2610eb6d8757499bd01b1a37e"
+      "bytes": 1218130,
+      "sha256": "c2435bb93c298a8b3c43fe0247b60991423017e62f530dc044519c63a7e58c7f"
     },
     {
       "file": "docs/images/race/edition-1988.png",
@@ -44,8 +44,8 @@
         "height": 1000
       },
       "state": "edition; 1988; URS, GDR and FRG separate; paused.",
-      "bytes": 1093147,
-      "sha256": "e4eff3742568113a12294874f1b1e6f4ac7b0b7f867ccd2805f3f1e717134955"
+      "bytes": 1213363,
+      "sha256": "b2a25dc7f7f93207ae31e392f298067b5d50a9a82ce07310d1e5cc005c47dd24"
     },
     {
       "file": "docs/images/race/edition-2020.png",
@@ -55,8 +55,8 @@
         "height": 1000
       },
       "state": "edition; 2020 Olympic edition year; ROC flag; paused.",
-      "bytes": 1101170,
-      "sha256": "327da75c6b1243536bf321bfa11175ec251201f9f08f8936d6a13423b6345b56"
+      "bytes": 1214596,
+      "sha256": "d7413dfd58898ae42b3c3a754966f83abb03386963a39531284733f701aa0d7f"
     },
     {
       "file": "docs/images/race/mobile-390.png",
@@ -66,8 +66,8 @@
         "height": 844
       },
       "state": "edition; 2024; total medals; paused; mobile.",
-      "bytes": 424169,
-      "sha256": "752a2b7c0f73d82649f965ff473a0f413b5de10b6e80bdb544ee2e1222c0064e"
+      "bytes": 417773,
+      "sha256": "18ef7af07c1646eaf4e4141ab2f009683cf6d6542460e3975ff0f466a0ce048d"
     }
   ]
 }
