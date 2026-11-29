@@ -65,9 +65,6 @@ function select(point:{name?:string}){
     <div class="atlas-module-heading">
       <div><h3 :id="heading.id+'-title'">{{heading.title}}</h3></div>
     </div>
-    <div class="section-controls supplement-controls">
-      <label class="control-group">观察届次<select :value="year" :aria-label="heading.title+'届次'" @change="emit('pick',{year:Number(($event.target as HTMLSelectElement).value)})"><option v-for="row in data.editions" :key="row.year" :value="row.year">{{row.year}}</option></select></label>
-    </div>
     <template v-if="mode==='supply'">
       <div class="journey-milestones supplement-stats" aria-live="polite">
         <article v-for="item in supply" :key="item.name"><span>{{item.name}}</span><strong>{{item.unit==='%'?pct(item.get(current)):num(item.get(current))}}<small v-if="item.unit!=='%'">{{item.unit}}</small></strong></article>

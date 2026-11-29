@@ -4,6 +4,7 @@ import {ArrowUpRight,ArrowRight,ArrowDown,Download,Database,Check,ChevronRight,M
 import Chart from './components/Chart.vue'
 import AtlasTable from './components/AtlasTable.vue'
 import ChapterHead from './components/ChapterHead.vue'
+import ActHead from './components/ActHead.vue'
 const MedalsScene=defineAsyncComponent(()=>import('./scenes/MedalsScene.vue'))
 const TrajectoriesScene=defineAsyncComponent(()=>import('./scenes/TrajectoriesScene.vue'))
 const WomenScene=defineAsyncComponent(()=>import('./scenes/WomenScene.vue'))
@@ -20,7 +21,6 @@ import DeepDiveCharts from './components/DeepDiveCharts.vue'
 import CountryBodyAtlas from './components/CountryBodyAtlas.vue'
 import CountryJourneys from './components/CountryJourneys.vue'
 import CountryTrajectories from './components/CountryTrajectories.vue'
-import ChapterOverview from './components/ChapterOverview.vue'
 import ResearchContent from './components/ResearchContent.vue'
 import TopicNav from './components/TopicNav.vue'
 import PageBackdrop from './components/PageBackdrop.vue'
@@ -559,6 +559,7 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 <MedalsScene v-if="topic==='overview'&&!observation.reading&&d" :official="d.official" :names="d.meta.names"/>
 <div class="topic-content" :key="topic">
 <template v-if="topic==='overview'">
+<ActHead title="换一届，换一种数法。" lead="选一届、选一种口径，看当届的前十二名，以及前五名占去的份额。"/>
 <div class="section-controls">
   <div class="control-group"><label for="rank-basis">当届榜单口径</label><select id="rank-basis" v-model="rankBasis"><option value="records">运动员获奖记录 / 条</option><option value="official">奖牌结果表 / 枚</option></select></div>
   <div class="segmented" role="group" aria-label="排名指标"><button :class="{selected:rankMetric==='total'}" @click="rankMetric='total'">全部获奖</button><button :class="{selected:rankMetric==='gold'}" @click="rankMetric='gold'">金牌</button></div>
@@ -641,6 +642,7 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 <ResearchContent chapter="women" :context="researchContext" v-model:metric="bridgeMetric" :playing="playing==='ledger'" @ready="finishResearchJump('women')" @pick="applyResearch" @records="openRecords" @jump="followResearch" @play="playEditions('ledger')" @guide="startGuide"/>
 </template>
 <template v-if="topic==='structure'">
+<ActHead title="各国、各项，女性参与并不均衡。" lead="对比代表团与项目的女性参与，再拆解共同项目内的结构变化。"/>
 <div id="women-country-projects" class="chart-grid">
   <Chart :option="femaleLine" label="女性参赛记录占比 · 百年演进" :height="330" source="女性参赛记录 / 全部参赛记录 · 兼项及团体成员分别计数 · 非独立人数占比" :interaction="false"/>
   <Chart :option="femaleCompare" :label="year+' 年女性参赛与获奖记录占比'" :height="330" source="参赛占比分母为本队全部参赛记录，获奖占比分母为本队全部获奖记录" :interaction="false"/>
@@ -651,7 +653,7 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 
         <ResearchCharts :data="d" section="women" :year="year" :country="country" :sport="selectedSport" :official="false" @pick="applyResearch"/>
 
-        <div class="analysis-split"><div><p class="eyebrow">恒等式分解 · {{cname(country)}}</p><h3>占比变化，来自项目之间<br/>还是项目内部？</h3><p>在2016与2024均有记录的共同项目组内，将女性参赛记录占比的净变化拆为「项目份额变化项」与「项目内女性比例变化项」之和。</p><p v-if="decomposition" class="small-note">共同项目覆盖率：2016年{{pct(decomposition.coverage2016)}}，2024年{{pct(decomposition.coverage2024)}}。仅一届有记录的项目组不纳入；这是恒等式分解，不是因果估计。</p><p v-else class="small-note">当前代表团无两届共同项目分解数据，请切换至核心代表团查看。</p></div><Chart v-if="decomposition" :interaction="false" :option="decompositionChart" label="2016→2024 女性参赛记录占比变化分解" :height="235" source="基于两届共同项目组重新归一分母 · 单位：百分点"/></div>
+        <div class="analysis-split"><div><p class="eyebrow">恒等式分解 · {{cname(country)}}</p><h3>占比变化，来自项目之间<br/>还是项目内部？</h3><p>在2016与2024均有记录的共同项目组内，将女性参赛记录占比的净变化拆为「项目份额变化项」与「项目内女性比例变化项」之和。</p><p v-if="decomposition" class="small-note evidence-note">共同项目覆盖率：2016年{{pct(decomposition.coverage2016)}}，2024年{{pct(decomposition.coverage2024)}}。仅一届有记录的项目组不纳入；这是恒等式分解，不是因果估计。</p><p v-else class="small-note">当前代表团无两届共同项目分解数据，请切换至核心代表团查看。</p></div><Chart v-if="decomposition" :interaction="false" :option="decompositionChart" label="2016→2024 女性参赛记录占比变化分解" :height="235" source="基于两届共同项目组重新归一分母 · 单位：百分点"/></div>
 
 </div>
 </section>
@@ -666,6 +668,7 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 <RiverScene v-if="topic==='river'&&!observation.reading&&d" :data="d"/>
 <div class="topic-content" :key="topic">
 <template v-if="topic==='river'">
+<ActHead title="挑一个项目，单独看。" lead="点一条色带，或在下拉里选项目；也可以把带宽换成参赛记录条数。"/>
 <div id="sport-river" class="section-controls"><div class="segmented" role="group" aria-label="河流图指标"><button :class="{selected:riverMode==='share'}" @click="riverMode='share'">当届记录占比</button><button :class="{selected:riverMode==='count'}" @click="riverMode='count'">参赛记录数</button></div><label class="control-group">选择项目<select v-model="selectedSport"><option v-for="(name,sport) in d.meta.sports" :value="sport">{{name}}</option></select></label></div>
 <Chart interaction="点击色带或下拉菜单选择项目 · 点击图例显隐系列" :option="river" :label="'百年项目结构演进 · '+(riverMode==='share'?'带宽为当届参赛记录占比':'带宽为参赛记录条数')" :height="420" source="" @select="selectRiver"/>
 <div class="era-notes"><div><span>1900—1920</span><strong>拔河曾为正式项目</strong><p>拔河在1900至1920年的五届夏奥留下赛果，之后退出奥运赛程。历史项目不应仅因今天未设项而视为脏数据。</p></div><div><span>1912—1948</span><strong>缪斯走上领奖台</strong><p>建筑、文学、音乐、绘画与雕塑曾颁发奥运奖牌。同一艺术家可提交多件作品，相似记录需逐条核验。</p></div><div><span>2020</span><strong>分项拆细与跨期归一</strong><p>近两届体操、自行车、皮划艇等来源名称拆细，分析时按统一映射归组；改名不等于新项目加入。</p></div><div><span>2024</span><strong>新兴运动的不同首秀</strong><p>滑板、冲浪、运动攀岩继东京首秀后再度入围巴黎，霹雳舞则在巴黎完成奥运首秀。</p></div></div>
@@ -699,7 +702,7 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 <div class="section-controls"><div class="segmented" role="group" aria-label="口径实验奖牌类型"><button :class="{selected:experimentMetric==='gold'}" @click="experimentMetric='gold'">金牌</button><button :class="{selected:experimentMetric==='total'}" @click="experimentMetric='total'">全部奖牌</button></div></div>
 <div class="chart-grid">
   <Chart :option="experimentChart" label="同一代表团在两种统计口径下的数量对照" :height="330" source="法国体育主管部门结果表（枚） vs 赛题 CSV 明细表（条）" :interaction="false"/>
-  <div class="lab-explainer"><h3>为何不能靠简单去重还原官方奖牌榜？</h3><div class="count-equation"><span><strong>131</strong>条金牌记录</span><ChevronRight :size="20"/><span><strong>39</strong>个机械去重组</span><span class="not-equal">≠</span><span><strong>40</strong>枚官方金牌</span></div><p>2024年美国金牌记录按「年份＋NOC＋Sport＋Event＋Medal」机械去重，只得到39组。小项名称泛化、并列获奖与源数据缺口都可能影响结果。</p><p class="small-note">政府结果表中，美国与德国均有铁人三项获奖结果，赛题CSV却缺少相应获奖记录。需要对照独立结果表解释差异，不能将所有不一致归为团体人数。</p></div>
+  <div class="lab-explainer"><h3>为何不能靠简单去重还原官方奖牌榜？</h3><div class="count-equation"><span><strong>131</strong>条金牌记录</span><ChevronRight :size="20"/><span><strong>39</strong>个机械去重组</span><span class="not-equal">≠</span><span><strong>40</strong>枚官方金牌</span></div><p>2024年美国金牌记录按「年份＋NOC＋Sport＋Event＋Medal」机械去重，只得到39组。小项名称泛化、并列获奖与源数据缺口都可能影响结果。</p><p class="small-note evidence-note">政府结果表中，美国与德国均有铁人三项获奖结果，赛题CSV却缺少相应获奖记录。需要对照独立结果表解释差异，不能将所有不一致归为团体人数。</p></div>
 </div>
 <ExplorationPanel name="lab-counts" label="历届参赛记录与获奖记录比例演进"><section id="dilution-lens" class="atlas-module" aria-labelledby="dilution-title">
 
@@ -719,7 +722,7 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 
               <p>蓝线为获奖记录占全部参赛记录的比例（左轴），橙色虚线为参赛记录总数÷获奖记录总数（右轴）。两者互为倒数，是同一组数据的两种读法。</p>
 
-              <p class="small-note">口径：运动员×小项记录，团体成员分别计数，排除1906。</p>
+              <p class="small-note evidence-note">口径：运动员×小项记录，团体成员分别计数，排除1906。</p>
 
             </div>
 
@@ -743,7 +746,7 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
   <div>
     <h3>把国家放回它的规模里。</h3>
     <p>人口多，奖牌就一定多吗？将巴黎奖牌表与世界银行 2024 年人口、2015 年不变价 GDP 匹配，查看同届背景。</p>
-    <p class="small-note">匹配 {{economyCoverage.matched}} / {{economyCoverage.total}} 个参赛 NOC；保留零奖牌样本。人口为对数坐标。</p>
+    <p class="small-note evidence-note">匹配 {{economyCoverage.matched}} / {{economyCoverage.total}} 个参赛 NOC；保留零奖牌样本。人口为对数坐标。</p>
     <details class="method-details">
       <summary>查看匹配缺口</summary>
       <p>{{economyCoverage.unmatched.join('、')}}</p>
@@ -774,7 +777,8 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 <ChecksScene v-if="topic==='audit'&&!observation.reading&&d" :data="d"/>
 <div class="topic-content" :key="topic">
 <template v-if="topic==='audit'">
-<div id="quality-checks" class="quality-layout"><label class="quality-mobile-picker">选择检查项<select v-model="qualityOpen" aria-label="选择数据体检项目" @change="revealQualityDetail"><option v-for="q in d.quality" :key="q.id" :value="q.id">{{q.title}} · {{num(q.value)}}{{q.unit}}</option></select><span>{{d.quality.length}}项检查 · 切换后在下方查看处理决定和样例</span></label><div class="quality-list" role="group" aria-label="数据体检项目"><button v-for="q in d.quality" :key="q.id" :class="{selected:qualityOpen===q.id}" :aria-pressed="qualityOpen===q.id" @click="qualityOpen=q.id"><span>{{q.title}}</span><strong>{{num(q.value)}}<small>{{q.unit}}</small></strong><ChevronRight :size="15"/></button></div><div v-if="qdetail" class="quality-detail" aria-live="polite"><p class="eyebrow">检查结果</p><h3>{{qdetail.title}}</h3><p>{{qdetail.decision}}</p><details class="method-details"><summary>查看检查规则</summary><code>{{qdetail.code}}</code></details><AtlasTable v-if="qdetail.examples.length" :title="qdetail.title+' · 原始样例'" :meta="qdetail.examples.length+'条展示样例'" :min-width="520" layout="stack" compact note="保留原始姓名、项目与行号，便于回到CSV核验。"><table role="table"><thead><tr><th>原始行号</th><th>届次 / NOC</th><th>姓名</th><th>原始项目</th></tr></thead><tbody><tr v-for="r in qdetail.examples" :key="r.record_id"><td data-label="原始行号" class="table-key table-code">{{r.record_id}}</td><td data-label="届次 / NOC" class="table-code">{{r.Year}} / {{r.NOC}}</td><td data-label="姓名" class="table-text">{{r.Name}}</td><td data-label="原始项目与小项" class="table-text table-span">{{r.Sport}}<small class="event-text">{{r.Event}} · {{r.Medal}}</small></td></tr></tbody></table></AtlasTable><p v-else class="small-note">完整检查与规则可通过下方分析文件下载复核。</p></div></div>
+<ActHead title="逐项查看。" lead="每一项检查的统计方式、处理决定与原始样例，都能在这里翻到。"/>
+<div id="quality-checks" class="quality-layout"><label class="quality-mobile-picker">选择检查项<select v-model="qualityOpen" aria-label="选择数据体检项目" @change="revealQualityDetail"><option v-for="q in d.quality" :key="q.id" :value="q.id">{{q.title}} · {{num(q.value)}}{{q.unit}}</option></select><span>{{d.quality.length}}项检查 · 切换后在下方查看处理决定和样例</span></label><div class="quality-list" role="group" aria-label="数据体检项目"><button v-for="q in d.quality" :key="q.id" :class="{selected:qualityOpen===q.id}" :aria-pressed="qualityOpen===q.id" @click="qualityOpen=q.id"><span>{{q.title}}</span><strong>{{num(q.value)}}<small>{{q.unit}}</small></strong><ChevronRight :size="15"/></button></div><div v-if="qdetail" class="quality-detail" aria-live="polite"><p class="eyebrow">检查结果</p><h3>{{qdetail.title}}</h3><p>{{qdetail.decision}}</p><details class="method-details"><summary>查看检查规则</summary><code>{{qdetail.code}}</code></details><AtlasTable v-if="qdetail.examples.length" :title="qdetail.title+' · 原始样例'" :meta="qdetail.examples.length+'条展示样例'" :min-width="520" layout="stack" compact note="保留原始姓名、项目与行号，便于回到CSV核验。"><table role="table"><thead><tr><th>原始行号</th><th>届次 / NOC</th><th>姓名</th><th>原始项目</th></tr></thead><tbody><tr v-for="r in qdetail.examples" :key="r.record_id"><td data-label="原始行号" class="table-key table-code">{{r.record_id}}</td><td data-label="届次 / NOC" class="table-code">{{r.Year}} / {{r.NOC}}</td><td data-label="姓名" class="table-text">{{r.Name}}</td><td data-label="原始项目与小项" class="table-text table-span">{{r.Sport}}<small class="event-text">{{r.Event}} · {{r.Medal}}</small></td></tr></tbody></table></AtlasTable><p v-else class="small-note evidence-note">完整检查与规则可通过下方分析文件下载复核。</p></div></div>
 <section class="data-details exploration-panel" aria-labelledby="quality-overview-title">
   <h3 id="quality-overview-title" class="exploration-heading">数据质量概览图</h3>
   <div class="exploration-content">

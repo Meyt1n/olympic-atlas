@@ -27,4 +27,6 @@ import './styles/chapter.css'
 import './styles/scenes.css'
 import './styles/charts.css'
 import './styles/flat.css'
+import './styles/acts.css'   /* 最后一层：章节页「幕」的版式（标题放大、图表去皮、注记收起） */
+import './evidence'
 createApp(App).mount('#app')

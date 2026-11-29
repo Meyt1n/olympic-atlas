@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import {nextTick,onBeforeUnmount,onMounted,ref,watch} from 'vue'
-import {ChevronLeft,ChevronRight} from 'lucide-vue-next'
+import {ChevronLeft,ChevronRight,ScrollText} from 'lucide-vue-next'
 import type {AtlasPage} from '../navigation'
+import {evidence,toggleEvidence} from '../evidence'
 const props=defineProps<{page:AtlasPage;topic:string;href:(topic:string)=>string}>()
 const emit=defineEmits<{pick:[topic:string]}>()
 const track=ref<HTMLElement>(),overflow=ref(false),atStart=ref(true),atEnd=ref(true)
@@ -24,6 +25,7 @@ onBeforeUnmount(()=>observer?.disconnect())
    <button v-if="overflow" class="topic-scroll-button" :disabled="atStart" aria-label="向前查看栏目" @click="move(-1)"><ChevronLeft :size="16"/></button>
    <nav ref="track" :aria-label="page.label+'内容分类'" @scroll.passive="update"><a v-for="item in page.topics" :key="item.id" :href="href(item.id)" :aria-current="topic===item.id?'page':undefined" @click.prevent="emit('pick',item.id)">{{item.label}}</a></nav>
    <button v-if="overflow" class="topic-scroll-button" :disabled="atEnd" aria-label="向后查看栏目" @click="move(1)"><ChevronRight :size="16"/></button>
+   <button class="evidence-toggle" type="button" :aria-pressed="evidence" :title="evidence?'收起图下的来源、口径与证据边界':'展开图下的来源、口径与证据边界'" @click="toggleEvidence"><ScrollText :size="15" aria-hidden="true"/><span>口径与证据</span></button>
   </div>
  </div>
 </template>

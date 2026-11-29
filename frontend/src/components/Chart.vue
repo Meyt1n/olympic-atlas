@@ -47,7 +47,8 @@ function initialize(){
  visibility?.disconnect()
 }
 onMounted(()=>{
- visibility=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))initialize()},{rootMargin:'500px'})
+ // 进入视口才初始化，图表的入场动画才看得见；减少动效时没有动画，仍提前 500px 画好，免得滚动时出现空白
+ visibility=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))initialize()},reduced?{rootMargin:'500px'}:{rootMargin:'0px 0px -6% 0px',threshold:0.12})
  visibility.observe(el.value!)
  observer=new ResizeObserver(resize)
  observer.observe(el.value!)

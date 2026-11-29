@@ -1,0 +1,69 @@
+/* 幕：章节里原来「仪表盘」式的模块，改成首页的语法——一句大标题 + 一行导语 + 一幅图，其余留白。
+   只改样式，不动模块的内容与结构，所以所有数据、操作与可追溯的口径都还在。三件事：
+
+   一、标题放大：每个模块的 h3 是一句话（「荷兰的名次为何随口径改变？」），放大到幕的尺度，下面一行导语；
+   二、图表去皮：整图只剩图名 + 图；放大 / 导出 / 重置三个按钮悬停才出现；「时间走势」这类图类型小字不再显示；
+   三、注记收起：图下的来源行、证据边界、范围说明默认收起，由 TopicNav 右端的「口径与证据」打开（evidence.ts）。收起不是删除。
+
+   放在样式表的最后一层：旧版模块的规则（styles/modules/*、flat.css）用 #app main 提高了优先级，这里同样写 #app main 并排在后面。 */
+
+/* ── 一、模块标题 → 一句大标题 + 一行导语 ─────────────────────── */
+#app main .topic-content { padding-top: var(--s5); }
+#app main .topic-content .atlas-module { margin: 0 0 var(--s9); padding-top: var(--s7); border-top: 0; }
+#app main .topic-content > .atlas-module:first-child,
+#app main .topic-content > .research-content > .atlas-module:first-child { padding-top: var(--s4); }
+#app main .atlas-module-heading { display: block; margin: 0 0 var(--s6); }
+#app main .atlas-module-heading > div { display: block; }
+#app main .atlas-module-heading h3,
+#app main .atlas-module-heading h4 {
+  margin: 0 0 var(--s4); max-width: min(100%, 24em);
+  font: var(--w-display) clamp(30px, 3.7vw, 56px)/1.16 var(--f-display); letter-spacing: var(--tr-display); text-wrap: balance;
+}
+#app main .atlas-module-heading > p:not(.eyebrow),
+#app main .atlas-module-heading > div > p:not(.eyebrow) {
+  max-width: 32em; margin: 0; font: 400 clamp(15px, 1.2vw, 18px)/1.85 var(--f-ui); text-wrap: pretty;
+  color: color-mix(in srgb, var(--fg) 74%, var(--bg));
+}
+#app main .atlas-module-heading .eyebrow { margin-bottom: var(--s2); }
+#app main .act-head { margin-top: var(--s5); }
+
+/* 不在 .atlas-module-heading 里的几处标题：身体图谱的开场（整行，用幕的尺度）；左右分栏里的小标题（栏窄，略小一档） */
+#app main .body-intro h3 { margin: 0 0 var(--s4); font: var(--w-display) clamp(30px, 3.7vw, 56px)/1.16 var(--f-display); letter-spacing: var(--tr-display); text-wrap: balance; }
+#app main .analysis-split h3 { font-size: clamp(28px, 3vw, 44px); line-height: 1.2; text-wrap: balance; }
+
+/* 折叠的扩展分析：标题缩小、颜色放轻，退到大标题之后 */
+#app main .data-details > summary, #app main .exploration-panel > summary { font-size: var(--t-lead); color: color-mix(in srgb, var(--fg) 82%, var(--bg)); }
+#app main .exploration-heading { font-size: var(--t-lead); }
+
+/* 「核心观察」：不再是带竖线的注记，而是图后的一句话 */
+#app main .reading-note { margin: var(--s6) 0; padding: 0; border-left: 0; max-width: 32em; font-size: var(--t-body); line-height: 1.85; color: var(--fg); }
+#app main .reading-note > span { display: none; }
+
+/* ── 二、图表去皮 ───────────────────────────────────────────── */
+#app main .chart-figure { border-top: 0; padding-top: 0; }
+#app main .chart-heading { margin-bottom: var(--s2); }
+#app main .chart-title figcaption { font: 500 var(--t-small)/1.5 var(--f-ui); letter-spacing: 0.02em; color: var(--mute); }
+#app main .chart-kind { display: none; }
+#app main .chart-tools { gap: var(--s1); opacity: 0; transition: opacity var(--d2) linear; }
+#app main .chart-figure:hover .chart-tools,
+#app main .chart-figure:focus-within .chart-tools { opacity: 1; }
+#app main .chart-tools .icon-button { width: 30px; height: 30px; border-color: transparent; color: var(--mute); }
+#app main .chart-tools .icon-button:hover:not(:disabled) { border-color: var(--line); color: var(--fg); }
+@media (hover: none) { #app main .chart-tools { opacity: 0.6; } }   /* 触屏没有悬停：常驻，但放轻 */
+
+/* ── 三、注记收起（html[data-evidence] 时恢复） ──────────────── */
+html:not([data-evidence]) #app main :is(.chart-figure > .chart-source, .evidence-boundary, .scope-note, .control-note, .evidence-note) { display: none; }
+
+/* TopicNav 右端的开关：一枚小图标 + 「口径与证据」 */
+.evidence-toggle {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; margin-left: auto; padding: 6px 0 6px var(--s4); border: 0; background: none;
+  font: 500 var(--t-micro)/1 var(--f-ui); letter-spacing: 0.04em; color: var(--mute); transition: color var(--d2) linear;
+}
+.evidence-toggle:hover { color: var(--fg); }
+.evidence-toggle[aria-pressed="true"] { color: var(--accink); }
+.evidence-toggle[aria-pressed="true"] span { border-bottom: var(--rule) solid currentColor; }
+@media (max-width: 640px) {
+  .evidence-toggle { padding-left: var(--s3); }
+  .evidence-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* 窄屏只留图标；文字仍给读屏器 */
+  .evidence-toggle svg { width: 18px; height: 18px; }
+}
