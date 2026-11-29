@@ -4,6 +4,12 @@ import {ArrowUpRight,ArrowRight,ArrowDown,Download,Database,Check,ChevronRight,M
 import Chart from './components/Chart.vue'
 import AtlasTable from './components/AtlasTable.vue'
 import ChapterHead from './components/ChapterHead.vue'
+const MedalsScene=defineAsyncComponent(()=>import('./scenes/MedalsScene.vue'))
+const TrajectoriesScene=defineAsyncComponent(()=>import('./scenes/TrajectoriesScene.vue'))
+const WomenScene=defineAsyncComponent(()=>import('./scenes/WomenScene.vue'))
+const RiverScene=defineAsyncComponent(()=>import('./scenes/RiverScene.vue'))
+const DenominatorScene=defineAsyncComponent(()=>import('./scenes/DenominatorScene.vue'))
+const ChecksScene=defineAsyncComponent(()=>import('./scenes/ChecksScene.vue'))
 import HomeNarrative from './home/HomeNarrative.vue'
 import {buildEditions,type StoryId} from './home/data'
 import {editionsKey} from './home/ringGlyph'
@@ -549,17 +555,9 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 <HomeNarrative v-if="page==='home'" :d="d" :pages="topicPages" :page-href="pageHref" @guide="startCompetitionGuide" @story="openStory" @open-page="openPage"/>
 <section v-if="page==='landscape'" id="landscape" class="chapter section-wrap">
 <ChapterHead :page="currentPage"/>
-<ChapterOverview v-if="!observation.reading" mode="medals" :year="year" @year="applyResearch({year:$event})">
- <Chart v-if="overviewRankReady" :option="rankOption(overviewRankings,'value',d,true)" :label="year+' 年奖牌总数前八'"
-   :height="280" compact :source="year===2024?'法国体育主管部门 · 巴黎小项奖牌 / 枚':'olympicAthletes 历史奖牌表 / 枚'"
-   :interaction="false"/>
- <div v-else class="chart-figure chapter-overview-status">
-  <p v-if="rankFailure" role="alert">{{year}} 年奖牌榜暂未读取。</p>
-  <p v-else role="status">正在读取 {{year}} 年奖牌榜…</p>
-  <button v-if="rankFailure" class="outline-button" @click="rankRetry++">重新读取奖牌榜</button>
- </div>
-</ChapterOverview>
-<TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
+<TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/>
+<MedalsScene v-if="topic==='overview'&&!observation.reading&&d" :official="d.official" :names="d.meta.names"/>
+<div class="topic-content" :key="topic">
 <template v-if="topic==='overview'">
 <div class="section-controls">
   <div class="control-group"><label for="rank-basis">当届榜单口径</label><select id="rank-basis" v-model="rankBasis"><option value="records">运动员获奖记录 / 条</option><option value="official">奖牌结果表 / 枚</option></select></div>
@@ -602,8 +600,9 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 </div></section>
 <section v-if="page==='countries'" id="countries" class="chapter section-wrap alt-section">
 <ChapterHead :page="currentPage"/>
-<CountryTrajectories v-if="!observation.reading" overview :data="d" :country="country" @pick="applyResearch"/>
-<TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
+<TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/>
+<TrajectoriesScene v-if="topic==='body'&&!observation.reading&&d" :data="d"/>
+<div class="topic-content" :key="topic">
 <template v-if="topic==='body'">
 <CountryBodyAtlas :research="true" :playing="playing==='body'" :data="d" :year="year" :country="country" :sport="selectedSport" @pick="applyResearch" @play="playEditions('body')" @stop="stopPlayback('body')"/>
 </template>
@@ -635,8 +634,9 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 </div></section>
 <section v-if="page==='women'" id="women" class="chapter section-wrap">
 <ChapterHead :page="currentPage"/>
-<ChapterOverview v-if="!observation.reading" mode="women" :year="year" @year="applyResearch({year:$event})"/>
-<TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
+<TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/>
+<WomenScene v-if="topic==='opportunities'&&!observation.reading&&d" :data="d"/>
+<div class="topic-content" :key="topic">
 <template v-if="topic==='opportunities'">
 <ResearchContent chapter="women" :context="researchContext" v-model:metric="bridgeMetric" :playing="playing==='ledger'" @ready="finishResearchJump('women')" @pick="applyResearch" @records="openRecords" @jump="followResearch" @play="playEditions('ledger')" @guide="startGuide"/>
 </template>
@@ -662,8 +662,9 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 </div></section>
 <section v-if="page==='sports'" id="sports" class="chapter section-wrap river-section">
 <ChapterHead :page="currentPage"/>
-<ChapterOverview v-if="!observation.reading" mode="sports" :year="year" @year="applyResearch({year:$event})" @programme="openProgramme"/>
-<TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
+<TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/>
+<RiverScene v-if="topic==='river'&&!observation.reading&&d" :data="d"/>
+<div class="topic-content" :key="topic">
 <template v-if="topic==='river'">
 <div id="sport-river" class="section-controls"><div class="segmented" role="group" aria-label="河流图指标"><button :class="{selected:riverMode==='share'}" @click="riverMode='share'">当届记录占比</button><button :class="{selected:riverMode==='count'}" @click="riverMode='count'">参赛记录数</button></div><label class="control-group">选择项目<select v-model="selectedSport"><option v-for="(name,sport) in d.meta.sports" :value="sport">{{name}}</option></select></label></div>
 <Chart interaction="点击色带或下拉菜单选择项目 · 点击图例显隐系列" :option="river" :label="'百年项目结构演进 · '+(riverMode==='share'?'带宽为当届参赛记录占比':'带宽为参赛记录条数')" :height="420" source="" @select="selectRiver"/>
@@ -690,7 +691,9 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 </div></section>
 <section v-if="page==='lab'" id="lab" class="chapter section-wrap alt-section">
 <ChapterHead :page="currentPage"/>
-<TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
+<TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/>
+<DenominatorScene v-if="topic==='counting'&&!observation.reading&&d" :data="d"/>
+<div class="topic-content" :key="topic">
 <template v-if="topic==='counting'">
 <div id="paris-counting" class="lab-banner"><div><span>巴黎 2024</span><h3>同为<em>40</em>枚金牌，<br/>成员记录却是<em>131</em>条与<em>71</em>条。</h3></div><p>巴黎2024，中美均获40枚金牌；赛题CSV中，美国有131条成员金牌记录，中国有71条。前者数获奖实体或队伍，后者数表中的成员获奖记录，不能互换为独立运动员人数。</p></div>
 <div class="section-controls"><div class="segmented" role="group" aria-label="口径实验奖牌类型"><button :class="{selected:experimentMetric==='gold'}" @click="experimentMetric='gold'">金牌</button><button :class="{selected:experimentMetric==='total'}" @click="experimentMetric='total'">全部奖牌</button></div></div>
@@ -767,7 +770,9 @@ function selectRiver(p:any){const name=p.data?.[2]||p.name;const key=Object.keys
 </div></section>
 <section v-if="page==='quality'" id="quality" class="chapter section-wrap">
 <ChapterHead :page="currentPage"/>
-<TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/><div class="topic-content" :key="topic">
+<TopicNav :page="currentPage" :topic="topic" :href="topicHref" @pick="openTopic"/>
+<ChecksScene v-if="topic==='audit'&&!observation.reading&&d" :data="d"/>
+<div class="topic-content" :key="topic">
 <template v-if="topic==='audit'">
 <div id="quality-checks" class="quality-layout"><label class="quality-mobile-picker">选择检查项<select v-model="qualityOpen" aria-label="选择数据体检项目" @change="revealQualityDetail"><option v-for="q in d.quality" :key="q.id" :value="q.id">{{q.title}} · {{num(q.value)}}{{q.unit}}</option></select><span>{{d.quality.length}}项检查 · 切换后在下方查看处理决定和样例</span></label><div class="quality-list" role="group" aria-label="数据体检项目"><button v-for="q in d.quality" :key="q.id" :class="{selected:qualityOpen===q.id}" :aria-pressed="qualityOpen===q.id" @click="qualityOpen=q.id"><span>{{q.title}}</span><strong>{{num(q.value)}}<small>{{q.unit}}</small></strong><ChevronRight :size="15"/></button></div><div v-if="qdetail" class="quality-detail" aria-live="polite"><p class="eyebrow">检查结果</p><h3>{{qdetail.title}}</h3><p>{{qdetail.decision}}</p><details class="method-details"><summary>查看检查规则</summary><code>{{qdetail.code}}</code></details><AtlasTable v-if="qdetail.examples.length" :title="qdetail.title+' · 原始样例'" :meta="qdetail.examples.length+'条展示样例'" :min-width="520" layout="stack" compact note="保留原始姓名、项目与行号，便于回到CSV核验。"><table role="table"><thead><tr><th>原始行号</th><th>届次 / NOC</th><th>姓名</th><th>原始项目</th></tr></thead><tbody><tr v-for="r in qdetail.examples" :key="r.record_id"><td data-label="原始行号" class="table-key table-code">{{r.record_id}}</td><td data-label="届次 / NOC" class="table-code">{{r.Year}} / {{r.NOC}}</td><td data-label="姓名" class="table-text">{{r.Name}}</td><td data-label="原始项目与小项" class="table-text table-span">{{r.Sport}}<small class="event-text">{{r.Event}} · {{r.Medal}}</small></td></tr></tbody></table></AtlasTable><p v-else class="small-note">完整检查与规则可通过下方分析文件下载复核。</p></div></div>
 <section class="data-details exploration-panel" aria-labelledby="quality-overview-title">

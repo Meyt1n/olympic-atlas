@@ -1,0 +1,56 @@
+/* 章节页的招牌场景（src/scenes/）：长轨道里一个 sticky 的舞台，画布铺满舞台，文案块叠在左侧（窄屏在上方）。
+   和首页的 .hm-scene / .hm-stage 是同一种写法，只是舞台固定在页眉下面。
+   画布不接受点击；文案块由 SceneFrame.vue 按进度淡入淡出。 */
+
+.scene { position: relative; height: var(--track, 320vh); margin-block: var(--s6) var(--s8); }
+.scene-stage {
+  position: sticky; top: var(--atlas-header-height); height: calc(100vh - var(--atlas-header-height)); height: calc(100svh - var(--atlas-header-height));
+  min-height: 460px; overflow: hidden;
+}
+.scene-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.scene-copy { position: absolute; left: 0; top: 0; bottom: 0; width: min(40%, 520px); display: flex; align-items: center; pointer-events: none; }
+.scene-blk { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; gap: var(--s4); opacity: 0; visibility: hidden; will-change: opacity, transform; }
+.scene-blk .display { font-size: var(--t-d2); margin: 0; }
+.scene-blk .lead { margin: 0; font-size: clamp(16px, 1.25vw, 20px); max-width: 24em; }
+.scene-blk .num { font-size: var(--t-num-l); line-height: 0.95; }
+.scene-blk .num-unit { font: var(--w-display) var(--t-h1)/1 var(--f-display); letter-spacing: var(--tr-display); margin-left: var(--s3); }
+.scene-blk .gold { color: var(--goldink); }
+.scene-blk .acc { color: var(--accink); }
+.scene-pair { display: flex; align-items: baseline; gap: var(--s4); flex-wrap: wrap; }
+.scene-pair .num { font-size: var(--t-num-m); }
+.scene-cue { position: absolute; left: 0; bottom: var(--s5); font: 500 var(--t-micro)/1 var(--f-mono); letter-spacing: 0.08em; color: var(--mute); pointer-events: none; }
+
+/* 静态（减少动效 / ?static）：不固定舞台，整个场景就是一屏，停在一帧好看的画面上 */
+html.is-static .scene, .scene.is-still { height: auto; }
+html.is-static .scene-stage { position: relative; top: 0; height: min(78svh, 760px); }
+@media (prefers-reduced-motion: reduce) {
+  .scene { height: auto; }
+  .scene-stage { position: relative; top: 0; height: min(78svh, 760px); }
+}
+
+@media (max-width: 860px) {
+  .scene-copy { width: 100%; height: 38%; bottom: auto; align-items: flex-start; padding-top: var(--s3); }
+  .scene-blk .num { font-size: clamp(60px, 16vw, 96px); }
+  .scene-pair .num { font-size: clamp(48px, 13vw, 80px); }
+}
+@media (max-height: 520px) {
+  .scene { height: auto; }
+  .scene-stage { position: relative; top: 0; height: 520px; }
+}
+
+/* 读数：左下角的大号年份、城市与一行小字（国家兴衰、她的奥运、项目演化共用） */
+.scene-readout { position: absolute; left: 0; bottom: var(--s5); display: grid; gap: 2px; pointer-events: none; }
+.scene-year { display: block; font-size: clamp(64px, 8vw, 128px); line-height: 1; letter-spacing: 0; font-variant-numeric: lining-nums tabular-nums; }
+.scene-city { font: var(--w-display) clamp(18px, 1.8vw, 26px)/1.25 var(--f-display); letter-spacing: var(--tr-display); min-height: 1.25em; }
+.scene-lead { font: 500 var(--t-small)/1.4 var(--f-mono); color: var(--mute); letter-spacing: 0.04em; }
+@media (max-width: 860px) {
+  .scene-readout { left: auto; right: 6px; top: 31%; bottom: auto; text-align: right; }
+  .scene-year { font-size: clamp(44px, 12vw, 72px); }
+}
+
+/* 数据与方法：当前检查点的读出 */
+.scene-check { gap: var(--s3); }
+.scene-check .scene-lead { margin: 0; }
+.scene-check .display { font-size: var(--t-h1); min-height: 2.5em; }
+.scene-val { font-size: clamp(48px, 5.6vw, 92px); line-height: 1; margin: 0; white-space: nowrap; }
+.scene-check .num-unit { font-size: clamp(18px, 1.8vw, 26px); }
