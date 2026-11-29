@@ -1,0 +1,89 @@
+{
+  "dataVersion": "2026-11-11-v1",
+  "pictures": [
+    {
+      "file": "docs/images/scenes/medals-disc.png",
+      "url": "/medals",
+      "progress": 0.1,
+      "note": "奖牌格局：1,044 枚奖牌是 1,044 个点，先聚成一个葵花盘",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "bytes": 1285729,
+      "sha256": "032273ab6b82019ab3b3f9f398ab19bfbeb4b799469c765adc1903183092aae6"
+    },
+    {
+      "file": "docs/images/scenes/medals-gold.png",
+      "url": "/medals",
+      "progress": 0.84,
+      "note": "奖牌格局：按金牌重排，英国从总数第 3 变成第 7",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "bytes": 1228343,
+      "sha256": "9ae293e22c9aa14ee5196a5af3d01b70c048ff1adcd141eaab04c9332435cb4a"
+    },
+    {
+      "file": "docs/images/scenes/countries.png",
+      "url": "/countries",
+      "progress": 0.62,
+      "note": "国家兴衰：1980 年苏联一队拿走 31.9% 的获奖记录，东德 19.1%",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "bytes": 1175749,
+      "sha256": "84c8f5a63d4df1027b9a42e1c9519138a115ac15b43379659a75e839bf18a6b0"
+    },
+    {
+      "file": "docs/images/scenes/women.png",
+      "url": "/women",
+      "progress": 0.97,
+      "note": "她的奥运：一百个点，锈红色是女性参赛记录，2024 年 49.1%",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "bytes": 1170679,
+      "sha256": "1e55f2761d50d27ac6e9f344f1a513baf6f3b423904221caed24ef9dcd0bc687"
+    },
+    {
+      "file": "docs/images/scenes/sports.png",
+      "url": "/sports",
+      "progress": 0.62,
+      "note": "项目演化：项目之河，河宽是当届参赛记录数",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "bytes": 1207539,
+      "sha256": "458f9553515eff2fd5f110ec591c5c4e51b2b9d06ac6ec7029010a9d4c8481e4"
+    },
+    {
+      "file": "docs/images/scenes/insights.png",
+      "url": "/insights",
+      "progress": 0.45,
+      "note": "专题研究：换一个分母，每百万人口的奖牌榜",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "bytes": 1086453,
+      "sha256": "f460b08b21234d873d776989d3a2c11d3637d56bb1ed018ee128d5f500c579e1"
+    },
+    {
+      "file": "docs/images/scenes/methods.png",
+      "url": "/methods",
+      "progress": 0.55,
+      "note": "数据与方法：十一道检查依次亮起",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "bytes": 1083909,
+      "sha256": "538b5e2ee9d7d6d73994d8959ed3a91f8f1b6da6627e82660e441fa791e5ea47"
+    }
+  ]
+}

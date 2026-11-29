@@ -3,6 +3,8 @@
   "private": true,
   "scripts": {
     "check:visual": "node scripts/check_visual.cjs",
+    "check:scenes": "node scripts/check_scenes.cjs",
+    "check:evidence": "node scripts/check_evidence.cjs",
     "check:reading": "node scripts/check_reading.cjs",
     "check:ui": "node scripts/check_pages.cjs",
     "check:magazine": "node scripts/check_pages.cjs",
@@ -13,6 +15,7 @@
     "check:numbers": "node scripts/check_numbers.cjs",
     "check:incremental": "node scripts/check_pages.cjs",
     "docs:screenshots": "node scripts/capture_readme.cjs",
+    "docs:scenes": "node scripts/capture_scenes.cjs",
     "check:pages": "node scripts/check_pages.cjs",
     "check:tables": "node scripts/check_tables.cjs",
     "check:map": "node scripts/check_map_lens.cjs",

@@ -47,3 +47,5 @@ jobs:
           curl --fail --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/api/health
           npm run check:reading
           npm run check:visual
+          npm run check:scenes
+          npm run check:evidence
