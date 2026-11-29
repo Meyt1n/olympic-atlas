@@ -11,7 +11,7 @@ import {COMPACT_QUERY,NARROW,resetView,view as S} from './view'
 import type {BridgeData,Edition,HomeMeta,RaceData} from './data'
 
 /* 首页叙事的总控：一个 requestAnimationFrame 循环——先推进惯性滚动，再读滚动位置，驱动年轮（粒子 / 隧道）、
-   荷兰反转、百年追逐。全站是夜场，底色恒定（theme.ts），没有日夜过渡。
+   荷兰反转、百年追逐。底色跟 <html data-theme>（默认纸色，备用夜色），整页恒定，没有日夜过渡。
    原则：DOM 只动 transform / opacity；每个场景只有一个主动作；所有阻尼都与帧率无关；
    惯性滚动只接管滚轮，键盘、滚动条、触屏、锚点保持原生。 */
 
@@ -66,7 +66,7 @@ export class HomeScene{
   }
 
   async start(){
-    this.theme.set(1)
+    this.theme.set(document.documentElement.dataset.theme==='night'?1:0)
     // 入场效果先就位（内容从隐藏开始），再等字体：这样不会先闪出内容再消失
     this.root.classList.toggle('is-still',motion.still)
     this.root.classList.add('is-ready')

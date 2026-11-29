@@ -5,7 +5,7 @@
  *
  *  配色规则与首页一致：墨 = 文字；锈红 = 焦点；金 = 只给奖牌；石板灰 = 「记录」；多系列分类色取 --c1…--c12。
  *  颜色在运行时从 styles/tokens.css 读取当前生效的令牌（--bg / --fg / --mute / --line / --acc / --rec / --gold 与 --c1…--c12 分类色板），
- *  所以全站默认的夜色、备用的纸色主题都能用；下面的常量只是读不到时的兜底（夜色）。令牌按 <html data-theme> 缓存，切换主题后新画的图自动用新色（已经画好的图要等下一次 setOption）。 */
+ *  所以默认的纸色、备用的夜色主题都能用；下面的常量只是读不到时的兜底（纸色）。令牌按 <html data-theme> 缓存，切换主题后新画的图自动用新色（已经画好的图要等下一次 setOption）。 */
 
 import {colors} from './charts'
 
@@ -33,7 +33,7 @@ export function chartIdentity(option:any){
 interface Tokens{bg:string;fg:string;mute:string;line:string;axis:string;acc:string;rec:string;gold:string;silver:string;bronze:string;c:string[];keep:Set<string>;day:Record<string,string>}
 /** 纸色主题（日色）的分类色板：组件里按纸色写下的这些色值，要落到当前主题的同位次分类色。 */
 const DAY_C=['#355E7A','#AD5136','#4F8F8B','#8C6A9F','#6F9A5E','#C98B5B','#7D93A3','#B7A06A','#5E7FA8','#A8606E','#6C8C7B','#B5A99A']
-const FALLBACK_C=['#8FB6CE','#EE8F6A','#6FC1B5','#B79BD6','#9CCB7F','#E6B27A','#7F97A6','#D9C277','#7FA0D9','#D98A98','#8DB8A2','#B9AFA3']
+const FALLBACK_C=['#355E7A','#AD5136','#4F8F8B','#8C6A9F','#6F9A5E','#C98B5B','#7D93A3','#B7A06A','#5E7FA8','#A8606E','#6C8C7B','#B5A99A']
 let cache:Tokens|undefined,cacheTheme=''
 /** 主题切换后丢掉缓存的令牌，下一次 skinChart 会重新读。 */
 export function resetChartTokens(){cache=undefined}   // 一般不用手动调：令牌按 <html data-theme> 缓存，换了主题下一次取色会自动重读
@@ -43,11 +43,11 @@ function tokens():Tokens{
   if(cache&&cacheTheme===theme)return cache
   cacheTheme=theme
   const cs=getComputedStyle(document.documentElement),get=(name:string,fallback:string)=>cs.getPropertyValue(name).trim()||fallback
-  const line=get('--line','#2D4351'),mute=get('--mute','#A9B7BE')
+  const line=get('--line','#D9D1BD'),mute=get('--mute','#4D616E')
   const t:Tokens={
-    bg:get('--bg','#14232E'),fg:get('--fg','#F6EAD2'),mute,line,axis:mixHex(line,mute,0.3),
-    acc:get('--acc','#EE8F6A'),rec:get('--rec','#7F97A6'),gold:get('--gold','#EBBE55'),
-    silver:get('--silver','#B8C3CA'),bronze:get('--bronze','#D79866'),
+    bg:get('--bg','#FAF2E3'),fg:get('--fg','#263D4B'),mute,line,axis:mixHex(line,mute,0.3),
+    acc:get('--acc','#AD5136'),rec:get('--rec','#7D93A3'),gold:get('--gold','#B98A1F'),
+    silver:get('--silver','#8798A4'),bronze:get('--bronze','#A9683F'),
     c:FALLBACK_C.map((fallback,i)=>get('--c'+(i+1),fallback)),keep:new Set(),day:{},
   }
   // 已经是 A+ 角色色 / 分类色的颜色，重映射时原样放过（否则会被下面的「去饱和」规则当成旧色再洗一遍）

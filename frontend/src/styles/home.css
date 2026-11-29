@@ -1,5 +1,5 @@
 /* 首页：滚动叙事。
-   夜场：首屏（粒子年轮 → 时间隧道）→ 问题 → 「同一个荷兰，两个名次」；天亮：百年追逐 → 五个发现 → 六个章节入口 → 收尾。
+   首屏（粒子年轮 → 时间隧道）→ 问题 → 「同一个荷兰，两个名次」→ 百年追逐 → 五个发现 → 六个章节入口 → 收尾。全程是同一个底色（默认水彩纸）。
    DOM 只动 transform / opacity；不用卡片、阴影、毛玻璃、圆角（圆点除外）；首页不放静态插画，章节插画只在悬停时浮出。
    类名一律带 hm- 前缀，避免与旧版功能样式撞名。动画由 src/home/ 里的脚本驱动。 */
 
@@ -17,7 +17,7 @@
 .is-ready .hm-mask.in > span { transform: none; }
 
 /* ── ① 首屏：粒子年轮 + 时间隧道 ─────────────────────────────────────
-   夜场。页眉在首屏透明，所以首屏上移一个页眉高度，铺满整个视口；下面的偏移都以页眉高度为基准。
+   页眉在首屏透明，所以首屏上移一个页眉高度，铺满整个视口；下面的偏移都以页眉高度为基准。
    WebGL 版（.hm-hero--gl）有一条很长的滚动轨道：年轮向纵深拉伸成隧道，镜头穿过三十届；
    2D 回退版只有一小段淡出。粒子由 src/home/heroGL.ts 画在 canvas 上，这里只管它周围的版面。 */
 .hm-hero { position: relative; height: calc(100vh + 70vh); height: calc(100svh + 70vh); margin-top: calc(-1 * var(--atlas-header-height)); }
@@ -25,12 +25,12 @@
 .is-still .hm-hero--gl { height: 100vh; height: 100svh; }
 .hm-hero-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .hm-hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
-/* 泛光与暗角：粒子画不出来的那层空气。圆心跟着年轮（--hx / --hy / --ho 由 heroGL 写入） */
+/* 泛光与晕影：粒子画不出来的那层空气（纸色里是暖黄的光与淡淡的墨边）。圆心跟着年轮（--hx / --hy / --ho 由 heroGL 写入） */
 .hm-bloom {
   position: absolute; inset: 0; opacity: 0; pointer-events: none;
   background:
     radial-gradient(circle calc(var(--ho, 380px) * 1.9) at var(--hx, 70%) var(--hy, 50%), color-mix(in srgb, var(--gold) 17%, transparent), transparent 70%),
-    radial-gradient(ellipse 130% 100% at 50% 118%, transparent 52%, color-mix(in srgb, #000 42%, transparent));
+    radial-gradient(ellipse 130% 100% at 50% 118%, transparent 52%, var(--bloom-edge));
 }
 /* 向下提示：一根细线，一道光从上往下流过——没有字，也不是浮窗，只在最开始出现 */
 .hm-cue { position: absolute; left: 50%; bottom: clamp(18px, 4vh, 40px); width: 1px; height: 56px; opacity: 0; pointer-events: none; overflow: hidden; background: color-mix(in srgb, var(--fg) 18%, transparent); }
@@ -57,19 +57,19 @@
 .hm-st { display: grid; gap: 2px; margin-top: 10px; font: 500 var(--t-micro)/1.45 var(--f-mono); letter-spacing: 0.04em; color: var(--mute); }
 .hm-st > span { white-space: nowrap; }
 .hm-st b { font-family: var(--f-num); font-weight: 500; font-size: 15px; color: var(--fg); letter-spacing: 0; margin-right: 4px; }
-.hm-st .hm-w b { color: var(--gold); }
+.hm-st .hm-w b { color: var(--goldink); }
 .hm-readout.is-tight .hm-ct, .hm-readout.is-tight .hm-st { display: none; }
 
 /* 穿过时间隧道时的读数：左下角一个大号年份（像里程表一样滚），下面是举办城市与两个数 */
 .hm-voyage { position: absolute; left: max(var(--gutter), env(safe-area-inset-left, 0px)); bottom: clamp(28px, 7vh, 72px); opacity: 0; pointer-events: none; will-change: opacity, transform;
-  text-shadow: 0 0 24px color-mix(in srgb, var(--bg) 88%, transparent), 0 0 5px color-mix(in srgb, var(--bg) 70%, transparent); }   /* 字下垫一层夜色的柔影，压在点上也读得清 */
+  text-shadow: 0 0 24px color-mix(in srgb, var(--bg) 88%, transparent), 0 0 5px color-mix(in srgb, var(--bg) 70%, transparent); }   /* 字下垫一层底色的柔影，压在点上也读得清 */
 .hm-vy { display: flex; font-family: var(--f-num); font-weight: var(--w-num); font-size: clamp(76px, 12vw, 196px); line-height: 1; letter-spacing: 0; color: var(--fg); font-variant-numeric: lining-nums tabular-nums; }
 .hm-vc { display: block; margin-top: var(--s2); font: var(--w-display) clamp(22px, 2.2vw, 34px)/1.2 var(--f-display); letter-spacing: var(--tr-display); color: var(--fg); }
 .hm-vs { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin-top: var(--s3); font: 500 var(--t-small)/1.4 var(--f-mono); letter-spacing: 0.04em; color: var(--mute); }
 .hm-vs b { font-family: var(--f-num); font-weight: 500; font-size: 18px; color: var(--fg); letter-spacing: 0; margin-right: 6px; }
-.hm-vs .hm-w b { color: var(--gold); }
+.hm-vs .hm-w b { color: var(--goldink); }
 
-/* ── ② 问题（夜场）─────────────────────────────────────────────────── */
+/* ── ② 问题 ─────────────────────────────────────────────────── */
 .hm-thesis { padding-block: var(--s10) calc(var(--s10) + 8vh); }
 .hm-grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s5); position: relative; }
 .hm-stmt { grid-column: 1 / 9; font-size: var(--t-d2); }
@@ -91,7 +91,7 @@
 .hm-stage-grid { height: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s5); align-items: center; padding-top: calc(var(--atlas-header-height) - 8px); }
 .hm-stage-grid.hm-wrap { max-width: calc(var(--wrap) + 2 * var(--gutter)); }
 
-/* 夜场：同一个荷兰，两个名次 */
+/* 同一个荷兰，两个名次 */
 .hm-txt { grid-column: 1 / 6; position: relative; height: min(66vh, 620px); }
 .hm-viz { grid-column: 6 / 13; position: relative; height: min(76vh, 700px); }
 .hm-viz svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }

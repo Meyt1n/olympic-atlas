@@ -36,7 +36,7 @@ precision highp float;
 in float a_ring;in float a_theta;in float a_jit;in float a_kind;in float a_seed;
 uniform vec2 u_res;uniform vec2 u_center;
 uniform float u_dpr,u_time,u_intro,u_ext,u_tilt,u_yaw,u_camZ,u_focal,u_N,u_r0,u_dr,u_zstep;
-uniform float u_focus,u_focusAmt,u_beam,u_fade,u_burst,u_still,u_dustA,u_dustZ0,u_dustZ1,u_fog,u_gold;
+uniform float u_focus,u_focusAmt,u_beam,u_fade,u_burst,u_still,u_dustA,u_dustZ0,u_dustZ1,u_fog,u_gold,u_light;
 uniform float u_rad[${MAXN}];
 uniform vec3 u_cGrey,u_cGold,u_cLine,u_cDust;
 out vec4 v_col;out float v_kind;out float v_core;
@@ -47,14 +47,14 @@ mat3 rotX(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);
 mat3 rotY(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}
 void main(){
   float kind=a_kind;v_kind=kind;v_core=1.;
-  vec3 world,col;float alpha=1.,coreR=.008,mult=1.,bright=1.;
+  vec3 world,col;float alpha=1.,coreR=.008,mult=1.,bright=1.,ax=1.;
   float idx=clamp(a_ring,0.,u_N-1.);
   float ex=smoothstep(0.,1.,u_ext);
   float focusG=exp(-pow(idx-u_focus,2.)*.55);
   if(kind>1.5&&kind<2.5){
     vec3 h=hash3(a_seed*977.+5.);
     world=vec3((h.x-.5)*9.+sin(u_time*.05+h.y*6.)*.3,(h.y-.5)*6.+cos(u_time*.06+h.x*6.)*.3,mix(u_dustZ0,u_dustZ1,h.z));
-    col=u_cDust;coreR=(.0026+.0036*hash(a_seed*13.+2.))*(.7+1.9*ex);mult=1.;v_core=.2;
+    col=u_cDust;coreR=(.0026+.0036*hash(a_seed*13.+2.))*(.7+1.9*ex)*(u_light>.5?.5:1.);mult=1.;v_core=.2;
     alpha=u_dustA*(.45+.55*sin(u_time*.6+h.z*40.))*(.7+.6*ex);
   }else{
     float rP=u_r0+idx*u_dr;
@@ -89,22 +89,26 @@ void main(){
   float nearF=smoothstep(.06,.55,w);
   if(kind<2.5){
     float f=mix(1.,.55+.7*focusG,u_focusAmt);
-    bright*=f;coreR*=(1.+.4*focusG*u_focusAmt)*(1.+1.25*ex);
+    if(u_light>.5)ax*=clamp(f,0.,1.);else bright*=f;
+    coreR*=(1.+.4*focusG*u_focusAmt)*(1.+1.25*ex);
     float prox=exp(-pow(w/.5,2.))*ex;
-    coreR*=1.+1.6*prox+.5*u_burst;bright*=1.+.9*prox;
+    coreR*=1.+1.6*prox+.5*u_burst;
+    if(u_light<.5)bright*=1.+.9*prox;
     if(kind>.5){
       float sa=atan(s.y-u_center.y,s.x-u_center.x);
       float beam=pow(.5+.5*cos(sa-u_beam),14.);
-      bright*=(1.+.9*beam*(1.-.6*ex))*u_gold;
-      bright*=.82+.18*sin(u_time*(1.1+a_seed*2.4)+a_seed*40.);
+      float tw=.82+.18*sin(u_time*(1.1+a_seed*2.4)+a_seed*40.);
+      if(u_light>.5){coreR*=1.+.55*beam*(1.-.6*ex);ax*=.88+.12*tw;}   // 纸色：亮度翻不上去，扫光改成「点胀大一圈」
+      else{bright*=(1.+.9*beam*(1.-.6*ex))*u_gold;bright*=tw;}
     }
   }
   gl_PointSize=clamp(2.*coreR*mult*sc*u_dpr,1.,300.);
-  v_col=vec4(col*bright,alpha*fog*nearF*u_fade);
+  v_col=u_light>.5?vec4(col,alpha*ax*fog*nearF*u_fade):vec4(col*bright,alpha*fog*nearF*u_fade);
 }`
 
 const FS=`#version 300 es
 precision mediump float;
+uniform highp float u_light;uniform vec3 u_cInk;   // u_light 在顶点与片元两个阶段都用到，精度必须一致（顶点着色器是 highp）
 in vec4 v_col;in float v_kind;in float v_core;
 out vec4 o;
 void main(){
@@ -112,13 +116,27 @@ void main(){
   vec2 q=gl_PointCoord*2.-1.;float d=length(q);
   if(d>1.)discard;
   if(v_kind>.5&&v_kind<1.5){
-    float core=smoothstep(v_core,v_core*.6,d);
-    float glow=exp(-d*d*6.)*.26;
-    vec3 c=(v_col.rgb*(core+glow)+vec3(1.,.95,.8)*core*.18)*v_col.a;
-    o=vec4(c,clamp(max(c.r,max(c.g,c.b)),0.,1.));
+    if(u_light>.5){
+      // 纸色：金点是一枚实心的琥珀圆，深金描边收住轮廓，外面一圈暖黄的晕（像水彩晕开），全部用正常的预乘 alpha 混合
+      float core=smoothstep(v_core,v_core*.62,d);
+      float rim=smoothstep(v_core*.5,v_core*.9,d)*(1.-smoothstep(v_core*.9,v_core*1.12,d));
+      float halo=exp(-d*d*5.5)*.22;
+      vec3 cc=mix(v_col.rgb,u_cInk,rim*.5);
+      vec3 hc=mix(vec3(1.,.82,.36),v_col.rgb,.35);
+      float a=max(core,halo)*v_col.a;
+      o=vec4(mix(hc,cc,core)*a,a);
+    }else{
+      float core=smoothstep(v_core,v_core*.6,d);
+      float glow=exp(-d*d*6.)*.26;
+      vec3 c=(v_col.rgb*(core+glow)+vec3(1.,.95,.8)*core*.18)*v_col.a;
+      o=vec4(c,clamp(max(c.r,max(c.g,c.b)),0.,1.));
+    }
   }else if(v_kind>1.5){
-    vec3 c=v_col.rgb*exp(-d*d*4.5)*v_col.a;
-    o=vec4(c,clamp(max(c.r,max(c.g,c.b)),0.,1.));
+    if(u_light>.5){float a=exp(-d*d*4.5)*v_col.a;o=vec4(v_col.rgb*a,a);}
+    else{
+      vec3 c=v_col.rgb*exp(-d*d*4.5)*v_col.a;
+      o=vec4(c,clamp(max(c.r,max(c.g,c.b)),0.,1.));
+    }
   }else{
     float a=smoothstep(1.,.78,d)*v_col.a;
     o=vec4(v_col.rgb*a,a);
@@ -135,7 +153,7 @@ const transpose=(m:M3):M3=>[m[0],m[3],m[6],m[1],m[4],m[7],m[2],m[5],m[8]]
 const norm=(c:RGB|undefined,fb:RGB)=>(c||fb).map(v=>v/255) as RGB
 
 const UNIFORMS=['u_res','u_center','u_dpr','u_time','u_intro','u_ext','u_tilt','u_yaw','u_camZ','u_focal','u_N','u_r0','u_dr','u_zstep',
-  'u_focus','u_focusAmt','u_beam','u_fade','u_burst','u_still','u_dustA','u_dustZ0','u_dustZ1','u_fog','u_gold','u_rad','u_cGrey','u_cGold','u_cLine','u_cDust']
+  'u_focus','u_focusAmt','u_beam','u_fade','u_burst','u_still','u_dustA','u_dustZ0','u_dustZ1','u_fog','u_gold','u_light','u_rad','u_cGrey','u_cGold','u_cLine','u_cDust','u_cInk']
 
 export class HeroGL implements HeroLike{
   readonly kind='gl' as const
@@ -158,7 +176,7 @@ export class HeroGL implements HeroLike{
   private roll?:YearRoll
   private off:(()=>void)[]=[]
   private last={copy:'',ro:-1,voy:-1,bloom:-1}
-  private colTone=-9;private cols:{grey:RGB;gold:RGB;line:RGB;dust:RGB}={grey:[0,0,0],gold:[0,0,0],line:[0,0,0],dust:[0,0,0]}
+  private colTone=-9;private light=false;private cols:{grey:RGB;gold:RGB;line:RGB;dust:RGB;ink:RGB}={grey:[0,0,0],gold:[0,0,0],line:[0,0,0],dust:[0,0,0],ink:[0,0,0]}
 
   constructor(private el:HeroEls,private eds:Edition[],private theme:Theme){
     const gl=createGL(el.cv)
@@ -372,12 +390,16 @@ export class HeroGL implements HeroLike{
     gl.viewport(0,0,this.el.cv.width,this.el.cv.height)
     gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT)
     if(this.fade<0.004||this.introProgress<=0)return
-    if(this.colTone!==this.theme.tone){   // 颜色只在色调变了才重算：首屏全程在夜场，几乎不会变
-      const L=this.theme.live,P=this.theme.p1
-      this.colTone=this.theme.tone
-      this.cols={grey:norm(L.rec,P.rec),gold:norm(L.gold,P.gold),line:norm(L.fg,P.fg),dust:norm(L.mute,P.mute)}
+    if(this.colTone!==this.theme.tone){   // 颜色只在色调变了才重算：首页的色调恒定（默认纸色，备用的夜色主题另算），几乎不会变
+      const L=this.theme.live,P=this.theme.tone<0.5?this.theme.p0:this.theme.p1
+      this.colTone=this.theme.tone;this.light=this.theme.tone<0.5
+      const mix=(a:RGB|undefined,b:RGB|undefined,k:number,fb:RGB)=>{const x=a||fb,y=b||fb;return [0,1,2].map(i=>x[i]+(y[i]-x[i])*k) as RGB}
+      // 纸色：点要比文字令牌更「实」——灰点向墨色靠一点，金点向亮琥珀靠一点，再用深金描边收住轮廓
+      this.cols=this.light
+        ?{grey:norm(mix(L.rec,L.fg,0.38,P.rec),P.rec),gold:norm(mix(L.gold,[240,186,48],0.38,P.gold),P.gold),line:norm(L.fg,P.fg),dust:norm(mix(L.gold,L.fg,0.2,P.gold),P.gold),ink:norm(L.goldink,P.goldink)}
+        :{grey:norm(L.rec,P.rec),gold:norm(L.gold,P.gold),line:norm(L.fg,P.fg),dust:norm(L.mute,P.mute),ink:norm(L.goldink,P.goldink)}
     }
-    const {grey,gold,line,dust}=this.cols
+    const {grey,gold,line,dust,ink}=this.cols
     gl.useProgram(this.prog);gl.bindVertexArray(this.vao)
     gl.uniform2f(U.u_res,this.W,this.H);gl.uniform2f(U.u_center,this.cx,this.cy)
     gl.uniform1f(U.u_dpr,this.dpr);gl.uniform1f(U.u_time,this.t)
@@ -386,15 +408,17 @@ export class HeroGL implements HeroLike{
     gl.uniform1f(U.u_focal,this.focal);gl.uniform1f(U.u_N,this.N);gl.uniform1f(U.u_r0,R_INNER);gl.uniform1f(U.u_dr,this.dr);gl.uniform1f(U.u_zstep,ZSTEP)
     gl.uniform1f(U.u_focus,this.focusF);gl.uniform1f(U.u_focusAmt,this.focusAmt)
     gl.uniform1f(U.u_beam,this.t*0.55);gl.uniform1f(U.u_fade,this.fade);gl.uniform1f(U.u_burst,this.burst);gl.uniform1f(U.u_still,this.still?1:0)
-    gl.uniform1f(U.u_dustA,0.34);gl.uniform1f(U.u_dustZ0,-(this.N-1)*ZSTEP-3.5);gl.uniform1f(U.u_dustZ1,this.dustZ1)
-    gl.uniform1f(U.u_fog,0.055);gl.uniform1f(U.u_gold,1)
+    gl.uniform1f(U.u_dustA,this.light?0.15:0.34);gl.uniform1f(U.u_dustZ0,-(this.N-1)*ZSTEP-3.5);gl.uniform1f(U.u_dustZ1,this.dustZ1)
+    gl.uniform1f(U.u_fog,0.055);gl.uniform1f(U.u_gold,1);gl.uniform1f(U.u_light,this.light?1:0)
     gl.uniform1fv(U.u_rad,this.rad)
-    gl.uniform3fv(U.u_cGrey,grey);gl.uniform3fv(U.u_cGold,gold);gl.uniform3fv(U.u_cLine,line);gl.uniform3fv(U.u_cDust,dust)
+    gl.uniform3fv(U.u_cGrey,grey);gl.uniform3fv(U.u_cGold,gold);gl.uniform3fv(U.u_cLine,line);gl.uniform3fv(U.u_cDust,dust);gl.uniform3fv(U.u_cInk,ink)
     gl.enable(gl.BLEND)
     const {dust:d,line:l,grey:g,gold:o}=this.range4
-    gl.blendFunc(gl.ONE,gl.ONE);gl.drawArrays(gl.POINTS,d[0],d[1])
+    // 夜色里尘与金点用加色混合叠出发光；纸色里「发光」会被浅底洗掉，改用正常的预乘 alpha 混合
+    const stack=this.light?gl.ONE_MINUS_SRC_ALPHA:gl.ONE
+    gl.blendFunc(gl.ONE,stack);gl.drawArrays(gl.POINTS,d[0],d[1])
     gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.drawArrays(gl.LINES,l[0],l[1]);gl.drawArrays(gl.POINTS,g[0],g[1])
-    gl.blendFunc(gl.ONE,gl.ONE);gl.drawArrays(gl.POINTS,o[0],o[1])
+    gl.blendFunc(gl.ONE,stack);gl.drawArrays(gl.POINTS,o[0],o[1])
     gl.bindVertexArray(null)
   }
 }

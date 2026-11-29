@@ -1,5 +1,5 @@
 /* 章节页框架：页眉（笔触页名 + 插画 + 丝带）、栏目标签、概览、模块标题、注记、折叠分析、上一页/下一页。
-   图与表直接落在夜色上，用细线分隔，不做卡片。 */
+   图与表直接落在水彩纸上，用细线分隔，不做卡片。 */
 
 .chapter { position: relative; }
 .section-wrap {
@@ -7,7 +7,7 @@
   padding: 0 max(var(--gutter), env(safe-area-inset-left, 0px)) var(--s9);
 }
 
-/* ── 页眉（夜场）──────────────────────────────────────────
+/* ── 页眉 ──────────────────────────────────────────
    左：小年轮标记 + 页名（笔触字）+ 副题 + 导语；右：主插画，脚下一团暖光；再往后是压成背景光的丝带。
    指针移动时插画与丝带朝相反方向各挪一点（两层视差，--px / --py 由 ChapterHead.vue 写），静止时插画缓缓起伏；
    首次载入时文字与插画依次浮现（.is-entering，同样由 ChapterHead.vue 在「不是站内过渡」时加上）。 */
@@ -15,12 +15,11 @@
   position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: end;
   column-gap: var(--s7); min-height: clamp(280px, 33vw, 430px); padding: var(--s6) 0 var(--s7);
 }
-/* 丝带：水彩纸上的丝带放到深底上发灰、还压住右上角的控件。改成 screen 混合——只留下它的亮部，像背景里的一束光；
-   向左、向下渐隐，不再盖住标题与「观察届次」。 */
+/* 丝带：水彩丝带落在页眉右上，向左、向下渐隐，不盖住标题与「观察届次」。夜色备用主题里改成 screen 混合（见下方）。 */
 .chapter-ribbon {
   position: absolute; z-index: -1; right: calc(-1 * max(var(--gutter), env(safe-area-inset-right, 0px)));   /* 在内容之后、夜色背景之上：不盖住下面的控件与图 */
   top: calc(-1 * var(--atlas-header-height)); width: min(560px, 42vw); height: 680px; overflow: hidden; pointer-events: none;
-  mix-blend-mode: screen; opacity: 0.5;
+  opacity: 0.9;
   -webkit-mask-image: linear-gradient(to left, #000 30%, transparent 96%), linear-gradient(to bottom, #000 56%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to left, #000 30%, transparent 96%), linear-gradient(to bottom, #000 56%, transparent 100%);
@@ -41,7 +40,7 @@
   translate: calc(var(--px, 0) * 12px) calc(var(--py, 0) * 8px);
   animation: art-float 9s ease-in-out 1.2s infinite;   /* 延迟到站内过渡（约 0.7s）结束之后，起点是 0 位移，接得上 */
 }
-.chapter-art::before {   /* 夜里的画要「被照亮」：脚下一团珊瑚色的暖光，边缘化进夜色里 */
+.chapter-art::before {   /* 插画脚下一团暖光（锈红 + 一点金），边缘化进纸色里；夜色主题里它让画「被照亮」 */
   content: ""; position: absolute; z-index: -1; inset: -24% 0 -14% -34%; pointer-events: none;   /* 只向左外扩：向右越过页面边缘会撑出横向滚动条 */
   background: radial-gradient(closest-side, color-mix(in srgb, var(--acc) 26%, transparent), color-mix(in srgb, var(--gold) 8%, transparent) 56%, transparent 76%);
 }
@@ -49,7 +48,7 @@
 @keyframes art-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
 @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
 @keyframes art-in { from { opacity: 0; transform: translateY(28px) scale(0.965); } to { opacity: 1; transform: none; } }
-@keyframes ribbon-in { from { opacity: 0; } to { opacity: 0.5; } }
+@keyframes ribbon-in { from { opacity: 0; } to { opacity: 0.9; } }
 @media (prefers-reduced-motion: no-preference) {
   .chapter-head.is-entering .chapter-meta { animation: rise 1.1s var(--ease-out) 0.05s both; }
   .chapter-head.is-entering .chapter-title .brush { animation: rise 1.2s var(--ease-out) 0.15s both; }
@@ -64,13 +63,13 @@
 }
 html.is-static .chapter-art { animation: none; translate: none; }   /* ?static：截图与录屏要确定的画面 */
 html.is-static .chapter-ribbon img { translate: none; }
-/* 备用纸色主题：screen 混合在浅底上会把丝带洗没，纸色下回到原来的正常混合 */
-html[data-theme="paper"] .chapter-ribbon { mix-blend-mode: normal; opacity: 0.9; }
-html[data-theme="paper"] .chapter-head.is-entering .chapter-ribbon { animation: none; }
+/* 备用夜色主题：水彩丝带在深底上发灰，改成 screen 混合——只留下它的亮部，像背景里的一束光 */
+html[data-theme="night"] .chapter-ribbon { mix-blend-mode: screen; opacity: 0.5; }
+html[data-theme="night"] .chapter-head.is-entering .chapter-ribbon { animation: none; }
 @media (max-width: 850px) {
   .chapter-head { grid-template-columns: minmax(0, 1fr); row-gap: var(--s4); min-height: 0; padding: var(--s5) 0 var(--s6); }
-  .chapter-ribbon { width: 62%; height: 420px; opacity: 0.34; }
-  @keyframes ribbon-in { from { opacity: 0; } to { opacity: 0.34; } }
+  .chapter-ribbon { width: 62%; height: 420px; opacity: 0.55; }
+  @keyframes ribbon-in { from { opacity: 0; } to { opacity: 0.55; } }
   .chapter-art { justify-self: end; width: min(62%, 270px); margin-top: calc(-1 * var(--s3)); }
 }
 .quality-mobile-picker { scroll-margin-top: calc(var(--atlas-header-height) + var(--s2)); }

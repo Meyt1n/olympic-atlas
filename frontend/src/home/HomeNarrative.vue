@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// 首页叙事（全程夜场，与其余页面同一套语言）：首屏（粒子年轮 → 穿过时间隧道）→ 问题 → 「同一个荷兰，两个名次」→
+// 首页叙事（全程同一个底色，与其余页面同一套语言）：首屏（粒子年轮 → 穿过时间隧道）→ 问题 → 「同一个荷兰，两个名次」→
 // 百年追逐 → 五个发现 → 六个章节入口 → 收尾。
 // 版面做减法：每一屏只留大标题、关键数字和必要的一句话，不放小字标题与静态插画（章节插画只在悬停时浮出）。
 // 文字与数字取自站点接口；滚动驱动的画面由 scene.ts 控制（DOM 只动 transform / opacity，粒子在 WebGL 里）。
@@ -47,7 +47,7 @@ onBeforeUnmount(()=>{request?.abort();scene?.destroy();scene=undefined})
 <template>
 <div ref="root" class="home" aria-label="首页">
 
-<!-- ① 首屏（夜场）：粒子年轮 → 往下滚，年轮拉伸成隧道，镜头从 1896 穿到 2024 -->
+<!-- ① 首屏：粒子年轮 → 往下滚，年轮拉伸成隧道，镜头从 1896 穿到 2024 -->
 <section id="intro" class="hm-hero" aria-label="首屏">
   <div class="hm-hero-stage" data-h="hero-stage">
     <canvas data-h="rings" role="img" aria-label="三十届夏季奥运的年轮图：每一圈是一届，每一个点是一个代表团，金色表示这一届带走了奖牌；向下滚动，镜头会从 1896 年一路穿过每一届，到 2024 年"></canvas>
@@ -74,7 +74,7 @@ onBeforeUnmount(()=>{request?.abort();scene?.destroy();scene=undefined})
   </div>
 </section>
 
-<!-- ② 问题（夜场） -->
+<!-- ② 问题 -->
 <section class="hm-thesis hm-gutter" aria-label="问题">
   <div class="hm-wrap hm-grid12">
     <h2 class="display hm-stmt"><span class="hm-mask"><span>同一届奥运，</span></span><span class="hm-mask" style="--i:1"><span>换一种数法，</span></span><span class="hm-mask" style="--i:2"><span>名次就变了</span></span></h2>
@@ -87,7 +87,7 @@ onBeforeUnmount(()=>{request?.abort();scene?.destroy();scene=undefined})
   </div>
 </section>
 
-<!-- ③ 夜场：同一个荷兰，两个名次 -->
+<!-- ③ 同一个荷兰，两个名次 -->
 <section class="hm-scene hm-bridge" data-h="bridge" style="--track:700vh" aria-label="荷兰的两个名次" :hidden="bridgeFailed">
   <div class="hm-stage">
     <div class="hm-stage-grid hm-gutter hm-wrap">
@@ -121,7 +121,7 @@ onBeforeUnmount(()=>{request?.abort();scene?.destroy();scene=undefined})
   </div>
 </section>
 
-<!-- ④ 百年追逐（天亮） -->
+<!-- ④ 百年追逐 -->
 <section id="home-race" class="hm-scene hm-race" data-h="race" style="--track:560vh" aria-label="百年追逐" :hidden="raceFailed">
   <div class="hm-stage">
     <div class="hm-race-inner hm-gutter">

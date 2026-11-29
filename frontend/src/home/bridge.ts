@@ -188,7 +188,7 @@ export class Bridge{
     this.gS.style.opacity=sA.toFixed(3);this.gL.style.opacity=lA.toFixed(3)
     if(sA>0.003){
       this.sl.items.forEach((it,k)=>{
-        const d=easeInOut(clamp((p-(0.09+k*0.012))/0.08)),dim=it.ned?1:lerp(1,0.14,fo)
+        const d=easeInOut(clamp((p-(0.09+k*0.012))/0.08)),dim=it.ned?1:lerp(1,this.theme.tone<0.5?0.24:0.14,fo)   // 纸色里淡到 14% 几乎看不见，留 24%
         const col=it.ned?mixRGB(L.rec,L.acc,fo):`rgb(${L.rec})`
         it.path.style.strokeDashoffset=(1-d).toFixed(4)
         if(it.glow){it.glow.style.strokeDashoffset=(1-d).toFixed(4);it.glow.style.stroke=col;it.glow.style.opacity=((0.1+0.16*fo)*d).toFixed(3)}

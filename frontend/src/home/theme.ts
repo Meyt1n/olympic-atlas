@@ -11,9 +11,9 @@ const relLum=(c:RGB)=>{
   return 0.2126*f(c[0])+0.7152*f(c[1])+0.0722*f(c[2])
 }
 
-/** 日场（水彩纸）↔ 夜场（深石板蓝）：按滚动位置在两端色板间插值，把「活色」写回 :root。
- *  页眉、背景晕染（--tone）、图表都只读 --bg / --fg 等令牌，所以会自动跟着变。
- *  底色与细线平滑过渡；正文与次要文字在中点处快速翻转，避免中间灰度下出现「灰字落灰底」。 */
+/** 纸色（水彩纸，默认）↔ 夜色（深石板蓝，备用主题）：首页按 <html data-theme> 取其中一端（tone 0 / 1），把「活色」写回 :root。
+ *  页眉、背景晕染（--tone）、图表都只读 --bg / --fg 等令牌；粒子年轮（heroGL.ts）读 live / p0 / p1 取色。
+ *  set() 仍支持 0…1 之间的插值（底色与细线平滑过渡，正文与次要文字在中点处翻转），首页现在只用两端。 */
 export class Theme{
   p0={} as Palette
   p1={} as Palette
@@ -47,7 +47,7 @@ export class Theme{
     return `rgba(${c[0]},${c[1]},${c[2]},${a})`
   }
 
-  /** 离开首页时清掉写在 :root 上的活色，其余页面回到日场。 */
+  /** 离开首页时清掉写在 :root 上的活色，其余页面回到 CSS 里的默认。 */
   reset(){
     const st=this.root.style
     for(const k of TOKENS)st.removeProperty('--'+k)
