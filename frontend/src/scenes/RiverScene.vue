@@ -136,11 +136,11 @@ watch(()=>props.data,()=>frameRef.value?.refresh())
   <SceneFrame ref="frameRef" :hooks="hooks" :track-vh="400" :rest-p="0.96" label="项目之河" alt="项目之河：河宽是当届参赛记录数，每条色带是一个项目，从 1896 年的少数几项流到 2024 年">
     <template #copy>
       <div class="scene-blk" data-a="0,0.14" v-if="notes">
-        <p class="display">一条河，<br/>装下一百年的项目。</p>
+        <p class="display">一条河，<br/>装下百年项目。</p>
         <p class="lead">河宽是当届的参赛记录数，每条色带是一个项目。</p>
       </div>
       <div class="scene-blk" data-a="0.14,0.44" v-if="notes&&notes.tug&&notes.art">
-        <p class="display">有的项目，<br/>流了一阵就断了。</p>
+        <p class="display">有的项目，<br/>流一阵就断了。</p>
         <p class="lead">拔河只在 {{notes.tug[0]}}—{{notes.tug[1]}} 年有赛果，艺术竞赛 {{notes.art[0]}}—{{notes.art[1]}} 年颁过奖牌。</p>
       </div>
       <div class="scene-blk" data-a="0.44,0.84" v-if="notes">

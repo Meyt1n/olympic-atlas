@@ -90,7 +90,7 @@ watch(()=>props.data,()=>frameRef.value?.refresh())
   <SceneFrame ref="frameRef" :hooks="hooks" :track-vh="380" :rest-p="0.97" label="女性参赛记录占比，逐届" alt="一百个点，锈红色的是女性参赛记录占比；随届次推进，从 1896 年的 0 涨到 2024 年的 49.1%">
     <template #copy>
       <div class="scene-blk" data-a="0,0.26">
-        <p class="display">一百条参赛记录，<br/>有几条属于她？</p>
+        <p class="display">一百条记录，<br/>有几条属于她？</p>
         <p class="lead">每个点是 1% 的参赛记录，锈红色的，是女性。</p>
       </div>
       <div class="scene-blk" data-a="0.26,0.88" v-if="first&&firstOver(0.3)&&firstOver(0.4)">
