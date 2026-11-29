@@ -1,4 +1,4 @@
-const {chromium}=require('playwright');const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');
+const {chromium}=require('./_evidence.cjs');const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');
 const OUT=path.join(__dirname,'../artifacts/qa');fs.mkdirSync(OUT,{recursive:true});
 (async()=>{
  const browser=await chromium.launch({headless:true,...(process.platform==='win32'?{channel:'msedge'}:{})});

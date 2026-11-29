@@ -1,4 +1,4 @@
-const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {chromium}=require('./_evidence.cjs'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 (async()=>{
  const output=path.resolve('artifacts/qa');fs.mkdirSync(output,{recursive:true});
  const b=await chromium.launch({headless:true,...(process.platform==='win32'?{channel:'msedge'}:{})});
@@ -28,7 +28,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:
   if(!listVisible){assert.ok(await p.getByLabel('选择数据体检项目',{exact:true}).isVisible());assert.ok(parseFloat(size.fonts[0])>=14);assert.equal(await p.locator('.quality-mobile-picker option').count(),11)}
   sizes.push(size);
  }
- await p.setViewportSize({width:1440,height:1000});await go('/medals','.chart-canvas');let download=p.waitForEvent('download');await p.getByRole('button',{name:'导出2024 年奖牌总数前八的SVG',exact:true}).click();await(await download).saveAs(path.join(output,'numbers-chart-export.svg'));
+ await p.setViewportSize({width:1440,height:1000});await go('/medals','.chart-canvas');let download=p.waitForEvent('download');await p.getByRole('button',{name:'导出2024 年代表团前十二位的SVG',exact:true}).click();await(await download).saveAs(path.join(output,'numbers-chart-export.svg'));
  await go('/countries','.body-workbench');await p.locator('.body-advanced>summary').click();download=p.waitForEvent('download');await p.getByRole('button',{name:'导出双人图',exact:true}).click();await(await download).saveAs(path.join(output,'numbers-body-export.svg'));
  for(const file of ['numbers-chart-export.svg','numbers-body-export.svg'])assert.ok(fs.readFileSync(path.join(output,file),'utf8').includes('data:font/woff2;base64,'));
  assert.deepEqual(errors,[]);await b.close();const result={status:'passed',audits,sizes,metrics,embeddedSvgFonts:true,errors};fs.writeFileSync(path.join(output,'numbers-result.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));

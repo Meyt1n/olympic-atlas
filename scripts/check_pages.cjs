@@ -1,4 +1,4 @@
-const {chromium}=require('playwright');
+const {chromium}=require('./_evidence.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const out=path.join(__dirname,'../artifacts/qa/pages');fs.mkdirSync(out,{recursive:true});
 (async()=>{

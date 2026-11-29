@@ -1,5 +1,5 @@
 /* Verify shared table layouts, native row content and horizontal navigation on real routes. */
-const {chromium}=require('playwright');
+const {chromium}=require('./_evidence.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const out=path.resolve('artifacts/qa/tables'),origin=process.env.ATLAS_URL||'http://127.0.0.1:8000';
 fs.mkdirSync(out,{recursive:true});

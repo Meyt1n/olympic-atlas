@@ -1,4 +1,4 @@
-const {chromium}=require('playwright');
+const {chromium}=require('./_evidence.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const base=process.env.ATLAS_URL||'http://127.0.0.1:8000',out=path.resolve('docs/images/research');
 fs.mkdirSync(out,{recursive:true});

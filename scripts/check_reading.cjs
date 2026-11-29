@@ -1,4 +1,4 @@
-const {chromium}=require('playwright');
+const {chromium}=require('./_evidence.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const base=process.env.ATLAS_URL||'http://127.0.0.1:8000',out=path.resolve('artifacts/qa/reading');

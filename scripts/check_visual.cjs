@@ -1,5 +1,5 @@
 /* Read real pages at four widths, then exercise the new reading controls. */
-const {chromium}=require('playwright');
+const {chromium}=require('./_evidence.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const base=process.env.ATLAS_URL||'http://127.0.0.1:8000';
 const out=path.resolve('artifacts/qa/visual');fs.mkdirSync(out,{recursive:true});
