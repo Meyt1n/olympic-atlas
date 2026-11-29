@@ -49,3 +49,4 @@ jobs:
           npm run check:visual
           npm run check:scenes
           npm run check:evidence
+          npm run check:guide

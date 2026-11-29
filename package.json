@@ -5,6 +5,7 @@
     "check:visual": "node scripts/check_visual.cjs",
     "check:scenes": "node scripts/check_scenes.cjs",
     "check:evidence": "node scripts/check_evidence.cjs",
+    "check:guide": "node scripts/check_guide.cjs",
     "check:reading": "node scripts/check_reading.cjs",
     "check:ui": "node scripts/check_pages.cjs",
     "check:magazine": "node scripts/check_pages.cjs",

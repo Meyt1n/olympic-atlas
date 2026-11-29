@@ -8,6 +8,7 @@ import {ArrowRight,ArrowUpRight} from 'lucide-vue-next'
 import type {AtlasPage,PageId} from '../navigation'
 import {buildEditions,buildMeta,loadBridge,loadRace,type BridgeData,type StoryId} from './data'
 import {HomeScene} from './scene'
+import {guideEntry} from '../features'   // 五分钟导览的入口暂时隐藏（features.ts）
 
 const props=defineProps<{d:any;pages:AtlasPage[];pageHref:(id:PageId)=>string}>()
 const emit=defineEmits<{guide:[];story:[id:StoryId];openPage:[id:PageId]}>()
@@ -69,7 +70,7 @@ onBeforeUnmount(()=>{request?.abort();scene?.destroy();scene=undefined})
         <svg class="hm-swash" viewBox="0 0 400 14" aria-hidden="true"><path d="M3 9 C90 2 210 12 396 4" pathLength="1"/></svg>
       </div>
       <p class="lead hm-rv" style="--i:4">每一圈是一届奥运，每一点是一个代表团，<br/><em>金色</em>的，把奖牌带回了家。</p>
-      <button type="button" class="primary-button hm-cta hm-rv" style="--i:5" @click="emit('guide')">开始5分钟导览 <ArrowRight :size="16"/></button>
+      <button v-if="guideEntry" type="button" class="primary-button hm-cta hm-rv" style="--i:5" @click="emit('guide')">开始5分钟导览 <ArrowRight :size="16"/></button>
     </div>
   </div>
 </section>
@@ -169,7 +170,7 @@ onBeforeUnmount(()=>{request?.abort();scene?.destroy();scene=undefined})
 </section>
 
 <!-- ⑦ 收尾 -->
-<section class="hm-closing hm-gutter" aria-label="五分钟导览">
+<section v-if="guideEntry" class="hm-closing hm-gutter" aria-label="五分钟导览">
   <div class="hm-wrap hm-closing-in">
     <h2 class="display hm-d2">从一条主线读起</h2>
     <button type="button" class="primary-button" @click="emit('guide')">开始5分钟导览 <ArrowRight :size="16"/></button>
